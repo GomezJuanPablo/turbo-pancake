@@ -11,11 +11,11 @@
     "options": [
       {
         "id": "A",
-        "text": "A base table that holds fields common to all work items."
+        "text": "A read-only audit log of every user action across the platform."
       },
       {
         "id": "B",
-        "text": "A read-only audit log of every user action across the platform."
+        "text": "A reporting view across Incidents and Changes that doesn't store data of its own."
       },
       {
         "id": "C",
@@ -23,17 +23,17 @@
       },
       {
         "id": "D",
-        "text": "A reporting view across Incidents and Changes that doesn't store data of its own."
+        "text": "A base table that holds fields common to all work items."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Task is the parent table for work items in the platform. Incident, Change, Problem, and many other tables extend it, which is why they share fields like number, state, assigned_to, and short_description.",
     "distractor_notes": {
-      "B": "Audit history lives in audit tables, not on the Task table.",
-      "C": "Scheduled jobs live on sys_trigger, not on Task.",
-      "D": "Task is a real table, not a virtual report view."
+      "A": "Audit history lives in audit tables, not on the Task table.",
+      "B": "Task is a real table, not a virtual report view.",
+      "C": "Scheduled jobs live on sys_trigger, not on Task."
     },
     "references": [
       {
@@ -58,29 +58,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A child table inherits a parent's fields and adds its own."
+        "text": "A scheduled job that copies records from one table to another."
       },
       {
         "id": "B",
-        "text": "A read replica of the table maintained for reporting."
-      },
-      {
-        "id": "C",
         "text": "A foreign key constraint between two unrelated tables."
       },
       {
+        "id": "C",
+        "text": "A read replica of the table maintained for reporting."
+      },
+      {
         "id": "D",
-        "text": "A scheduled job that copies records from one table to another."
+        "text": "A child table inherits a parent's fields and adds its own."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Table extension is inheritance for tables. A child table inherits every field defined on the parent and can layer on its own. Incident, Change, and Problem all extend Task, which is why they share core fields.",
     "distractor_notes": {
-      "B": "Replicas are an infrastructure concept; extension is a data-model concept.",
-      "C": "Foreign keys connect rows, not table definitions.",
-      "D": "Scheduled copies aren't how the platform shares schema."
+      "A": "Scheduled copies aren't how the platform shares schema.",
+      "B": "Foreign keys connect rows, not table definitions.",
+      "C": "Replicas are an infrastructure concept; extension is a data-model concept."
     },
     "references": [
       {
@@ -106,11 +106,11 @@
     "options": [
       {
         "id": "A",
-        "text": "incident"
+        "text": "change_request"
       },
       {
         "id": "B",
-        "text": "change_request"
+        "text": "incident"
       },
       {
         "id": "C",
@@ -126,8 +126,8 @@
     ],
     "rationale": "sys_user is the users table — completely separate from the Task hierarchy. Incident, Change Request, and Problem all extend Task and share its common fields.",
     "distractor_notes": {
-      "A": "Incident extends Task.",
-      "B": "Change Request extends Task.",
+      "A": "Change Request extends Task.",
+      "B": "Incident extends Task.",
       "C": "Problem extends Task."
     },
     "references": [
@@ -153,29 +153,29 @@
     "options": [
       {
         "id": "A",
-        "text": "assigned_to"
+        "text": "ci_class"
       },
       {
         "id": "B",
-        "text": "caller_id"
+        "text": "assigned_to"
       },
       {
         "id": "C",
-        "text": "model_id"
+        "text": "caller_id"
       },
       {
         "id": "D",
-        "text": "ci_class"
+        "text": "model_id"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "assigned_to is defined on the Task base table, so every extending table inherits it. That's why incidents, changes, and problems all share a consistent way to express ownership.",
     "distractor_notes": {
-      "B": "caller_id is specific to Incident.",
-      "C": "model_id appears on CI/asset tables, not on Task.",
-      "D": "ci_class isn't a Task field."
+      "A": "ci_class isn't a Task field.",
+      "C": "caller_id is specific to Incident.",
+      "D": "model_id appears on CI/asset tables, not on Task."
     },
     "references": [
       {
@@ -201,29 +201,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A reference qualifier limiting assigned_to to group members."
-      },
-      {
-        "id": "B",
         "text": "An ACL that prevents users from being assigned."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "A scheduled job that runs every 15 minutes to fix invalid assignments."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "A workflow that emails the admin when assignments don't match."
+      },
+      {
+        "id": "D",
+        "text": "A reference qualifier limiting assigned_to to group members."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Reference qualifiers narrow which records a reference field can pick. The platform's out-of-the-box qualifier on assigned_to looks at the chosen assignment_group and limits the user list to that group's members.",
     "distractor_notes": {
-      "B": "ACLs are about access, not filtering field values.",
-      "C": "Cleaning up bad data after the fact is a workaround, not a constraint.",
-      "D": "Email alerts catch problems late — the qualifier prevents them in the first place."
+      "A": "ACLs are about access, not filtering field values.",
+      "B": "Cleaning up bad data after the fact is a workaround, not a constraint.",
+      "C": "Email alerts catch problems late — the qualifier prevents them in the first place."
     },
     "references": [
       {
@@ -249,11 +249,11 @@
     "options": [
       {
         "id": "A",
-        "text": "States progress New → In Progress → Resolved → Closed."
+        "text": "State is a free-text field on every record."
       },
       {
         "id": "B",
-        "text": "State is a free-text field on every record."
+        "text": "States progress New → In Progress → Resolved → Closed."
       },
       {
         "id": "C",
@@ -265,11 +265,11 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Task and its children use a choice list for state, stored as integers, that walks through a defined lifecycle (e.g., New, In Progress, On Hold, Resolved, Closed). Each child table can tailor labels and add states, but the pattern is consistent.",
     "distractor_notes": {
-      "B": "Free-text states would defeat reporting and automation. State is a choice field.",
+      "A": "Free-text states would defeat reporting and automation. State is a choice field.",
       "C": "State doesn't auto-compute from age. SLA timers can use age, but the state field itself is explicit.",
       "D": "Record state is server-side data, not browser storage."
     },
@@ -297,29 +297,29 @@
     "options": [
       {
         "id": "A",
-        "text": "To link this task to a parent task that contains it."
-      },
-      {
-        "id": "B",
         "text": "To set the user's manager on the record."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "To select the previous record number in number sequence."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "To assign the record to the parent company."
+      },
+      {
+        "id": "D",
+        "text": "To link this task to a parent task that contains it."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "The Parent field on Task lets you link records into a parent–child relationship — useful for grouping related incidents, tying child changes to a parent change, or building task breakdowns.",
     "distractor_notes": {
-      "B": "User management lives on sys_user via the manager field, not on the task's Parent.",
-      "C": "Parent isn't a numbering link; numbers come from the number maintenance settings.",
-      "D": "Company assignment lives on dedicated fields, not Parent."
+      "A": "User management lives on sys_user via the manager field, not on the task's Parent.",
+      "B": "Parent isn't a numbering link; numbers come from the number maintenance settings.",
+      "C": "Company assignment lives on dedicated fields, not Parent."
     },
     "references": [
       {
@@ -344,29 +344,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A chronological feed of field changes, comments, work notes."
+        "text": "A list of database connections used while the record was open."
       },
       {
         "id": "B",
-        "text": "Only the comments the caller has typed."
-      },
-      {
-        "id": "C",
         "text": "Only the work notes the assignee has typed."
       },
       {
+        "id": "C",
+        "text": "Only the comments the caller has typed."
+      },
+      {
         "id": "D",
-        "text": "A list of database connections used while the record was open."
+        "text": "A chronological feed of field changes, comments, work notes."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "The Activity Log/Stream is a unified chronological feed on the record — field changes, work notes, comments, attachments, and notification events all flow through it. It's the record's narrative.",
     "distractor_notes": {
-      "B": "Comments are visible to end users; work notes are internal. Both appear in the activity feed, plus other events.",
-      "C": "Same as above — both are present.",
-      "D": "Database connection events don't live on the record."
+      "A": "Database connection events don't live on the record.",
+      "B": "Same as above — both are present.",
+      "C": "Comments are visible to end users; work notes are internal. Both appear in the activity feed, plus other events."
     },
     "references": [
       {
@@ -392,29 +392,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Work notes are intended for internal team communication."
+        "text": "Work notes can only be entered through email; Comments only through the form."
       },
       {
         "id": "B",
-        "text": "They're identical — the platform stores both in the same field."
-      },
-      {
-        "id": "C",
         "text": "Work notes are visible to everyone; Comments are admin-only."
       },
       {
+        "id": "C",
+        "text": "They're identical — the platform stores both in the same field."
+      },
+      {
         "id": "D",
-        "text": "Work notes can only be entered through email; Comments only through the form."
+        "text": "Work notes are intended for internal team communication."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Work notes are internal-only collaboration. Comments (often labeled 'Additional comments') are intended to be visible to the customer through the portal or notifications. Knowing which is which prevents accidental customer-facing snark.",
     "distractor_notes": {
-      "B": "They're separate fields with different visibility semantics.",
-      "C": "Backwards. Work notes are internal; comments are customer-visible.",
-      "D": "Both can be entered through the form or through inbound email."
+      "A": "Both can be entered through the form or through inbound email.",
+      "B": "Backwards. Work notes are internal; comments are customer-visible.",
+      "C": "They're separate fields with different visibility semantics."
     },
     "references": [
       {
@@ -440,7 +440,7 @@
     "options": [
       {
         "id": "A",
-        "text": "On Task — children inherit it."
+        "text": "Only on the Incident table."
       },
       {
         "id": "B",
@@ -448,7 +448,7 @@
       },
       {
         "id": "C",
-        "text": "Only on the Incident table."
+        "text": "On Task — children inherit it."
       },
       {
         "id": "D",
@@ -456,12 +456,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Adding the field once on Task lets every extending table inherit it for free. That's the whole point of table extension — share schema where it belongs in the hierarchy.",
     "distractor_notes": {
+      "A": "Only Incident would have it; other task tables wouldn't.",
       "B": "Adding the same field on every child is repetitive and easy to get out of sync.",
-      "C": "Only Incident would have it; other task tables wouldn't.",
       "D": "sys_user is unrelated to tasks."
     },
     "references": [
@@ -488,29 +488,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Each task-derived table has its own number-maintenance configuration."
+        "text": "The numbers are computed from the assigned_to user's employee ID."
       },
       {
         "id": "B",
-        "text": "The numbers are encrypted versions of the record's sys_id."
+        "text": "Each task-derived table has its own number-maintenance configuration."
       },
       {
         "id": "C",
-        "text": "The numbers are randomly generated UUIDs."
+        "text": "The numbers are encrypted versions of the record's sys_id."
       },
       {
         "id": "D",
-        "text": "The numbers are computed from the assigned_to user's employee ID."
+        "text": "The numbers are randomly generated UUIDs."
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Each task-derived table has its own number-maintenance configuration: a prefix (INC, CHG, PRB, etc.) and a numeric counter. That's why tasks of different types are immediately readable at a glance.",
     "distractor_notes": {
-      "B": "sys_id is a separate 32-character GUID; the visible number is independent.",
-      "C": "Numbers are sequential per table, not random.",
-      "D": "Assignee identity has nothing to do with the record number."
+      "A": "Assignee identity has nothing to do with the record number.",
+      "C": "sys_id is a separate 32-character GUID; the visible number is independent.",
+      "D": "Numbers are sequential per table, not random."
     },
     "references": [
       {
@@ -535,29 +535,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Sequential approval records from the change workflow."
-      },
-      {
-        "id": "B",
         "text": "Two separate incident records, one per approver."
       },
       {
+        "id": "B",
+        "text": "A UI policy that hides the Save button until both managers comment."
+      },
+      {
         "id": "C",
-        "text": "An ACL that requires two field updates to save the record."
+        "text": "Sequential approval records from the change workflow."
       },
       {
         "id": "D",
-        "text": "A UI policy that hides the Save button until both managers comment."
+        "text": "An ACL that requires two field updates to save the record."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Approvals on tasks are tracked on sysapproval_approver and orchestrated by the change process — typically a flow or workflow that creates approval requests in a defined order. That's how multi-step approval is meant to work.",
     "distractor_notes": {
-      "B": "Creating sibling incidents loses the parent–child relationship and the ordered approval semantics.",
-      "C": "ACLs are about who can save, not who has signed off.",
-      "D": "Hiding Save doesn't track who approved, when, or why."
+      "A": "Creating sibling incidents loses the parent–child relationship and the ordered approval semantics.",
+      "B": "Hiding Save doesn't track who approved, when, or why.",
+      "D": "ACLs are about who can save, not who has signed off."
     },
     "references": [
       {
@@ -583,15 +583,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Restore normal service as quickly as possible after an outage."
-      },
-      {
-        "id": "B",
         "text": "Plan and approve changes to production infrastructure."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Identify the underlying cause of recurring service issues."
+      },
+      {
+        "id": "C",
+        "text": "Restore normal service as quickly as possible after an outage."
       },
       {
         "id": "D",
@@ -599,12 +599,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Incident Management exists to restore service as fast as possible. It's about minimizing impact to the business, not about finding root cause (that's Problem) or planning changes (that's Change).",
     "distractor_notes": {
-      "B": "Planning and approving changes is Change Management.",
-      "C": "Identifying root cause is Problem Management.",
+      "A": "Planning and approving changes is Change Management.",
+      "B": "Identifying root cause is Problem Management.",
       "D": "Tracking physical assets is Asset/HAM."
     },
     "references": [
@@ -630,11 +630,11 @@
     "options": [
       {
         "id": "A",
-        "text": "New → In Progress → On Hold → Resolved → Closed"
+        "text": "Logged → Investigated → Eradicated → Recovered"
       },
       {
         "id": "B",
-        "text": "Draft → Submitted → Approved → Implemented"
+        "text": "New → In Progress → On Hold → Resolved → Closed"
       },
       {
         "id": "C",
@@ -642,17 +642,17 @@
       },
       {
         "id": "D",
-        "text": "Logged → Investigated → Eradicated → Recovered"
+        "text": "Draft → Submitted → Approved → Implemented"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Out-of-the-box, incidents move through New → In Progress → On Hold (optional) → Resolved → Closed. Customers and reporting depend on this consistent flow.",
     "distractor_notes": {
-      "B": "That's closer to a Change Request flow, not incidents.",
+      "A": "Those terms describe a security-incident response model, not the standard ITSM incident state model.",
       "C": "That's closer to a Knowledge article lifecycle.",
-      "D": "Those terms describe a security-incident response model, not the standard ITSM incident state model."
+      "D": "That's closer to a Change Request flow, not incidents."
     },
     "references": [
       {
@@ -677,11 +677,11 @@
     "options": [
       {
         "id": "A",
-        "text": "From a Priority Lookup combining Impact and Urgency."
+        "text": "Manually typed by the caller into a free-text field."
       },
       {
         "id": "B",
-        "text": "Manually typed by the caller into a free-text field."
+        "text": "From the most recently committed update set."
       },
       {
         "id": "C",
@@ -689,17 +689,17 @@
       },
       {
         "id": "D",
-        "text": "From the most recently committed update set."
+        "text": "From a Priority Lookup combining Impact and Urgency."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Out-of-the-box, Impact × Urgency drives Priority through a Priority Lookup matrix. Setting impact and urgency on a new incident makes priority calculate automatically.",
     "distractor_notes": {
-      "B": "Priority is a choice list. It's not a free-text typed by callers.",
-      "C": "Assignee location doesn't drive priority.",
-      "D": "Update sets are unrelated to operational data calculation."
+      "A": "Priority is a choice list. It's not a free-text typed by callers.",
+      "B": "Update sets are unrelated to operational data calculation.",
+      "C": "Assignee location doesn't drive priority."
     },
     "references": [
       {
@@ -726,29 +726,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Standard"
-      },
-      {
-        "id": "B",
-        "text": "Normal"
-      },
-      {
-        "id": "C",
         "text": "Emergency"
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "Standard"
+      },
+      {
+        "id": "C",
         "text": "Major"
+      },
+      {
+        "id": "D",
+        "text": "Normal"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Standard changes are pre-approved, well-understood, low-risk changes that follow a template. They skip heavy approval and CAB review because the template was already vetted.",
     "distractor_notes": {
-      "B": "Normal changes require CAB review and typical approval — not pre-approved.",
-      "C": "Emergency changes are for urgent issues that can't wait for normal review.",
-      "D": "Major isn't a standard change type label in OOB Change Management."
+      "A": "Emergency changes are for urgent issues that can't wait for normal review.",
+      "C": "Major isn't a standard change type label in OOB Change Management.",
+      "D": "Normal changes require CAB review and typical approval — not pre-approved."
     },
     "references": [
       {
@@ -777,15 +777,15 @@
       },
       {
         "id": "B",
-        "text": "Standard"
+        "text": "Routine"
       },
       {
         "id": "C",
-        "text": "Normal"
+        "text": "Standard"
       },
       {
         "id": "D",
-        "text": "Routine"
+        "text": "Normal"
       }
     ],
     "correct": [
@@ -793,9 +793,9 @@
     ],
     "rationale": "Emergency changes are designed for urgent fixes that can't wait for the normal CAB cycle. They still have an approval path, but on an accelerated timeline.",
     "distractor_notes": {
-      "B": "Standard changes are pre-approved, low-risk — the opposite of unplanned and time-critical.",
-      "C": "Normal changes follow the full review cycle, which won't fit an outage timeline.",
-      "D": "'Routine' isn't a change type in OOB Change Management."
+      "B": "'Routine' isn't a change type in OOB Change Management.",
+      "C": "Standard changes are pre-approved, low-risk — the opposite of unplanned and time-critical.",
+      "D": "Normal changes follow the full review cycle, which won't fit an outage timeline."
     },
     "references": [
       {
@@ -820,7 +820,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Create a Standard Change Template and submit against it."
+        "text": "Submit an Emergency change each Tuesday."
       },
       {
         "id": "B",
@@ -828,7 +828,7 @@
       },
       {
         "id": "C",
-        "text": "Submit an Emergency change each Tuesday."
+        "text": "Create a Standard Change Template and submit against it."
       },
       {
         "id": "D",
@@ -836,12 +836,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Recurring, low-risk, well-understood work is exactly the use case for a Standard Change Template. The template gets pre-approved once; each weekly execution is a Standard change created from the template.",
     "distractor_notes": {
+      "A": "Emergencies are for unplanned urgent fixes, not for routine recurring work.",
       "B": "Submitting a fresh Normal change every week wastes CAB cycles.",
-      "C": "Emergencies are for unplanned urgent fixes, not for routine recurring work.",
       "D": "An incident is for restoring service after an unplanned interruption."
     },
     "references": [
@@ -872,11 +872,11 @@
       },
       {
         "id": "B",
-        "text": "Restore service as fast as possible after an interruption."
+        "text": "Track planned changes to infrastructure."
       },
       {
         "id": "C",
-        "text": "Track planned changes to infrastructure."
+        "text": "Restore service as fast as possible after an interruption."
       },
       {
         "id": "D",
@@ -888,8 +888,8 @@
     ],
     "rationale": "Problem Management investigates root cause to stop incidents from recurring. Incidents fix today; problems fix tomorrow.",
     "distractor_notes": {
-      "B": "Restoring service is Incident Management.",
-      "C": "Tracking changes is Change Management.",
+      "B": "Tracking changes is Change Management.",
+      "C": "Restoring service is Incident Management.",
       "D": "Access approvals are part of identity/access governance, not Problem."
     },
     "references": [
@@ -915,29 +915,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Open a Problem record, link the related incidents to it."
-      },
-      {
-        "id": "B",
-        "text": "Merge all three incidents into one and close the others as duplicates without further investigation."
-      },
-      {
-        "id": "C",
         "text": "Open three separate Change records."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Send each caller an apology email and close the incidents."
+      },
+      {
+        "id": "C",
+        "text": "Open a Problem record, link the related incidents to it."
+      },
+      {
+        "id": "D",
+        "text": "Merge all three incidents into one and close the others as duplicates without further investigation."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Recurring incidents pointing at the same underlying issue is the canonical signal to open a Problem and link the affected incidents to it. The problem owns the root-cause investigation while incidents continue to track service restoration.",
     "distractor_notes": {
-      "B": "Merging doesn't address recurrence. Closing as duplicate hides the pattern.",
-      "C": "Changes are planned modifications. They aren't the right artifact for investigating a recurring failure.",
-      "D": "Apologizing and closing leaves the underlying defect unresolved."
+      "A": "Changes are planned modifications. They aren't the right artifact for investigating a recurring failure.",
+      "B": "Apologizing and closing leaves the underlying defect unresolved.",
+      "D": "Merging doesn't address recurrence. Closing as duplicate hides the pattern."
     },
     "references": [
       {
@@ -967,15 +967,15 @@
       },
       {
         "id": "B",
-        "text": "An incident is small; a problem is large."
+        "text": "An incident is open longer than a problem."
       },
       {
         "id": "C",
-        "text": "An incident is internal; a problem is customer-facing."
+        "text": "An incident is small; a problem is large."
       },
       {
         "id": "D",
-        "text": "An incident is open longer than a problem."
+        "text": "An incident is internal; a problem is customer-facing."
       }
     ],
     "correct": [
@@ -983,9 +983,9 @@
     ],
     "rationale": "Scope matters less than purpose. An incident is 'restore service.' A problem is 'why did this happen and how do we stop it from happening again.' Two different jobs, often handled by two different teams.",
     "distractor_notes": {
-      "B": "Size doesn't define the distinction. A 'large' incident is still about restoration.",
-      "C": "Both can be internal or external — they're not separated by audience.",
-      "D": "Problems frequently outlive incidents. Duration isn't the defining quality."
+      "B": "Problems frequently outlive incidents. Duration isn't the defining quality.",
+      "C": "Size doesn't define the distinction. A 'large' incident is still about restoration.",
+      "D": "Both can be internal or external — they're not separated by audience."
     },
     "references": [
       {
@@ -1011,29 +1011,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Authorize — approved and ready to schedule."
-      },
-      {
-        "id": "B",
-        "text": "Closed — the change is finished without implementation."
-      },
-      {
-        "id": "C",
         "text": "Resolved — the change is reverted."
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "Authorize — approved and ready to schedule."
+      },
+      {
+        "id": "C",
         "text": "Cancelled — the change is automatically deleted."
+      },
+      {
+        "id": "D",
+        "text": "Closed — the change is finished without implementation."
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "After Assess, an approved Normal change moves to Authorize, then Scheduled, Implement, Review, and Closed. Authorize is the next state when CAB has signed off.",
     "distractor_notes": {
-      "B": "Closing immediately skips implementation — that's a separate flow if the change is withdrawn.",
-      "C": "Resolved isn't part of the Change state model in this way; Resolved belongs to Incident.",
-      "D": "Cancelled is an explicit choice, not automatic, and doesn't delete the record."
+      "A": "Resolved isn't part of the Change state model in this way; Resolved belongs to Incident.",
+      "C": "Cancelled is an explicit choice, not automatic, and doesn't delete the record.",
+      "D": "Closing immediately skips implementation — that's a separate flow if the change is withdrawn."
     },
     "references": [
       {
@@ -1062,15 +1062,15 @@
       },
       {
         "id": "B",
-        "text": "The instance restarts."
+        "text": "Every related KB article is republished."
       },
       {
         "id": "C",
-        "text": "An admin manually edits the sys_id."
+        "text": "The instance restarts."
       },
       {
         "id": "D",
-        "text": "Every related KB article is republished."
+        "text": "An admin manually edits the sys_id."
       }
     ],
     "correct": [
@@ -1078,9 +1078,9 @@
     ],
     "rationale": "The configured auto-close behavior (e.g., 7 days after Resolved) or explicit caller confirmation moves an incident from Resolved to Closed. The platform won't close active incidents on its own.",
     "distractor_notes": {
-      "B": "Instance restarts have nothing to do with record state.",
-      "C": "Editing sys_id is not a supported operation.",
-      "D": "Knowledge republishing isn't a prerequisite for closing incidents."
+      "B": "Knowledge republishing isn't a prerequisite for closing incidents.",
+      "C": "Instance restarts have nothing to do with record state.",
+      "D": "Editing sys_id is not a supported operation."
     },
     "references": [
       {
@@ -1106,29 +1106,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A cross-functional group that authorizes Normal changes."
-      },
-      {
-        "id": "B",
         "text": "A team that resolves incidents at the service desk."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "A monitoring tool that watches for unauthorized changes."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "A scheduled job that auto-approves all standard changes weekly."
+      },
+      {
+        "id": "D",
+        "text": "A cross-functional group that authorizes Normal changes."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "The Change Advisory Board reviews Normal changes — assessing risk, impact, scheduling conflicts — and authorizes them to proceed. CAB is people and process, not a tool.",
     "distractor_notes": {
-      "B": "Service desk handles incidents, not change authorization.",
-      "C": "CAB isn't a monitoring tool. Drift detection is a separate discipline.",
-      "D": "Auto-approval isn't CAB's job; pre-approved Standard changes are a different model."
+      "A": "Service desk handles incidents, not change authorization.",
+      "B": "CAB isn't a monitoring tool. Drift detection is a separate discipline.",
+      "C": "Auto-approval isn't CAB's job; pre-approved Standard changes are a different model."
     },
     "references": [
       {
@@ -1154,29 +1154,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Capture and reuse information via knowledge articles."
+        "text": "Replace incident records with KB articles."
       },
       {
         "id": "B",
-        "text": "Track the financial value of IT assets over time."
+        "text": "Capture and reuse information via knowledge articles."
       },
       {
         "id": "C",
-        "text": "Plan and approve infrastructure changes."
+        "text": "Track the financial value of IT assets over time."
       },
       {
         "id": "D",
-        "text": "Replace incident records with KB articles."
+        "text": "Plan and approve infrastructure changes."
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Knowledge Management is about storing reusable information — how-tos, FAQs, runbooks — in knowledge articles so callers and agents can find answers quickly. Done well, it shifts work from tickets to self-service.",
     "distractor_notes": {
-      "B": "Asset financial tracking is Asset Management.",
-      "C": "Change planning is Change Management.",
-      "D": "KB articles complement incidents; they don't replace them."
+      "A": "KB articles complement incidents; they don't replace them.",
+      "C": "Asset financial tracking is Asset Management.",
+      "D": "Change planning is Change Management."
     },
     "references": [
       {
@@ -1201,7 +1201,7 @@
     "options": [
       {
         "id": "A",
-        "text": "A container holding related articles with its own workflow."
+        "text": "A type of dashboard widget."
       },
       {
         "id": "B",
@@ -1209,21 +1209,21 @@
       },
       {
         "id": "C",
-        "text": "A row on sys_user holding the user's reading preferences."
+        "text": "A container holding related articles with its own workflow."
       },
       {
         "id": "D",
-        "text": "A type of dashboard widget."
+        "text": "A row on sys_user holding the user's reading preferences."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "A Knowledge Base is the container — a logical grouping (IT, HR, Customer Service, etc.) with its own owners, workflow, and access rules. Articles live inside a KB and inherit some of that governance.",
     "distractor_notes": {
+      "A": "Dashboards have widgets — a KB isn't one.",
       "B": "Knowledge isn't a free-text field on incidents.",
-      "C": "User preferences live on sys_user but they aren't KBs.",
-      "D": "Dashboards have widgets — a KB isn't one."
+      "D": "User preferences live on sys_user but they aren't KBs."
     },
     "references": [
       {
@@ -1248,29 +1248,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Draft → Review → Published → Retired."
-      },
-      {
-        "id": "B",
-        "text": "New → In Progress → Resolved → Closed."
-      },
-      {
-        "id": "C",
         "text": "Open → Authorized → Implemented → Reviewed."
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "Draft → Review → Published → Retired."
+      },
+      {
+        "id": "C",
         "text": "Created → Verified → Encrypted → Backed Up."
+      },
+      {
+        "id": "D",
+        "text": "New → In Progress → Resolved → Closed."
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "KB articles typically move through Draft (author), Review (approval), Published (visible), and Retired (no longer current). The workflow is configurable but those four are the classic stages.",
     "distractor_notes": {
-      "B": "That's the Incident state model.",
-      "C": "That's closer to Change Management.",
-      "D": "Encryption and backup aren't article states."
+      "A": "That's closer to Change Management.",
+      "C": "Encryption and backup aren't article states.",
+      "D": "That's the Incident state model."
     },
     "references": [
       {
@@ -1295,7 +1295,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Defines who can read or contribute to a KB/article."
+        "text": "Schedule recurring publication of articles."
       },
       {
         "id": "B",
@@ -1307,17 +1307,17 @@
       },
       {
         "id": "D",
-        "text": "Schedule recurring publication of articles."
+        "text": "Defines who can read or contribute to a KB/article."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "User Criteria define audience for knowledge — Can Read, Cannot Read, Can Contribute, Cannot Contribute — based on user attributes. They're the supported way to scope visibility and contribution without writing custom ACLs.",
     "distractor_notes": {
+      "A": "Article scheduling is part of the workflow, not user criteria.",
       "B": "Incident list filtering uses list filters and assignment, not user criteria.",
-      "C": "Form layout is controlled by Form Designer/Layout, not user criteria.",
-      "D": "Article scheduling is part of the workflow, not user criteria."
+      "C": "Form layout is controlled by Form Designer/Layout, not user criteria."
     },
     "references": [
       {
@@ -1343,15 +1343,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Add 'Can Read' for HR and 'Cannot Read' for contractors."
+        "text": "Write a UI policy that hides HR articles from contractors."
       },
       {
         "id": "B",
-        "text": "Encrypt every HR article with a password."
+        "text": "Add 'Can Read' for HR and 'Cannot Read' for contractors."
       },
       {
         "id": "C",
-        "text": "Write a UI policy that hides HR articles from contractors."
+        "text": "Encrypt every HR article with a password."
       },
       {
         "id": "D",
@@ -1359,12 +1359,12 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "User Criteria handle exactly this case: Can Read narrows audience to HR; Cannot Read excludes contractors. The KB itself enforces the rule centrally instead of scattering logic across the platform.",
     "distractor_notes": {
-      "B": "Article-level password encryption isn't the platform's access model.",
-      "C": "UI policies don't gate visibility outside the form context — they don't apply to portal search or KB lookups.",
+      "A": "UI policies don't gate visibility outside the form context — they don't apply to portal search or KB lookups.",
+      "C": "Article-level password encryption isn't the platform's access model.",
       "D": "Security through obscurity isn't security."
     },
     "references": [
@@ -1391,11 +1391,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Use the 'Create Knowledge' / 'Post Knowledge' action on the incident."
+        "text": "Manually copy/paste the incident's description into a new browser tab and email it to the KB team."
       },
       {
         "id": "B",
-        "text": "Manually copy/paste the incident's description into a new browser tab and email it to the KB team."
+        "text": "Use the 'Create Knowledge' / 'Post Knowledge' action on the incident."
       },
       {
         "id": "C",
@@ -1407,11 +1407,11 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Out-of-the-box, agents can trigger article creation directly from a resolved incident. The platform seeds a draft using fields from the source record so knowledge capture happens in the flow of work.",
     "distractor_notes": {
-      "B": "Manual copy/paste defeats the integration the platform provides.",
+      "A": "Manual copy/paste defeats the integration the platform provides.",
       "C": "sys_dictionary defines fields, not record state.",
       "D": "PDFs make poor reusable articles. Attachments aren't articles."
     },
@@ -1439,7 +1439,7 @@
     "options": [
       {
         "id": "A",
-        "text": "When an article is updated through the supported workflow, the platform can produce a new version."
+        "text": "Versions are stored in the user's browser localStorage."
       },
       {
         "id": "B",
@@ -1447,21 +1447,21 @@
       },
       {
         "id": "C",
-        "text": "Versions are stored in the user's browser localStorage."
+        "text": "Versioning requires a third-party plugin from the App Store."
       },
       {
         "id": "D",
-        "text": "Versioning requires a third-party plugin from the App Store."
+        "text": "When an article is updated through the supported workflow, the platform can produce a new version."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Knowledge supports versioning so an edit can produce a new version while keeping the prior one for history and rollback. Whether versioning is on depends on KB configuration, but it's a platform capability.",
     "distractor_notes": {
+      "A": "Articles live in the database, not in the browser.",
       "B": "Edits don't have to be destructive when versioning is configured.",
-      "C": "Articles live in the database, not in the browser.",
-      "D": "Versioning isn't a third-party add-on."
+      "C": "Versioning isn't a third-party add-on."
     },
     "references": [
       {
@@ -1486,7 +1486,7 @@
     "options": [
       {
         "id": "A",
-        "text": "To separate ownership, workflows, access, and category trees by audience."
+        "text": "Each KB stores articles on its own physical server."
       },
       {
         "id": "B",
@@ -1494,21 +1494,21 @@
       },
       {
         "id": "C",
-        "text": "Each KB stores articles on its own physical server."
+        "text": "Multiple KBs are required for performance — a single KB cannot index more than 100 articles."
       },
       {
         "id": "D",
-        "text": "Multiple KBs are required for performance — a single KB cannot index more than 100 articles."
+        "text": "To separate ownership, workflows, access, and category trees by audience."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Multiple KBs let different teams own their content, run their own approval workflow, set audience-specific access, and organize their own categories. It's an organizational model, not a performance constraint.",
     "distractor_notes": {
+      "A": "KBs don't map to physical servers.",
       "B": "There's no per-author KB requirement.",
-      "C": "KBs don't map to physical servers.",
-      "D": "There's no 100-article limit."
+      "C": "There's no 100-article limit."
     },
     "references": [
       {
@@ -1533,29 +1533,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Articles are placed in categories."
-      },
-      {
-        "id": "B",
         "text": "Articles are sorted only by ascending sys_id."
       },
       {
+        "id": "B",
+        "text": "Articles are organized by the user who opened them most recently."
+      },
+      {
         "id": "C",
-        "text": "Articles must be filed under exactly one tag — no categories exist."
+        "text": "Articles are placed in categories."
       },
       {
         "id": "D",
-        "text": "Articles are organized by the user who opened them most recently."
+        "text": "Articles must be filed under exactly one tag — no categories exist."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Knowledge uses a category (and optional subcategory) tree inside each KB for hierarchical organization. Users can browse by category or search across the whole KB.",
     "distractor_notes": {
-      "B": "sys_id ordering wouldn't be useful for end users.",
-      "C": "Tags can apply, but categories also exist and are the main organizational unit.",
-      "D": "Viewing history is per-user and isn't how articles are filed."
+      "A": "sys_id ordering wouldn't be useful for end users.",
+      "B": "Viewing history is per-user and isn't how articles are filed.",
+      "D": "Tags can apply, but categories also exist and are the main organizational unit."
     },
     "references": [
       {
@@ -1580,29 +1580,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Signals owners use to improve, update, or retire articles."
-      },
-      {
-        "id": "B",
         "text": "It is purely cosmetic — feedback is never stored on the platform."
       },
       {
+        "id": "B",
+        "text": "It increases an article's sys_id."
+      },
+      {
         "id": "C",
-        "text": "It automatically deletes any article that receives negative feedback."
+        "text": "Signals owners use to improve, update, or retire articles."
       },
       {
         "id": "D",
-        "text": "It increases an article's sys_id."
+        "text": "It automatically deletes any article that receives negative feedback."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Feedback exists to inform article owners. Patterns of low ratings or comments highlight articles that need rewriting, updating, or retirement.",
     "distractor_notes": {
-      "B": "Feedback is stored, reported on, and used in governance.",
-      "C": "Negative feedback prompts review, not auto-deletion.",
-      "D": "sys_id is immutable. Feedback never changes it."
+      "A": "Feedback is stored, reported on, and used in governance.",
+      "B": "sys_id is immutable. Feedback never changes it.",
+      "D": "Negative feedback prompts review, not auto-deletion."
     },
     "references": [
       {
@@ -1628,29 +1628,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Assign a knowledge workflow requiring approval before Publish."
-      },
-      {
-        "id": "B",
         "text": "Mark the KB as private and tell HR managers to read every article over email."
       },
       {
+        "id": "B",
+        "text": "Delete the Draft state from the article form layout."
+      },
+      {
         "id": "C",
-        "text": "Disable Knowledge Management on the instance."
+        "text": "Assign a knowledge workflow requiring approval before Publish."
       },
       {
         "id": "D",
-        "text": "Delete the Draft state from the article form layout."
+        "text": "Disable Knowledge Management on the instance."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Each KB can be configured with its own workflow. Adding a manager approval step in the HR KB's workflow enforces sign-off before Published — no ad-hoc email reviews required.",
     "distractor_notes": {
-      "B": "Email reviews aren't auditable and don't enforce the workflow.",
-      "C": "Disabling KM globally breaks the use case.",
-      "D": "Hiding the Draft state doesn't introduce approval — it removes a state from the UI."
+      "A": "Email reviews aren't auditable and don't enforce the workflow.",
+      "B": "Hiding the Draft state doesn't introduce approval — it removes a state from the UI.",
+      "D": "Disabling KM globally breaks the use case."
     },
     "references": [
       {
@@ -1676,11 +1676,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Move the article to Retired so it's no longer surfaced."
+        "text": "Mark the article as a duplicate of itself."
       },
       {
         "id": "B",
-        "text": "Delete the article from the database immediately."
+        "text": "Move the article to Retired so it's no longer surfaced."
       },
       {
         "id": "C",
@@ -1688,17 +1688,17 @@
       },
       {
         "id": "D",
-        "text": "Mark the article as a duplicate of itself."
+        "text": "Delete the article from the database immediately."
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Retiring is the right move: the article stops appearing in search and browse, but the record remains for audit and historical reference. Deletion loses that history.",
     "distractor_notes": {
-      "B": "Hard-deleting articles erases history and any links pointing to them.",
+      "A": "Self-duplication isn't a meaningful state.",
       "C": "Incidents track service interruptions, not stale content.",
-      "D": "Self-duplication isn't a meaningful state."
+      "D": "Hard-deleting articles erases history and any links pointing to them."
     },
     "references": [
       {
@@ -1728,15 +1728,15 @@
       },
       {
         "id": "B",
-        "text": "Replace the Incident Management app entirely."
-      },
-      {
-        "id": "C",
         "text": "Store the company's marketing materials."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Hold every record on the platform in one searchable list."
+      },
+      {
+        "id": "D",
+        "text": "Replace the Incident Management app entirely."
       }
     ],
     "correct": [
@@ -1744,9 +1744,9 @@
     ],
     "rationale": "Service Catalog is the storefront — users browse and order items (a laptop, software access, an HR change), and the platform spins up the appropriate fulfillment workflow. Self-service in, automation behind.",
     "distractor_notes": {
-      "B": "Incidents and catalog requests are separate, complementary apps.",
-      "C": "Marketing content lives elsewhere (Knowledge, CMS, etc.).",
-      "D": "Catalog isn't a unified list of all platform records."
+      "B": "Marketing content lives elsewhere (Knowledge, CMS, etc.).",
+      "C": "Catalog isn't a unified list of all platform records.",
+      "D": "Incidents and catalog requests are separate, complementary apps."
     },
     "references": [
       {
@@ -1771,7 +1771,7 @@
     "options": [
       {
         "id": "A",
-        "text": "An orderable thing in the catalog."
+        "text": "A scheduled job that polls inventory."
       },
       {
         "id": "B",
@@ -1779,21 +1779,21 @@
       },
       {
         "id": "C",
-        "text": "A scheduled job that polls inventory."
+        "text": "A row on sys_user."
       },
       {
         "id": "D",
-        "text": "A row on sys_user."
+        "text": "An orderable thing in the catalog."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "A catalog item represents one orderable thing. It carries variables (what to ask the user), a workflow or flow (how to fulfill it), and metadata (category, image, price, who can see it).",
     "distractor_notes": {
+      "A": "Catalog items aren't scheduled jobs.",
       "B": "It's a discrete configuration object, not a free-text field.",
-      "C": "Catalog items aren't scheduled jobs.",
-      "D": "sys_user rows are users. Catalog items live on their own table."
+      "C": "sys_user rows are users. Catalog items live on their own table."
     },
     "references": [
       {
@@ -1814,15 +1814,15 @@
     "subdomain": "Catalog Variables",
     "difficulty": "recall",
     "type": "single_select",
-    "stem": "What are catalog Variables used for?",
+    "stem": "When an administrator builds a catalog item, what are its variables used for?",
     "options": [
       {
         "id": "A",
-        "text": "They define the questions asked of the requester on a catalog item."
+        "text": "They are server-side global JavaScript variables shared across all scripts on the instance."
       },
       {
         "id": "B",
-        "text": "They are server-side global JavaScript variables shared across all scripts on the instance."
+        "text": "They cache outbound email templates."
       },
       {
         "id": "C",
@@ -1830,17 +1830,17 @@
       },
       {
         "id": "D",
-        "text": "They cache outbound email templates."
+        "text": "They define the questions asked of the requester on a catalog item."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Variables are the form fields on a catalog item — what the platform asks the requester. The answers flow into the requested item record and feed the fulfillment workflow.",
     "distractor_notes": {
-      "B": "Catalog variables are specific to a catalog item, not platform-wide JS.",
-      "C": "Session timeout is a system property.",
-      "D": "Email templates live in the notifications subsystem."
+      "A": "Catalog variables are specific to a catalog item, not platform-wide JS.",
+      "B": "Email templates live in the notifications subsystem.",
+      "C": "Session timeout is a system property."
     },
     "references": [
       {
@@ -1865,29 +1865,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A REQ, RITMs, and Catalog Tasks."
-      },
-      {
-        "id": "B",
         "text": "Only an Incident record."
       },
       {
+        "id": "B",
+        "text": "Only a Problem record."
+      },
+      {
         "id": "C",
-        "text": "Only a Change record."
+        "text": "A REQ, RITMs, and Catalog Tasks."
       },
       {
         "id": "D",
-        "text": "Only a Problem record."
+        "text": "Only a Change record."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Submission creates a Request (REQ) as the umbrella, a Requested Item (RITM) per item ordered, and Catalog Tasks (SCTASK) generated by the fulfillment workflow as work to do.",
     "distractor_notes": {
-      "B": "Incidents are about unplanned service interruptions, not catalog orders.",
-      "C": "Changes are planned infrastructure modifications, not request fulfillment.",
-      "D": "Problems track root cause investigations."
+      "A": "Incidents are about unplanned service interruptions, not catalog orders.",
+      "B": "Problems track root cause investigations.",
+      "D": "Changes are planned infrastructure modifications, not request fulfillment."
     },
     "references": [
       {
@@ -1913,29 +1913,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Use User Criteria on the items/categories for visibility."
+        "text": "Delete the items that shouldn't be visible."
       },
       {
         "id": "B",
-        "text": "Create a duplicate of every internal item and rename them."
-      },
-      {
-        "id": "C",
         "text": "Hide items with a CSS rule on the portal."
       },
       {
+        "id": "C",
+        "text": "Use User Criteria on the items/categories for visibility."
+      },
+      {
         "id": "D",
-        "text": "Delete the items that shouldn't be visible."
+        "text": "Create a duplicate of every internal item and rename them."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "User Criteria control audience for catalog items and categories — exactly the same mechanism Knowledge uses. Add a Can View criteria for the partner audience; deny on the rest.",
     "distractor_notes": {
-      "B": "Duplicating items inflates maintenance and drifts the two copies over time.",
-      "C": "CSS hides things visually but doesn't enforce access — a savvy user could still submit by URL.",
-      "D": "Deletion removes items entirely; the goal is selective visibility."
+      "A": "Deletion removes items entirely; the goal is selective visibility.",
+      "B": "CSS hides things visually but doesn't enforce access — a savvy user could still submit by URL.",
+      "D": "Duplicating items inflates maintenance and drifts the two copies over time."
     },
     "references": [
       {
@@ -1961,29 +1961,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A grouping of catalog items to browse."
-      },
-      {
-        "id": "B",
         "text": "A workflow stage on a Requested Item."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "A role attached to a user."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "A type of attachment file."
+      },
+      {
+        "id": "D",
+        "text": "A grouping of catalog items to browse."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Categories organize catalog items into browsable groupings. They give the catalog its shape and help users find what they need without scrolling endlessly.",
     "distractor_notes": {
-      "B": "Workflow stages live on the fulfillment flow, not categories.",
-      "C": "Categories aren't roles.",
-      "D": "Categories aren't attachments."
+      "A": "Workflow stages live on the fulfillment flow, not categories.",
+      "B": "Categories aren't roles.",
+      "C": "Categories aren't attachments."
     },
     "references": [
       {
@@ -2008,29 +2008,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A reusable group of variables."
-      },
-      {
-        "id": "B",
         "text": "A read-only field on the requested item."
       },
       {
+        "id": "B",
+        "text": "A reusable group of variables."
+      },
+      {
         "id": "C",
-        "text": "A user's saved cart in the portal."
+        "text": "A set of audit records for variable changes."
       },
       {
         "id": "D",
-        "text": "A set of audit records for variable changes."
+        "text": "A user's saved cart in the portal."
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Variable sets are reusable bundles of variables. Define once, attach to many catalog items — useful for shared inputs like 'requested for, location, justification.'",
     "distractor_notes": {
-      "B": "Variables are inputs, not read-only display values.",
-      "C": "Saved carts are a portal feature, not variable sets.",
-      "D": "Audits aren't variable sets."
+      "A": "Variables are inputs, not read-only display values.",
+      "C": "Audits aren't variable sets.",
+      "D": "Saved carts are a portal feature, not variable sets."
     },
     "references": [
       {
@@ -2059,15 +2059,15 @@
       },
       {
         "id": "B",
-        "text": "INC (Incident) records."
-      },
-      {
-        "id": "C",
         "text": "CHG (Change Request) records."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "KB (Knowledge) records."
+      },
+      {
+        "id": "D",
+        "text": "INC (Incident) records."
       }
     ],
     "correct": [
@@ -2075,9 +2075,9 @@
     ],
     "rationale": "Tasks generated by a catalog fulfillment workflow are SCTASK records (Catalog Tasks). They give each team a discrete unit of work tied back to the requesting RITM and REQ.",
     "distractor_notes": {
-      "B": "Incidents are for service interruptions, not catalog fulfillment.",
-      "C": "Changes are for planned modifications — not for routine provisioning tasks.",
-      "D": "KBs are knowledge articles."
+      "B": "Changes are for planned modifications — not for routine provisioning tasks.",
+      "C": "KBs are knowledge articles.",
+      "D": "Incidents are for service interruptions, not catalog fulfillment."
     },
     "references": [
       {
@@ -2103,11 +2103,11 @@
     "options": [
       {
         "id": "A",
-        "text": "A Catalog UI Policy that sets Justification by Request type."
+        "text": "A scheduled job that toggles visibility every minute."
       },
       {
         "id": "B",
-        "text": "A regular Business Rule on the requested item table."
+        "text": "A Catalog UI Policy that sets Justification by Request type."
       },
       {
         "id": "C",
@@ -2115,17 +2115,17 @@
       },
       {
         "id": "D",
-        "text": "A scheduled job that toggles visibility every minute."
+        "text": "A regular Business Rule on the requested item table."
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Catalog UI Policies are the catalog-side cousin of regular UI Policies. They drive show/hide, mandatory, and read-only behavior on catalog variables based on other variable values. Exactly this use case.",
     "distractor_notes": {
-      "B": "Business rules run server-side and aren't the right tool for conditional variable display.",
+      "A": "Scheduled jobs are wildly the wrong mechanism for UI behavior.",
       "C": "ACLs are about access, not conditional visibility on the catalog form.",
-      "D": "Scheduled jobs are wildly the wrong mechanism for UI behavior."
+      "D": "Business rules run server-side and aren't the right tool for conditional variable display."
     },
     "references": [
       {
@@ -2150,29 +2150,29 @@
     "options": [
       {
         "id": "A",
-        "text": "An Order Guide that gathers shared inputs and submits items."
+        "text": "Four separate incidents."
       },
       {
         "id": "B",
-        "text": "A single mega catalog item with one workflow that does everything."
-      },
-      {
-        "id": "C",
         "text": "A KB article that lists the steps."
       },
       {
+        "id": "C",
+        "text": "A single mega catalog item with one workflow that does everything."
+      },
+      {
         "id": "D",
-        "text": "Four separate incidents."
+        "text": "An Order Guide that gathers shared inputs and submits items."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Order Guides are designed for exactly this: collect a small set of shared questions (employee name, start date, location), then submit a bundle of catalog items in one flow. The user gets one experience; the platform gets discrete fulfillable items.",
     "distractor_notes": {
-      "B": "A mega item buries discrete fulfillment work in one record and makes routing harder.",
-      "C": "A KB article is documentation, not a bundling mechanism.",
-      "D": "Incidents aren't catalog requests."
+      "A": "Incidents aren't catalog requests.",
+      "B": "A KB article is documentation, not a bundling mechanism.",
+      "C": "A mega item buries discrete fulfillment work in one record and makes routing harder."
     },
     "references": [
       {
@@ -2198,15 +2198,15 @@
     "options": [
       {
         "id": "A",
-        "text": "On the catalog item, set its fulfillment flow."
+        "text": "In the user's browser settings."
       },
       {
         "id": "B",
-        "text": "On the user's profile."
+        "text": "On the catalog item, set its fulfillment flow."
       },
       {
         "id": "C",
-        "text": "In the user's browser settings."
+        "text": "On the user's profile."
       },
       {
         "id": "D",
@@ -2214,12 +2214,12 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Each catalog item points at the flow (or older Workflow) that fulfills it. Submission triggers the bound flow with the variable answers as inputs.",
     "distractor_notes": {
-      "B": "User profile doesn't dictate catalog fulfillment.",
-      "C": "Browser settings don't run server-side flows.",
+      "A": "Browser settings don't run server-side flows.",
+      "C": "User profile doesn't dictate catalog fulfillment.",
       "D": "Number maintenance configures record numbering, not flows."
     },
     "references": [
@@ -2246,15 +2246,15 @@
     "options": [
       {
         "id": "A",
-        "text": "They all extend the base Task table and inherit its fields"
+        "text": "A transform map copies fields between them nightly"
       },
       {
         "id": "B",
-        "text": "Each table independently re-creates identical fields"
+        "text": "They all extend the base Task table and inherit its fields"
       },
       {
         "id": "C",
-        "text": "A transform map copies fields between them nightly"
+        "text": "Each table independently re-creates identical fields"
       },
       {
         "id": "D",
@@ -2262,12 +2262,12 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Incident, Problem, Change, and Catalog Task all extend the Task table, inheriting its common fields (number, state, assigned_to, priority) and adding their own. That shared parent is why task-type records feel consistent across ITSM.",
     "distractor_notes": {
-      "B": "Re-creating fields per table would defeat inheritance and cause drift.",
-      "C": "No nightly copy is involved — it's table extension/inheritance.",
+      "A": "No nightly copy is involved — it's table extension/inheritance.",
+      "C": "Re-creating fields per table would defeat inheritance and cause drift.",
       "D": "Each record is its own row; extension shares schema, not rows."
     },
     "references": [
@@ -2294,15 +2294,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Work notes"
+        "text": "Short description"
       },
       {
         "id": "B",
-        "text": "Additional comments"
+        "text": "Work notes"
       },
       {
         "id": "C",
-        "text": "Short description"
+        "text": "Additional comments"
       },
       {
         "id": "D",
@@ -2310,12 +2310,12 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Work notes are the internal, agent-facing journal; Additional comments (customer-visible) are what the requester sees. Internal-only detail belongs in work notes.",
     "distractor_notes": {
-      "B": "Additional comments are customer-visible — exactly what to avoid here.",
-      "C": "Short description is the public summary of the issue.",
+      "A": "Short description is the public summary of the issue.",
+      "C": "Additional comments are customer-visible — exactly what to avoid here.",
       "D": "Description is also generally visible and not the internal journal."
     },
     "references": [
@@ -2342,29 +2342,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Standard change"
-      },
-      {
-        "id": "B",
-        "text": "Normal change"
-      },
-      {
-        "id": "C",
         "text": "Emergency change"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Problem"
+      },
+      {
+        "id": "C",
+        "text": "Standard change"
+      },
+      {
+        "id": "D",
+        "text": "Normal change"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Standard changes are pre-approved, low-risk, and template-driven — no CAB needed each time. Normal changes go through full assessment and approval; emergency changes are expedited for urgent fixes.",
     "distractor_notes": {
-      "B": "Normal changes require full risk assessment and approval, not pre-approval.",
-      "C": "Emergency changes are for urgent, unplanned fixes.",
-      "D": "A problem investigates root cause; it isn't a change type."
+      "A": "Emergency changes are for urgent, unplanned fixes.",
+      "B": "A problem investigates root cause; it isn't a change type.",
+      "D": "Normal changes require full risk assessment and approval, not pre-approval."
     },
     "references": [
       {
@@ -2390,7 +2390,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Emergency change"
+        "text": "Knowledge article"
       },
       {
         "id": "B",
@@ -2398,21 +2398,21 @@
       },
       {
         "id": "C",
-        "text": "Normal change"
+        "text": "Emergency change"
       },
       {
         "id": "D",
-        "text": "Knowledge article"
+        "text": "Normal change"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Emergency changes handle urgent situations (like outages) with an expedited approval path so the fix isn't blocked by the normal cycle, while still being recorded for review.",
     "distractor_notes": {
+      "A": "A knowledge article documents information; it isn't a change.",
       "B": "Standard changes are pre-approved low-risk routines, not urgent fixes.",
-      "C": "Normal changes follow the full timeline — too slow for an outage.",
-      "D": "A knowledge article documents information; it isn't a change."
+      "D": "Normal changes follow the full timeline — too slow for an outage."
     },
     "references": [
       {
@@ -2442,15 +2442,15 @@
       },
       {
         "id": "B",
-        "text": "Another incident"
+        "text": "Knowledge base"
       },
       {
         "id": "C",
-        "text": "Change task"
+        "text": "Another incident"
       },
       {
         "id": "D",
-        "text": "Knowledge base"
+        "text": "Change task"
       }
     ],
     "correct": [
@@ -2458,9 +2458,9 @@
     ],
     "rationale": "Incidents restore service quickly; a Problem record investigates the root cause so the issue stops recurring. Linking the incidents to a problem is the standard pattern.",
     "distractor_notes": {
-      "B": "Opening more incidents treats symptoms, not the root cause.",
-      "C": "A change implements a fix but isn't the root-cause investigation record.",
-      "D": "A knowledge base stores articles; it doesn't perform investigation."
+      "B": "A knowledge base stores articles; it doesn't perform investigation.",
+      "C": "Opening more incidents treats symptoms, not the root cause.",
+      "D": "A change implements a fix but isn't the root-cause investigation record."
     },
     "references": [
       {
@@ -2490,15 +2490,15 @@
       },
       {
         "id": "B",
-        "text": "A coalesce field map."
+        "text": "A scheduled job record."
       },
       {
         "id": "C",
-        "text": "A simple UI policy."
+        "text": "A coalesce field map."
       },
       {
         "id": "D",
-        "text": "A scheduled job record."
+        "text": "A simple UI policy."
       }
     ],
     "correct": [
@@ -2506,9 +2506,9 @@
     ],
     "rationale": "User criteria define who can read or contribute to a knowledge base (or catalog), based on attributes like role, group, department, or company. They're the access mechanism for knowledge and catalog content.",
     "distractor_notes": {
-      "B": "Coalesce is an import-matching concept.",
-      "C": "UI policies change form fields, not knowledge access.",
-      "D": "Scheduled jobs run on timers, unrelated to read access."
+      "B": "Scheduled jobs run on timers, unrelated to read access.",
+      "C": "Coalesce is an import-matching concept.",
+      "D": "UI policies change form fields, not knowledge access."
     },
     "references": [
       {
@@ -2534,15 +2534,15 @@
     "options": [
       {
         "id": "A",
-        "text": "The knowledge workflow."
+        "text": "The list editor tool."
       },
       {
         "id": "B",
-        "text": "A coalesce field map."
+        "text": "The knowledge workflow."
       },
       {
         "id": "C",
-        "text": "The list editor tool."
+        "text": "A coalesce field map."
       },
       {
         "id": "D",
@@ -2550,12 +2550,12 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Knowledge articles move through a workflow — draft, review/approval, then published — so content is vetted before readers see it. Retirement/expiration can follow later in the lifecycle.",
     "distractor_notes": {
-      "B": "Coalesce is unrelated to knowledge publishing.",
-      "C": "The list editor edits field values, not publishing state transitions.",
+      "A": "The list editor edits field values, not publishing state transitions.",
+      "C": "Coalesce is unrelated to knowledge publishing.",
       "D": "Watch lists notify people; they don't govern publication."
     },
     "references": [
@@ -2586,15 +2586,15 @@
       },
       {
         "id": "B",
-        "text": "Put everything in one base and rely on tags"
+        "text": "Use update sets to separate them"
       },
       {
         "id": "C",
-        "text": "Create one base and one giant article"
+        "text": "Put everything in one base and rely on tags"
       },
       {
         "id": "D",
-        "text": "Use update sets to separate them"
+        "text": "Create one base and one giant article"
       }
     ],
     "correct": [
@@ -2602,9 +2602,9 @@
     ],
     "rationale": "Multiple knowledge bases let each group own its content and apply its own user criteria for read/contribute access — clean separation for IT vs HR. Tags alone wouldn't enforce access boundaries.",
     "distractor_notes": {
-      "B": "Tags organize but don't enforce per-group access like user criteria on separate bases.",
-      "C": "One article can't represent two managed collections.",
-      "D": "Update sets move configuration; they don't structure knowledge access."
+      "B": "Update sets move configuration; they don't structure knowledge access.",
+      "C": "Tags organize but don't enforce per-group access like user criteria on separate bases.",
+      "D": "One article can't represent two managed collections."
     },
     "references": [
       {
@@ -2630,11 +2630,11 @@
     "options": [
       {
         "id": "A",
-        "text": "The change is the parent"
+        "text": "The tasks are knowledge articles"
       },
       {
         "id": "B",
-        "text": "They are unrelated records that happen to share a number"
+        "text": "The change is the parent"
       },
       {
         "id": "C",
@@ -2642,17 +2642,17 @@
       },
       {
         "id": "D",
-        "text": "The tasks are knowledge articles"
+        "text": "They are unrelated records that happen to share a number"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Change tasks are child records of the parent change, breaking the work into trackable steps. Parent/child task relationships are a common ITSM pattern for coordinating multi-step work.",
     "distractor_notes": {
-      "B": "They're explicitly related as parent/child, not coincidental.",
+      "A": "They're tasks to perform, not knowledge articles.",
       "C": "Change tasks extend Task but aren't incidents.",
-      "D": "They're tasks to perform, not knowledge articles."
+      "D": "They're explicitly related as parent/child, not coincidental."
     },
     "references": [
       {
@@ -2678,29 +2678,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Resolved"
-      },
-      {
-        "id": "B",
         "text": "New"
       },
       {
+        "id": "B",
+        "text": "Resolved"
+      },
+      {
         "id": "C",
-        "text": "On hold"
+        "text": "In progress"
       },
       {
         "id": "D",
-        "text": "In progress"
+        "text": "On hold"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Resolved indicates service is restored and the fix confirmed, typically before final Closed. New, In Progress, and On Hold all represent earlier points in the incident lifecycle.",
     "distractor_notes": {
-      "B": "New is the just-logged state, before work begins.",
-      "C": "On Hold pauses work awaiting info or a third party.",
-      "D": "In Progress means work is actively underway, not finished."
+      "A": "New is the just-logged state, before work begins.",
+      "C": "In Progress means work is actively underway, not finished.",
+      "D": "On Hold pauses work awaiting info or a third party."
     },
     "references": [
       {
@@ -2726,7 +2726,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Standard changes are pre-approved and template-based"
+        "text": "Emergency changes require no record at all"
       },
       {
         "id": "B",
@@ -2734,7 +2734,7 @@
       },
       {
         "id": "C",
-        "text": "Emergency changes require no record at all"
+        "text": "Standard changes are pre-approved and template-based"
       },
       {
         "id": "D",
@@ -2742,12 +2742,12 @@
       }
     ],
     "correct": [
-      "A",
-      "B"
+      "B",
+      "C"
     ],
     "rationale": "Standard changes are pre-approved templates for low-risk routine work; normal changes follow full assessment and approval. Emergency changes are still recorded, and standard changes specifically avoid per-instance CAB approval.",
     "distractor_notes": {
-      "C": "Emergency changes are expedited but still recorded and reviewed.",
+      "A": "Emergency changes are expedited but still recorded and reviewed.",
       "D": "Standard changes are pre-approved precisely to avoid CAB each time."
     },
     "references": [
@@ -2774,11 +2774,11 @@
     "options": [
       {
         "id": "A",
-        "text": "User criteria control who can read or contribute to a knowledge base"
+        "text": "Knowledge articles must be stored in update sets"
       },
       {
         "id": "B",
-        "text": "Articles follow a workflow before being published"
+        "text": "User criteria control who can read or contribute to a knowledge base"
       },
       {
         "id": "C",
@@ -2786,17 +2786,17 @@
       },
       {
         "id": "D",
-        "text": "Knowledge articles must be stored in update sets"
+        "text": "Articles follow a workflow before being published"
       }
     ],
     "correct": [
-      "A",
-      "B"
+      "B",
+      "D"
     ],
     "rationale": "Knowledge access is governed by user criteria, and articles move through a publish workflow before going live. Access can be restricted, and articles are data, not configuration moved in update sets.",
     "distractor_notes": {
-      "C": "User criteria can restrict read/contribute access per base.",
-      "D": "Articles are content/data, not update-set configuration."
+      "A": "Articles are content/data, not update-set configuration.",
+      "C": "User criteria can restrict read/contribute access per base."
     },
     "references": [
       {
@@ -2822,29 +2822,29 @@
     "options": [
       {
         "id": "A",
-        "text": "One REQ, a RITM per item, plus tasks."
-      },
-      {
-        "id": "B",
         "text": "One incident per item."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "A single flat record with both items in one field"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "One change per order."
+      },
+      {
+        "id": "D",
+        "text": "One REQ, a RITM per item, plus tasks."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Catalog orders use a hierarchy: a Request (REQ) holds one Requested Item (RITM) per ordered item, and each RITM generates the catalog tasks needed to fulfill it. That structure tracks fulfillment item by item.",
     "distractor_notes": {
-      "B": "Catalog orders create requests/RITMs, not incidents.",
-      "C": "Each item gets its own RITM, not a single merged field.",
-      "D": "A change request is for changes, not catalog fulfillment."
+      "A": "Catalog orders create requests/RITMs, not incidents.",
+      "B": "Each item gets its own RITM, not a single merged field.",
+      "C": "A change request is for changes, not catalog fulfillment."
     },
     "references": [
       {
@@ -2870,29 +2870,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A record producer"
+        "text": "A variable set"
       },
       {
         "id": "B",
-        "text": "A standard catalog item"
-      },
-      {
-        "id": "C",
         "text": "An order guide"
       },
       {
+        "id": "C",
+        "text": "A record producer"
+      },
+      {
         "id": "D",
-        "text": "A variable set"
+        "text": "A standard catalog item"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "A record producer is a catalog interface that creates a record on a target table (like Incident) from a simplified, guided form. Regular catalog items generate requests/RITMs rather than writing directly to another table.",
     "distractor_notes": {
-      "B": "A standard catalog item produces a request/RITM, not a direct record on another table.",
-      "C": "Order guides bundle multiple items; they don't create a single target record.",
-      "D": "A variable set is a reusable group of variables, not a producer."
+      "A": "A variable set is a reusable group of variables, not a producer.",
+      "B": "Order guides bundle multiple items; they don't create a single target record.",
+      "D": "A standard catalog item produces a request/RITM, not a direct record on another table."
     },
     "references": [
       {
@@ -2918,15 +2918,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Build a variable set and attach it to each item"
+        "text": "Use a coalesce field"
       },
       {
         "id": "B",
-        "text": "Re-create the variables on each item"
+        "text": "Build a variable set and attach it to each item"
       },
       {
         "id": "C",
-        "text": "Use a coalesce field"
+        "text": "Re-create the variables on each item"
       },
       {
         "id": "D",
@@ -2934,12 +2934,12 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "A variable set is a reusable group of variables you attach to multiple catalog items — define once, reuse everywhere, and update in one place. Re-creating variables per item causes duplication and drift.",
     "distractor_notes": {
-      "B": "Duplicating variables is exactly what variable sets avoid.",
-      "C": "Coalesce is an import concept, unrelated to catalog variables.",
+      "A": "Coalesce is an import concept, unrelated to catalog variables.",
+      "C": "Duplicating variables is exactly what variable sets avoid.",
       "D": "Knowledge articles document info; they don't collect catalog input."
     },
     "references": [
@@ -2966,29 +2966,29 @@
     "options": [
       {
         "id": "A",
-        "text": "An order guide"
-      },
-      {
-        "id": "B",
         "text": "A single catalog item"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "A record producer"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "A knowledge base"
+      },
+      {
+        "id": "D",
+        "text": "An order guide"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Order guides walk a requester through ordering multiple related items together (and can pass shared answers between them), which is ideal for onboarding bundles. A single item couldn't represent the full bundle.",
     "distractor_notes": {
-      "B": "One catalog item covers one thing, not a multi-item bundle.",
-      "C": "A record producer creates one record on a table, not a multi-item order.",
-      "D": "A knowledge base stores articles, not orderable bundles."
+      "A": "One catalog item covers one thing, not a multi-item bundle.",
+      "B": "A record producer creates one record on a table, not a multi-item order.",
+      "C": "A knowledge base stores articles, not orderable bundles."
     },
     "references": [
       {
@@ -3014,29 +3014,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A catalog UI policy"
-      },
-      {
-        "id": "B",
-        "text": "An ACL"
-      },
-      {
-        "id": "C",
         "text": "A transform map"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "A scheduled job"
+      },
+      {
+        "id": "C",
+        "text": "A catalog UI policy"
+      },
+      {
+        "id": "D",
+        "text": "An ACL"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Catalog UI policies make catalog variables dynamically mandatory, visible, or read-only based on other selections — exactly the show-on-condition behavior here. ACLs handle security, not form dynamics.",
     "distractor_notes": {
-      "B": "ACLs control access, not show/hide logic on a variable.",
-      "C": "Transform maps move imported data, not catalog form behavior.",
-      "D": "Scheduled jobs run on timers, unrelated to variable visibility."
+      "A": "Transform maps move imported data, not catalog form behavior.",
+      "B": "Scheduled jobs run on timers, unrelated to variable visibility.",
+      "D": "ACLs control access, not show/hide logic on a variable."
     },
     "references": [
       {
@@ -3062,11 +3062,11 @@
     "options": [
       {
         "id": "A",
-        "text": "User criteria on the item."
+        "text": "A coalesce field map."
       },
       {
         "id": "B",
-        "text": "A coalesce field map."
+        "text": "User criteria on the item."
       },
       {
         "id": "C",
@@ -3078,11 +3078,11 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Just like knowledge, catalog visibility is governed by user criteria — define who can (or cannot) see and order an item based on role, group, department, and so on.",
     "distractor_notes": {
-      "B": "Coalesce is for import matching, not catalog access.",
+      "A": "Coalesce is for import matching, not catalog access.",
       "C": "Watch lists notify people; they don't restrict ordering.",
       "D": "The list editor edits field values, not access."
     },
@@ -3110,29 +3110,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Catalog tasks (sc_task)."
-      },
-      {
-        "id": "B",
         "text": "Additional incidents."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Knowledge articles."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Update set records."
+      },
+      {
+        "id": "D",
+        "text": "Catalog tasks (sc_task)."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Catalog tasks (sc_task) are the fulfillment steps spawned from a Requested Item, assignable to the teams that complete each part of the order. They sit below the RITM in the request hierarchy.",
     "distractor_notes": {
-      "B": "Incidents track service disruptions, not catalog fulfillment steps.",
-      "C": "Knowledge articles document information; they don't fulfill orders.",
-      "D": "Update sets carry configuration between instances."
+      "A": "Incidents track service disruptions, not catalog fulfillment steps.",
+      "B": "Knowledge articles document information; they don't fulfill orders.",
+      "C": "Update sets carry configuration between instances."
     },
     "references": [
       {
@@ -3158,29 +3158,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Catalog categories"
-      },
-      {
-        "id": "B",
-        "text": "Coalesce fields"
-      },
-      {
-        "id": "C",
         "text": "Watch lists"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Dictionary overrides"
+      },
+      {
+        "id": "C",
+        "text": "Coalesce fields"
+      },
+      {
+        "id": "D",
+        "text": "Catalog categories"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Categories group catalog items into browsable sections so users can find what they need. They're the structural navigation layer within a catalog.",
     "distractor_notes": {
-      "B": "Coalesce is an import-matching concept.",
-      "C": "Watch lists handle notifications.",
-      "D": "Dictionary overrides change field behavior on extended tables."
+      "A": "Watch lists handle notifications.",
+      "B": "Dictionary overrides change field behavior on extended tables.",
+      "C": "Coalesce is an import-matching concept."
     },
     "references": [
       {
@@ -3206,29 +3206,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A Reference variable."
-      },
-      {
-        "id": "B",
-        "text": "A single-line text variable"
-      },
-      {
-        "id": "C",
         "text": "A checkbox variable."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "A label element."
+      },
+      {
+        "id": "C",
+        "text": "A Reference variable."
+      },
+      {
+        "id": "D",
+        "text": "A single-line text variable"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "A Reference variable lets users pick an existing record (such as a user) from a target table, keeping the selection valid and linked. Free text or a checkbox can't enforce a real record selection.",
     "distractor_notes": {
-      "B": "Free text doesn't constrain input to actual user records.",
-      "C": "A checkbox is a yes/no toggle, not a record picker.",
-      "D": "A label displays text and collects no input."
+      "A": "A checkbox is a yes/no toggle, not a record picker.",
+      "B": "A label displays text and collects no input.",
+      "D": "Free text doesn't constrain input to actual user records."
     },
     "references": [
       {
@@ -3254,15 +3254,15 @@
     "options": [
       {
         "id": "A",
-        "text": "The RITM and its catalog tasks."
-      },
-      {
-        "id": "B",
         "text": "The parent Request's number only"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "A knowledge article"
+      },
+      {
+        "id": "C",
+        "text": "The RITM and its catalog tasks."
       },
       {
         "id": "D",
@@ -3270,12 +3270,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "The RITM shows the status of that specific item, and its catalog tasks reveal which fulfillment steps are done or pending. The parent REQ summarizes, but the detail lives at the RITM/task level.",
     "distractor_notes": {
-      "B": "The REQ number alone summarizes; it doesn't show per-step progress.",
-      "C": "Knowledge articles don't track an individual order.",
+      "A": "The REQ number alone summarizes; it doesn't show per-step progress.",
+      "B": "Knowledge articles don't track an individual order.",
       "D": "Update set logs track configuration moves, not order fulfillment."
     },
     "references": [
@@ -3302,7 +3302,7 @@
     "options": [
       {
         "id": "A",
-        "text": "A Request (REQ) can contain multiple Requested Items (RITMs)"
+        "text": "Catalog items can never be restricted by audience"
       },
       {
         "id": "B",
@@ -3310,21 +3310,21 @@
       },
       {
         "id": "C",
-        "text": "A record producer always generates a Request and RITM"
+        "text": "A Request (REQ) can contain multiple Requested Items (RITMs)"
       },
       {
         "id": "D",
-        "text": "Catalog items can never be restricted by audience"
+        "text": "A record producer always generates a Request and RITM"
       }
     ],
     "correct": [
-      "A",
-      "B"
+      "B",
+      "C"
     ],
     "rationale": "The model nests REQ > RITM > catalog task, with tasks doing the fulfillment work. Record producers instead create a record on a target table, and catalog items can be restricted via user criteria.",
     "distractor_notes": {
-      "C": "A record producer creates a target-table record, not a REQ/RITM.",
-      "D": "User criteria can restrict who sees and orders a catalog item."
+      "A": "User criteria can restrict who sees and orders a catalog item.",
+      "D": "A record producer creates a target-table record, not a REQ/RITM."
     },
     "references": [
       {

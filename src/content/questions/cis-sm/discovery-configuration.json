@@ -11,29 +11,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Monitoring, Instrumentation, and Discovery"
-      },
-      {
-        "id": "B",
         "text": "Management, Instrumentation, and Discovery"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Monitoring, Integration, and Discovery"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Management, Integration, and Discovery"
+      },
+      {
+        "id": "D",
+        "text": "Monitoring, Instrumentation, and Discovery"
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "MID = Management, Instrumentation, and Discovery. It's the on-premises agent that bridges the ServiceNow cloud instance and the customer's internal network, executing discovery, integrations, and orchestration on the instance's behalf.",
     "distractor_notes": {
-      "A": "The first word is Management, not Monitoring.",
-      "C": "It's Instrumentation, not Integration, and Management, not Monitoring.",
-      "D": "The middle word is Instrumentation, not Integration."
+      "B": "It's Instrumentation, not Integration, and Management, not Monitoring.",
+      "C": "The middle word is Instrumentation, not Integration.",
+      "D": "The first word is Management, not Monitoring."
     },
     "references": [
       {
@@ -107,7 +107,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Unlimited"
+        "text": "Up to 255"
       },
       {
         "id": "B",
@@ -119,7 +119,7 @@
       },
       {
         "id": "D",
-        "text": "Up to 255"
+        "text": "Unlimited"
       }
     ],
     "correct": [
@@ -127,9 +127,9 @@
     ],
     "rationale": "A MID Server record holds one instance URL and one credential set, so it connects to exactly one instance. To serve a second instance you install another MID Server with its own configuration.",
     "distractor_notes": {
-      "A": "It can't target multiple instances from one record.",
+      "A": "There's no 255 limit; the design ties one MID Server to one instance.",
       "B": "Ten is arbitrary and not how the MID Server works.",
-      "D": "There's no 255 limit; the design ties one MID Server to one instance."
+      "D": "It can't target multiple instances from one record."
     },
     "references": [
       {
@@ -151,33 +151,33 @@
     "subdomain": "MID Server connectivity",
     "difficulty": "recall",
     "type": "single_select",
-    "stem": "How does a MID Server communicate with the ServiceNow instance?",
+    "stem": "When Discovery runs through a MID Server, how does that MID Server communicate with the instance?",
     "options": [
       {
         "id": "A",
-        "text": "It responds to inbound connections over HTTPS"
-      },
-      {
-        "id": "B",
         "text": "It initiates outbound connections over HTTP"
       },
       {
+        "id": "B",
+        "text": "It initiates outbound connections over HTTPS"
+      },
+      {
         "id": "C",
-        "text": "It responds to inbound connections over HTTP"
+        "text": "It responds to inbound connections over HTTPS"
       },
       {
         "id": "D",
-        "text": "It initiates outbound connections over HTTPS"
+        "text": "It responds to inbound connections over HTTP"
       }
     ],
     "correct": [
-      "D"
+      "B"
     ],
     "rationale": "The MID Server always initiates the connection outbound over HTTPS — it polls the instance for work and posts results. Because it's outbound-only and encrypted, no inbound firewall holes to the MID Server are required, which is a key security advantage.",
     "distractor_notes": {
-      "A": "It initiates, it doesn't wait for inbound connections.",
-      "B": "Production instances use HTTPS, not HTTP.",
-      "C": "Communication is HTTPS, not plain HTTP, and outbound-initiated."
+      "A": "Production instances use HTTPS, not HTTP.",
+      "C": "It initiates, it doesn't wait for inbound connections.",
+      "D": "Communication is HTTPS, not plain HTTP, and outbound-initiated."
     },
     "references": [
       {
@@ -203,29 +203,29 @@
     "options": [
       {
         "id": "A",
-        "text": "636"
-      },
-      {
-        "id": "B",
-        "text": "80"
-      },
-      {
-        "id": "C",
         "text": "8080"
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "636"
+      },
+      {
+        "id": "C",
         "text": "443"
+      },
+      {
+        "id": "D",
+        "text": "80"
       }
     ],
     "correct": [
-      "D"
+      "C"
     ],
     "rationale": "Cloud instances are reached over TLS on TCP 443, and the MID Server connects outbound. Opening only outbound 443 to *.service-now.com is enough — and avoids exposing unnecessary services.",
     "distractor_notes": {
-      "A": "636 is LDAPS, used for directory services, not instance communication.",
-      "B": "Plain HTTP (80) is disabled for production instances in favor of TLS.",
-      "C": "8080 is sometimes used by on-prem appliances, not the public cloud instance."
+      "A": "8080 is sometimes used by on-prem appliances, not the public cloud instance.",
+      "B": "636 is LDAPS, used for directory services, not instance communication.",
+      "D": "Plain HTTP (80) is disabled for production instances in favor of TLS."
     },
     "references": [
       {
@@ -251,29 +251,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Each time the file is saved"
-      },
-      {
-        "id": "B",
-        "text": "When the application stops"
-      },
-      {
-        "id": "C",
         "text": "Only during an instance upgrade"
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "Each time the file is saved"
+      },
+      {
+        "id": "C",
         "text": "When the MID Server application starts"
+      },
+      {
+        "id": "D",
+        "text": "When the application stops"
       }
     ],
     "correct": [
-      "D"
+      "C"
     ],
     "rationale": "config.xml is loaded at MID Server startup, so any edits to it take effect only after you restart the MID Server service. Saving the file alone doesn't apply the change to the running process.",
     "distractor_notes": {
-      "A": "Saving persists the file but doesn't reload it into the running MID Server.",
-      "B": "Stopping the service doesn't apply config; the next start does.",
-      "C": "Config is read on startup regardless of upgrades."
+      "A": "Config is read on startup regardless of upgrades.",
+      "B": "Saving persists the file but doesn't reload it into the running MID Server.",
+      "D": "Stopping the service doesn't apply config; the next start does."
     },
     "references": [
       {
@@ -303,25 +303,25 @@
       },
       {
         "id": "B",
-        "text": "Every 5 minutes"
+        "text": "Every 30 minutes"
       },
       {
         "id": "C",
-        "text": "Every 60 minutes"
+        "text": "Every 5 minutes"
       },
       {
         "id": "D",
-        "text": "Every 30 minutes"
+        "text": "Every 60 minutes"
       }
     ],
     "correct": [
-      "D"
+      "B"
     ],
     "rationale": "The MID Server polls for an available upgrade every 30 minutes by default — a balance between picking up patches promptly and not hammering the upgrade service. Don't confuse this with the 5-minute Service Mapping heartbeat.",
     "distractor_notes": {
       "A": "15 minutes isn't the documented default.",
-      "B": "5 minutes is the Service Mapping heartbeat interval, not the upgrade check.",
-      "C": "60 minutes is slower than the default."
+      "C": "5 minutes is the Service Mapping heartbeat interval, not the upgrade check.",
+      "D": "60 minutes is slower than the default."
     },
     "references": [
       {
@@ -395,11 +395,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Classification"
+        "text": "Port Scan"
       },
       {
         "id": "B",
-        "text": "Port Scan"
+        "text": "Classification"
       },
       {
         "id": "C",
@@ -411,11 +411,11 @@
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Shazzam is the port-scanning probe that opens the Port Scan phase — it pings the target range and reports which ports respond. Those open-port results drive classification, telling Discovery what kind of device it's likely dealing with.",
     "distractor_notes": {
-      "A": "Classification consumes Shazzam's results; it isn't the Shazzam phase.",
+      "B": "Classification consumes Shazzam's results; it isn't the Shazzam phase.",
       "C": "Exploration gathers deep attributes later in the process.",
       "D": "Identification creates/updates the CI after classification."
     },
@@ -443,29 +443,29 @@
     "options": [
       {
         "id": "A",
-        "text": "WMI availability"
-      },
-      {
-        "id": "B",
         "text": "Operating system"
       },
       {
+        "id": "B",
+        "text": "WMI availability"
+      },
+      {
         "id": "C",
-        "text": "CPU type"
+        "text": "NetBIOS name"
       },
       {
         "id": "D",
-        "text": "NetBIOS name"
+        "text": "CPU type"
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Discovery classifies a computer by its operating system — Windows, Linux, Unix — which determines the class (e.g., Windows Server) and which probes/patterns run next. Other facts like CPU or name are collected later but don't drive the initial classification.",
     "distractor_notes": {
-      "A": "WMI is a collection protocol, not the classification criterion.",
-      "C": "CPU type is inventory detail, not the classification key.",
-      "D": "NetBIOS name aids targeting/de-duplication, not classification."
+      "B": "WMI is a collection protocol, not the classification criterion.",
+      "C": "NetBIOS name aids targeting/de-duplication, not classification.",
+      "D": "CPU type is inventory detail, not the classification key."
     },
     "references": [
       {
@@ -495,25 +495,25 @@
       },
       {
         "id": "B",
-        "text": "Identification and Exploration"
+        "text": "Port Scan and Classification"
       },
       {
         "id": "C",
-        "text": "Port Scan"
+        "text": "Identification and Exploration"
       },
       {
         "id": "D",
-        "text": "Port Scan and Classification"
+        "text": "Port Scan"
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Detailed hardware attributes like RAM are gathered in the later phases — identification confirms the CI and exploration collects rich attributes. The early phases (port scan, classification) only determine reachability and device type.",
     "distractor_notes": {
       "A": "Classification decides device type, not detailed attributes like RAM.",
-      "C": "Port scan only finds open ports; it reads no hardware detail.",
-      "D": "Neither of these early phases collects RAM."
+      "B": "Neither of these early phases collects RAM.",
+      "D": "Port scan only finds open ports; it reads no hardware detail."
     },
     "references": [
       {
@@ -543,7 +543,7 @@
       },
       {
         "id": "B",
-        "text": "Exploration"
+        "text": "Port Scan"
       },
       {
         "id": "C",
@@ -551,17 +551,17 @@
       },
       {
         "id": "D",
-        "text": "Port Scan"
+        "text": "Exploration"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Exploration runs the pattern logic that correlates discovered applications with their hosting infrastructure, producing the application-to-host relationships. The earlier phases only find ports, decide device type, and create the base CI.",
     "distractor_notes": {
       "A": "Identification creates/updates the CI but defers deep relationship discovery to exploration.",
-      "C": "Classification selects probes/patterns; it doesn't build relationships.",
-      "D": "Port scan only enumerates open ports."
+      "B": "Port scan only enumerates open ports.",
+      "C": "Classification selects probes/patterns; it doesn't build relationships."
     },
     "references": [
       {
@@ -587,29 +587,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Classifiers"
-      },
-      {
-        "id": "B",
         "text": "Sensors"
       },
       {
+        "id": "B",
+        "text": "Classifiers"
+      },
+      {
         "id": "C",
-        "text": "Business rules"
+        "text": "Probes"
       },
       {
         "id": "D",
-        "text": "Probes"
+        "text": "Business rules"
       }
     ],
     "correct": [
-      "D"
+      "C"
     ],
     "rationale": "Probes are the active collectors — they reach out to targets over SSH, WMI, SNMP, etc., and bring data back. Sensors then parse those results, and classifiers decide what kind of device it is; the probe is the part that actually queries the host.",
     "distractor_notes": {
-      "A": "Classifiers categorize based on results; they don't reach out to targets.",
-      "B": "Sensors process the data probes return; they don't query the host.",
-      "C": "Business rules run on instance records, not against discovery targets."
+      "A": "Sensors process the data probes return; they don't query the host.",
+      "B": "Classifiers categorize based on results; they don't reach out to targets.",
+      "D": "Business rules run on instance records, not against discovery targets."
     },
     "references": [
       {
@@ -635,29 +635,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Top-down discovery only"
-      },
-      {
-        "id": "B",
         "text": "Up-down discovery"
       },
       {
+        "id": "B",
+        "text": "Top-down discovery only"
+      },
+      {
         "id": "C",
-        "text": "Vertical discovery only"
+        "text": "Horizontal discovery."
       },
       {
         "id": "D",
-        "text": "Horizontal discovery."
+        "text": "Vertical discovery only"
       }
     ],
     "correct": [
-      "D"
+      "C"
     ],
     "rationale": "Discovery is horizontal: it sweeps infrastructure (servers, network, storage, apps) and populates CIs and their relationships broadly. Service Mapping, by contrast, is top-down — it starts from a service and drills into its dependencies.",
     "distractor_notes": {
-      "A": "Top-down is Service Mapping's approach, not horizontal Discovery.",
-      "B": "'Up-down' isn't a recognized discovery type.",
-      "C": "'Vertical discovery' isn't ServiceNow's term for the Discovery engine."
+      "A": "'Up-down' isn't a recognized discovery type.",
+      "B": "Top-down is Service Mapping's approach, not horizontal Discovery.",
+      "D": "'Vertical discovery' isn't ServiceNow's term for the Discovery engine."
     },
     "references": [
       {
@@ -683,29 +683,29 @@
     "options": [
       {
         "id": "A",
-        "text": "~65,000 (2^16)."
-      },
-      {
-        "id": "B",
         "text": "~1 million ports."
       },
       {
+        "id": "B",
+        "text": "~65,000 (2^16)."
+      },
+      {
         "id": "C",
-        "text": "~16 million ports."
+        "text": "~256 ports."
       },
       {
         "id": "D",
-        "text": "~256 ports."
+        "text": "~16 million ports."
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "A /16 leaves 32-16 = 16 host bits, so 2^16 = 65,536 addresses. That's the size of the range Discovery would port-scan unless exclusions are defined — useful for estimating scan scope and MID Server load.",
     "distractor_notes": {
-      "B": "~1 million would be roughly a /12.",
-      "C": "~16 million (2^24) is a /8, far larger than a /16.",
-      "D": "256 is a /24 (8 host bits), not a /16."
+      "A": "~1 million would be roughly a /12.",
+      "C": "256 is a /24 (8 host bits), not a /16.",
+      "D": "~16 million (2^24) is a /8, far larger than a /16."
     },
     "references": [
       {
@@ -735,15 +735,15 @@
       },
       {
         "id": "B",
-        "text": "172.20.5.9"
-      },
-      {
-        "id": "C",
         "text": "10.0.6.8"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "192.168.100.100"
+      },
+      {
+        "id": "D",
+        "text": "172.20.5.9"
       }
     ],
     "correct": [
@@ -751,9 +751,9 @@
     ],
     "rationale": "203.0.113.0/24 is outside the RFC1918 private ranges, so it's a public address. The others are private: 10.0.0.0/8, 172.16.0.0–172.31.255.255, and 192.168.0.0/16 are all reserved for internal networks.",
     "distractor_notes": {
-      "B": "172.20.5.9 is in the private 172.16.0.0/12 range.",
-      "C": "10.0.6.8 is in the private 10.0.0.0/8 range.",
-      "D": "192.168.100.100 is in the private 192.168.0.0/16 range."
+      "B": "10.0.6.8 is in the private 10.0.0.0/8 range.",
+      "C": "192.168.100.100 is in the private 192.168.0.0/16 range.",
+      "D": "172.20.5.9 is in the private 172.16.0.0/12 range."
     },
     "references": [
       {
@@ -779,7 +779,7 @@
     "options": [
       {
         "id": "A",
-        "text": "A Windows print server"
+        "text": "Windows Domain Controller"
       },
       {
         "id": "B",
@@ -787,21 +787,21 @@
       },
       {
         "id": "C",
-        "text": "Windows Domain Controller"
+        "text": "A standalone Windows file server"
       },
       {
         "id": "D",
-        "text": "A standalone Windows file server"
+        "text": "A Windows print server"
       }
     ],
     "correct": [
-      "C"
+      "A"
     ],
     "rationale": "Domain Controllers run core directory services (AD, and often DNS/DHCP) that local admin can't fully read. Properly classifying and exploring a DC needs elevated, domain-level credentials, unlike ordinary member servers.",
     "distractor_notes": {
-      "A": "A print server doesn't require domain-level rights for discovery.",
       "B": "A workstation is discoverable with the standard local-admin account.",
-      "D": "A standalone file server is fine with local admin."
+      "C": "A standalone file server is fine with local admin.",
+      "D": "A print server doesn't require domain-level rights for discovery."
     },
     "references": [
       {
@@ -827,11 +827,11 @@
     "options": [
       {
         "id": "A",
-        "text": "A CLI permissions error on Unix"
+        "text": "An SSO/SAML misconfiguration"
       },
       {
         "id": "B",
-        "text": "An SSO/SAML misconfiguration"
+        "text": "A reconciliation rule conflict"
       },
       {
         "id": "C",
@@ -839,7 +839,7 @@
       },
       {
         "id": "D",
-        "text": "A reconciliation rule conflict"
+        "text": "A CLI permissions error on Unix"
       }
     ],
     "correct": [
@@ -847,9 +847,9 @@
     ],
     "rationale": "'Access is denied' on Windows almost always means the credential the MID Server used isn't valid for that host or lacks the local-admin rights WMI needs. The fix is correcting the credential or its privileges, not chasing SSO or reconciliation.",
     "distractor_notes": {
-      "A": "CLI/Unix permissions are a different platform and error path.",
-      "B": "SSO governs interactive logins, not the MID Server's WMI authentication.",
-      "D": "Reconciliation conflicts are CMDB data issues, not access-denied at the host."
+      "A": "SSO governs interactive logins, not the MID Server's WMI authentication.",
+      "B": "Reconciliation conflicts are CMDB data issues, not access-denied at the host.",
+      "D": "CLI/Unix permissions are a different platform and error path."
     },
     "references": [
       {
@@ -875,29 +875,29 @@
     "options": [
       {
         "id": "A",
-        "text": "One MID Server runs the port scan"
-      },
-      {
-        "id": "B",
         "text": "Only one MID Server is used for every phase"
       },
       {
+        "id": "B",
+        "text": "One MID Server runs the port scan"
+      },
+      {
         "id": "C",
-        "text": "All three run the port scan; one does classification"
+        "text": "All three run every phase simultaneously"
       },
       {
         "id": "D",
-        "text": "All three run every phase simultaneously"
+        "text": "All three run the port scan; one does classification"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Without Shazzam cluster support, the port scan isn't distributed — a single MID Server handles it. Once responsive IPs are known, the later classification and exploration work is load-balanced across all three MID Servers.",
     "distractor_notes": {
-      "B": "The later phases do use all three; it isn't one MID for everything.",
-      "C": "The port scan is the part that's NOT distributed here; only one MID does it.",
-      "D": "The port scan stays on a single MID without Shazzam clustering."
+      "A": "The later phases do use all three; it isn't one MID for everything.",
+      "C": "The port scan stays on a single MID without Shazzam clustering.",
+      "D": "The port scan is the part that's NOT distributed here; only one MID does it."
     },
     "references": [
       {
@@ -923,29 +923,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Port Scan"
-      },
-      {
-        "id": "B",
         "text": "Exploration"
       },
       {
+        "id": "B",
+        "text": "Identification"
+      },
+      {
         "id": "C",
-        "text": "Classification"
+        "text": "Port Scan"
       },
       {
         "id": "D",
-        "text": "Identification"
+        "text": "Classification"
       }
     ],
     "correct": [
-      "D"
+      "B"
     ],
     "rationale": "Identification matches the gathered data against the CI's identifier rules and decides: update an existing CI or insert a new one. Port scan and classification prepare the way, and exploration enriches the record after identity is settled.",
     "distractor_notes": {
-      "A": "Port scan finds open ports; it makes no create/update decision.",
-      "B": "Exploration adds attributes after the CI already exists.",
-      "C": "Classification picks probes/patterns based on device type, not CI identity."
+      "A": "Exploration adds attributes after the CI already exists.",
+      "C": "Port scan finds open ports; it makes no create/update decision.",
+      "D": "Classification picks probes/patterns based on device type, not CI identity."
     },
     "references": [
       {
@@ -975,25 +975,25 @@
       },
       {
         "id": "B",
-        "text": "To store credentials"
+        "text": "To query the target host directly"
       },
       {
         "id": "C",
-        "text": "Parse a probe's data and update the CMDB."
+        "text": "To store credentials"
       },
       {
         "id": "D",
-        "text": "To query the target host directly"
+        "text": "Parse a probe's data and update the CMDB."
       }
     ],
     "correct": [
-      "C"
+      "D"
     ],
     "rationale": "Probes collect; sensors interpret. The sensor takes the probe's returned payload, parses it, and writes the resulting CI data and relationships to the CMDB. It's the processing half of the probe-and-sensor pair.",
     "distractor_notes": {
       "A": "Sensors don't scan ports; Shazzam does that.",
-      "B": "Credentials live in Credential Management, not in sensors.",
-      "D": "Querying the host is the probe's job, not the sensor's."
+      "B": "Querying the host is the probe's job, not the sensor's.",
+      "C": "Credentials live in Credential Management, not in sensors."
     },
     "references": [
       {
@@ -1023,7 +1023,7 @@
       },
       {
         "id": "B",
-        "text": "Reconciles attribute authority between sources"
+        "text": "Queries the host over SSH"
       },
       {
         "id": "C",
@@ -1031,7 +1031,7 @@
       },
       {
         "id": "D",
-        "text": "Queries the host over SSH"
+        "text": "Reconciles attribute authority between sources"
       }
     ],
     "correct": [
@@ -1040,8 +1040,8 @@
     "rationale": "Classifiers look at the early evidence (open ports, banners, basic responses) and decide what the target is — Windows, Linux, a network device — then route to the right probes or patterns. They categorize; they don't collect or reconcile.",
     "distractor_notes": {
       "A": "Payloads sit in the ECC Queue, not in classifiers.",
-      "B": "Reconciliation is an IRE function, unrelated to classification.",
-      "D": "Reaching out over SSH is a probe action, not a classifier's."
+      "B": "Reaching out over SSH is a probe action, not a classifier's.",
+      "D": "Reconciliation is an IRE function, unrelated to classification."
     },
     "references": [
       {
@@ -1075,11 +1075,11 @@
       },
       {
         "id": "C",
-        "text": "A credential stored for discovery"
+        "text": "A result returning from the MID Server to the instance"
       },
       {
         "id": "D",
-        "text": "A result returning from the MID Server to the instance"
+        "text": "A credential stored for discovery"
       }
     ],
     "correct": [
@@ -1088,8 +1088,8 @@
     "rationale": "Direction is from the instance's point of view: Output flows out to the MID Server (the probe/command to run), and Input comes back in (the result). So an Output record is the instruction the MID Server picks up and executes.",
     "distractor_notes": {
       "A": "Reconciliation happens in IRE, not as an ECC record type.",
-      "C": "Credentials aren't stored in the ECC Queue.",
-      "D": "A returning result is an Input record, not Output."
+      "C": "A returning result is an Input record, not Output.",
+      "D": "Credentials aren't stored in the ECC Queue."
     },
     "references": [
       {
@@ -1115,29 +1115,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A conduit running probes on the internal network."
-      },
-      {
-        "id": "B",
         "text": "A replacement for the CMDB"
       },
       {
+        "id": "B",
+        "text": "A conduit running probes on the internal network."
+      },
+      {
         "id": "C",
-        "text": "A firewall appliance"
+        "text": "A monitoring tool that generates alerts"
       },
       {
         "id": "D",
-        "text": "A monitoring tool that generates alerts"
+        "text": "A firewall appliance"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "The MID Server sits between the cloud instance and the on-prem network, executing the work the instance can't reach directly — discovery probes, pattern commands, integrations — and posting results back. It's the bridge, not a data store or a monitoring product.",
     "distractor_notes": {
-      "B": "The CMDB stores CIs; the MID Server gathers data to populate it.",
-      "C": "It's a software conduit, not a firewall.",
-      "D": "Alerts come from Event Management/monitoring, not the MID Server itself."
+      "A": "The CMDB stores CIs; the MID Server gathers data to populate it.",
+      "C": "Alerts come from Event Management/monitoring, not the MID Server itself.",
+      "D": "It's a software conduit, not a firewall."
     },
     "references": [
       {
@@ -1163,7 +1163,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The entry point is misconfigured"
+        "text": "The Discovery pattern isn't configured to collect the port"
       },
       {
         "id": "B",
@@ -1171,7 +1171,7 @@
       },
       {
         "id": "C",
-        "text": "The Discovery pattern isn't configured to collect the port"
+        "text": "The entry point is misconfigured"
       },
       {
         "id": "D",
@@ -1183,9 +1183,9 @@
     ],
     "rationale": "A closed port means nothing is listening there — the database/application process is down or not bound to 1433 — so the engine can't reach it to identify the CI. You verify and start the process (or correct the expected port) before retrying.",
     "distractor_notes": {
-      "A": "Entry points define where mapping starts; they don't make a listening port open or closed.",
+      "A": "The error fires because the port can't be reached at all, before pattern collection matters.",
       "B": "A rule misconfig would surface differently; here the port itself is closed.",
-      "C": "The error fires because the port can't be reached at all, before pattern collection matters."
+      "C": "Entry points define where mapping starts; they don't make a listening port open or closed."
     },
     "references": [
       {
@@ -1211,29 +1211,29 @@
     "options": [
       {
         "id": "A",
-        "text": "SMTP and FTP only"
+        "text": "WMI, SSH, and SNMP"
       },
       {
         "id": "B",
-        "text": "LDAP, SNMP, and HTTP"
-      },
-      {
-        "id": "C",
         "text": "SSH, SMTP, and HTTP"
       },
       {
+        "id": "C",
+        "text": "LDAP, SNMP, and HTTP"
+      },
+      {
         "id": "D",
-        "text": "WMI, SSH, and SNMP"
+        "text": "SMTP and FTP only"
       }
     ],
     "correct": [
-      "D"
+      "A"
     ],
     "rationale": "WMI reaches Windows hosts, SSH reaches Unix/Linux and many network devices, and SNMP polls network gear. Together they cover the bulk of CI types Service Mapping discovers. SMTP/LDAP/HTTP serve other functions and aren't the core discovery protocol set.",
     "distractor_notes": {
-      "A": "SMTP/FTP aren't the discovery protocols.",
-      "B": "LDAP locates directory objects but doesn't gather host configuration detail.",
-      "C": "SMTP is for email; it isn't a discovery protocol."
+      "B": "SMTP is for email; it isn't a discovery protocol.",
+      "C": "LDAP locates directory objects but doesn't gather host configuration detail.",
+      "D": "SMTP/FTP aren't the discovery protocols."
     },
     "references": [
       {
@@ -1259,11 +1259,11 @@
     "options": [
       {
         "id": "A",
-        "text": "No inbound firewall rules to the MID Server."
+        "text": "It blocks all outbound traffic"
       },
       {
         "id": "B",
-        "text": "It encrypts the CMDB at rest"
+        "text": "No inbound firewall rules to the MID Server."
       },
       {
         "id": "C",
@@ -1271,17 +1271,17 @@
       },
       {
         "id": "D",
-        "text": "It blocks all outbound traffic"
+        "text": "It encrypts the CMDB at rest"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Because the MID Server initiates everything outbound to the instance, you never have to open inbound ports to it from the internet. That shrinks the attack surface — there's no listening service for an outside attacker to target.",
     "distractor_notes": {
-      "B": "CMDB encryption is a separate platform concern, not a MID Server function.",
+      "A": "It permits the outbound traffic it needs (443); it doesn't block all outbound.",
       "C": "Credentials are still required to authenticate to targets.",
-      "D": "It permits the outbound traffic it needs (443); it doesn't block all outbound."
+      "D": "CMDB encryption is a separate platform concern, not a MID Server function."
     },
     "references": [
       {
@@ -1311,15 +1311,15 @@
       },
       {
         "id": "B",
-        "text": "Which credentials are valid platform-wide"
-      },
-      {
-        "id": "C",
         "text": "The CMDB Health pass threshold"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "The reconciliation precedence order"
+      },
+      {
+        "id": "D",
+        "text": "Which credentials are valid platform-wide"
       }
     ],
     "correct": [
@@ -1327,9 +1327,9 @@
     ],
     "rationale": "A Discovery Schedule ties together the scope (IP ranges or targets), the timing (when it runs), and the MID Server(s) that execute it. It's the orchestration record that drives horizontal discovery runs.",
     "distractor_notes": {
-      "B": "Credentials are managed separately in Credential Management.",
-      "C": "Health thresholds belong to CMDB Health, not discovery schedules.",
-      "D": "Reconciliation precedence is an IRE setting, unrelated to schedules."
+      "B": "Health thresholds belong to CMDB Health, not discovery schedules.",
+      "C": "Reconciliation precedence is an IRE setting, unrelated to schedules.",
+      "D": "Credentials are managed separately in Credential Management."
     },
     "references": [
       {
@@ -1355,15 +1355,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Patterns use a declarative, step-based language"
-      },
-      {
-        "id": "B",
         "text": "Patterns store data outside the CMDB"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Patterns run on the instance without a MID Server"
+      },
+      {
+        "id": "C",
+        "text": "Patterns use a declarative, step-based language"
       },
       {
         "id": "D",
@@ -1371,12 +1371,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Patterns express discovery as ordered, declarative steps you build in Pattern Designer, which is easier to maintain and extend than hand-coded probe/sensor scripts. Both still run via the MID Server, use credentials, and write to the CMDB.",
     "distractor_notes": {
-      "B": "Both approaches populate the CMDB.",
-      "C": "Patterns still execute through the MID Server against targets.",
+      "A": "Both approaches populate the CMDB.",
+      "B": "Patterns still execute through the MID Server against targets.",
       "D": "Credentials are required either way to reach hosts."
     },
     "references": [
@@ -1403,29 +1403,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Edit the target host's hosts file"
+        "text": "MID Server capabilities and IP ranges."
       },
       {
         "id": "B",
-        "text": "Change the CMDB Health threshold"
-      },
-      {
-        "id": "C",
         "text": "Delete competing MID Servers"
       },
       {
+        "id": "C",
+        "text": "Change the CMDB Health threshold"
+      },
+      {
         "id": "D",
-        "text": "MID Server capabilities and IP ranges."
+        "text": "Edit the target host's hosts file"
       }
     ],
     "correct": [
-      "D"
+      "A"
     ],
     "rationale": "MID Server selection is driven by its configured capabilities, applications, and IP-range scope. Discovery picks the MID Server whose configuration matches the work, so you steer traffic by configuring those attributes rather than by hacks.",
     "distractor_notes": {
-      "A": "A host's hosts file doesn't determine MID Server selection.",
-      "B": "Health thresholds are unrelated to MID Server routing.",
-      "C": "Deleting MID Servers reduces capacity; capabilities/IP scoping is the right control."
+      "B": "Deleting MID Servers reduces capacity; capabilities/IP scoping is the right control.",
+      "C": "Health thresholds are unrelated to MID Server routing.",
+      "D": "A host's hosts file doesn't determine MID Server selection."
     },
     "references": [
       {
@@ -1455,15 +1455,15 @@
       },
       {
         "id": "B",
-        "text": "The service catalog"
-      },
-      {
-        "id": "C",
         "text": "The CMDB Health dashboard"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "The email log table."
+      },
+      {
+        "id": "D",
+        "text": "The service catalog"
       }
     ],
     "correct": [
@@ -1471,9 +1471,9 @@
     ],
     "rationale": "The ECC Queue holds the actual payloads sent to and returned from the MID Server. When you need the literal probe input/output (XML), the ECC Queue is the place — whereas the Discovery Log shows the higher-level step-by-step narrative.",
     "distractor_notes": {
-      "B": "The service catalog is for request items, unrelated to discovery payloads.",
-      "C": "Health shows data-quality scores, not probe payloads.",
-      "D": "The email log tracks notifications."
+      "B": "Health shows data-quality scores, not probe payloads.",
+      "C": "The email log tracks notifications.",
+      "D": "The service catalog is for request items, unrelated to discovery payloads."
     },
     "references": [
       {
@@ -1503,11 +1503,11 @@
       },
       {
         "id": "B",
-        "text": "16 hosts."
+        "text": "256 hosts (2^8)."
       },
       {
         "id": "C",
-        "text": "256 hosts (2^8)."
+        "text": "16 hosts."
       },
       {
         "id": "D",
@@ -1515,12 +1515,12 @@
       }
     ],
     "correct": [
-      "C"
+      "B"
     ],
     "rationale": "A /24 leaves 8 host bits, so 2^8 = 256 addresses. It's the common 'class C' subnet size and a handy unit when scoping Discovery schedules and estimating scan time.",
     "distractor_notes": {
       "A": "1,024 would be a /22.",
-      "B": "16 would be a /28.",
+      "C": "16 would be a /28.",
       "D": "65,536 is a /16, not a /24."
     },
     "references": [
@@ -1547,29 +1547,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Add MID Servers and load-balance across a cluster."
-      },
-      {
-        "id": "B",
         "text": "Delete discovered CIs to reduce load"
       },
       {
+        "id": "B",
+        "text": "Add MID Servers and load-balance across a cluster."
+      },
+      {
         "id": "C",
-        "text": "Disable IRE to speed things up"
+        "text": "Open inbound port 443 to the MID Server"
       },
       {
         "id": "D",
-        "text": "Open inbound port 443 to the MID Server"
+        "text": "Disable IRE to speed things up"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "MID Server throughput scales horizontally: add MID Servers (or memory) and put them in a load-balanced cluster so phases like classification and exploration spread across them. That relieves a single constrained host without compromising data integrity.",
     "distractor_notes": {
-      "B": "Deleting CIs destroys data and doesn't address MID Server capacity.",
-      "C": "Disabling IRE would corrupt the CMDB, not safely speed discovery.",
-      "D": "Inbound 443 isn't needed (MID Server is outbound-only) and doesn't add capacity."
+      "A": "Deleting CIs destroys data and doesn't address MID Server capacity.",
+      "C": "Inbound 443 isn't needed (MID Server is outbound-only) and doesn't add capacity.",
+      "D": "Disabling IRE would corrupt the CMDB, not safely speed discovery."
     },
     "references": [
       {
@@ -1595,15 +1595,15 @@
     "options": [
       {
         "id": "A",
-        "text": "It asks the user to enter the details manually"
+        "text": "It reads the host details from the service map cache only"
       },
       {
         "id": "B",
-        "text": "It copies details from a similar host"
+        "text": "It asks the user to enter the details manually"
       },
       {
         "id": "C",
-        "text": "It reads the host details from the service map cache only"
+        "text": "It copies details from a similar host"
       },
       {
         "id": "D",
@@ -1615,9 +1615,9 @@
     ],
     "rationale": "Top-down mapping leans on horizontal discovery for host depth: when it hits a host, it runs the standard host discovery (via the MID Server) to populate OS, hardware, and software, then IRE matches/updates the CI. Service Mapping focuses on the service topology; host detail comes from discovery.",
     "distractor_notes": {
-      "A": "Host details are discovered, not hand-entered.",
-      "B": "Details are gathered from the host itself, not copied from another.",
-      "C": "There's no cache substitute for actually discovering the host."
+      "A": "There's no cache substitute for actually discovering the host.",
+      "B": "Host details are discovered, not hand-entered.",
+      "C": "Details are gathered from the host itself, not copied from another."
     },
     "references": [
       {
@@ -1643,7 +1643,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The email notification log"
+        "text": "Reconciliation precedence values"
       },
       {
         "id": "B",
@@ -1655,7 +1655,7 @@
       },
       {
         "id": "D",
-        "text": "Reconciliation precedence values"
+        "text": "The email notification log"
       }
     ],
     "correct": [
@@ -1663,9 +1663,9 @@
     ],
     "rationale": "Classification reasons over what the port scan found — which ports answered and how — to decide the device type and which probes/patterns to launch. Without the Shazzam results, it has nothing to classify on.",
     "distractor_notes": {
-      "A": "Notification logs are unrelated to discovery classification.",
+      "A": "Reconciliation precedence governs attribute authority, not classification input.",
       "C": "Health scores are computed later and don't drive classification.",
-      "D": "Reconciliation precedence governs attribute authority, not classification input."
+      "D": "Notification logs are unrelated to discovery classification."
     },
     "references": [
       {
@@ -1691,7 +1691,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The MID Server posts a heartbeat to the instance."
+        "text": "The CMDB recalculates health"
       },
       {
         "id": "B",
@@ -1699,21 +1699,21 @@
       },
       {
         "id": "C",
-        "text": "The MID Server emails a status report"
+        "text": "The MID Server posts a heartbeat to the instance."
       },
       {
         "id": "D",
-        "text": "The CMDB recalculates health"
+        "text": "The MID Server emails a status report"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "The MID Server sends a periodic heartbeat/status check-in to the instance. If those stop arriving, the instance marks the MID Server Down — which is the first thing to verify when discoveries silently stop running.",
     "distractor_notes": {
+      "A": "CMDB Health measures data quality, not MID Server liveness.",
       "B": "The instance never connects inbound to the MID Server; the MID Server checks in outbound.",
-      "C": "Status is reported via the heartbeat mechanism, not email.",
-      "D": "CMDB Health measures data quality, not MID Server liveness."
+      "D": "Status is reported via the heartbeat mechanism, not email."
     },
     "references": [
       {
@@ -1787,29 +1787,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Gather details for an already-identified CI."
-      },
-      {
-        "id": "B",
         "text": "To create the CI record for the first time"
       },
       {
+        "id": "B",
+        "text": "To find which ports are open"
+      },
+      {
         "id": "C",
-        "text": "To decide the device type"
+        "text": "Gather details for an already-identified CI."
       },
       {
         "id": "D",
-        "text": "To find which ports are open"
+        "text": "To decide the device type"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "By exploration, the CI already exists; this phase enriches it — deep attributes, installed software, and the relationships (like application-to-host) that give the CMDB its dependency value. The earlier phases scanned, classified, and identified.",
     "distractor_notes": {
-      "B": "Creating the CI is identification; exploration enriches it afterward.",
-      "C": "Deciding device type is classification.",
-      "D": "Finding open ports is the port scan's job."
+      "A": "Creating the CI is identification; exploration enriches it afterward.",
+      "B": "Finding open ports is the port scan's job.",
+      "D": "Deciding device type is classification."
     },
     "references": [
       {
@@ -1835,29 +1835,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Scope the MID Server to the subnet's IP range."
-      },
-      {
-        "id": "B",
         "text": "Give every MID Server every credential"
       },
       {
+        "id": "B",
+        "text": "Increase the heartbeat frequency"
+      },
+      {
         "id": "C",
-        "text": "Disable the other MID Servers permanently"
+        "text": "Scope the MID Server to the subnet's IP range."
       },
       {
         "id": "D",
-        "text": "Increase the heartbeat frequency"
+        "text": "Disable the other MID Servers permanently"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Assign the in-zone MID Server an IP-range that covers the subnet so discovery routes that work to it — the only MID Server that can actually reach those hosts. IP-range scoping is the supported way to match work to network reachability.",
     "distractor_notes": {
-      "B": "Credentials don't fix network reachability; the wrong-zone MID Server still can't connect.",
-      "C": "Disabling others reduces capacity globally; scoping is the targeted fix.",
-      "D": "Heartbeat frequency doesn't influence target routing."
+      "A": "Credentials don't fix network reachability; the wrong-zone MID Server still can't connect.",
+      "B": "Heartbeat frequency doesn't influence target routing.",
+      "D": "Disabling others reduces capacity globally; scoping is the targeted fix."
     },
     "references": [
       {
@@ -1887,15 +1887,15 @@
       },
       {
         "id": "B",
-        "text": "Each application requires its own dedicated MID Server with no overlap"
-      },
-      {
-        "id": "C",
         "text": "MID Servers cannot run Service Mapping"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "A MID Server can only ever run Discovery"
+      },
+      {
+        "id": "D",
+        "text": "Each application requires its own dedicated MID Server with no overlap"
       }
     ],
     "correct": [
@@ -1903,9 +1903,9 @@
     ],
     "rationale": "A single MID Server can be enabled for several applications at once — Discovery, Service Mapping, Orchestration, Event Management — controlled by its capabilities/applications configuration. You scale out for capacity, not because each app needs its own MID Server.",
     "distractor_notes": {
-      "B": "Dedicated MID Servers per app aren't required, though you may separate by load/zone.",
-      "C": "Service Mapping specifically relies on the MID Server.",
-      "D": "It supports more than Discovery; Service Mapping and others run on it too."
+      "B": "Service Mapping specifically relies on the MID Server.",
+      "C": "It supports more than Discovery; Service Mapping and others run on it too.",
+      "D": "Dedicated MID Servers per app aren't required, though you may separate by load/zone."
     },
     "references": [
       {
@@ -1979,7 +1979,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The CMDB Health completeness score"
+        "text": "Reconciliation precedence ordering"
       },
       {
         "id": "B",
@@ -1987,21 +1987,21 @@
       },
       {
         "id": "C",
-        "text": "Whether the responsible MID Server is Up"
+        "text": "The CMDB Health completeness score"
       },
       {
         "id": "D",
-        "text": "Reconciliation precedence ordering"
+        "text": "Whether the responsible MID Server is Up"
       }
     ],
     "correct": [
-      "C"
+      "D"
     ],
     "rationale": "If a MID Server is Down or unvalidated, its ECC Queue output tasks sit unprocessed and discoveries appear to stall. Confirming the MID Server's heartbeat/status (and that it's validated and reachable) is the first triage step.",
     "distractor_notes": {
-      "A": "A low health score doesn't stop discoveries from running.",
+      "A": "Reconciliation ordering affects attribute writes, not whether tasks are picked up.",
       "B": "Catalog items are unrelated to discovery execution.",
-      "D": "Reconciliation ordering affects attribute writes, not whether tasks are picked up."
+      "C": "A low health score doesn't stop discoveries from running."
     },
     "references": [
       {
@@ -2031,11 +2031,11 @@
       },
       {
         "id": "B",
-        "text": "Inbound port 443 must be opened to it"
+        "text": "Every credential must be deleted"
       },
       {
         "id": "C",
-        "text": "Every credential must be deleted"
+        "text": "Inbound port 443 must be opened to it"
       },
       {
         "id": "D",
@@ -2048,8 +2048,8 @@
     "rationale": "A new MID Server connects and then must be validated on the instance before it will process work — this confirms its identity/certificate and authorizes it. Until validated, it can't run discoveries.",
     "distractor_notes": {
       "A": "The service catalog is unrelated to MID Server activation.",
-      "B": "The MID Server is outbound-only; no inbound 443 is required.",
-      "C": "Credentials are needed to discover targets, not deleted."
+      "B": "Credentials are needed to discover targets, not deleted.",
+      "C": "The MID Server is outbound-only; no inbound 443 is required."
     },
     "references": [
       {
@@ -2075,29 +2075,29 @@
     "options": [
       {
         "id": "A",
-        "text": "It has already been processed and closed"
+        "text": "It is waiting indefinitely and will never run"
       },
       {
         "id": "B",
-        "text": "It is queued and ready to be picked up/processed by its consumer"
-      },
-      {
-        "id": "C",
         "text": "It encountered an error and was discarded"
       },
       {
+        "id": "C",
+        "text": "It is queued and ready to be picked up/processed by its consumer"
+      },
+      {
         "id": "D",
-        "text": "It is waiting indefinitely and will never run"
+        "text": "It has already been processed and closed"
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "'Ready' means the record is set to be consumed — an Output/Ready task is ready for the MID Server to take, and an Input/Ready result is ready for the instance to process. It's the actionable state in the queue's lifecycle.",
     "distractor_notes": {
-      "A": "Processed records move to Processed, not Ready.",
-      "C": "Errors move to an error state, not Ready.",
-      "D": "Ready is actively pollable, not a permanent wait."
+      "A": "Ready is actively pollable, not a permanent wait.",
+      "B": "Errors move to an error state, not Ready.",
+      "D": "Processed records move to Processed, not Ready."
     },
     "references": [
       {
@@ -2123,29 +2123,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Provide SSH credentials in the MID Server store."
-      },
-      {
-        "id": "B",
-        "text": "Open an inbound firewall port on each host"
-      },
-      {
-        "id": "C",
         "text": "Add a watch list to the hosts"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Increase the CMDB health threshold"
+      },
+      {
+        "id": "C",
+        "text": "Provide SSH credentials in the MID Server store."
+      },
+      {
+        "id": "D",
+        "text": "Open an inbound firewall port on each host"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Linux discovery uses SSH; authentication errors point to missing or invalid SSH credentials. Storing working SSH credentials for the MID Server to use resolves it. The MID Server still connects outbound, so inbound ports aren't the fix.",
     "distractor_notes": {
-      "B": "The MID Server connects outbound to hosts; inbound ports aren't the issue.",
-      "C": "Watch lists handle notifications, not authentication.",
-      "D": "Health thresholds don't affect host authentication."
+      "A": "Watch lists handle notifications, not authentication.",
+      "B": "Health thresholds don't affect host authentication.",
+      "D": "The MID Server connects outbound to hosts; inbound ports aren't the issue."
     },
     "references": [
       {
@@ -2175,15 +2175,15 @@
       },
       {
         "id": "B",
-        "text": "Delete the other MID Servers"
-      },
-      {
-        "id": "C",
         "text": "Run Discovery without any MID Server"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Add a coalesce field"
+      },
+      {
+        "id": "D",
+        "text": "Delete the other MID Servers"
       }
     ],
     "correct": [
@@ -2191,9 +2191,9 @@
     ],
     "rationale": "MID Server selection uses capabilities, IP ranges, and applications so the platform picks a MID Server that can actually reach the targets. That routes the segment's discovery to the correct MID Server without removing others.",
     "distractor_notes": {
-      "B": "Deleting other MID Servers harms coverage elsewhere.",
-      "C": "Discovery of remote targets requires a MID Server.",
-      "D": "Coalesce matches import records."
+      "B": "Discovery of remote targets requires a MID Server.",
+      "C": "Coalesce matches import records.",
+      "D": "Deleting other MID Servers harms coverage elsewhere."
     },
     "references": [
       {
@@ -2227,11 +2227,11 @@
       },
       {
         "id": "C",
-        "text": "A connection section"
+        "text": "A reconciliation rule"
       },
       {
         "id": "D",
-        "text": "A reconciliation rule"
+        "text": "A connection section"
       }
     ],
     "correct": [
@@ -2240,8 +2240,8 @@
     "rationale": "Shazzam is the port-scanning probe that detects active devices and open ports across the range during the scanning phase, guiding which classifiers run next.",
     "distractor_notes": {
       "B": "Transform maps move imported data.",
-      "C": "Connection sections are part of Service Mapping patterns, not the initial scan.",
-      "D": "Reconciliation rules manage attribute authority."
+      "C": "Reconciliation rules manage attribute authority.",
+      "D": "Connection sections are part of Service Mapping patterns, not the initial scan."
     },
     "references": [
       {
@@ -2267,29 +2267,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Process classifiers"
-      },
-      {
-        "id": "B",
         "text": "A coalesce field"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "A UI policy"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "A watch list"
+      },
+      {
+        "id": "D",
+        "text": "Process classifiers"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Process classifiers match running processes (and ports/parameters) to applications, so Discovery can classify and trigger the right pattern to gather details. Without a matching classifier, the app may show as generic.",
     "distractor_notes": {
-      "B": "Coalesce matches import records.",
-      "C": "UI policies change form behavior.",
-      "D": "Watch lists handle notifications."
+      "A": "Coalesce matches import records.",
+      "B": "UI policies change form behavior.",
+      "C": "Watch lists handle notifications."
     },
     "references": [
       {
@@ -2315,29 +2315,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Credential affinity"
+        "text": "A service group"
       },
       {
         "id": "B",
-        "text": "A reconciliation rule"
-      },
-      {
-        "id": "C",
         "text": "A coalesce field"
       },
       {
+        "id": "C",
+        "text": "Credential affinity"
+      },
+      {
         "id": "D",
-        "text": "A service group"
+        "text": "A reconciliation rule"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Credential affinity records which credential succeeded for a target so subsequent runs try it first, reducing failed attempts and speeding discovery.",
     "distractor_notes": {
-      "B": "Reconciliation rules govern attribute authority, not credential reuse.",
-      "C": "Coalesce matches import records.",
-      "D": "Service groups organize services, not credentials."
+      "A": "Service groups organize services, not credentials.",
+      "B": "Coalesce matches import records.",
+      "D": "Reconciliation rules govern attribute authority, not credential reuse."
     },
     "references": [
       {
@@ -2363,11 +2363,11 @@
     "options": [
       {
         "id": "A",
-        "text": "The ECC Queue."
+        "text": "The Service Catalog app."
       },
       {
         "id": "B",
-        "text": "The Service Catalog app."
+        "text": "A knowledge base page."
       },
       {
         "id": "C",
@@ -2375,17 +2375,17 @@
       },
       {
         "id": "D",
-        "text": "A knowledge base page."
+        "text": "The ECC Queue."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "The ECC Queue holds the input/output messages between the instance and MID Servers (probes sent, results returned). It's the go-to place to trace what a MID Server was asked to do and what it returned.",
     "distractor_notes": {
-      "B": "The Service Catalog is for ordering services.",
-      "C": "Update set logs track configuration moves.",
-      "D": "Knowledge bases store articles."
+      "A": "The Service Catalog is for ordering services.",
+      "B": "Knowledge bases store articles.",
+      "C": "Update set logs track configuration moves."
     },
     "references": [
       {
@@ -2411,29 +2411,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Configure SSH credentials to use sudo."
+        "text": "Run Discovery as a UI policy"
       },
       {
         "id": "B",
-        "text": "Share the root password with all users"
-      },
-      {
-        "id": "C",
         "text": "Disable the commands that need elevation"
       },
       {
+        "id": "C",
+        "text": "Share the root password with all users"
+      },
+      {
         "id": "D",
-        "text": "Run Discovery as a UI policy"
+        "text": "Configure SSH credentials to use sudo."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "SSH credentials can be configured to use sudo so specific commands run with elevation without logging in as root, following least-privilege practice.",
     "distractor_notes": {
-      "B": "Sharing root credentials is insecure and unnecessary.",
-      "C": "Disabling needed commands leaves the CI incomplete.",
-      "D": "UI policies don't run discovery commands."
+      "A": "UI policies don't run discovery commands.",
+      "B": "Disabling needed commands leaves the CI incomplete.",
+      "C": "Sharing root credentials is insecure and unnecessary."
     },
     "references": [
       {
@@ -2507,29 +2507,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Which IP ranges to discover and when to run"
-      },
-      {
-        "id": "B",
         "text": "Which users receive notifications"
       },
       {
+        "id": "B",
+        "text": "The branding logo"
+      },
+      {
         "id": "C",
-        "text": "The authoritative source for an attribute"
+        "text": "Which IP ranges to discover and when to run"
       },
       {
         "id": "D",
-        "text": "The branding logo"
+        "text": "The authoritative source for an attribute"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "A Discovery schedule defines the targets (IP ranges) and timing (when/how often) for a Discovery run, along with the MID Server behavior. It's the controller for what gets scanned and when.",
     "distractor_notes": {
-      "B": "Notification recipients are configured on notifications.",
-      "C": "Attribute authority is set by reconciliation rules.",
-      "D": "Branding is unrelated to Discovery."
+      "A": "Notification recipients are configured on notifications.",
+      "B": "Branding is unrelated to Discovery.",
+      "D": "Attribute authority is set by reconciliation rules."
     },
     "references": [
       {
@@ -2555,29 +2555,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Scanning (Shazzam) to classification to identification to exploration"
+        "text": "Classification to exploration to scanning to identification"
       },
       {
         "id": "B",
-        "text": "Exploration to scanning to classification to identification"
-      },
-      {
-        "id": "C",
         "text": "Identification to scanning to exploration to classification"
       },
       {
+        "id": "C",
+        "text": "Exploration to scanning to classification to identification"
+      },
+      {
         "id": "D",
-        "text": "Classification to exploration to scanning to identification"
+        "text": "Scanning (Shazzam) to classification to identification to exploration"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Discovery generally goes scanning (find active devices/ports via Shazzam), classification (what kind of device/app), identification (match/create the CI via IRE), then exploration (gather detailed attributes and relationships).",
     "distractor_notes": {
-      "B": "Exploration is last, not first.",
-      "C": "Scanning comes first, not identification.",
-      "D": "Scanning is the first phase, not third."
+      "A": "Scanning is the first phase, not third.",
+      "B": "Scanning comes first, not identification.",
+      "C": "Exploration is last, not first."
     },
     "references": [
       {
@@ -2603,29 +2603,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Credentials are stored securely and used by the MID Server to access targets"
+        "text": "SNMP is used for authenticating to the Service Portal"
       },
       {
         "id": "B",
-        "text": "Credential affinity speeds runs by reusing the credential that worked"
+        "text": "Credentials are stored securely and used by the MID Server to access targets"
       },
       {
         "id": "C",
-        "text": "Credentials must be embedded in every probe by hand"
+        "text": "Credential affinity speeds runs by reusing the credential that worked"
       },
       {
         "id": "D",
-        "text": "SNMP is used for authenticating to the Service Portal"
+        "text": "Credentials must be embedded in every probe by hand"
       }
     ],
     "correct": [
-      "A",
-      "B"
+      "B",
+      "C"
     ],
     "rationale": "Credentials live in a secure store and the MID Server uses them to reach targets, while credential affinity reuses successful credentials to speed discovery. Probes don't embed credentials by hand, and SNMP is for network devices, not portal login.",
     "distractor_notes": {
-      "C": "Credentials are centrally stored, not hand-embedded per probe.",
-      "D": "SNMP discovers network devices; it isn't portal authentication."
+      "A": "SNMP discovers network devices; it isn't portal authentication.",
+      "D": "Credentials are centrally stored, not hand-embedded per probe."
     },
     "references": [
       {
@@ -2651,29 +2651,29 @@
     "options": [
       {
         "id": "A",
-        "text": "It initiates outbound connections to the instance"
-      },
-      {
-        "id": "B",
-        "text": "It executes probes/patterns against targets inside the network"
-      },
-      {
-        "id": "C",
         "text": "It requires inbound ports opened to each target from the cloud"
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "It initiates outbound connections to the instance"
+      },
+      {
+        "id": "C",
         "text": "It stores the authoritative CMDB"
+      },
+      {
+        "id": "D",
+        "text": "It executes probes/patterns against targets inside the network"
       }
     ],
     "correct": [
-      "A",
-      "B"
+      "B",
+      "D"
     ],
     "rationale": "The MID Server connects outbound to the instance and runs probes/patterns against internal targets — no inbound exposure needed. The CMDB lives on the instance, not the MID Server.",
     "distractor_notes": {
-      "C": "Outbound connections avoid opening inbound ports.",
-      "D": "The CMDB is on the instance; the MID Server is a connectivity/execution bridge."
+      "A": "Outbound connections avoid opening inbound ports.",
+      "C": "The CMDB is on the instance; the MID Server is a connectivity/execution bridge."
     },
     "references": [
       {

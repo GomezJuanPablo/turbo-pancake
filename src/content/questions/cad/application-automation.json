@@ -11,7 +11,7 @@
     "options": [
       {
         "id": "A",
-        "text": "A reporting tool that visualizes data trends."
+        "text": "A chat interface for end users."
       },
       {
         "id": "B",
@@ -19,11 +19,11 @@
       },
       {
         "id": "C",
-        "text": "A chat interface for end users."
+        "text": "A database administration console."
       },
       {
         "id": "D",
-        "text": "A database administration console."
+        "text": "A reporting tool that visualizes data trends."
       }
     ],
     "correct": [
@@ -31,9 +31,9 @@
     ],
     "rationale": "Flow Designer is the modern automation surface. Triggers fire flows that execute actions (record updates, approvals, integrations, scripts). It's the default automation tool for new ServiceNow apps in Zurich — Workflow is still around for legacy and specific use cases.",
     "distractor_notes": {
-      "A": "Reporting belongs to Reports / Performance Analytics.",
-      "C": "Chat is Virtual Agent or Connect Chat — not Flow Designer.",
-      "D": "DB administration is unrelated."
+      "A": "Chat is Virtual Agent or Connect Chat — not Flow Designer.",
+      "C": "DB administration is unrelated.",
+      "D": "Reporting belongs to Reports / Performance Analytics."
     },
     "references": [
       {
@@ -59,29 +59,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The first action a flow runs."
-      },
-      {
-        "id": "B",
-        "text": "The event or condition that starts the flow."
-      },
-      {
-        "id": "C",
         "text": "A UI button users click to launch the flow."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "An ACL on the flow record."
+      },
+      {
+        "id": "C",
+        "text": "The event or condition that starts the flow."
+      },
+      {
+        "id": "D",
+        "text": "The first action a flow runs."
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "The Trigger answers 'when does this flow run?' Record-based, time-based, catalog-based, REST inbound — the menu of triggers determines what kicks off your automation. Triggers are NOT the same as the first action.",
     "distractor_notes": {
-      "A": "The first action is the first action — triggers initiate the flow.",
-      "C": "UI Actions can launch flows but UI Action != Trigger record.",
-      "D": "ACLs are unrelated to triggers."
+      "A": "UI Actions can launch flows but UI Action != Trigger record.",
+      "B": "ACLs are unrelated to triggers.",
+      "D": "The first action is the first action — triggers initiate the flow."
     },
     "references": [
       {
@@ -106,29 +106,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A UI Action button that runs a script."
+        "text": "A scheduled cleanup job."
       },
       {
         "id": "B",
-        "text": "A reusable step in a flow that performs work."
-      },
-      {
-        "id": "C",
         "text": "An ACL that controls who can edit the flow."
       },
       {
+        "id": "C",
+        "text": "A UI Action button that runs a script."
+      },
+      {
         "id": "D",
-        "text": "A scheduled cleanup job."
+        "text": "A reusable step in a flow that performs work."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Actions are the verbs in a flow. They take inputs (often from earlier action outputs or trigger data), do something, and emit outputs the rest of the flow can pipe through. ServiceNow ships many built-in actions, and you can author your own.",
     "distractor_notes": {
-      "A": "UI Action is a different concept.",
-      "C": "ACLs are unrelated.",
-      "D": "Schedules are triggers, not actions."
+      "A": "Schedules are triggers, not actions.",
+      "B": "ACLs are unrelated.",
+      "C": "UI Action is a different concept."
     },
     "references": [
       {
@@ -157,25 +157,25 @@
       },
       {
         "id": "B",
-        "text": "A reusable flow callable from other flows."
-      },
-      {
-        "id": "C",
         "text": "A failed flow execution."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "A subordinate flow that can't be edited."
+      },
+      {
+        "id": "D",
+        "text": "A reusable flow callable from other flows."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Subflows are reusable functions. Define one with inputs/outputs, call it from many other flows or actions. That's how you avoid copy-pasting the same 'send approval email' or 'enrich asset record' logic across every flow.",
     "distractor_notes": {
       "A": "Subflows aren't a performance variant.",
-      "C": "Failed execution is a different concept.",
-      "D": "Subflows are first-class editable flow records."
+      "B": "Failed execution is a different concept.",
+      "C": "Subflows are first-class editable flow records."
     },
     "references": [
       {
@@ -201,29 +201,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A series of Business Rules and Notifications wired together with current.update() calls."
-      },
-      {
-        "id": "B",
-        "text": "A Flow Designer flow triggered on Loaner Request created."
-      },
-      {
-        "id": "C",
         "text": "A scheduled job that polls every minute."
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "A series of Business Rules and Notifications wired together with current.update() calls."
+      },
+      {
+        "id": "C",
         "text": "A single big Script Include."
+      },
+      {
+        "id": "D",
+        "text": "A Flow Designer flow triggered on Loaner Request created."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Flow Designer's Ask for Approval + If/Else + Update/Create actions are exactly designed for this shape of workflow. It's visual, declarative, observable in flow execution history, and far easier to maintain than a tangle of Business Rules and Notifications.",
     "distractor_notes": {
-      "A": "BRs + Notifications can do it, but it's fragmented across many records.",
-      "C": "Polling is wrong shape — the record-create event is the trigger.",
-      "D": "A monolithic Script Include is the opposite of a maintainable design."
+      "A": "Polling is wrong shape — the record-create event is the trigger.",
+      "B": "BRs + Notifications can do it, but it's fragmented across many records.",
+      "C": "A monolithic Script Include is the opposite of a maintainable design."
     },
     "references": [
       {
@@ -253,15 +253,15 @@
     "options": [
       {
         "id": "A",
-        "text": "An auditing dashboard."
-      },
-      {
-        "id": "B",
         "text": "A capability that provides Spokes."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "A free version of Flow Designer."
+      },
+      {
+        "id": "C",
+        "text": "An auditing dashboard."
       },
       {
         "id": "D",
@@ -269,12 +269,12 @@
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "IntegrationHub provides Spokes — packaged action libraries for popular systems. Drag a 'Post Slack Message' action into your flow instead of hand-coding the REST call, OAuth, and error handling.",
     "distractor_notes": {
-      "A": "Not an auditing dashboard.",
-      "C": "Flow Designer is the engine; IntegrationHub is licensed capability on top.",
+      "B": "Flow Designer is the engine; IntegrationHub is licensed capability on top.",
+      "C": "Not an auditing dashboard.",
       "D": "Reporting is separate."
     },
     "references": [
@@ -300,11 +300,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Legacy Workflow (the old graphical workflow engine)."
+        "text": "Flow Designer, recommended for new automation."
       },
       {
         "id": "B",
-        "text": "Flow Designer, recommended for new automation."
+        "text": "Legacy Workflow (the old graphical workflow engine)."
       },
       {
         "id": "C",
@@ -316,11 +316,11 @@
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Flow Designer is the modern default. Legacy Workflow is still around for migration and edge cases, but new automation lives in Flow Designer — better tooling, better observability, better integration story.",
     "distractor_notes": {
-      "A": "Use it for legacy, not for new work.",
+      "B": "Use it for legacy, not for new work.",
       "C": "MID server runs things, but bash isn't a recommended automation primitive.",
       "D": "Excel macros are not a ServiceNow primitive."
     },
@@ -352,25 +352,25 @@
       },
       {
         "id": "B",
-        "text": "A server-side script that runs on a defined schedule."
+        "text": "An ACL that fires periodically."
       },
       {
         "id": "C",
-        "text": "A client-side script that runs in the user's browser nightly."
+        "text": "A server-side script that runs on a defined schedule."
       },
       {
         "id": "D",
-        "text": "An ACL that fires periodically."
+        "text": "A client-side script that runs in the user's browser nightly."
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Scheduled Jobs run server-side on a defined cadence. The classic 'every night at 2am, do X' tool. For most new work, time-based Flow Designer triggers are often preferred, but raw scheduled scripts remain useful when you need direct scripting.",
     "distractor_notes": {
       "A": "UI Actions run on user interaction, not a schedule.",
-      "C": "Client scripts run in browsers per session, not on a schedule.",
-      "D": "ACLs are access checks, not jobs."
+      "B": "ACLs are access checks, not jobs.",
+      "D": "Client scripts run in browsers per session, not on a schedule."
     },
     "references": [
       {
@@ -400,7 +400,7 @@
       },
       {
         "id": "B",
-        "text": "Events are server-side notification primitives."
+        "text": "Events are UI Actions that fire on form load."
       },
       {
         "id": "C",
@@ -408,17 +408,17 @@
       },
       {
         "id": "D",
-        "text": "Events are UI Actions that fire on form load."
+        "text": "Events are server-side notification primitives."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Events are the platform's pub/sub primitive. Emit with gs.eventQueue, consume with Script Actions / Notifications / event-triggered automations. Useful when you want one place to fire 'this happened' and many independent reactions to consume it.",
     "distractor_notes": {
       "A": "Not calendar entries.",
-      "C": "Events are still part of the platform.",
-      "D": "Different concept."
+      "B": "Different concept.",
+      "C": "Events are still part of the platform."
     },
     "references": [
       {
@@ -444,11 +444,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Record Created — trigger when a record is created."
+        "text": "A Scheduled trigger set for weekdays at 09:00."
       },
       {
         "id": "B",
-        "text": "A Scheduled trigger set for weekdays at 09:00."
+        "text": "Record Created — trigger when a record is created."
       },
       {
         "id": "C",
@@ -460,11 +460,11 @@
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Time-based 'every weekday at 9' is the Scheduled trigger's purpose. Configure the cadence and timezone; the platform handles the rest.",
     "distractor_notes": {
-      "A": "Record Created fires on a record event, not a time.",
+      "B": "Record Created fires on a record event, not a time.",
       "C": "Catalog triggers fire on catalog requests.",
       "D": "Inbound Email triggers fire on email arrival."
     },
@@ -495,25 +495,25 @@
       },
       {
         "id": "B",
-        "text": "Extract the 6 steps into a Subflow with inputs."
+        "text": "Hand-edit each of the five flows every time."
       },
       {
         "id": "C",
-        "text": "Disable approvals entirely."
+        "text": "Extract the 6 steps into a Subflow with inputs."
       },
       {
         "id": "D",
-        "text": "Hand-edit each of the five flows every time."
+        "text": "Disable approvals entirely."
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "This is the textbook subflow refactor. Extract once, call from many places, change in one place. Subflows are how Flow Designer scales beyond the toy phase.",
     "distractor_notes": {
       "A": "Adding more flows doesn't reduce duplication.",
-      "C": "Disabling approvals is not a refactor.",
-      "D": "Hand-editing five flows on every change is the pain you're trying to escape."
+      "B": "Hand-editing five flows on every change is the pain you're trying to escape.",
+      "D": "Disabling approvals is not a refactor."
     },
     "references": [
       {
@@ -540,29 +540,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Add console.log() statements to the flow."
-      },
-      {
-        "id": "B",
-        "text": "Open Flow Designer's execution history."
-      },
-      {
-        "id": "C",
         "text": "Delete the flow and rebuild from scratch."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Disable the flow and assume it's fine."
+      },
+      {
+        "id": "C",
+        "text": "Open Flow Designer's execution history."
+      },
+      {
+        "id": "D",
+        "text": "Add console.log() statements to the flow."
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Flow Designer's execution history is the killer feature for debugging. Each action's inputs, outputs, status, and timing are recorded. Find the bad execution, click in, and the data trail usually points at the problem.",
     "distractor_notes": {
-      "A": "Flow Designer isn't browser JS — console.log doesn't apply.",
-      "C": "Rebuilding without understanding what's wrong is wasted work.",
-      "D": "Disabling and hoping is not diagnostics."
+      "A": "Rebuilding without understanding what's wrong is wasted work.",
+      "B": "Disabling and hoping is not diagnostics.",
+      "D": "Flow Designer isn't browser JS — console.log doesn't apply."
     },
     "references": [
       {
@@ -589,11 +589,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Defines an outgoing email."
+        "text": "An inbound email parser."
       },
       {
         "id": "B",
-        "text": "An inbound email parser."
+        "text": "Defines an outgoing email."
       },
       {
         "id": "C",
@@ -605,11 +605,11 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Email Notifications are the platform's outbound email primitive. Configure the trigger (record event or fired event), recipients, and a template with field variables. The platform handles delivery, throttling, and tracking.",
     "distractor_notes": {
-      "B": "Inbound is a separate primitive (Inbound Email Action).",
+      "A": "Inbound is a separate primitive (Inbound Email Action).",
       "C": "Schedules are different.",
       "D": "UI Action is different."
     },
@@ -637,7 +637,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Record inserted or updated (with a condition)."
+        "text": "The notification record is opened by an admin."
       },
       {
         "id": "B",
@@ -645,21 +645,21 @@
       },
       {
         "id": "C",
-        "text": "Record is deleted."
+        "text": "Record inserted or updated (with a condition)."
       },
       {
         "id": "D",
-        "text": "The notification record is opened by an admin."
+        "text": "Record is deleted."
       }
     ],
     "correct": [
-      "D"
+      "A"
     ],
     "rationale": "Notifications fire on record inserts/updates/deletes (with conditions), on events, or as scheduled. They do NOT fire when an admin opens the notification record itself — that would be circular and unhelpful.",
     "distractor_notes": {
-      "A": "Standard insert/update trigger.",
       "B": "Event-based trigger.",
-      "C": "Delete trigger is supported."
+      "C": "Standard insert/update trigger.",
+      "D": "Delete trigger is supported."
     },
     "references": [
       {
@@ -684,29 +684,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Hard-code email text in a Business Rule using gs.eventQueue and a script."
-      },
-      {
-        "id": "B",
         "text": "An Email Notification fired when state becomes Approved."
       },
       {
+        "id": "B",
+        "text": "Use a UI Action that opens the user's email client."
+      },
+      {
         "id": "C",
-        "text": "Manually email each requester."
+        "text": "Hard-code email text in a Business Rule using gs.eventQueue and a script."
       },
       {
         "id": "D",
-        "text": "Use a UI Action that opens the user's email client."
+        "text": "Manually email each requester."
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Email Notifications + field substitution + condition is exactly the right shape. Maintainable, observable in the Email logs, easy to localize.",
     "distractor_notes": {
-      "A": "Hard-coding email text in scripts is harder to maintain than a template.",
-      "C": "Manual is not automation.",
-      "D": "Opening the user's mail client puts the burden on the developer to compose every time."
+      "B": "Opening the user's mail client puts the burden on the developer to compose every time.",
+      "C": "Hard-coding email text in scripts is harder to maintain than a template.",
+      "D": "Manual is not automation."
     },
     "references": [
       {
@@ -728,15 +728,15 @@
     "subdomain": "Inbound Email",
     "difficulty": "recall",
     "type": "single_select",
-    "stem": "What is an Inbound Email Action?",
+    "stem": "In an application that processes incoming mail, what is an Inbound Email Action?",
     "options": [
       {
         "id": "A",
-        "text": "Defines a reaction to incoming email."
+        "text": "A reply-to-all email macro."
       },
       {
         "id": "B",
-        "text": "A reply-to-all email macro."
+        "text": "Defines a reaction to incoming email."
       },
       {
         "id": "C",
@@ -748,11 +748,11 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Inbound Email Actions are the rules for processing incoming mail. They match on subject/headers/from, and on match they run a script that typically opens a GlideRecord, sets fields, and inserts/updates. That's how you let users create or reply to records by email.",
     "distractor_notes": {
-      "B": "Not a reply macro.",
+      "A": "Not a reply macro.",
       "C": "Spam filtering is separate.",
       "D": "Different concept."
     },
@@ -779,29 +779,29 @@
     "options": [
       {
         "id": "A",
-        "text": "It's a per-user preference like theme color."
-      },
-      {
-        "id": "B",
-        "text": "It's an instance-level configuration value."
-      },
-      {
-        "id": "C",
         "text": "It's a column on the User table."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "It's a UI button."
+      },
+      {
+        "id": "C",
+        "text": "It's an instance-level configuration value."
+      },
+      {
+        "id": "D",
+        "text": "It's a per-user preference like theme color."
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "sys_properties is the platform's config-key-value store. Code reads via gs.getProperty('name', default). Use it for tunables, environment-specific URLs, feature toggles — anything that should be configurable without a code change.",
     "distractor_notes": {
-      "A": "User preferences are a different table.",
-      "C": "Properties aren't user columns.",
-      "D": "Not a button."
+      "A": "Properties aren't user columns.",
+      "B": "Not a button.",
+      "D": "User preferences are a different table."
     },
     "references": [
       {
@@ -827,29 +827,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Hard-code 14 throughout the app."
-      },
-      {
-        "id": "B",
         "text": "An Application Property holding the default loan days."
       },
       {
+        "id": "B",
+        "text": "Hard-code 14 throughout the app."
+      },
+      {
         "id": "C",
-        "text": "Store the value in a comment on the Business Rule."
+        "text": "Email the value to all developers."
       },
       {
         "id": "D",
-        "text": "Email the value to all developers."
+        "text": "Store the value in a comment on the Business Rule."
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Application Properties are designed for exactly this — change runtime behavior without a deploy. Provide a default in the getProperty call so the value is never undefined.",
     "distractor_notes": {
-      "A": "Hard-coding requires a deploy for every change.",
-      "C": "Comments aren't readable by code.",
-      "D": "Email isn't a config system."
+      "B": "Hard-coding requires a deploy for every change.",
+      "C": "Email isn't a config system.",
+      "D": "Comments aren't readable by code."
     },
     "references": [
       {
@@ -874,29 +874,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Only by typing literal email addresses on the notification record."
+        "text": "Recipients are randomly chosen."
       },
       {
         "id": "B",
-        "text": "Recipients can include literal addresses, user references."
-      },
-      {
-        "id": "C",
         "text": "Only the admin can receive any notification."
       },
       {
+        "id": "C",
+        "text": "Recipients can include literal addresses, user references."
+      },
+      {
         "id": "D",
-        "text": "Recipients are randomly chosen."
+        "text": "Only by typing literal email addresses on the notification record."
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Recipients are flexible: literal addresses, references to user fields on the record (dot-walk to anyone), group fields, or scripted (Event recipients via fired-event params). Combine to build the right audience.",
     "distractor_notes": {
-      "A": "Literal-only would be very limiting.",
-      "C": "Admin-only would be useless.",
-      "D": "Recipients are deterministic, not random."
+      "A": "Recipients are deterministic, not random.",
+      "B": "Admin-only would be useless.",
+      "D": "Literal-only would be very limiting."
     },
     "references": [
       {
@@ -922,29 +922,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Instance-wide email behavior."
-      },
-      {
-        "id": "B",
-        "text": "The font of every email."
-      },
-      {
-        "id": "C",
         "text": "User passwords."
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "Instance-wide email behavior."
+      },
+      {
+        "id": "C",
         "text": "ACL evaluation order."
+      },
+      {
+        "id": "D",
+        "text": "The font of every email."
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Email Properties are the instance-wide knobs for email behavior. Sub-prod instances typically have outbound disabled by default via these properties so dev work doesn't accidentally email real users.",
     "distractor_notes": {
-      "B": "Font is template-level, not properties.",
-      "C": "Passwords are unrelated.",
-      "D": "ACL is unrelated."
+      "A": "Passwords are unrelated.",
+      "C": "ACL is unrelated.",
+      "D": "Font is template-level, not properties."
     },
     "references": [
       {
@@ -969,11 +969,11 @@
     "options": [
       {
         "id": "A",
-        "text": "A Business Rule that polls the user's mailbox."
+        "text": "An Inbound Email Action matched by the reply watermark."
       },
       {
         "id": "B",
-        "text": "An Inbound Email Action matched by the reply watermark."
+        "text": "Manual handling by an agent."
       },
       {
         "id": "C",
@@ -981,17 +981,17 @@
       },
       {
         "id": "D",
-        "text": "Manual handling by an agent."
+        "text": "A Business Rule that polls the user's mailbox."
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Inbound Email Actions are exactly designed for reply-to-update workflows. The platform writes a watermark into outgoing emails; replies are matched back to the originating record, and your inbound action can append the body to comments.",
     "distractor_notes": {
-      "A": "BRs don't poll user mailboxes.",
+      "B": "Manual is not automation.",
       "C": "Client scripts can't read email.",
-      "D": "Manual is not automation."
+      "D": "BRs don't poll user mailboxes."
     },
     "references": [
       {
@@ -1021,25 +1021,25 @@
       },
       {
         "id": "B",
-        "text": "Build a System Property Category for the app."
+        "text": "Hard-code it."
       },
       {
         "id": "C",
-        "text": "Set permissions so no one can edit it."
+        "text": "Build a System Property Category for the app."
       },
       {
         "id": "D",
-        "text": "Hard-code it."
+        "text": "Set permissions so no one can edit it."
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Properties Categories group an app's settings into a friendly admin page. The app feels polished and admins don't have to hunt through the full sys_properties table.",
     "distractor_notes": {
       "A": "Telling admins to URL-hack is poor UX.",
-      "C": "Read-only defeats the point.",
-      "D": "Hard-coding makes it not a property."
+      "B": "Hard-coding makes it not a property.",
+      "D": "Read-only defeats the point."
     },
     "references": [
       {
@@ -1066,11 +1066,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Disable email entirely until next quarter."
+        "text": "Add a third notification to overshadow the first two."
       },
       {
         "id": "B",
-        "text": "Check System Logs → Emails to see what triggered each send."
+        "text": "Disable email entirely until next quarter."
       },
       {
         "id": "C",
@@ -1078,17 +1078,17 @@
       },
       {
         "id": "D",
-        "text": "Add a third notification to overshadow the first two."
+        "text": "Check System Logs → Emails to see what triggered each send."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Email logs show ground truth — every outbound message, the triggering notification or flow, and the recipient. Duplicate fires almost always trace to two records both reacting to the same event.",
     "distractor_notes": {
-      "A": "Disabling email is overkill.",
-      "C": "Asking users to ignore broken software is poor practice.",
-      "D": "Adding more notifications multiplies the problem."
+      "A": "Adding more notifications multiplies the problem.",
+      "B": "Disabling email is overkill.",
+      "C": "Asking users to ignore broken software is poor practice."
     },
     "references": [
       {
@@ -1119,7 +1119,7 @@
       },
       {
         "id": "B",
-        "text": "gs.getValue('x_acme_loaner.default_loan_days')"
+        "text": "sys_properties.read('x_acme_loaner.days')"
       },
       {
         "id": "C",
@@ -1127,7 +1127,7 @@
       },
       {
         "id": "D",
-        "text": "sys_properties.read('x_acme_loaner.days')"
+        "text": "gs.getValue('x_acme_loaner.default_loan_days')"
       }
     ],
     "correct": [
@@ -1135,9 +1135,9 @@
     ],
     "rationale": "gs.getProperty(name, default) is the idiom. Always pass a default — properties can be missing, and your script shouldn't crash because someone forgot to seed one.",
     "distractor_notes": {
-      "B": "g_form is client-side and not for properties.",
+      "B": "Made-up API.",
       "C": "current is the record context, not properties.",
-      "D": "Made-up API."
+      "D": "g_form is client-side and not for properties."
     },
     "references": [
       {
@@ -1163,7 +1163,7 @@
     "options": [
       {
         "id": "A",
-        "text": "A time-based commitment on a record."
+        "text": "A scheduled cleanup job."
       },
       {
         "id": "B",
@@ -1171,21 +1171,21 @@
       },
       {
         "id": "C",
-        "text": "A scheduled cleanup job."
+        "text": "An email template record."
       },
       {
         "id": "D",
-        "text": "An email template record."
+        "text": "A time-based commitment on a record."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "SLA Definitions encode the rules of a time-based commitment: start/pause/stop conditions, target duration, business calendars. The platform attaches an instance to each matching record (sla.task or task_sla) and tracks elapsed time, breach state, and resumption.",
     "distractor_notes": {
+      "A": "Schedules are different.",
       "B": "ACLs are access checks.",
-      "C": "Schedules are different.",
-      "D": "Templates are part of Notifications, not SLAs."
+      "C": "Templates are part of Notifications, not SLAs."
     },
     "references": [
       {
@@ -1214,7 +1214,7 @@
       },
       {
         "id": "B",
-        "text": "An SLA Definition on the Loaner Request table."
+        "text": "A Business Rule that runs every second."
       },
       {
         "id": "C",
@@ -1222,17 +1222,17 @@
       },
       {
         "id": "D",
-        "text": "A Business Rule that runs every second."
+        "text": "An SLA Definition on the Loaner Request table."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "That's SLA Definitions exactly. The platform attaches a Task SLA record on match, runs the clock against the business schedule, pauses/resumes per conditions, and marks breach state when the duration is exhausted.",
     "distractor_notes": {
       "A": "Spreadsheets aren't an SLA solution.",
-      "C": "UI Policies don't track time.",
-      "D": "Per-second polling is wasteful and not how SLAs work."
+      "B": "Per-second polling is wasteful and not how SLAs work.",
+      "C": "UI Policies don't track time."
     },
     "references": [
       {
@@ -1258,29 +1258,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Bar, with stacked variants."
+        "text": "Cascade ladder chart."
       },
       {
         "id": "B",
-        "text": "Spline timeline chart."
-      },
-      {
-        "id": "C",
         "text": "Polar bubble chart."
       },
       {
+        "id": "C",
+        "text": "Spline timeline chart."
+      },
+      {
         "id": "D",
-        "text": "Cascade ladder chart."
+        "text": "Bar, with stacked variants."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Bar is one of many supported report types — alongside line, pie, donut, list, single score, map, calendar, etc. Pyramid is NOT a ServiceNow report type (a frequent distractor on the exam — the legacy sample blueprint flagged Chart vs Pyramid; in the modern catalogue Pyramid simply isn't there).",
     "distractor_notes": {
+      "A": "Pyramid is not a ServiceNow report type — that's been a classic CAD trick question.",
       "B": "Made up.",
-      "C": "Made up.",
-      "D": "Pyramid is not a ServiceNow report type — that's been a classic CAD trick question."
+      "C": "Made up."
     },
     "references": [
       {
@@ -1305,29 +1305,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Build the report in Excel and attach manually each week."
-      },
-      {
-        "id": "B",
-        "text": "Create a Report and a Schedule Report to email the PDF weekly."
-      },
-      {
-        "id": "C",
         "text": "Tell the team to run it themselves."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "A Business Rule that emails raw SQL."
+      },
+      {
+        "id": "C",
+        "text": "Create a Report and a Schedule Report to email the PDF weekly."
+      },
+      {
+        "id": "D",
+        "text": "Build the report in Excel and attach manually each week."
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Scheduled Reports are the right primitive. Create the visualization once, attach a schedule, name the recipients. The platform renders and delivers automatically.",
     "distractor_notes": {
-      "A": "Manual Excel is the opposite of automation.",
-      "C": "Self-service is fine but doesn't satisfy 'emailed report'.",
-      "D": "SQL doesn't apply on the platform; Reports are the right tool."
+      "A": "Self-service is fine but doesn't satisfy 'emailed report'.",
+      "B": "SQL doesn't apply on the platform; Reports are the right tool.",
+      "D": "Manual Excel is the opposite of automation."
     },
     "references": [
       {
@@ -1353,15 +1353,15 @@
     "options": [
       {
         "id": "A",
-        "text": "A configurable page composed of widgets."
+        "text": "A type of ACL."
       },
       {
         "id": "B",
-        "text": "A scheduled job."
+        "text": "A configurable page composed of widgets."
       },
       {
         "id": "C",
-        "text": "A type of ACL."
+        "text": "A scheduled job."
       },
       {
         "id": "D",
@@ -1369,12 +1369,12 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Dashboards are widget pages. Drop reports, indicators, lists, and content widgets onto a layout, share it with a role or group, and it's the team's home page.",
     "distractor_notes": {
-      "B": "Not a scheduled job.",
-      "C": "Not an ACL.",
+      "A": "Not an ACL.",
+      "C": "Not a scheduled job.",
       "D": "Different concept."
     },
     "references": [
@@ -1448,29 +1448,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Email them a static screenshot."
+        "text": "Reports cannot be shared at all."
       },
       {
         "id": "B",
-        "text": "Set 'Visible to' on the report record."
+        "text": "Email them a static screenshot."
       },
       {
         "id": "C",
-        "text": "Grant them the admin role."
+        "text": "Set 'Visible to' on the report record."
       },
       {
         "id": "D",
-        "text": "Reports cannot be shared at all."
+        "text": "Grant them the admin role."
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Report sharing controls who can see the report record; the report still runs through the viewer's ACLs when fetching rows. That means a shared report 'shows everything I see' as different users — not 'shows the author's data to everyone'.",
     "distractor_notes": {
-      "A": "Screenshots aren't sharing.",
-      "C": "Admin role is overkill.",
-      "D": "Reports are sharable."
+      "A": "Reports are sharable.",
+      "B": "Screenshots aren't sharing.",
+      "D": "Admin role is overkill."
     },
     "references": [
       {
@@ -1545,29 +1545,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Capturing user feedback via forms."
+        "text": "Replacing the Reports module."
       },
       {
         "id": "B",
-        "text": "Tracking which records were viewed."
+        "text": "Capturing user feedback via forms."
       },
       {
         "id": "C",
-        "text": "Logging users into the portal."
+        "text": "Tracking which records were viewed."
       },
       {
         "id": "D",
-        "text": "Replacing the Reports module."
+        "text": "Logging users into the portal."
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Surveys capture structured feedback. Common uses: post-resolution satisfaction, post-onboarding pulse checks, training feedback. Trigger them after a workflow stage and you've closed the feedback loop without any external tool.",
     "distractor_notes": {
-      "B": "View tracking is unrelated.",
-      "C": "Not login.",
-      "D": "Doesn't replace reports."
+      "A": "Doesn't replace reports.",
+      "C": "View tracking is unrelated.",
+      "D": "Not login."
     },
     "references": [
       {
@@ -1592,11 +1592,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Use a tight JavaScript while-loop until the user clicks."
+        "text": "Use the 'Ask for Approval' action."
       },
       {
         "id": "B",
-        "text": "Use the 'Ask for Approval' action."
+        "text": "Use a tight JavaScript while-loop until the user clicks."
       },
       {
         "id": "C",
@@ -1608,11 +1608,11 @@
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Flow Designer's wait/approval actions are durable — they suspend the flow and the engine resumes execution on the configured event. No polling, no busy-waiting, days of wait time are fine.",
     "distractor_notes": {
-      "A": "Busy-loops are wrong in any environment.",
+      "B": "Busy-loops are wrong in any environment.",
       "C": "Polling adds load without benefit when the engine supports durable waits.",
       "D": "Speed isn't the issue."
     },
@@ -1640,29 +1640,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The report engine doesn't support dot-walking."
-      },
-      {
-        "id": "B",
-        "text": "Reports respect the viewer's read ACLs."
-      },
-      {
-        "id": "C",
         "text": "The report was deleted."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "The instance is down."
+      },
+      {
+        "id": "C",
+        "text": "Reports respect the viewer's read ACLs."
+      },
+      {
+        "id": "D",
+        "text": "The report engine doesn't support dot-walking."
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Reports run as the viewer, with the viewer's ACLs. If they can't read the data, the report won't show it. That's a feature — it means sharing a report doesn't leak data — but it's also a common 'why is mine empty?' diagnosis.",
     "distractor_notes": {
-      "A": "Dot-walking is supported.",
-      "C": "Different users wouldn't all see deletion the same way as 'empty'.",
-      "D": "Instance down would be obvious."
+      "A": "Different users wouldn't all see deletion the same way as 'empty'.",
+      "B": "Instance down would be obvious.",
+      "D": "Dot-walking is supported."
     },
     "references": [
       {
@@ -1692,11 +1692,11 @@
       },
       {
         "id": "B",
-        "text": "It's a code repository for developers."
+        "text": "It's an ACL feature."
       },
       {
         "id": "C",
-        "text": "It's an ACL feature."
+        "text": "It's a code repository for developers."
       },
       {
         "id": "D",
@@ -1708,8 +1708,8 @@
     ],
     "rationale": "Knowledge Management is the article/KB platform. Embedding related articles into request flows reduces 'how do I…' tickets and gives users answers without waiting for an agent.",
     "distractor_notes": {
-      "B": "Not a code repo.",
-      "C": "Not ACLs.",
+      "B": "Not ACLs.",
+      "C": "Not a code repo.",
       "D": "Not scheduled jobs."
     },
     "references": [
@@ -1735,29 +1735,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A container that organizes articles by topic."
-      },
-      {
-        "id": "B",
-        "text": "A backup of every record in the database."
-      },
-      {
-        "id": "C",
         "text": "A subset of the navigator menu."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "A scheduled cleanup job."
+      },
+      {
+        "id": "C",
+        "text": "A container that organizes articles by topic."
+      },
+      {
+        "id": "D",
+        "text": "A backup of every record in the database."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Knowledge Bases group articles. Each KB has its own audience and contribution controls via User Criteria. Apps that ship reference content often create their own KB so the articles travel with the app.",
     "distractor_notes": {
-      "B": "Not a backup.",
-      "C": "Different concept.",
-      "D": "Not a scheduled job."
+      "A": "Different concept.",
+      "B": "Not a scheduled job.",
+      "D": "Not a backup."
     },
     "references": [
       {
@@ -1782,11 +1782,11 @@
     "options": [
       {
         "id": "A",
-        "text": "The font of every article."
+        "text": "Who can read or order the resource."
       },
       {
         "id": "B",
-        "text": "Who can read or order the resource."
+        "text": "Whether records can be deleted."
       },
       {
         "id": "C",
@@ -1794,17 +1794,17 @@
       },
       {
         "id": "D",
-        "text": "Whether records can be deleted."
+        "text": "The font of every article."
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "User Criteria is the audience-rule mechanism. Apply it to a KB to gate readers, or to a Catalog Item to gate who can order. Combine multiple criteria for complex audiences.",
     "distractor_notes": {
-      "A": "Not fonts.",
+      "B": "Not delete control.",
       "C": "Not a count limit.",
-      "D": "Not delete control."
+      "D": "Not fonts."
     },
     "references": [
       {
@@ -1829,29 +1829,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Email the articles to admins to paste into their instance."
-      },
-      {
-        "id": "B",
-        "text": "Create a Knowledge Base scoped to the app."
-      },
-      {
-        "id": "C",
         "text": "Hard-code the article text into Business Rules."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Store the articles as comments on each record."
+      },
+      {
+        "id": "C",
+        "text": "Email the articles to admins to paste into their instance."
+      },
+      {
+        "id": "D",
+        "text": "Create a Knowledge Base scoped to the app."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Bundling reference content as a KB + articles in the app's update set means installs ship with the content already in place. Authors can update them as separate records over time.",
     "distractor_notes": {
-      "A": "Manual paste isn't an install path.",
-      "C": "Articles as code is the wrong storage shape.",
-      "D": "Comments aren't articles."
+      "A": "Articles as code is the wrong storage shape.",
+      "B": "Comments aren't articles.",
+      "C": "Manual paste isn't an install path."
     },
     "references": [
       {
@@ -1884,11 +1884,11 @@
       },
       {
         "id": "C",
-        "text": "It creates an Incident."
+        "text": "It emails the catalog admin and stops."
       },
       {
         "id": "D",
-        "text": "It emails the catalog admin and stops."
+        "text": "It creates an Incident."
       }
     ],
     "correct": [
@@ -1897,8 +1897,8 @@
     "rationale": "Catalog Items spawn REQ → RITM and then workflow plumbing (approvals, tasks, fulfillment). Variables flow as data. That's why Catalog Items are right for fulfillable services and Record Producers are right for direct table inserts.",
     "distractor_notes": {
       "A": "They actively spawn workflow.",
-      "C": "Creating Incidents is specific to particular catalog items, not the general lifecycle.",
-      "D": "Doesn't just email and stop."
+      "C": "Doesn't just email and stop.",
+      "D": "Creating Incidents is specific to particular catalog items, not the general lifecycle."
     },
     "references": [
       {
@@ -1924,29 +1924,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The workflow that fulfills a request."
-      },
-      {
-        "id": "B",
-        "text": "An email notification template."
-      },
-      {
-        "id": "C",
         "text": "A type of access control rule."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "A scheduled cleanup job."
+      },
+      {
+        "id": "C",
+        "text": "An email notification template."
+      },
+      {
+        "id": "D",
+        "text": "The workflow that fulfills a request."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Request Fulfillment is the workflow that runs after a catalog submission — approvals, tasks, integrations, until the request is fulfilled. ServiceNow ships built-in workflows; developers can replace or extend them per item.",
     "distractor_notes": {
-      "B": "Not an email template.",
-      "C": "Not an ACL.",
-      "D": "Not a scheduled job."
+      "A": "Not an ACL.",
+      "B": "Not a scheduled job.",
+      "C": "Not an email template."
     },
     "references": [
       {
@@ -2068,7 +2068,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Delete the trigger and stop processing."
+        "text": "Run two flows simultaneously."
       },
       {
         "id": "B",
@@ -2076,11 +2076,11 @@
       },
       {
         "id": "C",
-        "text": "Run two flows simultaneously."
+        "text": "Increase the priority field on the flow."
       },
       {
         "id": "D",
-        "text": "Increase the priority field on the flow."
+        "text": "Delete the trigger and stop processing."
       }
     ],
     "correct": [
@@ -2088,9 +2088,9 @@
     ],
     "rationale": "Bursty 200k-at-once is the wrong shape for the worker pool. Batch and stagger. The same flow can be invoked repeatedly with paginated inputs to spread the load across time without overwhelming the platform.",
     "distractor_notes": {
-      "A": "Deleting doesn't solve — it removes the feature.",
-      "C": "Doubling parallelism doesn't reduce contention.",
-      "D": "Priority doesn't shed load."
+      "A": "Doubling parallelism doesn't reduce contention.",
+      "C": "Priority doesn't shed load.",
+      "D": "Deleting doesn't solve — it removes the feature."
     },
     "references": [
       {
@@ -2116,29 +2116,29 @@
     "options": [
       {
         "id": "A",
-        "text": "${requester.name} substitution syntax."
-      },
-      {
-        "id": "B",
-        "text": "{{requester.name}} syntax."
-      },
-      {
-        "id": "C",
         "text": "<%= requester.name %> tag."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Type the literal name in."
+      },
+      {
+        "id": "C",
+        "text": "${requester.name} substitution syntax."
+      },
+      {
+        "id": "D",
+        "text": "{{requester.name}} syntax."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "${...} is ServiceNow's notification substitution syntax. Dot-walk via reference fields to pull related data. The substitution resolves at send time using the current record context.",
     "distractor_notes": {
-      "B": "Mustache-style isn't the platform syntax.",
-      "C": "ERB-style isn't the platform syntax.",
-      "D": "Literal names defeat the point of templating."
+      "A": "ERB-style isn't the platform syntax.",
+      "B": "Literal names defeat the point of templating.",
+      "D": "Mustache-style isn't the platform syntax."
     },
     "references": [
       {
@@ -2163,29 +2163,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Use a short, unique prefix tied to the app's scope."
-      },
-      {
-        "id": "B",
         "text": "Use generic names like 'days' and 'enabled' — short is better."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Use random GUID strings as property names."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Use the developer's first name as the prefix."
+      },
+      {
+        "id": "D",
+        "text": "Use a short, unique prefix tied to the app's scope."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Scope-prefixed names (x_acme_loaner.*) keep properties discoverable, prevent collisions with platform or other-app properties, and group naturally in the sys_properties list. It's the standard convention.",
     "distractor_notes": {
-      "B": "Generic names collide and obscure ownership.",
-      "C": "GUIDs are unreadable.",
-      "D": "Developer names rotate; scope identifiers are stable."
+      "A": "Generic names collide and obscure ownership.",
+      "B": "GUIDs are unreadable.",
+      "C": "Developer names rotate; scope identifiers are stable."
     },
     "references": [
       {
@@ -2210,11 +2210,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Use the 'Run Script' action in the flow that calls the Script Include."
+        "text": "Rewrite the function from scratch inside the flow as a Run Script."
       },
       {
         "id": "B",
-        "text": "Rewrite the function from scratch inside the flow as a Run Script."
+        "text": "Use the 'Run Script' action in the flow that calls the Script Include."
       },
       {
         "id": "C",
@@ -2226,11 +2226,11 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Wrap existing code as a custom Action with clear inputs/outputs and you turn a one-off Run Script into a first-class flow primitive that's reusable, testable, and explicit. Run Script is fine for quick bridges; custom Actions are the long-term home.",
     "distractor_notes": {
-      "B": "Rewriting duplicates effort and creates drift.",
+      "A": "Rewriting duplicates effort and creates drift.",
       "C": "Server-side code doesn't run client-side.",
       "D": "Email isn't an integration."
     },
@@ -2259,29 +2259,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Add more rules to fix the tangle."
-      },
-      {
-        "id": "B",
         "text": "Consolidate: pick a primary automation surface."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Ship as-is — works in dev."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Disable everything and hope for the best."
+      },
+      {
+        "id": "D",
+        "text": "Add more rules to fix the tangle."
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Mature ServiceNow apps look like 'one place for each concern, with reuse via subflows and Script Includes.' Sprawl is a signal to consolidate. The 'works in dev' alibi is how every legacy ServiceNow nightmare started.",
     "distractor_notes": {
-      "A": "Adding more rules makes the tangle worse.",
-      "C": "Working in dev is not the same as maintainable.",
-      "D": "Disabling without redesign isn't a path forward."
+      "B": "Working in dev is not the same as maintainable.",
+      "C": "Disabling without redesign isn't a path forward.",
+      "D": "Adding more rules makes the tangle worse."
     },
     "references": [
       {
@@ -2311,7 +2311,7 @@
       },
       {
         "id": "B",
-        "text": "An onLoad client script."
+        "text": "A UI Action button."
       },
       {
         "id": "C",
@@ -2319,7 +2319,7 @@
       },
       {
         "id": "D",
-        "text": "A UI Action button."
+        "text": "An onLoad client script."
       }
     ],
     "correct": [
@@ -2327,9 +2327,9 @@
     ],
     "rationale": "A record-based trigger set to Created fires the flow whenever a new record is inserted; a Send Email action then notifies the requester. Client scripts and UI actions don't start flows.",
     "distractor_notes": {
-      "B": "Client scripts run on the form, not as flow triggers.",
+      "B": "A UI Action runs on click, not automatically on insert.",
       "C": "Coalesce is an import-matching concept.",
-      "D": "A UI Action runs on click, not automatically on insert."
+      "D": "Client scripts run on the form, not as flow triggers."
     },
     "references": [
       {
@@ -2355,29 +2355,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A subflow with inputs and outputs."
-      },
-      {
-        "id": "B",
         "text": "Copy the steps into each flow."
       },
       {
+        "id": "B",
+        "text": "A subflow with inputs and outputs."
+      },
+      {
         "id": "C",
-        "text": "A UI Policy on the form."
+        "text": "A separate update set each."
       },
       {
         "id": "D",
-        "text": "A separate update set each."
+        "text": "A UI Policy on the form."
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "A subflow packages reusable logic with defined inputs/outputs, callable from many flows — define once, reuse everywhere. Copy-pasting steps causes drift.",
     "distractor_notes": {
-      "B": "Duplicated steps drift apart and are hard to maintain.",
-      "C": "UI Policies change form behavior, not flow reuse.",
-      "D": "Update sets move configuration; they don't make logic reusable."
+      "A": "Duplicated steps drift apart and are hard to maintain.",
+      "C": "Update sets move configuration; they don't make logic reusable.",
+      "D": "UI Policies change form behavior, not flow reuse."
     },
     "references": [
       {
@@ -2403,29 +2403,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Record created or updated."
+        "text": "Mouse hover on a field."
       },
       {
         "id": "B",
-        "text": "Scheduled (time-based)."
-      },
-      {
-        "id": "C",
         "text": "Browser tab focus."
       },
       {
+        "id": "C",
+        "text": "Scheduled (time-based)."
+      },
+      {
         "id": "D",
-        "text": "Mouse hover on a field."
+        "text": "Record created or updated."
       }
     ],
     "correct": [
-      "A",
-      "B"
+      "C",
+      "D"
     ],
     "rationale": "Flows can be triggered by record events (created/updated) and by schedules (plus inbound email and others). Browser focus and hover are not flow triggers.",
     "distractor_notes": {
-      "C": "Tab focus is a browser event, not a flow trigger.",
-      "D": "Field hover is a UI event, not a flow trigger."
+      "A": "Field hover is a UI event, not a flow trigger.",
+      "B": "Tab focus is a browser event, not a flow trigger."
     },
     "references": [
       {
@@ -2451,29 +2451,29 @@
     "options": [
       {
         "id": "A",
-        "text": "An async business rule."
-      },
-      {
-        "id": "B",
         "text": "A before business rule."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "A client script."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "A UI Policy."
+      },
+      {
+        "id": "D",
+        "text": "An async business rule."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Async business rules run after the transaction commits via the scheduler, so slow work doesn't block the user. Before rules run inline; client-side options can't do server work.",
     "distractor_notes": {
-      "B": "A before rule runs inline during save and delays the user.",
-      "C": "Client scripts can't perform server-side callouts.",
-      "D": "UI Policies manipulate form fields, not server processing."
+      "A": "A before rule runs inline during save and delays the user.",
+      "B": "Client scripts can't perform server-side callouts.",
+      "C": "UI Policies manipulate form fields, not server processing."
     },
     "references": [
       {
@@ -2503,11 +2503,11 @@
       },
       {
         "id": "B",
-        "text": "A UI Policy on the incident form."
+        "text": "A favorite."
       },
       {
         "id": "C",
-        "text": "A favorite."
+        "text": "A UI Policy on the incident form."
       },
       {
         "id": "D",
@@ -2519,8 +2519,8 @@
     ],
     "rationale": "Email notifications send when their trigger condition is met (Priority = 1) to defined recipients. UI Policies and favorites don't send email.",
     "distractor_notes": {
-      "B": "UI Policies change form behavior, not email.",
-      "C": "Favorites are personal shortcuts.",
+      "B": "Favorites are personal shortcuts.",
+      "C": "UI Policies change form behavior, not email.",
       "D": "Coalesce is an import-matching concept."
     },
     "references": [

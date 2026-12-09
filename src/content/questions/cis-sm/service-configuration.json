@@ -11,29 +11,29 @@
     "options": [
       {
         "id": "A",
-        "text": "MID Server, IP Range, and Subnet Mask"
-      },
-      {
-        "id": "B",
         "text": "MID Server, IP Range, and Entry Point"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "MID Server, Entry Point, and Credentials"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "MID Server, Entry Point, and Subnet Mask"
+      },
+      {
+        "id": "D",
+        "text": "MID Server, IP Range, and Subnet Mask"
       }
     ],
     "correct": [
-      "C"
+      "B"
     ],
     "rationale": "Top-down discovery needs a worker, a starting point, and a way in: the MID Server runs the probes, the Entry Point tells it where the service begins, and Credentials let it authenticate to each host it reaches. Without any one of the three, discovery can't complete.",
     "distractor_notes": {
-      "A": "IP range and subnet mask scope a network sweep but supply no entry point and, crucially, no credentials.",
-      "B": "An IP range is optional for top-down mapping; the missing essential here is credentials.",
-      "D": "A subnet mask only scopes traffic; without credentials the MID Server can't gather service details."
+      "A": "An IP range is optional for top-down mapping; the missing essential here is credentials.",
+      "C": "A subnet mask only scopes traffic; without credentials the MID Server can't gather service details.",
+      "D": "IP range and subnet mask scope a network sweep but supply no entry point and, crucially, no credentials."
     },
     "references": [
       {
@@ -59,29 +59,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Credentials, MID Server, and Entry Point"
-      },
-      {
-        "id": "B",
-        "text": "MID Server, IP Range, and Load Balancer"
-      },
-      {
-        "id": "C",
         "text": "MID Server, Network Diagram, and Entry Point"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Credentials, Application name, and MID Server"
+      },
+      {
+        "id": "C",
+        "text": "Credentials, MID Server, and Entry Point"
+      },
+      {
+        "id": "D",
+        "text": "MID Server, IP Range, and Load Balancer"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Same essential trio: credentials to authenticate, a MID Server to execute, and an entry point to know where to start. Everything else (diagrams, app names) is helpful context but not what the engine strictly needs to begin.",
     "distractor_notes": {
-      "B": "An IP range/load balancer can serve as an entry point but this option omits credentials.",
-      "C": "A network diagram is a human artifact, not an input the engine consumes.",
-      "D": "An application name isn't required to start; the engine needs an entry point to begin."
+      "A": "A network diagram is a human artifact, not an input the engine consumes.",
+      "B": "An application name isn't required to start; the engine needs an entry point to begin.",
+      "D": "An IP range/load balancer can serve as an entry point but this option omits credentials."
     },
     "references": [
       {
@@ -107,11 +107,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Map multiple services by importing entry points from a CSV file"
+        "text": "Map services from assets stored in the CMDB"
       },
       {
         "id": "B",
-        "text": "Map services suggested by discovering MID Servers"
+        "text": "Map multiple services by importing entry points from a CSV file"
       },
       {
         "id": "C",
@@ -123,18 +123,18 @@
       },
       {
         "id": "E",
-        "text": "Map services from assets stored in the CMDB"
+        "text": "Map services suggested by discovering MID Servers"
       }
     ],
     "correct": [
-      "A",
+      "B",
       "C",
       "D"
     ],
     "rationale": "You start mapping by giving Service Mapping entry points: one at a time (single entry point), in bulk (CSV import), or by letting it suggest candidates from discovered load balancers (their VIPs are natural service front doors). All three are documented ways to kick off discovery.",
     "distractor_notes": {
-      "B": "MID Servers are infrastructure that runs discovery; discovering them doesn't suggest services to map.",
-      "E": "Assets aren't the basis for suggesting service maps; entry points are."
+      "A": "Assets aren't the basis for suggesting service maps; entry points are.",
+      "E": "MID Servers are infrastructure that runs discovery; discovering them doesn't suggest services to map."
     },
     "references": [
       {
@@ -160,29 +160,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The management IP address"
-      },
-      {
-        "id": "B",
         "text": "The MIB address"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "The MAC address"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "A public IP address"
+      },
+      {
+        "id": "D",
+        "text": "The management IP address"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "To discover a network device like a load balancer, Service Mapping must reach its management interface — the management IP. That's the address the MID Server uses to log in, run commands, and read the device's configuration and pools.",
     "distractor_notes": {
-      "B": "There is no 'MIB address'; a MIB is an SNMP data structure, not an address.",
-      "C": "A MAC address is layer-2 and isn't routable for management access.",
-      "D": "A public IP isn't required and often isn't how internal devices are managed."
+      "A": "There is no 'MIB address'; a MIB is an SNMP data structure, not an address.",
+      "B": "A MAC address is layer-2 and isn't routable for management access.",
+      "C": "A public IP isn't required and often isn't how internal devices are managed."
     },
     "references": [
       {
@@ -208,29 +208,29 @@
     "options": [
       {
         "id": "A",
-        "text": "PMI"
+        "text": "PEM"
       },
       {
         "id": "B",
-        "text": "PDP"
-      },
-      {
-        "id": "C",
         "text": "PGP"
       },
       {
+        "id": "C",
+        "text": "PDP"
+      },
+      {
         "id": "D",
-        "text": "PEM"
+        "text": "PMI"
       }
     ],
     "correct": [
-      "D"
+      "A"
     ],
     "rationale": "ServiceNow stores SSH private keys in PEM format (the standard ----BEGIN PRIVATE KEY---- block). You paste the PEM key into the credential record and the MID Server uses it to authenticate to Unix/Linux targets over SSH.",
     "distractor_notes": {
-      "A": "PMI is a project-management institute/term, not a key format.",
-      "B": "PDP is not a key format (it's a policy decision point in access control).",
-      "C": "PGP is for message encryption/signing, not SSH private key storage here."
+      "B": "PGP is for message encryption/signing, not SSH private key storage here.",
+      "C": "PDP is not a key format (it's a policy decision point in access control).",
+      "D": "PMI is a project-management institute/term, not a key format."
     },
     "references": [
       {
@@ -260,25 +260,25 @@
       },
       {
         "id": "B",
-        "text": "A read/write SNMP account is required"
-      },
-      {
-        "id": "C",
         "text": "Only SNMP v1/v2 is supported"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "A read-only SNMP account suffices."
+      },
+      {
+        "id": "D",
+        "text": "A read/write SNMP account is required"
       }
     ],
     "correct": [
       "A",
-      "D"
+      "C"
     ],
     "rationale": "Discovery only reads device data over SNMP, so a read-only community/account is enough, and the platform supports v1, v2c, and v3 so you can match the device's security posture. Read/write would grant more than discovery needs.",
     "distractor_notes": {
-      "B": "Read/write is unnecessary; discovery never changes device configuration.",
-      "C": "v3 is supported too, adding authentication and encryption."
+      "B": "v3 is supported too, adding authentication and encryption.",
+      "D": "Read/write is unnecessary; discovery never changes device configuration."
     },
     "references": [
       {
@@ -352,29 +352,29 @@
     "options": [
       {
         "id": "A",
-        "text": "WMI privileges"
+        "text": "Full root privileges"
       },
       {
         "id": "B",
-        "text": "A non-root account granted selective sudo"
-      },
-      {
-        "id": "C",
         "text": "Domain access with local administrator rights"
       },
       {
+        "id": "C",
+        "text": "WMI privileges"
+      },
+      {
         "id": "D",
-        "text": "Full root privileges"
+        "text": "A non-root account granted selective sudo"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Best practice is a non-root user that can run only the specific commands discovery needs via sudo. It satisfies discovery while honoring least-privilege security policies that typically forbid handing out root.",
     "distractor_notes": {
-      "A": "WMI is the Windows management interface, not an SSH/UNIX credential.",
-      "C": "Domain/local-admin are Windows concepts, irrelevant to SSH on UNIX.",
-      "D": "Root is more access than discovery needs and is usually disallowed by security."
+      "A": "Root is more access than discovery needs and is usually disallowed by security.",
+      "B": "Domain/local-admin are Windows concepts, irrelevant to SSH on UNIX.",
+      "C": "WMI is the Windows management interface, not an SSH/UNIX credential."
     },
     "references": [
       {
@@ -400,29 +400,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A credential affinity link."
-      },
-      {
-        "id": "B",
-        "text": "A credential store entry."
-      },
-      {
-        "id": "C",
         "text": "A credential lock record."
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "A credential affinity link."
+      },
+      {
+        "id": "C",
         "text": "A credential vault entry."
+      },
+      {
+        "id": "D",
+        "text": "A credential store entry."
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Credential affinity remembers which credential worked for a given target, so future runs go straight to it instead of cycling through every credential again. That speeds up discovery and reduces failed-login noise.",
     "distractor_notes": {
-      "B": "The credential store is a pre-existing structure, not generated on first success.",
-      "C": "There's no 'credential lock' artifact created at first use.",
-      "D": "The vault is where credentials are stored; it isn't created per first-successful-use."
+      "A": "There's no 'credential lock' artifact created at first use.",
+      "C": "The vault is where credentials are stored; it isn't created per first-successful-use.",
+      "D": "The credential store is a pre-existing structure, not generated on first success."
     },
     "references": [
       {
@@ -448,29 +448,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Two services and two entry points"
-      },
-      {
-        "id": "B",
         "text": "Two services and one entry point"
       },
       {
+        "id": "B",
+        "text": "Two services and two entry points"
+      },
+      {
         "id": "C",
-        "text": "One service and two entry points"
+        "text": "One service and one entry point"
       },
       {
         "id": "D",
-        "text": "One service and one entry point"
+        "text": "One service and two entry points"
       }
     ],
     "correct": [
-      "C"
+      "D"
     ],
     "rationale": "The whole flow delivers one business outcome — process a deposited check — so it's one service. But it can be entered two ways: the external scan/web-service capture, and the teller's Citrix login to review. Each distinct way in is its own entry point, giving one service with two entry points.",
     "distractor_notes": {
-      "A": "It's a single service; the two access paths are entry points, not separate services.",
-      "B": "The internal stages all serve one logical service; they aren't two services.",
-      "D": "There are two distinct ways to enter the service (capture vs. teller review), not one."
+      "A": "The internal stages all serve one logical service; they aren't two services.",
+      "B": "It's a single service; the two access paths are entry points, not separate services.",
+      "C": "There are two distinct ways to enter the service (capture vs. teller review), not one."
     },
     "references": [
       {
@@ -500,15 +500,15 @@
       },
       {
         "id": "B",
-        "text": "Load Balancer > Web Server Cluster > Database > Application Server Cluster"
+        "text": "Load Balancer > Web Server Cluster > Middleware > Database > Application Server Cluster"
       },
       {
         "id": "C",
-        "text": "Load Balancer > WebSphere MQ > Database > Web Server Cluster"
+        "text": "Load Balancer > Web Server Cluster > Database > Application Server Cluster"
       },
       {
         "id": "D",
-        "text": "Load Balancer > Web Server Cluster > Middleware > Database > Application Server Cluster"
+        "text": "Load Balancer > WebSphere MQ > Database > Web Server Cluster"
       }
     ],
     "correct": [
@@ -516,9 +516,9 @@
     ],
     "rationale": "Traffic flows presentation → logic → data: the load balancer fronts the web tier, the web tier hands off to the application tier, and the application tier reads/writes the database last. The database sits at the back, isolated behind the app logic.",
     "distractor_notes": {
-      "B": "This puts the database before the application tier, reversing the normal processing order.",
-      "C": "Inserting WebSphere MQ here and ending at the web tier scrambles the standard layering.",
-      "D": "Placing middleware before the app tier and DB before the app cluster misorders the tiers."
+      "B": "Placing middleware before the app tier and DB before the app cluster misorders the tiers.",
+      "C": "This puts the database before the application tier, reversing the normal processing order.",
+      "D": "Inserting WebSphere MQ here and ending at the web tier scrambles the standard layering."
     },
     "references": [
       {
@@ -548,25 +548,25 @@
       },
       {
         "id": "B",
-        "text": "Business Applications"
+        "text": "Application Services"
       },
       {
         "id": "C",
-        "text": "Services"
+        "text": "Business Applications"
       },
       {
         "id": "D",
-        "text": "Application Services"
+        "text": "Services"
       }
     ],
     "correct": [
-      "D"
+      "B"
     ],
     "rationale": "The Application Services module includes the bulk-convert action that turns many legacy business services into application services at once. The other navigation areas list or define things but don't expose the bulk conversion workflow.",
     "distractor_notes": {
       "A": "Applications navigates definitions; it lacks the bulk-convert action.",
-      "B": "Business Applications is a catalog view without conversion tooling.",
-      "C": "A generic Services list doesn't offer bulk conversion."
+      "C": "Business Applications is a catalog view without conversion tooling.",
+      "D": "A generic Services list doesn't offer bulk conversion."
     },
     "references": [
       {
@@ -596,15 +596,15 @@
       },
       {
         "id": "B",
-        "text": "ServiceNow"
+        "text": "Application Service"
       },
       {
         "id": "C",
-        "text": "Discovery"
+        "text": "ServiceNow"
       },
       {
         "id": "D",
-        "text": "Application Service"
+        "text": "Discovery"
       }
     ],
     "correct": [
@@ -612,9 +612,9 @@
     ],
     "rationale": "Service Mapping stamps its discovered CIs with the Discovery source 'Service Mapping', distinguishing them from records created by horizontal Discovery or other integrations. That source value matters for reconciliation rules and data lineage.",
     "distractor_notes": {
-      "B": "'ServiceNow' is generic/manual, not the Service Mapping source.",
-      "C": "'Discovery' is the horizontal discovery source, a different engine.",
-      "D": "'Application Service' is a CI category, not a discovery source value."
+      "B": "'Application Service' is a CI category, not a discovery source value.",
+      "C": "'ServiceNow' is generic/manual, not the Service Mapping source.",
+      "D": "'Discovery' is the horizontal discovery source, a different engine."
     },
     "references": [
       {
@@ -640,29 +640,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Create a new table that extends Task [task]"
+        "text": "Never build a new table"
       },
       {
         "id": "B",
-        "text": "Create a new table that extends Configuration Item [cmdb_ci]"
-      },
-      {
-        "id": "C",
         "text": "Create a new table that extends Application [cmdb_ci_appl]"
       },
       {
+        "id": "C",
+        "text": "Create a new table that extends Task [task]"
+      },
+      {
         "id": "D",
-        "text": "Never build a new table"
+        "text": "Create a new table that extends Configuration Item [cmdb_ci]"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "New CI classes should extend cmdb_ci so they inherit the generic CI attributes, relationships, and out-of-the-box CMDB/Service Mapping behavior. Extending the base CI table is the supported way to model a CI type the baseline hierarchy doesn't cover.",
     "distractor_notes": {
-      "A": "Task models work items, not CIs; it lacks CI attributes and relationships.",
-      "C": "cmdb_ci_appl is for application CIs; using it for hardware forces the wrong model.",
-      "D": "Custom CI classes are permitted and supported when no baseline class fits."
+      "A": "Custom CI classes are permitted and supported when no baseline class fits.",
+      "B": "cmdb_ci_appl is for application CIs; using it for hardware forces the wrong model.",
+      "C": "Task models work items, not CIs; it lacks CI attributes and relationships."
     },
     "references": [
       {
@@ -688,29 +688,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Database Instance [cmdb_ci_db_instance]"
+        "text": "Installed Software [cmdb_ci_installed_software]"
       },
       {
         "id": "B",
-        "text": "Software [cmdb_ci_software]"
+        "text": "Database Instance [cmdb_ci_db_instance]"
       },
       {
         "id": "C",
-        "text": "Application [cmdb_ci_appl]"
+        "text": "Software [cmdb_ci_software]"
       },
       {
         "id": "D",
-        "text": "Installed Software [cmdb_ci_installed_software]"
+        "text": "Application [cmdb_ci_appl]"
       }
     ],
     "correct": [
-      "C"
+      "D"
     ],
     "rationale": "cmdb_ci_appl is the base class for application CIs; specialized application types (web servers, app servers, databases as services) extend from it. That's why querying cmdb_ci_appl returns the whole family of discovered applications.",
     "distractor_notes": {
-      "A": "Database Instance is itself a specialized application type, not the parent of all apps.",
-      "B": "cmdb_ci_software is a broader software class, not the direct parent of application CIs.",
-      "D": "Installed Software tracks installed packages, not running application CIs."
+      "A": "Installed Software tracks installed packages, not running application CIs.",
+      "B": "Database Instance is itself a specialized application type, not the parent of all apps.",
+      "C": "cmdb_ci_software is a broader software class, not the direct parent of application CIs."
     },
     "references": [
       {
@@ -736,11 +736,11 @@
     "options": [
       {
         "id": "A",
-        "text": "A CMDB Health KPI value."
+        "text": "An incident number ref."
       },
       {
         "id": "B",
-        "text": "A URL, host, or IP."
+        "text": "A CMDB Health KPI value."
       },
       {
         "id": "C",
@@ -748,17 +748,17 @@
       },
       {
         "id": "D",
-        "text": "An incident number ref."
+        "text": "A URL, host, or IP."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Entry points describe where a service is reached — typically a URL, a hostname, or an IP/port. Service Mapping starts there and discovers downstream. The entry point type then dictates which patterns are eligible to run.",
     "distractor_notes": {
-      "A": "A health KPI is a data-quality metric, not a place a service is accessed.",
-      "C": "A MID Server executes discovery; it isn't the service's access surface.",
-      "D": "An incident number is a record reference, not an entry point."
+      "A": "An incident number is a record reference, not an entry point.",
+      "B": "A health KPI is a data-quality metric, not a place a service is accessed.",
+      "C": "A MID Server executes discovery; it isn't the service's access surface."
     },
     "references": [
       {
@@ -784,11 +784,11 @@
     "options": [
       {
         "id": "A",
-        "text": "To set the CMDB Health pass threshold"
+        "text": "Periodically rediscover so the map stays current."
       },
       {
         "id": "B",
-        "text": "To choose the entry point type"
+        "text": "To set the CMDB Health pass threshold"
       },
       {
         "id": "C",
@@ -796,17 +796,17 @@
       },
       {
         "id": "D",
-        "text": "Periodically rediscover so the map stays current."
+        "text": "To choose the entry point type"
       }
     ],
     "correct": [
-      "D"
+      "A"
     ],
     "rationale": "Schedules keep maps honest over time by re-running discovery on a cadence. Environments drift — new nodes, version changes, retired hosts — and a scheduled rediscovery captures those changes so the service map reflects reality rather than a one-time snapshot.",
     "distractor_notes": {
-      "A": "Health thresholds are configured in CMDB Health, unrelated to a service schedule.",
-      "B": "Entry point type is set on the entry point, not by the schedule.",
-      "C": "Credential validity is managed in the credential store, not by a schedule."
+      "B": "Health thresholds are configured in CMDB Health, unrelated to a service schedule.",
+      "C": "Credential validity is managed in the credential store, not by a schedule.",
+      "D": "Entry point type is set on the entry point, not by the schedule."
     },
     "references": [
       {
@@ -880,29 +880,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Set Variable step."
+        "text": "Parse File step."
       },
       {
         "id": "B",
-        "text": "Change user mid-pattern."
+        "text": "Set Variable step."
       },
       {
         "id": "C",
-        "text": "Create Connection step."
+        "text": "Change user mid-pattern."
       },
       {
         "id": "D",
-        "text": "Parse File step."
+        "text": "Create Connection step."
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "The Change user operation switches the execution context to a different credential during a pattern, so a step that needs elevated rights can run while the rest of the pattern uses the standard account. It's about privilege elevation within a run, not storing the initial credential.",
     "distractor_notes": {
-      "A": "Set Variable assigns a value; it doesn't change the execution account.",
-      "C": "Create Connection builds a relationship, unrelated to credential context.",
-      "D": "Parse File extracts text; it doesn't elevate privileges."
+      "A": "Parse File extracts text; it doesn't elevate privileges.",
+      "B": "Set Variable assigns a value; it doesn't change the execution account.",
+      "D": "Create Connection builds a relationship, unrelated to credential context."
     },
     "references": [
       {
@@ -928,11 +928,11 @@
     "options": [
       {
         "id": "A",
-        "text": "It is skipped and never touched"
+        "text": "It is duplicated to preserve history"
       },
       {
         "id": "B",
-        "text": "It is duplicated to preserve history"
+        "text": "It is skipped and never touched"
       },
       {
         "id": "C",
@@ -948,8 +948,8 @@
     ],
     "rationale": "Service Mapping triggers host discovery as part of mapping, but IRE matches the existing CI and updates only what changed, preserving the same sys_id and its relationships. No churn, no duplicates — just an in-place refresh.",
     "distractor_notes": {
-      "A": "The host is rediscovered, not skipped — that's how attributes stay current.",
-      "B": "Duplicating is exactly what IRE prevents through identification.",
+      "A": "Duplicating is exactly what IRE prevents through identification.",
+      "B": "The host is rediscovered, not skipped — that's how attributes stay current.",
       "D": "Delete-and-recreate would break relationships and history; IRE updates in place."
     },
     "references": [
@@ -976,7 +976,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The entry point uses a user-facing IP instead of a management IP"
+        "text": "No Identification Section is configured"
       },
       {
         "id": "B",
@@ -984,11 +984,11 @@
       },
       {
         "id": "C",
-        "text": "No Connection Section exists to downstream CIs"
+        "text": "The entry point uses a user-facing IP instead of a management IP"
       },
       {
         "id": "D",
-        "text": "No Identification Section is configured"
+        "text": "No Connection Section exists to downstream CIs"
       }
     ],
     "correct": [
@@ -996,9 +996,9 @@
     ],
     "rationale": "If the device itself doesn't get discovered at all, the engine couldn't authenticate to it — a missing or invalid credential. Connection logic and downstream identification only matter after the LB is reachable, so credentials are the first thing to check.",
     "distractor_notes": {
-      "A": "The IP type affects what's reachable, but the documented key cause of non-discovery here is the credential.",
-      "C": "A missing connection section would hide downstream links, but the LB itself would still be discovered.",
-      "D": "Without identification the LB could still be reached and partially seen; total non-discovery points to access."
+      "A": "Without identification the LB could still be reached and partially seen; total non-discovery points to access.",
+      "C": "The IP type affects what's reachable, but the documented key cause of non-discovery here is the credential.",
+      "D": "A missing connection section would hide downstream links, but the LB itself would still be discovered."
     },
     "references": [
       {
@@ -1024,29 +1024,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Hardcoded inside each discovery pattern"
-      },
-      {
-        "id": "B",
-        "text": "In the ECC Queue output records"
-      },
-      {
-        "id": "C",
         "text": "As plain-text attributes on the target CI"
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "Hardcoded inside each discovery pattern"
+      },
+      {
+        "id": "C",
         "text": "In the encrypted Credentials table"
+      },
+      {
+        "id": "D",
+        "text": "In the ECC Queue output records"
       }
     ],
     "correct": [
-      "D"
+      "C"
     ],
     "rationale": "Credentials live in the encrypted Credentials table managed by Credential Management; at run time the MID Server retrieves them to authenticate to targets. Centralizing and encrypting them is what keeps secrets out of patterns and CI records.",
     "distractor_notes": {
-      "A": "Hardcoding secrets in patterns is insecure and unsupported.",
-      "B": "The ECC Queue carries probe payloads, not stored credentials.",
-      "C": "Credentials are never stored as CI attributes."
+      "A": "Credentials are never stored as CI attributes.",
+      "B": "Hardcoding secrets in patterns is insecure and unsupported.",
+      "D": "The ECC Queue carries probe payloads, not stored credentials."
     },
     "references": [
       {
@@ -1072,29 +1072,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Server [cmdb_ci_server]"
-      },
-      {
-        "id": "B",
-        "text": "Configuration Item [cmdb_ci]"
-      },
-      {
-        "id": "C",
         "text": "Task [task] table."
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "Server [cmdb_ci_server]"
+      },
+      {
+        "id": "C",
         "text": "Application Service table."
+      },
+      {
+        "id": "D",
+        "text": "Configuration Item [cmdb_ci]"
       }
     ],
     "correct": [
-      "D"
+      "C"
     ],
     "rationale": "Service Mapping records each discovered service as an Application Service in cmdb_ci_service_discovered. That CI anchors the map's entry points and the relationships to all the underlying CIs that compose the service.",
     "distractor_notes": {
-      "A": "cmdb_ci_server holds servers, not the service-level CI.",
-      "B": "cmdb_ci is the abstract base; discovered services land in the specific discovered-service table.",
-      "C": "task models work items, not services."
+      "A": "task models work items, not services.",
+      "B": "cmdb_ci_server holds servers, not the service-level CI.",
+      "D": "cmdb_ci is the abstract base; discovered services land in the specific discovered-service table."
     },
     "references": [
       {
@@ -1120,29 +1120,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A CI Attribute"
-      },
-      {
-        "id": "B",
         "text": "An Application-to-Application Relationship only"
       },
       {
+        "id": "B",
+        "text": "A CI Dependency value"
+      },
+      {
         "id": "C",
-        "text": "A Relationship Type"
+        "text": "A CI Attribute"
       },
       {
         "id": "D",
-        "text": "A CI Dependency value"
+        "text": "A Relationship Type"
       }
     ],
     "correct": [
-      "C"
+      "D"
     ],
     "rationale": "Runs on, Depends on, and Contains are all predefined Relationship Types in the CMDB. Service Mapping builds the service map by connecting CIs with these relationship types, which is what powers dependency and impact analysis.",
     "distractor_notes": {
-      "A": "An attribute is a field value on a CI, not a link between two CIs.",
-      "B": "These relationship types apply broadly, not only application-to-application.",
-      "D": "'CI Dependency value' isn't the term for these defined relationships."
+      "A": "These relationship types apply broadly, not only application-to-application.",
+      "B": "'CI Dependency value' isn't the term for these defined relationships.",
+      "C": "An attribute is a field value on a CI, not a link between two CIs."
     },
     "references": [
       {
@@ -1220,25 +1220,25 @@
       },
       {
         "id": "B",
-        "text": "A single database table"
+        "text": "An IT-facing supporting service."
       },
       {
         "id": "C",
-        "text": "A marketing landing page"
+        "text": "A single database table"
       },
       {
         "id": "D",
-        "text": "An IT-facing supporting service."
+        "text": "A marketing landing page"
       }
     ],
     "correct": [
-      "D"
+      "B"
     ],
     "rationale": "Technical services are the shared, IT-facing capabilities (DNS, LDAP/auth, email relay) that other services depend on. Modeling them lets you reuse a shared dependency across many business services and analyze the blast radius if it fails.",
     "distractor_notes": {
       "A": "A workstation is an endpoint CI, not a shared technical service.",
-      "B": "A single table isn't a service; a database instance might be a CI it depends on.",
-      "C": "A landing page is content, not a modeled technical service."
+      "C": "A single table isn't a service; a database instance might be a CI it depends on.",
+      "D": "A landing page is content, not a modeled technical service."
     },
     "references": [
       {
@@ -1264,15 +1264,15 @@
     "options": [
       {
         "id": "A",
-        "text": "An incident record"
+        "text": "A CI type/table for the application"
       },
       {
         "id": "B",
-        "text": "A CMDB Health remediation rule"
+        "text": "An incident record"
       },
       {
         "id": "C",
-        "text": "A CI type/table for the application"
+        "text": "A CMDB Health remediation rule"
       },
       {
         "id": "D",
@@ -1280,12 +1280,12 @@
       }
     ],
     "correct": [
-      "C"
+      "A"
     ],
     "rationale": "Discovered data needs somewhere to land. The application's CI type/table defines that destination, so it must exist before the pattern can create or update the CI. Without a target class, the engine has nothing to populate.",
     "distractor_notes": {
-      "A": "Incidents are operational records, unrelated to where a CI is stored.",
-      "B": "Health rules surface quality issues; they aren't a CI destination.",
+      "B": "Incidents are operational records, unrelated to where a CI is stored.",
+      "C": "Health rules surface quality issues; they aren't a CI destination.",
       "D": "A finished map is an output of discovery, not a precondition for classifying a CI."
     },
     "references": [
@@ -1312,7 +1312,7 @@
     "options": [
       {
         "id": "A",
-        "text": "An application service cannot be discovered"
+        "text": "A business service can never relate to CIs"
       },
       {
         "id": "B",
@@ -1320,7 +1320,7 @@
       },
       {
         "id": "C",
-        "text": "A business service can never relate to CIs"
+        "text": "An application service cannot be discovered"
       },
       {
         "id": "D",
@@ -1332,9 +1332,9 @@
     ],
     "rationale": "Application services are the modern, discoverable unit — they carry entry points and a maintained dependency map. Business services represent broader business offerings; ServiceNow encourages converting legacy business services into application services so they gain a real, maintained topology.",
     "distractor_notes": {
-      "A": "Application services are precisely what Service Mapping discovers.",
+      "A": "Business services can relate to CIs; they're just modeled at a higher level.",
       "B": "They're related but distinct concepts, which is why a conversion path exists.",
-      "C": "Business services can relate to CIs; they're just modeled at a higher level."
+      "C": "Application services are precisely what Service Mapping discovers."
     },
     "references": [
       {
@@ -1360,11 +1360,11 @@
     "options": [
       {
         "id": "A",
-        "text": "The DNS server's IP"
+        "text": "The broadcast address of the subnet"
       },
       {
         "id": "B",
-        "text": "The device's management IP/interface"
+        "text": "The DNS server's IP"
       },
       {
         "id": "C",
@@ -1372,17 +1372,17 @@
       },
       {
         "id": "D",
-        "text": "The broadcast address of the subnet"
+        "text": "The device's management IP/interface"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "User-facing VIPs serve traffic but often don't expose management. To run commands and read configuration, Service Mapping needs the device's management interface — that's where administrative access lives. Pointing discovery at the management IP unblocks full discovery.",
     "distractor_notes": {
-      "A": "The DNS server resolves names; it isn't the target device's management interface.",
-      "C": "The MID Server is the worker, not the device you're trying to manage.",
-      "D": "A broadcast address isn't a manageable device endpoint."
+      "A": "A broadcast address isn't a manageable device endpoint.",
+      "B": "The DNS server resolves names; it isn't the target device's management interface.",
+      "C": "The MID Server is the worker, not the device you're trying to manage."
     },
     "references": [
       {
@@ -1408,29 +1408,29 @@
     "options": [
       {
         "id": "A",
-        "text": "It only lists hardware assets"
+        "text": "It excludes all cloud resources"
       },
       {
         "id": "B",
-        "text": "It captures CI relationships, not just the CIs."
-      },
-      {
-        "id": "C",
         "text": "It stores CIs in a separate database from the CMDB"
       },
       {
+        "id": "C",
+        "text": "It only lists hardware assets"
+      },
+      {
         "id": "D",
-        "text": "It excludes all cloud resources"
+        "text": "It captures CI relationships, not just the CIs."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "The value of a service map is the edges, not just the nodes. Service Mapping discovers how CIs depend on one another, turning a flat inventory into a dependency graph that supports impact analysis and root-cause work.",
     "distractor_notes": {
-      "A": "It maps applications and services, not just hardware.",
-      "C": "Service maps live in the CMDB, not a separate database.",
-      "D": "Cloud resources are included, not excluded."
+      "A": "Cloud resources are included, not excluded.",
+      "B": "Service maps live in the CMDB, not a separate database.",
+      "C": "It maps applications and services, not just hardware."
     },
     "references": [
       {
@@ -1456,29 +1456,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A CMDB Group / Dynamic CI Group"
+        "text": "An incident business rule"
       },
       {
         "id": "B",
-        "text": "A discovery schedule"
-      },
-      {
-        "id": "C",
         "text": "A UI policy"
       },
       {
+        "id": "C",
+        "text": "A discovery schedule"
+      },
+      {
         "id": "D",
-        "text": "An incident business rule"
+        "text": "A CMDB Group / Dynamic CI Group"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "A query-based CMDB/Dynamic CI Group defines a reusable population of CIs you can point reporting, certification, and lifecycle actions at — without rebuilding the same filter each time. It recomputes as the underlying data changes.",
     "distractor_notes": {
-      "B": "A schedule controls when discovery runs, not a reusable CI population.",
-      "C": "UI policies affect form behavior, not CI scoping.",
-      "D": "Incident business rules act on incidents, not CMDB CI sets."
+      "A": "Incident business rules act on incidents, not CMDB CI sets.",
+      "B": "UI policies affect form behavior, not CI scoping.",
+      "C": "A schedule controls when discovery runs, not a reusable CI population."
     },
     "references": [
       {
@@ -1504,29 +1504,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Add it to the ECC Queue manually"
+        "text": "Store it as plain text on each device"
       },
       {
         "id": "B",
-        "text": "Scope it to a CI type or MID Server."
-      },
-      {
-        "id": "C",
         "text": "Disable IRE for those devices"
       },
       {
+        "id": "C",
+        "text": "Add it to the ECC Queue manually"
+      },
+      {
         "id": "D",
-        "text": "Store it as plain text on each device"
+        "text": "Scope it to a CI type or MID Server."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Credentials can be scoped — by CI type, by MID Server, or by IP/network range — so the engine only attempts them where they're relevant. Scoping reduces failed logins, account lockouts, and the time spent cycling through the wrong credentials.",
     "distractor_notes": {
-      "A": "The ECC Queue carries payloads; you don't place credentials there.",
-      "C": "Disabling IRE corrupts identification and has nothing to do with credential scope.",
-      "D": "Plain-text on devices is insecure and not how ServiceNow stores credentials."
+      "A": "Plain-text on devices is insecure and not how ServiceNow stores credentials.",
+      "B": "Disabling IRE corrupts identification and has nothing to do with credential scope.",
+      "C": "The ECC Queue carries payloads; you don't place credentials there."
     },
     "references": [
       {
@@ -1552,29 +1552,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Configure one entry point for that service and run discovery"
-      },
-      {
-        "id": "B",
-        "text": "Create a CMDB Health rule"
-      },
-      {
-        "id": "C",
         "text": "Run a full horizontal Discovery of the data center"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Import a CSV of hundreds of entry points"
+      },
+      {
+        "id": "C",
+        "text": "Create a CMDB Health rule"
+      },
+      {
+        "id": "D",
+        "text": "Configure one entry point for that service and run discovery"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "For one service, you define its single entry point (URL/host/IP) and start discovery. Service Mapping follows the dependencies from that point and builds the map — no bulk import or full-environment sweep needed.",
     "distractor_notes": {
-      "B": "Health rules measure data quality; they don't initiate a service map.",
-      "C": "Horizontal Discovery inventories infrastructure; it doesn't map one service top-down.",
-      "D": "CSV import is for bulk onboarding, overkill for a single service."
+      "A": "Horizontal Discovery inventories infrastructure; it doesn't map one service top-down.",
+      "B": "CSV import is for bulk onboarding, overkill for a single service.",
+      "C": "Health rules measure data quality; they don't initiate a service map."
     },
     "references": [
       {
@@ -1600,7 +1600,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Every 10 minutes"
+        "text": "Every 1 minute"
       },
       {
         "id": "B",
@@ -1608,21 +1608,21 @@
       },
       {
         "id": "C",
-        "text": "Every 1 minute"
+        "text": "Every 5 minutes"
       },
       {
         "id": "D",
-        "text": "Every 5 minutes"
+        "text": "Every 10 minutes"
       }
     ],
     "correct": [
-      "D"
+      "C"
     ],
     "rationale": "The Heartbeat runs a lightweight synthetic transaction against the entry point on a default 5-minute cadence — frequent enough to catch outages quickly without flooding the target. It's how Service Mapping keeps a near-real-time read on entry-point availability.",
     "distractor_notes": {
-      "A": "10 minutes is slower than the documented default.",
+      "A": "1 minute would be unnecessarily aggressive and isn't the default.",
       "B": "30 minutes is the MID Server upgrade-check default, not the heartbeat interval.",
-      "C": "1 minute would be unnecessarily aggressive and isn't the default."
+      "D": "10 minutes is slower than the documented default."
     },
     "references": [
       {
@@ -1648,7 +1648,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Check the entry point is reachable."
+        "text": "To reconcile CMDB attributes"
       },
       {
         "id": "B",
@@ -1656,21 +1656,21 @@
       },
       {
         "id": "C",
-        "text": "To upgrade the MID Server"
+        "text": "Check the entry point is reachable."
       },
       {
         "id": "D",
-        "text": "To reconcile CMDB attributes"
+        "text": "To upgrade the MID Server"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Heartbeat is an availability check: by periodically probing the entry point, it tells you whether the service's front door is still responding. That signal feeds operational awareness without a full rediscovery each time.",
     "distractor_notes": {
+      "A": "Reconciliation is an IRE function, not the heartbeat's job.",
       "B": "Publishing patterns is unrelated to the heartbeat.",
-      "C": "MID Server upgrades are a separate process on their own schedule.",
-      "D": "Reconciliation is an IRE function, not the heartbeat's job."
+      "D": "MID Server upgrades are a separate process on their own schedule."
     },
     "references": [
       {
@@ -1700,7 +1700,7 @@
       },
       {
         "id": "B",
-        "text": "Delete the CI from the CMDB"
+        "text": "Remove the MID Server"
       },
       {
         "id": "C",
@@ -1708,7 +1708,7 @@
       },
       {
         "id": "D",
-        "text": "Remove the MID Server"
+        "text": "Delete the CI from the CMDB"
       }
     ],
     "correct": [
@@ -1716,9 +1716,9 @@
     ],
     "rationale": "Exclusions let you tell a specific map to ignore a CI or connection without deleting real data or breaking discovery elsewhere. The CI still exists in the CMDB; it just stops cluttering this service's view.",
     "distractor_notes": {
-      "B": "Deleting the CI removes legitimate data and may break other maps that need it.",
+      "B": "Removing the MID Server breaks all discovery, not just this CI.",
       "C": "Disabling IRE corrupts identification platform-wide.",
-      "D": "Removing the MID Server breaks all discovery, not just this CI."
+      "D": "Deleting the CI removes legitimate data and may break other maps that need it."
     },
     "references": [
       {
@@ -1744,29 +1744,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Update query-based services"
-      },
-      {
-        "id": "B",
         "text": "Generate entry point candidates from NetFlow and netstat data"
       },
       {
+        "id": "B",
+        "text": "Update query-based services"
+      },
+      {
         "id": "C",
-        "text": "Update business service status"
+        "text": "Update statistics for the application service readiness dashboard"
       },
       {
         "id": "D",
-        "text": "Update statistics for the application service readiness dashboard"
+        "text": "Update business service status"
       }
     ],
     "correct": [
-      "D"
+      "C"
     ],
     "rationale": "Service Mapping Plus ships a scheduled job that refreshes the statistics behind the Application Service Readiness dashboard, keeping its readiness and confidence figures current. That dashboard is a core Plus feature, so its data-refresh job comes with it.",
     "distractor_notes": {
-      "A": "Query-based service updates aren't this scoped app's dedicated scheduled job.",
-      "B": "NetFlow/netstat candidate generation belongs to traffic-based connections/ADM, not this job.",
-      "C": "Business service status updates aren't delivered as a Plus scheduled job."
+      "A": "NetFlow/netstat candidate generation belongs to traffic-based connections/ADM, not this job.",
+      "B": "Query-based service updates aren't this scoped app's dedicated scheduled job.",
+      "D": "Business service status updates aren't delivered as a Plus scheduled job."
     },
     "references": [
       {
@@ -1792,11 +1792,11 @@
     "options": [
       {
         "id": "A",
-        "text": "An SSH key in PEM format"
+        "text": "An SNMP read-only community string"
       },
       {
         "id": "B",
-        "text": "An SNMP read-only community string"
+        "text": "A domain user with local admin."
       },
       {
         "id": "C",
@@ -1804,17 +1804,17 @@
       },
       {
         "id": "D",
-        "text": "A domain user with local admin."
+        "text": "An SSH key in PEM format"
       }
     ],
     "correct": [
-      "D"
+      "B"
     ],
     "rationale": "Windows discovery uses WMI, which needs a domain account that holds local admin on the target so it can read system, service, and software information. SSH keys and SNMP communities apply to Unix/network devices, not WMI on Windows.",
     "distractor_notes": {
-      "A": "SSH/PEM is for Unix/Linux over SSH, not Windows WMI.",
-      "B": "SNMP is for network devices, not full Windows host discovery.",
-      "C": "Anonymous/guest access can't read the WMI data discovery needs."
+      "A": "SNMP is for network devices, not full Windows host discovery.",
+      "C": "Anonymous/guest access can't read the WMI data discovery needs.",
+      "D": "SSH/PEM is for Unix/Linux over SSH, not Windows WMI."
     },
     "references": [
       {
@@ -1840,29 +1840,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Removal of all credentials"
-      },
-      {
-        "id": "B",
-        "text": "Fewer CIs in the CMDB"
-      },
-      {
-        "id": "C",
         "text": "Automatic deletion of related incidents"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "A discoverable dependency map with entry points."
+      },
+      {
+        "id": "C",
+        "text": "Fewer CIs in the CMDB"
+      },
+      {
+        "id": "D",
+        "text": "Removal of all credentials"
       }
     ],
     "correct": [
-      "D"
+      "B"
     ],
     "rationale": "Conversion upgrades a flat business-service record into an application service that Service Mapping can discover and keep current — with entry points and a real dependency topology. That topology is what enables impact analysis and change planning.",
     "distractor_notes": {
-      "A": "Credentials are still needed to discover the now-mapped service.",
-      "B": "Conversion adds discovered detail; it doesn't reduce CI counts as a goal.",
-      "C": "It doesn't delete incidents."
+      "A": "It doesn't delete incidents.",
+      "C": "Conversion adds discovered detail; it doesn't reduce CI counts as a goal.",
+      "D": "Credentials are still needed to discover the now-mapped service."
     },
     "references": [
       {
@@ -1888,7 +1888,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Service Groups"
+        "text": "Tag categories"
       },
       {
         "id": "B",
@@ -1896,21 +1896,21 @@
       },
       {
         "id": "C",
-        "text": "Process classifiers"
+        "text": "Service Groups"
       },
       {
         "id": "D",
-        "text": "Tag categories"
+        "text": "Process classifiers"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Service Groups bundle related application services so you can manage access and report on them as a unit. They're the organizational layer that turns many individual maps into a manageable portfolio.",
     "distractor_notes": {
+      "A": "Tag categories define tag values for tag-based mapping, not service portfolios.",
       "B": "Identifier entries handle CI matching, not service grouping.",
-      "C": "Process classifiers route processes to patterns; they don't group services.",
-      "D": "Tag categories define tag values for tag-based mapping, not service portfolios."
+      "D": "Process classifiers route processes to patterns; they don't group services."
     },
     "references": [
       {
@@ -1940,25 +1940,25 @@
       },
       {
         "id": "B",
-        "text": "Disable the schedule"
+        "text": "Delete the upstream CI"
       },
       {
         "id": "C",
-        "text": "Add a manual connection (inclusion)."
+        "text": "Disable the schedule"
       },
       {
         "id": "D",
-        "text": "Delete the upstream CI"
+        "text": "Add a manual connection (inclusion)."
       }
     ],
     "correct": [
-      "C"
+      "D"
     ],
     "rationale": "Inclusions let you manually add a CI or connection the automated discovery can't find — say a dependency reached over an unsupported protocol. It complements automatic discovery so the map reflects reality even where patterns can't reach.",
     "distractor_notes": {
       "A": "The heartbeat checks availability; it doesn't add connections.",
-      "B": "Disabling the schedule stops rediscovery; it doesn't add a connection.",
-      "D": "Deleting a CI removes data rather than adding the missing link."
+      "B": "Deleting a CI removes data rather than adding the missing link.",
+      "C": "Disabling the schedule stops rediscovery; it doesn't add a connection."
     },
     "references": [
       {
@@ -1984,29 +1984,29 @@
     "options": [
       {
         "id": "A",
-        "text": "CMDB Health remediation"
+        "text": "Traffic-based connections."
       },
       {
         "id": "B",
-        "text": "Data certification"
-      },
-      {
-        "id": "C",
         "text": "Credential affinity"
       },
       {
+        "id": "C",
+        "text": "CMDB Health remediation"
+      },
+      {
         "id": "D",
-        "text": "Traffic-based connections."
+        "text": "Data certification"
       }
     ],
     "correct": [
-      "D"
+      "A"
     ],
     "rationale": "Traffic-based connection discovery analyzes flow data (NetFlow/netstat) to infer who talks to whom, surfacing candidate connections and entry points that pure pattern discovery might miss. It's how Service Mapping fills gaps from observed network behavior.",
     "distractor_notes": {
-      "A": "Health remediation fixes data quality; it doesn't read traffic flows.",
-      "B": "Data certification is a human attestation control, unrelated to flow analysis.",
-      "C": "Credential affinity remembers working credentials, not traffic."
+      "B": "Credential affinity remembers working credentials, not traffic.",
+      "C": "Health remediation fixes data quality; it doesn't read traffic flows.",
+      "D": "Data certification is a human attestation control, unrelated to flow analysis."
     },
     "references": [
       {
@@ -2032,29 +2032,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Store credentials on each target host"
-      },
-      {
-        "id": "B",
         "text": "Scope credentials to the right CI types/IP ranges and rely on credential affinity"
       },
       {
+        "id": "B",
+        "text": "Store credentials on each target host"
+      },
+      {
         "id": "C",
-        "text": "Use one universal admin credential everywhere with no scope"
+        "text": "Disable credential affinity to retry every credential each run"
       },
       {
         "id": "D",
-        "text": "Disable credential affinity to retry every credential each run"
+        "text": "Use one universal admin credential everywhere with no scope"
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Scoping credentials to where they apply, plus affinity that remembers what worked, means the MID Server tries the right credential first instead of cycling through many. That dramatically cuts failed authentications and the lockouts they can trigger.",
     "distractor_notes": {
-      "A": "Storing secrets on hosts is insecure and unsupported.",
-      "C": "An unscoped universal credential maximizes wrong-credential attempts and lockout risk.",
-      "D": "Disabling affinity forces retrying every credential — the opposite of what reduces lockouts."
+      "B": "Storing secrets on hosts is insecure and unsupported.",
+      "C": "Disabling affinity forces retrying every credential — the opposite of what reduces lockouts.",
+      "D": "An unscoped universal credential maximizes wrong-credential attempts and lockout risk."
     },
     "references": [
       {
@@ -2080,11 +2080,11 @@
     "options": [
       {
         "id": "A",
-        "text": "An entry point (URL/port)."
+        "text": "A reconciliation rule row."
       },
       {
         "id": "B",
-        "text": "A reconciliation rule row."
+        "text": "A scheduled report job."
       },
       {
         "id": "C",
@@ -2092,17 +2092,17 @@
       },
       {
         "id": "D",
-        "text": "A scheduled report job."
+        "text": "An entry point (URL/port)."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "An entry point defines where a service is accessed (URL, load balancer, host:port) and is the seed Service Mapping uses to begin top-down discovery of the service's tiers.",
     "distractor_notes": {
-      "B": "Reconciliation rules govern attribute authority, not where mapping starts.",
-      "C": "Coalesce matches import records.",
-      "D": "Reports measure data; they don't seed a map."
+      "A": "Reconciliation rules govern attribute authority, not where mapping starts.",
+      "B": "Reports measure data; they don't seed a map.",
+      "C": "Coalesce matches import records."
     },
     "references": [
       {
@@ -2128,15 +2128,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Import entry points in bulk"
+        "text": "Skip entry points entirely"
       },
       {
         "id": "B",
-        "text": "Create each entry point manually one at a time"
+        "text": "Import entry points in bulk"
       },
       {
         "id": "C",
-        "text": "Skip entry points entirely"
+        "text": "Create each entry point manually one at a time"
       },
       {
         "id": "D",
@@ -2144,12 +2144,12 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Service Mapping supports importing entry points in bulk (for example, from a file), which scales onboarding of many services far better than manual creation.",
     "distractor_notes": {
-      "B": "Manual creation doesn't scale to hundreds of services.",
-      "C": "Without entry points, top-down mapping has no seed.",
+      "A": "Without entry points, top-down mapping has no seed.",
+      "C": "Manual creation doesn't scale to hundreds of services.",
       "D": "Watch lists handle notifications."
     },
     "references": [
@@ -2176,29 +2176,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Applicative credentials."
-      },
-      {
-        "id": "B",
         "text": "Only OS-level SSH credentials"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "A coalesce field"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "A reconciliation rule"
+      },
+      {
+        "id": "D",
+        "text": "Applicative credentials."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Applicative credentials let Service Mapping log in at the application level (for example, into a database) to discover internal configuration that OS credentials alone can't reach.",
     "distractor_notes": {
-      "B": "OS credentials get you onto the host but not into the app's internals.",
-      "C": "Coalesce matches import records.",
-      "D": "Reconciliation rules manage attribute authority."
+      "A": "OS credentials get you onto the host but not into the app's internals.",
+      "B": "Coalesce matches import records.",
+      "C": "Reconciliation rules manage attribute authority."
     },
     "references": [
       {
@@ -2224,11 +2224,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Schedule automated map maintenance"
+        "text": "Lower the CMDB health threshold"
       },
       {
         "id": "B",
-        "text": "Re-map everything by hand each week"
+        "text": "Schedule automated map maintenance"
       },
       {
         "id": "C",
@@ -2236,17 +2236,17 @@
       },
       {
         "id": "D",
-        "text": "Lower the CMDB health threshold"
+        "text": "Re-map everything by hand each week"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Scheduling automated map maintenance triggers periodic rediscovery so maps stay accurate as the environment changes, avoiding manual upkeep.",
     "distractor_notes": {
-      "B": "Manual weekly re-mapping is unsustainable.",
+      "A": "Thresholds don't refresh maps.",
       "C": "Disabling Service Mapping abandons the maps.",
-      "D": "Thresholds don't refresh maps."
+      "D": "Manual weekly re-mapping is unsustainable."
     },
     "references": [
       {
@@ -2272,29 +2272,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Exclude the CI from the maps"
-      },
-      {
-        "id": "B",
         "text": "Delete the CI from the CMDB"
       },
       {
+        "id": "B",
+        "text": "Exclude the CI from the maps"
+      },
+      {
         "id": "C",
-        "text": "Add it to a watch list"
+        "text": "Disable IRE"
       },
       {
         "id": "D",
-        "text": "Disable IRE"
+        "text": "Add it to a watch list"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Map exclusions let you keep specific CIs out of service maps (and set boundaries on how far mapping traverses), reducing noise without deleting the CI from the CMDB.",
     "distractor_notes": {
-      "B": "Deleting the CI removes legitimate inventory; exclusion is targeted.",
-      "C": "Watch lists handle notifications.",
-      "D": "Disabling IRE harms identification."
+      "A": "Deleting the CI removes legitimate inventory; exclusion is targeted.",
+      "C": "Disabling IRE harms identification.",
+      "D": "Watch lists handle notifications."
     },
     "references": [
       {
@@ -2320,7 +2320,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Convert the service to an application service"
+        "text": "Mark it read-only"
       },
       {
         "id": "B",
@@ -2328,21 +2328,21 @@
       },
       {
         "id": "C",
-        "text": "Add a coalesce field"
+        "text": "Convert the service to an application service"
       },
       {
         "id": "D",
-        "text": "Mark it read-only"
+        "text": "Add a coalesce field"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Service Mapping provides a way to convert existing services into application services so they can be mapped and maintained with the modern model, preserving continuity.",
     "distractor_notes": {
+      "A": "Read-only doesn't change the service type or map it.",
       "B": "Deleting risks losing context and isn't the supported conversion.",
-      "C": "Coalesce matches import records.",
-      "D": "Read-only doesn't change the service type or map it."
+      "D": "Coalesce matches import records."
     },
     "references": [
       {
@@ -2368,29 +2368,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Tag-based services"
+        "text": "A coalesce field"
       },
       {
         "id": "B",
-        "text": "Manual host:port entry points only"
-      },
-      {
-        "id": "C",
         "text": "A reconciliation rule"
       },
       {
+        "id": "C",
+        "text": "Manual host:port entry points only"
+      },
+      {
         "id": "D",
-        "text": "A coalesce field"
+        "text": "Tag-based services"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Tag-based services use cloud resource tags to define and group what belongs to a service, fitting dynamic cloud environments better than static entry points.",
     "distractor_notes": {
-      "B": "Fixed host:port entry points don't fit elastic, tag-driven cloud resources.",
-      "C": "Reconciliation rules govern attribute authority.",
-      "D": "Coalesce matches import records."
+      "A": "Coalesce matches import records.",
+      "B": "Reconciliation rules govern attribute authority.",
+      "C": "Fixed host:port entry points don't fit elastic, tag-driven cloud resources."
     },
     "references": [
       {
@@ -2416,29 +2416,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The Readiness dashboard."
-      },
-      {
-        "id": "B",
         "text": "The Service Catalog app."
       },
       {
+        "id": "B",
+        "text": "The Readiness dashboard."
+      },
+      {
         "id": "C",
-        "text": "A simple UI policy."
+        "text": "A watch list entry."
       },
       {
         "id": "D",
-        "text": "A watch list entry."
+        "text": "A simple UI policy."
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "The Application Service Readiness dashboard shows the mapping status/quality of application services, helping teams find and fix problem maps before go-live.",
     "distractor_notes": {
-      "B": "The Service Catalog is for ordering services.",
-      "C": "UI policies change form behavior.",
-      "D": "Watch lists handle notifications."
+      "A": "The Service Catalog is for ordering services.",
+      "C": "Watch lists handle notifications.",
+      "D": "UI policies change form behavior."
     },
     "references": [
       {
@@ -2464,7 +2464,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Dynamic CI groups"
+        "text": "A coalesce field"
       },
       {
         "id": "B",
@@ -2472,7 +2472,7 @@
       },
       {
         "id": "C",
-        "text": "A coalesce field"
+        "text": "Dynamic CI groups"
       },
       {
         "id": "D",
@@ -2480,12 +2480,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Dynamic CI groups define membership by query/criteria, so services are grouped automatically and stay current as CIs change — less manual maintenance than static lists.",
     "distractor_notes": {
+      "A": "Coalesce matches import records.",
       "B": "Static lists require manual upkeep and go stale.",
-      "C": "Coalesce matches import records.",
       "D": "Reconciliation rules manage attribute authority."
     },
     "references": [
@@ -2512,7 +2512,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The entry point begins mapping and seeds discovery."
+        "text": "The entry point replaces the CMDB"
       },
       {
         "id": "B",
@@ -2520,7 +2520,7 @@
       },
       {
         "id": "C",
-        "text": "The entry point replaces the CMDB"
+        "text": "The entry point begins mapping and seeds discovery."
       },
       {
         "id": "D",
@@ -2528,12 +2528,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "An entry point is attached to the service as the seed for top-down mapping; from it, Service Mapping discovers the underlying dependencies that make up the service.",
     "distractor_notes": {
+      "A": "The entry point doesn't replace the CMDB; results populate it.",
       "B": "They are directly related — the entry point seeds the service's map.",
-      "C": "The entry point doesn't replace the CMDB; results populate it.",
       "D": "Business/application services have entry points to be mapped."
     },
     "references": [
@@ -2560,29 +2560,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Scheduling periodic rediscovery"
-      },
-      {
-        "id": "B",
-        "text": "Excluding noisy CIs that add no value"
-      },
-      {
-        "id": "C",
         "text": "Turning off all credentials"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Deleting the application service after mapping"
+      },
+      {
+        "id": "C",
+        "text": "Scheduling periodic rediscovery"
+      },
+      {
+        "id": "D",
+        "text": "Excluding noisy CIs that add no value"
       }
     ],
     "correct": [
-      "A",
-      "B"
+      "C",
+      "D"
     ],
     "rationale": "Periodic rediscovery keeps maps current, and excluding noise keeps them readable and relevant. Removing credentials would break discovery, and deleting the service destroys the map.",
     "distractor_notes": {
-      "C": "Without credentials, Service Mapping can't access targets.",
-      "D": "Deleting the application service removes the map you built."
+      "A": "Without credentials, Service Mapping can't access targets.",
+      "B": "Deleting the application service removes the map you built."
     },
     "references": [
       {
@@ -2608,29 +2608,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Define them manually for a service"
-      },
-      {
-        "id": "B",
-        "text": "Import them in bulk from a file"
-      },
-      {
-        "id": "C",
         "text": "Generate them from a UI policy"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Derive them from a watch list"
+      },
+      {
+        "id": "C",
+        "text": "Define them manually for a service"
+      },
+      {
+        "id": "D",
+        "text": "Import them in bulk from a file"
       }
     ],
     "correct": [
-      "A",
-      "B"
+      "C",
+      "D"
     ],
     "rationale": "Entry points can be created manually per service or imported in bulk for scale. UI policies and watch lists have nothing to do with entry-point creation.",
     "distractor_notes": {
-      "C": "UI policies change form behavior, not entry points.",
-      "D": "Watch lists handle notifications."
+      "A": "UI policies change form behavior, not entry points.",
+      "B": "Watch lists handle notifications."
     },
     "references": [
       {

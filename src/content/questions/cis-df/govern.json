@@ -11,29 +11,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The CMDB Data Manager, who runs scheduled retirement and archival jobs"
-      },
-      {
-        "id": "B",
         "text": "The CMDB / Configuration Management governance board"
       },
       {
+        "id": "B",
+        "text": "The CMDB Data Manager, who runs scheduled retirement and archival jobs"
+      },
+      {
         "id": "C",
-        "text": "Discovery, which auto-populates CIs and therefore owns their accuracy"
+        "text": "Individual assignment groups that happen to use the CIs day to day"
       },
       {
         "id": "D",
-        "text": "Individual assignment groups that happen to use the CIs day to day"
+        "text": "Discovery, which auto-populates CIs and therefore owns their accuracy"
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Governance is a people-and-process responsibility before it is a tool. ServiceNow's CMDB governance model puts a governance board / CMDB owner at the top: they set policy, define standards, approve the data model, and hold accountability for data quality. Tools like Data Manager and Discovery execute against that policy — they don't define it.",
     "distractor_notes": {
-      "A": "The Data Manager is an execution tool (and an operational role) for lifecycle actions; it carries out policy, it doesn't author it.",
-      "C": "Discovery is an ingestion source. Automating population doesn't make it the accountable owner of quality or standards.",
-      "D": "Consumers of CIs provide input and may attest to accuracy, but org-wide standards and policy sit with governance, not scattered groups."
+      "B": "The Data Manager is an execution tool (and an operational role) for lifecycle actions; it carries out policy, it doesn't author it.",
+      "C": "Consumers of CIs provide input and may attest to accuracy, but org-wide standards and policy sit with governance, not scattered groups.",
+      "D": "Discovery is an ingestion source. Automating population doesn't make it the accountable owner of quality or standards."
     },
     "references": [
       {
@@ -63,15 +63,15 @@
       },
       {
         "id": "B",
-        "text": "A scheduled script that deletes rows from cmdb_ci directly"
+        "text": "The Identification and Reconciliation Engine"
       },
       {
         "id": "C",
-        "text": "CMDB Health dashboard remediation"
+        "text": "A scheduled script that deletes rows from cmdb_ci directly"
       },
       {
         "id": "D",
-        "text": "The Identification and Reconciliation Engine"
+        "text": "CMDB Health dashboard remediation"
       }
     ],
     "correct": [
@@ -79,9 +79,9 @@
     ],
     "rationale": "CMDB Data Manager exists precisely to manage the CI lifecycle — defining policies and rules that move CIs through stages such as retire, then archive or destroy/delete, on conditions like 'last discovered' age. It applies actions consistently across large CI populations without ad-hoc scripting.",
     "distractor_notes": {
-      "B": "Deleting rows directly skips relationship cleanup, audit, and the lifecycle states Data Manager manages — it's exactly the un-governed approach Data Manager replaces.",
-      "C": "Health remediation surfaces and fixes quality issues; it isn't the scheduled lifecycle (retire/archive/delete) engine.",
-      "D": "IRE identifies and reconciles incoming data into CIs; it doesn't run retirement/deletion lifecycle policies."
+      "B": "IRE identifies and reconciles incoming data into CIs; it doesn't run retirement/deletion lifecycle policies.",
+      "C": "Deleting rows directly skips relationship cleanup, audit, and the lifecycle states Data Manager manages — it's exactly the un-governed approach Data Manager replaces.",
+      "D": "Health remediation surfaces and fixes quality issues; it isn't the scheduled lifecycle (retire/archive/delete) engine."
     },
     "references": [
       {
@@ -107,7 +107,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Archiving removes the CI immediately; destroying keeps a copy in an archive table"
+        "text": "Archiving applies only to relationships; destroying applies only to attributes"
       },
       {
         "id": "B",
@@ -119,7 +119,7 @@
       },
       {
         "id": "D",
-        "text": "Archiving applies only to relationships; destroying applies only to attributes"
+        "text": "Archiving removes the CI immediately; destroying keeps a copy in an archive table"
       }
     ],
     "correct": [
@@ -127,9 +127,9 @@
     ],
     "rationale": "Lifecycle actions escalate in finality. Archive moves the CI off the active tables into archive storage so it's out of operational use but still recoverable for audit/compliance. Destroy/delete permanently removes the record. Retire is a softer state change that precedes both.",
     "distractor_notes": {
-      "A": "Reversed. Archiving retains a recoverable copy; it does not remove immediately and irreversibly.",
+      "A": "Both actions operate on the CI record as a whole, not selectively on relationships vs attributes.",
       "C": "Retiring is a state change; archive and destroy are distinct data actions, not synonyms for setting Retired.",
-      "D": "Both actions operate on the CI record as a whole, not selectively on relationships vs attributes."
+      "D": "Reversed. Archiving retains a recoverable copy; it does not remove immediately and irreversibly."
     },
     "references": [
       {
@@ -203,7 +203,7 @@
     "options": [
       {
         "id": "A",
-        "text": "It decides which data source is authoritative for each attribute"
+        "text": "It defines how long a CI is retained before deletion"
       },
       {
         "id": "B",
@@ -211,11 +211,11 @@
       },
       {
         "id": "C",
-        "text": "It defines how long a CI is retained before deletion"
+        "text": "It controls which users can edit a CI class"
       },
       {
         "id": "D",
-        "text": "It controls which users can edit a CI class"
+        "text": "It decides which data source is authoritative for each attribute"
       }
     ],
     "correct": [
@@ -223,9 +223,9 @@
     ],
     "rationale": "Identification rules answer the question 'is this the same CI I already have?' Each rule contains one or more identifier entries whose criterion attributes (e.g., serial number, name) are matched against existing records to identify an exact match, create a new CI, or flag a duplicate.",
     "distractor_notes": {
-      "A": "That's a reconciliation rule's job — deciding the authoritative source per attribute.",
-      "C": "Retention/deletion is Data Manager lifecycle, not identification.",
-      "D": "Edit access is controlled by roles/ACLs, not IRE identification rules."
+      "A": "Retention/deletion is Data Manager lifecycle, not identification.",
+      "C": "Edit access is controlled by roles/ACLs, not IRE identification rules.",
+      "D": "That's a reconciliation rule's job — deciding the authoritative source per attribute."
     },
     "references": [
       {
@@ -251,7 +251,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Which source may write a given attribute (authority)."
+        "text": "The order in which CI classes appear in CI Class Manager"
       },
       {
         "id": "B",
@@ -259,7 +259,7 @@
       },
       {
         "id": "C",
-        "text": "The order in which CI classes appear in CI Class Manager"
+        "text": "Which source may write a given attribute (authority)."
       },
       {
         "id": "D",
@@ -267,12 +267,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Reconciliation rules enforce data authority. When multiple sources write to the same CI, the reconciliation rule names which source 'owns' a particular attribute (or set of attributes), so a less authoritative integration can't clobber values maintained by the authoritative one.",
     "distractor_notes": {
+      "A": "CI Class Manager display order has nothing to do with IRE reconciliation.",
       "B": "Matching/merging is identification, not reconciliation. Reconciliation arbitrates updates once a CI is identified.",
-      "C": "CI Class Manager display order has nothing to do with IRE reconciliation.",
       "D": "Health scan scheduling is a separate dashboard configuration."
     },
     "references": [
@@ -303,25 +303,25 @@
       },
       {
         "id": "B",
-        "text": "A de-duplication task."
+        "text": "A reconciliation rule exception"
       },
       {
         "id": "C",
-        "text": "A data certification filter"
+        "text": "A de-duplication task."
       },
       {
         "id": "D",
-        "text": "A reconciliation rule exception"
+        "text": "A data certification filter"
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "When IRE detects records that resolve to the same real-world item, it raises de-duplication tasks. These drive a remediation workflow where an administrator confirms the duplicate set and merges them, collapsing the records into a single CI and preserving relationships.",
     "distractor_notes": {
       "A": "Completeness measures missing attributes, not duplicate identity collisions.",
-      "C": "Certification asks humans to verify data; it isn't the duplicate-merge mechanism.",
-      "D": "Reconciliation governs attribute authority; it doesn't itself create a remediation task for duplicates."
+      "B": "Reconciliation governs attribute authority; it doesn't itself create a remediation task for duplicates.",
+      "D": "Certification asks humans to verify data; it isn't the duplicate-merge mechanism."
     },
     "references": [
       {
@@ -347,11 +347,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Only view raw cmdb_ci table rows"
+        "text": "Monitor CMDB health and remediate from a workspace."
       },
       {
         "id": "B",
-        "text": "Monitor CMDB health and remediate from a workspace."
+        "text": "Only view raw cmdb_ci table rows"
       },
       {
         "id": "C",
@@ -363,11 +363,11 @@
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "The CMDB Workspace is the manager's cockpit: health KPIs, remediation queues, and data management surfaced together so a configuration manager can see quality problems and act on them without hopping across disparate modules.",
     "distractor_notes": {
-      "A": "It's far more than a table view — it's an analytics-and-action workspace.",
+      "B": "It's far more than a table view — it's an analytics-and-action workspace.",
       "C": "Pattern authoring lives in Discovery / Pattern Designer, not the CMDB manager workspace.",
       "D": "Incident notifications are an ITSM concern, unrelated to the CMDB workspace's purpose."
     },
@@ -395,7 +395,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Run the policy in preview to see impacted CIs first."
+        "text": "Turn off CMDB Health scans during execution"
       },
       {
         "id": "B",
@@ -403,21 +403,21 @@
       },
       {
         "id": "C",
-        "text": "Disable IRE while the policy runs"
+        "text": "Run the policy in preview to see impacted CIs first."
       },
       {
         "id": "D",
-        "text": "Turn off CMDB Health scans during execution"
+        "text": "Disable IRE while the policy runs"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Lifecycle actions can be destructive, so Data Manager lets you preview the population a policy targets before it executes. Reviewing the impacted set first is the governance-minded way to avoid retiring or destroying CIs you didn't intend to.",
     "distractor_notes": {
+      "A": "Health scans are unrelated to validating which CIs a lifecycle policy targets.",
       "B": "Manual deletion bypasses the very lifecycle governance you're trying to validate and risks orphaned relationships.",
-      "C": "Disabling IRE doesn't validate the policy and would harm ongoing reconciliation.",
-      "D": "Health scans are unrelated to validating which CIs a lifecycle policy targets."
+      "D": "Disabling IRE doesn't validate the policy and would harm ongoing reconciliation."
     },
     "references": [
       {
@@ -443,11 +443,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Because the CMDB is configured once and never changes"
+        "text": "Because data quality requires ongoing policy, ownership"
       },
       {
         "id": "B",
-        "text": "Because data quality requires ongoing policy, ownership"
+        "text": "Because governance applies only during the initial Discovery rollout"
       },
       {
         "id": "C",
@@ -455,17 +455,17 @@
       },
       {
         "id": "D",
-        "text": "Because governance applies only during the initial Discovery rollout"
+        "text": "Because the CMDB is configured once and never changes"
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "A CMDB decays without continuous care — environments change, sources drift, duplicates creep in. Governance is therefore a standing program: defined owners, recurring certification, health monitoring, and lifecycle management that persist long after the implementation 'project' ends.",
     "distractor_notes": {
-      "A": "The opposite is true — the environment changes constantly, which is exactly why governance must be ongoing.",
+      "B": "Governance must outlive the rollout; limiting it to initial Discovery is how CMDBs rot.",
       "C": "Governance defines who maintains data, but it isn't about freezing edit rights to a project team forever.",
-      "D": "Governance must outlive the rollout; limiting it to initial Discovery is how CMDBs rot."
+      "D": "The opposite is true — the environment changes constantly, which is exactly why governance must be ongoing."
     },
     "references": [
       {
@@ -491,15 +491,15 @@
     "options": [
       {
         "id": "A",
-        "text": "A unique sys_id automatically assigned to every record"
+        "text": "A label printed on physical hardware assets"
       },
       {
         "id": "B",
-        "text": "A definition grouping identifier entries for a class."
+        "text": "A unique sys_id automatically assigned to every record"
       },
       {
         "id": "C",
-        "text": "A label printed on physical hardware assets"
+        "text": "A definition grouping identifier entries for a class."
       },
       {
         "id": "D",
@@ -507,12 +507,12 @@
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "A CI Identifier is the class-level definition that holds the identifier entries (the ordered sets of criterion attributes) IRE evaluates to match incoming data to existing CIs. Independent vs dependent identifiers determine whether a CI can be identified on its own or only in the context of a related CI.",
     "distractor_notes": {
-      "A": "sys_id is the platform's internal record key; the CI Identifier is a configurable matching definition, not the sys_id.",
-      "C": "Asset tags are physical labels, unrelated to the IRE identifier construct.",
+      "A": "Asset tags are physical labels, unrelated to the IRE identifier construct.",
+      "B": "sys_id is the platform's internal record key; the CI Identifier is a configurable matching definition, not the sys_id.",
       "D": "Source precedence is part of reconciliation, not the identifier definition itself."
     },
     "references": [
@@ -539,29 +539,29 @@
     "options": [
       {
         "id": "A",
-        "text": "An independent identifier"
+        "text": "A data certification task"
       },
       {
         "id": "B",
-        "text": "A dependent identifier (parent CI)."
-      },
-      {
-        "id": "C",
         "text": "A reconciliation exclusion"
       },
       {
+        "id": "C",
+        "text": "An independent identifier"
+      },
+      {
         "id": "D",
-        "text": "A data certification task"
+        "text": "A dependent identifier (parent CI)."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Dependent identifiers handle CIs that aren't unique on their own. The engine identifies them only in combination with a qualifying related CI (e.g., the hosting server), using the relationship plus the dependent CI's attributes to pin down identity.",
     "distractor_notes": {
-      "A": "An independent identifier would assume the CI is uniquely identifiable by its own attributes — exactly what's not true here.",
-      "C": "Reconciliation governs which source writes attributes, not contextual identity.",
-      "D": "Certification is a human verification process, not an identity-resolution mechanism."
+      "A": "Certification is a human verification process, not an identity-resolution mechanism.",
+      "B": "Reconciliation governs which source writes attributes, not contextual identity.",
+      "C": "An independent identifier would assume the CI is uniquely identifiable by its own attributes — exactly what's not true here."
     },
     "references": [
       {
@@ -587,7 +587,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Condition-based rules for how CI data is maintained."
+        "text": "To disable relationships between CIs"
       },
       {
         "id": "B",
@@ -599,17 +599,17 @@
       },
       {
         "id": "D",
-        "text": "To disable relationships between CIs"
+        "text": "Condition-based rules for how CI data is maintained."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Policies turn governance intent into automated, repeatable enforcement: conditions select the CIs, actions define what happens (retire, archive, remediate), and the rule runs consistently so quality standards aren't dependent on someone remembering to act.",
     "distractor_notes": {
+      "A": "Disabling relationships would damage the service model; that's not what policies are for.",
       "B": "Policies govern data already in the CMDB; they don't substitute for ingestion sources.",
-      "C": "Governance restricts and assigns responsibility — it doesn't hand admin to everyone.",
-      "D": "Disabling relationships would damage the service model; that's not what policies are for."
+      "C": "Governance restricts and assigns responsibility — it doesn't hand admin to everyone."
     },
     "references": [
       {
@@ -635,29 +635,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Update an existing CI it matched via identifier entries"
-      },
-      {
-        "id": "B",
-        "text": "Insert a new CI when no match is found"
-      },
-      {
-        "id": "C",
         "text": "Automatically write a new Discovery pattern"
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "Update an existing CI it matched via identifier entries"
+      },
+      {
+        "id": "C",
         "text": "Generate a CMDB Health dashboard tab"
+      },
+      {
+        "id": "D",
+        "text": "Insert a new CI when no match is found"
       }
     ],
     "correct": [
-      "A",
-      "B"
+      "B",
+      "D"
     ],
     "rationale": "IRE's core job at ingestion is identity resolution: match-and-update an existing CI, or insert a new one when nothing matches (and flag duplicates/errors when the data is ambiguous). Authoring patterns and building dashboards are unrelated functions.",
     "distractor_notes": {
-      "C": "Pattern authoring is a Discovery design task; IRE never writes patterns.",
-      "D": "Dashboard tabs are part of CMDB Health configuration, not IRE processing output."
+      "A": "Pattern authoring is a Discovery design task; IRE never writes patterns.",
+      "C": "Dashboard tabs are part of CMDB Health configuration, not IRE processing output."
     },
     "references": [
       {
@@ -683,29 +683,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The failed CIs are automatically deleted"
-      },
-      {
-        "id": "B",
         "text": "The discrepancies are corrected to reflect reality."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "IRE re-runs all identification rules platform-wide"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "The CMDB Health score is permanently locked"
+      },
+      {
+        "id": "D",
+        "text": "The failed CIs are automatically deleted"
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Certification is a detect step; remediation is the act. A failed certification flags data that no longer matches reality, and the governance loop closes when someone corrects the record (or the underlying source). Failing certification doesn't delete CIs or trigger platform-wide rule reruns.",
     "distractor_notes": {
-      "A": "Failing certification signals 'fix me', not 'destroy me' — deletion is a deliberate lifecycle action.",
-      "C": "Certification results don't cascade into a global IRE rerun.",
-      "D": "Health scores recompute on each scan; certification doesn't lock them."
+      "B": "Certification results don't cascade into a global IRE rerun.",
+      "C": "Health scores recompute on each scan; certification doesn't lock them.",
+      "D": "Failing certification signals 'fix me', not 'destroy me' — deletion is a deliberate lifecycle action."
     },
     "references": [
       {
@@ -731,7 +731,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The Configuration / CMDB Manager"
+        "text": "The network firewall"
       },
       {
         "id": "B",
@@ -739,21 +739,21 @@
       },
       {
         "id": "C",
-        "text": "The network firewall"
+        "text": "The change approver board only"
       },
       {
         "id": "D",
-        "text": "The change approver board only"
+        "text": "The Configuration / CMDB Manager"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Above the strategic governance board sits an operational owner — the Configuration/CMDB Manager — who lives in the health dashboards and workspace, drives remediation, oversees certification, and executes lifecycle policy. They turn governance standards into daily upkeep.",
     "distractor_notes": {
+      "A": "A firewall is infrastructure, not a governance role.",
       "B": "Incident users consume services; they don't own CMDB operational health.",
-      "C": "A firewall is infrastructure, not a governance role.",
-      "D": "The CAB approves changes; it isn't the steward of CMDB data quality."
+      "C": "The CAB approves changes; it isn't the steward of CMDB data quality."
     },
     "references": [
       {
@@ -783,25 +783,25 @@
       },
       {
         "id": "B",
-        "text": "Because IRE enforces consistent identification and reconciliation"
+        "text": "Because IRE encrypts the CI data"
       },
       {
         "id": "C",
-        "text": "Because direct inserts are technically impossible"
+        "text": "Because IRE enforces consistent identification and reconciliation"
       },
       {
         "id": "D",
-        "text": "Because IRE encrypts the CI data"
+        "text": "Because direct inserts are technically impossible"
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "IRE is the single front door to the CMDB. Routing every source through it means the same identification logic prevents duplicate CIs and the same reconciliation rules stop a weak source from overwriting authoritative data. Bypassing it is the fastest way to corrupt the CMDB.",
     "distractor_notes": {
       "A": "The benefit is data integrity and consistency, not raw speed — IRE adds processing.",
-      "C": "Direct inserts are possible; they're just strongly discouraged because they skip governance.",
-      "D": "IRE governs identity and reconciliation; it isn't an encryption layer."
+      "B": "IRE governs identity and reconciliation; it isn't an encryption layer.",
+      "D": "Direct inserts are possible; they're just strongly discouraged because they skip governance."
     },
     "references": [
       {
@@ -827,11 +827,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Destroy → Archive → Retire"
+        "text": "Retire → Archive → Destroy"
       },
       {
         "id": "B",
-        "text": "Retire → Archive → Destroy"
+        "text": "Certify → Reconcile → Identify"
       },
       {
         "id": "C",
@@ -839,17 +839,17 @@
       },
       {
         "id": "D",
-        "text": "Certify → Reconcile → Identify"
+        "text": "Destroy → Archive → Retire"
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "The lifecycle escalates in finality: first Retire (mark the CI out of active operation), then Archive (move it off active tables but keep it recoverable), then Destroy (permanent removal). Each stage is a more irreversible step than the last.",
     "distractor_notes": {
-      "A": "Reversed — you don't destroy before retiring; that's the opposite of controlled retirement.",
+      "B": "Those are IRE/certification concepts, not the retire/archive/destroy lifecycle.",
       "C": "Discover is an ingestion action, not the tail end of a retirement lifecycle.",
-      "D": "Those are IRE/certification concepts, not the retire/archive/destroy lifecycle."
+      "D": "Reversed — you don't destroy before retiring; that's the opposite of controlled retirement."
     },
     "references": [
       {
@@ -875,11 +875,11 @@
     "options": [
       {
         "id": "A",
-        "text": "A mandatory-attribute data policy for the CI class."
+        "text": "Turning off Discovery so no CIs are created"
       },
       {
         "id": "B",
-        "text": "A weekly email reminding people to fill in owners"
+        "text": "A mandatory-attribute data policy for the CI class."
       },
       {
         "id": "C",
@@ -887,17 +887,17 @@
       },
       {
         "id": "D",
-        "text": "Turning off Discovery so no CIs are created"
+        "text": "A weekly email reminding people to fill in owners"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Enforcement at entry beats clean-up after the fact. Defining the attributes as mandatory (via data policy / required-field governance on the class) prevents incomplete CIs from being saved in the first place, which is exactly the governance principle of preventing bad data rather than chasing it.",
     "distractor_notes": {
-      "B": "Reminders rely on human diligence and let bad data in — weak governance.",
+      "A": "Disabling Discovery sacrifices the CMDB's whole purpose to avoid a data-quality rule.",
       "C": "Mass-deleting incomplete CIs destroys potentially real infrastructure records; prevention is preferred.",
-      "D": "Disabling Discovery sacrifices the CMDB's whole purpose to avoid a data-quality rule."
+      "D": "Reminders rely on human diligence and let bad data in — weak governance."
     },
     "references": [
       {
@@ -923,29 +923,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The source name used to enforce attribute authority."
+        "text": "It is the CI's install status"
       },
       {
         "id": "B",
-        "text": "It is the physical disk where the CMDB is stored"
-      },
-      {
-        "id": "C",
         "text": "It is the user who last viewed the CI"
       },
       {
+        "id": "C",
+        "text": "The source name used to enforce attribute authority."
+      },
+      {
         "id": "D",
-        "text": "It is the CI's install status"
+        "text": "It is the physical disk where the CMDB is stored"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Each payload carries a data source (e.g., 'ServiceNow', a specific Service Graph Connector, an import). Reconciliation rules reference these sources to decide who's authoritative for which attributes — so identifying the source is what makes 'don't let source X overwrite source Y' possible.",
     "distractor_notes": {
-      "B": "Data source is a logical origin label, not physical storage.",
-      "C": "Viewing a CI doesn't make someone a data source.",
-      "D": "Install status is an attribute value, not the origin of the data."
+      "A": "Install status is an attribute value, not the origin of the data.",
+      "B": "Viewing a CI doesn't make someone a data source.",
+      "D": "Data source is a logical origin label, not physical storage."
     },
     "references": [
       {
@@ -971,29 +971,29 @@
     "options": [
       {
         "id": "A",
-        "text": "They consume too much disk space"
+        "text": "They prevent users from logging in"
       },
       {
         "id": "B",
-        "text": "Without relationships they can't join service maps."
+        "text": "They consume too much disk space"
       },
       {
         "id": "C",
-        "text": "They automatically delete related incidents"
+        "text": "Without relationships they can't join service maps."
       },
       {
         "id": "D",
-        "text": "They prevent users from logging in"
+        "text": "They automatically delete related incidents"
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "The CMDB earns its keep through relationships — they power service mapping, impact analysis, and dependency views. An orphan CI is data with no context: it can't show what it supports or depends on, so relationship health is a core governance KPI and orphans are flagged for remediation.",
     "distractor_notes": {
-      "A": "Storage is trivial; the real cost is lost analytical value, not disk.",
-      "C": "Orphan CIs don't delete incidents.",
-      "D": "CIs have nothing to do with user authentication."
+      "A": "CIs have nothing to do with user authentication.",
+      "B": "Storage is trivial; the real cost is lost analytical value, not disk.",
+      "D": "Orphan CIs don't delete incidents."
     },
     "references": [
       {
@@ -1019,11 +1019,11 @@
     "options": [
       {
         "id": "A",
-        "text": "An automated machine-discovery control"
+        "text": "A manual attestation control."
       },
       {
         "id": "B",
-        "text": "A manual attestation control."
+        "text": "An automated machine-discovery control"
       },
       {
         "id": "C",
@@ -1035,11 +1035,11 @@
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Automated scans catch what machines can see; certification covers what they can't — business ownership, accuracy of human-maintained fields, contextual correctness. It's a manual attestation layer that complements Discovery and Health, closing gaps automation alone leaves.",
     "distractor_notes": {
-      "A": "Certification is explicitly the human counterpart to automated discovery, not another machine scan.",
+      "B": "Certification is explicitly the human counterpart to automated discovery, not another machine scan.",
       "C": "It governs data accuracy, not network security.",
       "D": "It has nothing to do with backups."
     },
@@ -1067,29 +1067,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Disable IRE for that import so it inserts everything"
-      },
-      {
-        "id": "B",
-        "text": "Ensure the payload provides the criterion attributes the identifier needs"
-      },
-      {
-        "id": "C",
         "text": "Delete the class so the import can't run"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Lower the CMDB Health threshold so duplicates don't show"
+      },
+      {
+        "id": "C",
+        "text": "Disable IRE for that import so it inserts everything"
+      },
+      {
+        "id": "D",
+        "text": "Ensure the payload provides the criterion attributes the identifier needs"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Duplicates from a payload usually mean IRE has nothing reliable to match on. The fix is to supply the criterion attributes the identifier expects (or revise the identification rule to match what the source can provide) so IRE can resolve identity instead of inserting new records.",
     "distractor_notes": {
-      "A": "Disabling IRE removes the guardrail and guarantees more duplicates — the opposite of governance.",
-      "C": "Deleting the class destroys legitimate CIs and doesn't address the matching gap.",
-      "D": "Hiding duplicates on a dashboard doesn't fix the underlying identity problem."
+      "A": "Deleting the class destroys legitimate CIs and doesn't address the matching gap.",
+      "B": "Hiding duplicates on a dashboard doesn't fix the underlying identity problem.",
+      "C": "Disabling IRE removes the guardrail and guarantees more duplicates — the opposite of governance."
     },
     "references": [
       {
@@ -1119,11 +1119,11 @@
       },
       {
         "id": "B",
-        "text": "Faster network discovery"
+        "text": "A replacement for the change management process"
       },
       {
         "id": "C",
-        "text": "A replacement for the change management process"
+        "text": "Faster network discovery"
       },
       {
         "id": "D",
@@ -1135,8 +1135,8 @@
     ],
     "rationale": "The value of Data Manager is governance, not magic: lifecycle actions become declarative policies with conditions, previews, scheduling, and an audit trail — repeatable and consistent — instead of one-off scripts that are hard to review, easy to get wrong, and invisible after they run.",
     "distractor_notes": {
-      "B": "Data Manager manages existing CIs' lifecycle; it doesn't perform network discovery.",
-      "C": "It complements but does not replace change management.",
+      "B": "It complements but does not replace change management.",
+      "C": "Data Manager manages existing CIs' lifecycle; it doesn't perform network discovery.",
       "D": "Building business services is a CSDM/service-modeling activity, not a Data Manager function."
     },
     "references": [
@@ -1159,7 +1159,7 @@
     "subdomain": "Multisource CMDB",
     "difficulty": "recall",
     "type": "single_select",
-    "stem": "What problem does Multisource CMDB solve for governance teams?",
+    "stem": "From a data governance standpoint, what problem does Multisource CMDB solve?",
     "options": [
       {
         "id": "A",
@@ -1171,11 +1171,11 @@
       },
       {
         "id": "C",
-        "text": "It prevents Discovery from ever updating a CI"
+        "text": "It deletes any CI touched by more than one source"
       },
       {
         "id": "D",
-        "text": "It deletes any CI touched by more than one source"
+        "text": "It prevents Discovery from ever updating a CI"
       }
     ],
     "correct": [
@@ -1184,8 +1184,8 @@
     "rationale": "Multisource CMDB keeps a per-source record of what each integration reported for an attribute and what the reconciled (winning) value is. That transparency lets governance teams see exactly where sources disagree and why a particular value won, instead of silently overwriting and losing the trail.",
     "distractor_notes": {
       "A": "It surfaces source contributions rather than hiding them — the opposite of obscuring sources.",
-      "C": "It doesn't block Discovery; it records what Discovery and other sources each reported.",
-      "D": "Multiple sources on one CI is normal and expected; nothing is deleted for it."
+      "C": "Multiple sources on one CI is normal and expected; nothing is deleted for it.",
+      "D": "It doesn't block Discovery; it records what Discovery and other sources each reported."
     },
     "references": [
       {
@@ -1211,11 +1211,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Rank sources so the most authoritative one wins."
+        "text": "To order CI classes alphabetically"
       },
       {
         "id": "B",
-        "text": "To order CI classes alphabetically"
+        "text": "Rank sources so the most authoritative one wins."
       },
       {
         "id": "C",
@@ -1227,11 +1227,11 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "When several sources can write the same attribute, precedence breaks the tie: the higher-precedence (more authoritative) source's value is retained. It's the practical lever governance uses to make reconciliation deterministic rather than last-write-wins.",
     "distractor_notes": {
-      "B": "Class ordering is unrelated to source precedence.",
+      "A": "Class ordering is unrelated to source precedence.",
       "C": "Dashboard load order has nothing to do with reconciliation precedence.",
       "D": "MID Server polling is a Discovery/integration setting, not reconciliation precedence."
     },
@@ -1259,29 +1259,29 @@
     "options": [
       {
         "id": "A",
-        "text": "CMDB Groups"
+        "text": "A UI policy"
       },
       {
         "id": "B",
-        "text": "A Discovery schedule"
-      },
-      {
-        "id": "C",
         "text": "A business rule on the incident table"
       },
       {
+        "id": "C",
+        "text": "CMDB Groups"
+      },
+      {
         "id": "D",
-        "text": "A UI policy"
+        "text": "A Discovery schedule"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "CMDB Groups define a reusable, query-based set of CIs. Once defined, that group can drive remediation, certification, reporting, and Data Manager actions against precisely the population you care about, instead of rebuilding the same filter every time.",
     "distractor_notes": {
-      "B": "A Discovery schedule controls when scanning runs, not a reusable governance population.",
-      "C": "Incident business rules act on incidents, not CMDB scoping.",
-      "D": "UI policies control form behavior, not CI population scoping."
+      "A": "UI policies control form behavior, not CI population scoping.",
+      "B": "Incident business rules act on incidents, not CMDB scoping.",
+      "D": "A Discovery schedule controls when scanning runs, not a reusable governance population."
     },
     "references": [
       {
@@ -1311,11 +1311,11 @@
       },
       {
         "id": "B",
-        "text": "A user changing their password"
+        "text": "A successful login to the instance"
       },
       {
         "id": "C",
-        "text": "A successful login to the instance"
+        "text": "A user changing their password"
       },
       {
         "id": "D",
@@ -1327,8 +1327,8 @@
     ],
     "rationale": "Remediation is the action arm of Insight. Health metrics and rules detect CIs that fail completeness, compliance, or correctness standards, and those findings feed remediation queues where owners fix the data. Detection drives remediation; that's the governance loop.",
     "distractor_notes": {
-      "B": "Password changes are identity events, unrelated to CMDB data quality.",
-      "C": "A login doesn't indicate a data-quality issue to remediate.",
+      "B": "A login doesn't indicate a data-quality issue to remediate.",
+      "C": "Password changes are identity events, unrelated to CMDB data quality.",
       "D": "Closing an unrelated incident doesn't surface a CMDB defect."
     },
     "references": [
@@ -1355,11 +1355,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Discovery's OS value overwrites the SCCM value because Discovery always wins"
+        "text": "The SCCM-sourced OS value is retained"
       },
       {
         "id": "B",
-        "text": "The SCCM-sourced OS value is retained"
+        "text": "Both values are concatenated into one string"
       },
       {
         "id": "C",
@@ -1367,17 +1367,17 @@
       },
       {
         "id": "D",
-        "text": "Both values are concatenated into one string"
+        "text": "Discovery's OS value overwrites the SCCM value because Discovery always wins"
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "That's the entire point of reconciliation: the rule designates SCCM as authoritative for OS, so Discovery — though it can update other attributes — cannot clobber the OS field. The authoritative source's value stands, keeping the attribute trustworthy.",
     "distractor_notes": {
-      "A": "Discovery does not automatically win; reconciliation rules override that assumption per attribute.",
+      "B": "Reconciliation keeps a single authoritative value; it doesn't concatenate.",
       "C": "Conflicting attribute values don't delete CIs.",
-      "D": "Reconciliation keeps a single authoritative value; it doesn't concatenate."
+      "D": "Discovery does not automatically win; reconciliation rules override that assumption per attribute."
     },
     "references": [
       {
@@ -1403,11 +1403,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Defining and maintaining data quality standards and ownership"
+        "text": "Continuously monitoring CMDB health and driving remediation"
       },
       {
         "id": "B",
-        "text": "Continuously monitoring CMDB health and driving remediation"
+        "text": "Defining and maintaining data quality standards and ownership"
       },
       {
         "id": "C",
@@ -1451,7 +1451,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Destroy the CIs immediately on retirement"
+        "text": "Delete them but keep a screenshot"
       },
       {
         "id": "B",
@@ -1459,11 +1459,11 @@
       },
       {
         "id": "C",
-        "text": "Never retire them, just hide them from reports"
+        "text": "Destroy the CIs immediately on retirement"
       },
       {
         "id": "D",
-        "text": "Delete them but keep a screenshot"
+        "text": "Never retire them, just hide them from reports"
       }
     ],
     "correct": [
@@ -1471,9 +1471,9 @@
     ],
     "rationale": "The lifecycle maps neatly to the requirement: retire when decommissioned, archive to retain a recoverable, audit-friendly copy through the two-year window, then destroy once the retention period lapses. Data Manager schedules each transition on conditions so it happens automatically and consistently.",
     "distractor_notes": {
-      "A": "Immediate destruction violates the two-year audit retention requirement.",
-      "C": "Hiding from reports doesn't satisfy retention or proper lifecycle governance.",
-      "D": "A screenshot is not an auditable, recoverable record of the CI."
+      "A": "A screenshot is not an auditable, recoverable record of the CI.",
+      "C": "Immediate destruction violates the two-year audit retention requirement.",
+      "D": "Hiding from reports doesn't satisfy retention or proper lifecycle governance."
     },
     "references": [
       {
@@ -1499,29 +1499,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Control which CIs IRE processes or skips by condition."
-      },
-      {
-        "id": "B",
-        "text": "To include extra columns on a list view"
-      },
-      {
-        "id": "C",
         "text": "To add a CI to a change request"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "To include a user in an assignment group"
+      },
+      {
+        "id": "C",
+        "text": "Control which CIs IRE processes or skips by condition."
+      },
+      {
+        "id": "D",
+        "text": "To include extra columns on a list view"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Inclusion (and exclusion) rules let governance decide what IRE acts on — filtering or qualifying the payload items the engine should process versus ignore. They give fine-grained control so unwanted or low-quality records don't flow into the CMDB.",
     "distractor_notes": {
-      "B": "List view columns are a UI concern, not IRE processing.",
-      "C": "Adding CIs to changes is a change-management activity.",
-      "D": "Group membership is access/assignment, unrelated to IRE."
+      "A": "Adding CIs to changes is a change-management activity.",
+      "B": "Group membership is access/assignment, unrelated to IRE.",
+      "D": "List view columns are a UI concern, not IRE processing."
     },
     "references": [
       {
@@ -1547,29 +1547,29 @@
     "options": [
       {
         "id": "A",
-        "text": "It makes the CMDB look colorful"
-      },
-      {
-        "id": "B",
-        "text": "Consistent naming improves identification."
-      },
-      {
-        "id": "C",
         "text": "It lets you skip IRE entirely"
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "It makes the CMDB look colorful"
+      },
+      {
+        "id": "C",
         "text": "It increases the number of CIs"
+      },
+      {
+        "id": "D",
+        "text": "Consistent naming improves identification."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Conventions aren't cosmetic. Consistent names and attribute formats help IRE match records correctly (fewer duplicates), make data readable and joinable across ITSM/ITOM, and reduce the manual cleanup burden — all core governance wins.",
     "distractor_notes": {
-      "A": "Appearance is irrelevant; the benefit is data integrity and usability.",
-      "C": "Standards complement IRE; they don't replace identity resolution.",
-      "D": "Good conventions tend to reduce duplicate inflation, not increase CI counts."
+      "A": "Standards complement IRE; they don't replace identity resolution.",
+      "B": "Appearance is irrelevant; the benefit is data integrity and usability.",
+      "C": "Good conventions tend to reduce duplicate inflation, not increase CI counts."
     },
     "references": [
       {
@@ -1595,29 +1595,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Which CIs the certification tasks select."
-      },
-      {
-        "id": "B",
-        "text": "The color of the certification banner"
-      },
-      {
-        "id": "C",
         "text": "How fast the MID Server runs"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "The CMDB Health refresh rate"
+      },
+      {
+        "id": "C",
+        "text": "The color of the certification banner"
+      },
+      {
+        "id": "D",
+        "text": "Which CIs the certification tasks select."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "The filter defines the population — which records the certification campaign will ask owners to verify. Scope it well and the right people review the right CIs; scope it poorly and you either miss data or overwhelm reviewers.",
     "distractor_notes": {
-      "B": "There's no governance value in banner color; the filter is about record selection.",
-      "C": "MID Server performance is unrelated to certification filters.",
-      "D": "Health refresh cadence is a separate setting."
+      "A": "MID Server performance is unrelated to certification filters.",
+      "B": "Health refresh cadence is a separate setting.",
+      "C": "There's no governance value in banner color; the filter is about record selection."
     },
     "references": [
       {
@@ -1643,29 +1643,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Because raw tables are read-only"
-      },
-      {
-        "id": "B",
         "text": "A workspace surfaces high-impact issues and ownership."
       },
       {
+        "id": "B",
+        "text": "Because the workspace prevents Discovery from running"
+      },
+      {
         "id": "C",
-        "text": "Because table edits are illegal"
+        "text": "Because raw tables are read-only"
       },
       {
         "id": "D",
-        "text": "Because the workspace prevents Discovery from running"
+        "text": "Because table edits are illegal"
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "A workspace turns remediation into managed work: it ranks issues by impact, assigns and tracks owners, offers guided fixes, and leaves an audit trail. Ad-hoc table edits do the change but skip prioritization, accountability, and traceability — the governance parts.",
     "distractor_notes": {
-      "A": "CMDB tables are editable; the issue is governance, not technical lock.",
-      "C": "Editing tables isn't illegal — it's just ungoverned.",
-      "D": "The workspace doesn't stop Discovery; it organizes remediation."
+      "B": "The workspace doesn't stop Discovery; it organizes remediation.",
+      "C": "CMDB tables are editable; the issue is governance, not technical lock.",
+      "D": "Editing tables isn't illegal — it's just ungoverned."
     },
     "references": [
       {
@@ -1699,11 +1699,11 @@
       },
       {
         "id": "C",
-        "text": "A signal to delete all matching CIs"
+        "text": "A normal event requiring no governance attention"
       },
       {
         "id": "D",
-        "text": "A normal event requiring no governance attention"
+        "text": "A signal to delete all matching CIs"
       }
     ],
     "correct": [
@@ -1712,8 +1712,8 @@
     "rationale": "Matching multiple CIs means identity is ambiguous — often a symptom of pre-existing duplicates or weak identifiers. IRE flags these rather than guessing, so governance can resolve the ambiguity (merge duplicates, tighten identifiers) instead of silently corrupting a record.",
     "distractor_notes": {
       "A": "It's specifically not a clean single match — several CIs qualified.",
-      "C": "Deleting all matches would destroy legitimate data; review and merge is correct.",
-      "D": "Ambiguous matches absolutely warrant attention; ignoring them entrenches duplicates."
+      "C": "Ambiguous matches absolutely warrant attention; ignoring them entrenches duplicates.",
+      "D": "Deleting all matches would destroy legitimate data; review and merge is correct."
     },
     "references": [
       {
@@ -1739,7 +1739,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Installed / In Use"
+        "text": "On Order"
       },
       {
         "id": "B",
@@ -1747,11 +1747,11 @@
       },
       {
         "id": "C",
-        "text": "On Order"
+        "text": "Pending Install"
       },
       {
         "id": "D",
-        "text": "Pending Install"
+        "text": "Installed / In Use"
       }
     ],
     "correct": [
@@ -1759,9 +1759,9 @@
     ],
     "rationale": "Retired marks a CI that has been taken out of active service. It's the lifecycle state that precedes archival or destruction and keeps the record visible (but clearly inactive) so reporting and impact analysis don't treat it as live.",
     "distractor_notes": {
-      "A": "Installed/In Use indicates an active CI, the opposite of retired.",
-      "C": "On Order is a procurement state before the CI exists operationally.",
-      "D": "Pending Install precedes go-live, not retirement."
+      "A": "On Order is a procurement state before the CI exists operationally.",
+      "C": "Pending Install precedes go-live, not retirement.",
+      "D": "Installed/In Use indicates an active CI, the opposite of retired."
     },
     "references": [
       {
@@ -1787,29 +1787,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Number of CIs in the database"
+        "text": "Total disk used by cmdb tables"
       },
       {
         "id": "B",
-        "text": "Overall CMDB Health score"
+        "text": "Number of CIs in the database"
       },
       {
         "id": "C",
-        "text": "Number of users with admin rights"
+        "text": "Overall CMDB Health score"
       },
       {
         "id": "D",
-        "text": "Total disk used by cmdb tables"
+        "text": "Number of users with admin rights"
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Trustworthiness is quality, not quantity. The CMDB Health score rolls completeness, compliance, and correctness into a defensible measure of how reliable the data is — exactly the kind of summary governance reports upward. Raw CI counts say nothing about accuracy.",
     "distractor_notes": {
-      "A": "A big CMDB full of bad data is worse than a small accurate one; counts don't equal trust.",
-      "C": "Admin headcount is a security metric, not a data-trust metric.",
-      "D": "Storage size is irrelevant to whether the data is correct."
+      "A": "Storage size is irrelevant to whether the data is correct.",
+      "B": "A big CMDB full of bad data is worse than a small accurate one; counts don't equal trust.",
+      "D": "Admin headcount is a security metric, not a data-trust metric."
     },
     "references": [
       {
@@ -1839,15 +1839,15 @@
       },
       {
         "id": "B",
-        "text": "The email inbound action processor"
+        "text": "The survey engine"
       },
       {
         "id": "C",
-        "text": "The knowledge base search API"
+        "text": "The email inbound action processor"
       },
       {
         "id": "D",
-        "text": "The survey engine"
+        "text": "The knowledge base search API"
       }
     ],
     "correct": [
@@ -1855,9 +1855,9 @@
     ],
     "rationale": "External sources submit payloads to IRE through its API (the CMDB Instance / Identification and Reconciliation web service, e.g., createOrUpdateCI). This is what lets Service Graph Connectors and custom integrations get the benefit of identification and reconciliation rather than writing straight to tables.",
     "distractor_notes": {
-      "B": "Inbound email actions process emails, not CI identification payloads.",
-      "C": "Knowledge search is unrelated to CMDB ingestion.",
-      "D": "The survey engine has nothing to do with IRE."
+      "B": "The survey engine has nothing to do with IRE.",
+      "C": "Inbound email actions process emails, not CI identification payloads.",
+      "D": "Knowledge search is unrelated to CMDB ingestion."
     },
     "references": [
       {
@@ -1887,11 +1887,11 @@
       },
       {
         "id": "B",
-        "text": "Rules on whether a source may insert."
+        "text": "CMDB Health remediation tasks"
       },
       {
         "id": "C",
-        "text": "CMDB Health remediation tasks"
+        "text": "Rules on whether a source may insert."
       },
       {
         "id": "D",
@@ -1899,12 +1899,12 @@
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "IRE data source rules can constrain what a given source is permitted to do — for instance allowing updates but blocking new CI creation for classes it shouldn't own. That keeps weak sources from polluting the CMDB with records they have no authority to create.",
     "distractor_notes": {
       "A": "Precedence arbitrates attribute values; it doesn't by itself gate insert-vs-update permission.",
-      "C": "Remediation cleans up after the fact; the goal here is prevention at ingestion.",
+      "B": "Remediation cleans up after the fact; the goal here is prevention at ingestion.",
       "D": "Certification verifies existing data; it doesn't control source insert rights."
     },
     "references": [
@@ -1931,7 +1931,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Auto-applied without review in every case"
+        "text": "Ignored, since suggestions are never useful"
       },
       {
         "id": "B",
@@ -1939,7 +1939,7 @@
       },
       {
         "id": "C",
-        "text": "Ignored, since suggestions are never useful"
+        "text": "Auto-applied without review in every case"
       },
       {
         "id": "D",
@@ -1951,8 +1951,8 @@
     ],
     "rationale": "Suggestions accelerate remediation but governance keeps a human in the loop: an owner reviews the proposed fix, applies or rejects it, and the decision is recorded. That balances speed with accountability and prevents automated suggestions from silently changing trusted data.",
     "distractor_notes": {
-      "A": "Blind auto-apply removes accountability and risks bad bulk changes.",
-      "C": "Suggestions are valuable inputs; ignoring them wastes the tooling.",
+      "A": "Suggestions are valuable inputs; ignoring them wastes the tooling.",
+      "C": "Blind auto-apply removes accountability and risks bad bulk changes.",
       "D": "Routine data fixes don't belong on the CEO's desk."
     },
     "references": [
@@ -1983,11 +1983,11 @@
       },
       {
         "id": "B",
-        "text": "A policy applies uniform rules and leaves an audit trail."
+        "text": "Policies retire CIs faster than the speed of light"
       },
       {
         "id": "C",
-        "text": "Policies retire CIs faster than the speed of light"
+        "text": "A policy applies uniform rules and leaves an audit trail."
       },
       {
         "id": "D",
@@ -1995,12 +1995,12 @@
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Scale plus consistency is the argument. A policy guarantees every CI in scope is handled the same way, with the same conditions and follow-on archive/destroy timing, all logged. Hundreds of teams retiring CIs by hand produces uneven states, missed relationships, and no central record.",
     "distractor_notes": {
       "A": "Manual retirement is possible — it's just inconsistent at scale.",
-      "C": "Speed framing is nonsense; the benefit is consistency and auditability.",
+      "B": "Speed framing is nonsense; the benefit is consistency and auditability.",
       "D": "Manual retirement doesn't wipe the CMDB."
     },
     "references": [
@@ -2031,7 +2031,7 @@
       },
       {
         "id": "B",
-        "text": "CI Class Manager maintains identification rules."
+        "text": "IRE rules can only be edited by exporting XML"
       },
       {
         "id": "C",
@@ -2039,17 +2039,17 @@
       },
       {
         "id": "D",
-        "text": "IRE rules can only be edited by exporting XML"
+        "text": "CI Class Manager maintains identification rules."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "CI Class Manager is the admin surface — it presents each class's identification rules, reconciliation rules, identifier entries, and dependent relationships in one place. IRE is the runtime that applies those definitions during ingestion. Design in Class Manager, execution in IRE.",
     "distractor_notes": {
       "A": "They're tightly coupled: one configures, the other executes.",
-      "C": "Class Manager configures rules; it doesn't replace the engine that runs them.",
-      "D": "Rules are maintained through the Class Manager UI, not only via XML export."
+      "B": "Rules are maintained through the Class Manager UI, not only via XML export.",
+      "C": "Class Manager configures rules; it doesn't replace the engine that runs them."
     },
     "references": [
       {
@@ -2075,29 +2075,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Anyone should be able to create any CI freely with no controls"
-      },
-      {
-        "id": "B",
-        "text": "Manual creation should be controlled and validated"
-      },
-      {
-        "id": "C",
         "text": "Manual CI creation should never be allowed under any circumstance"
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "Anyone should be able to create any CI freely with no controls"
+      },
+      {
+        "id": "C",
         "text": "Manual CIs don't need to pass through IRE"
+      },
+      {
+        "id": "D",
+        "text": "Manual creation should be controlled and validated"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Manual entry has a place (for things automation can't see) but it's a common source of duplicates and gaps. Governance keeps it controlled: restrict who can create, require key attributes, and still route through IRE — so manual records meet the same standards as automated ones.",
     "distractor_notes": {
-      "A": "Uncontrolled manual creation is a top cause of poor CMDB quality.",
-      "C": "An outright ban is impractical; some CIs must be entered manually.",
-      "D": "Manual creation should also benefit from IRE identification to avoid duplicates."
+      "A": "An outright ban is impractical; some CIs must be entered manually.",
+      "B": "Uncontrolled manual creation is a top cause of poor CMDB quality.",
+      "C": "Manual creation should also benefit from IRE identification to avoid duplicates."
     },
     "references": [
       {
@@ -2123,29 +2123,29 @@
     "options": [
       {
         "id": "A",
-        "text": "It shows each source's value and which source won."
-      },
-      {
-        "id": "B",
         "text": "It rolls back the CMDB to yesterday"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "It emails every source owner automatically"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "It deletes the conflicting attribute"
+      },
+      {
+        "id": "D",
+        "text": "It shows each source's value and which source won."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Multisource keeps the contribution history visible: each source's reported value plus the reconciled outcome. The analyst can see precisely which source was authoritative and what each claimed, turning a mysterious value into an explainable reconciliation decision.",
     "distractor_notes": {
-      "B": "It's a transparency feature, not a time-machine rollback.",
-      "C": "It doesn't auto-notify source owners.",
-      "D": "It preserves and explains values; it doesn't delete the attribute."
+      "A": "It's a transparency feature, not a time-machine rollback.",
+      "B": "It doesn't auto-notify source owners.",
+      "C": "It preserves and explains values; it doesn't delete the attribute."
     },
     "references": [
       {
@@ -2175,7 +2175,7 @@
       },
       {
         "id": "B",
-        "text": "They are exactly the same feature with two names"
+        "text": "Neither involves any rules or people"
       },
       {
         "id": "C",
@@ -2183,7 +2183,7 @@
       },
       {
         "id": "D",
-        "text": "Neither involves any rules or people"
+        "text": "They are exactly the same feature with two names"
       }
     ],
     "correct": [
@@ -2191,9 +2191,9 @@
     ],
     "rationale": "The distinction is human vs machine judgment. Certification asks a responsible person to vouch for the data; Health computes scores automatically against completeness/compliance/correctness rules. Used together they cover both what automation can measure and what only a human can confirm.",
     "distractor_notes": {
-      "B": "They are complementary, distinct controls, not the same feature.",
+      "B": "Both involve rules/criteria; certification also involves people.",
       "C": "Reversed — Health is automated, certification is the manual attestation.",
-      "D": "Both involve rules/criteria; certification also involves people."
+      "D": "They are complementary, distinct controls, not the same feature."
     },
     "references": [
       {
@@ -2219,29 +2219,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Let each integration write directly to cmdb_ci for speed"
+        "text": "Disable identification rules to avoid match errors"
       },
       {
         "id": "B",
-        "text": "Require all sources to submit through IRE."
-      },
-      {
-        "id": "C",
         "text": "Give each integration its own duplicate CMDB"
       },
       {
+        "id": "C",
+        "text": "Require all sources to submit through IRE."
+      },
+      {
         "id": "D",
-        "text": "Disable identification rules to avoid match errors"
+        "text": "Let each integration write directly to cmdb_ci for speed"
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "One rule prevents most CMDB chaos: everything goes through IRE. Centralizing ingestion means identification stops duplicates and reconciliation protects authoritative attributes uniformly, no matter how many connectors feed the CMDB. Bypassing IRE for any source breaks that guarantee.",
     "distractor_notes": {
-      "A": "Direct writes skip the very protections you want and breed duplicates.",
-      "C": "Separate CMDBs fragment the single source of truth — the opposite goal.",
-      "D": "Disabling identification removes duplicate prevention entirely."
+      "A": "Disabling identification removes duplicate prevention entirely.",
+      "B": "Separate CMDBs fragment the single source of truth — the opposite goal.",
+      "D": "Direct writes skip the very protections you want and breed duplicates."
     },
     "references": [
       {
@@ -2271,25 +2271,25 @@
       },
       {
         "id": "B",
-        "text": "It removes CIs from active use but keeps a record."
+        "text": "It converts the CIs into incidents"
       },
       {
         "id": "C",
-        "text": "It republishes the CIs as active"
+        "text": "It removes CIs from active use but keeps a record."
       },
       {
         "id": "D",
-        "text": "It converts the CIs into incidents"
+        "text": "It republishes the CIs as active"
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Archiving is the middle ground: the CI leaves active tables so it stops cluttering operational views and reports, yet a recoverable copy remains for audit, compliance, or trend analysis. You get cleanliness now without losing history — and can still destroy later if policy requires.",
     "distractor_notes": {
       "A": "That describes destroy, not archive — archive is recoverable.",
-      "C": "Archiving deactivates; it doesn't republish CIs as active.",
-      "D": "CIs aren't transformed into incidents by archiving."
+      "B": "CIs aren't transformed into incidents by archiving.",
+      "D": "Archiving deactivates; it doesn't republish CIs as active."
     },
     "references": [
       {
@@ -2319,11 +2319,11 @@
       },
       {
         "id": "B",
-        "text": "One reconciled, trusted CMDB all processes reference."
+        "text": "Only Discovery may ever read the CMDB"
       },
       {
         "id": "C",
-        "text": "Only Discovery may ever read the CMDB"
+        "text": "One reconciled, trusted CMDB all processes reference."
       },
       {
         "id": "D",
@@ -2331,12 +2331,12 @@
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Governance defends a single, reconciled CMDB that ITSM, ITOM, security, and reporting all rely on. The value collapses the moment teams maintain rival spreadsheets and shadow databases — decisions then rest on conflicting data. One trusted, continuously reconciled source is the goal.",
     "distractor_notes": {
       "A": "Independent copies are exactly the silos governance exists to eliminate.",
-      "C": "Many processes read the CMDB; Discovery is just one writer.",
+      "B": "Many processes read the CMDB; Discovery is just one writer.",
       "D": "A trusted CMDB is continuously updated, not frozen."
     },
     "references": [
@@ -2411,29 +2411,29 @@
     "options": [
       {
         "id": "A",
-        "text": "CIs missing required attributes"
+        "text": "An employee's expense report"
       },
       {
         "id": "B",
-        "text": "Duplicate CIs that should be merged"
-      },
-      {
-        "id": "C",
         "text": "Slow internet at a branch office"
       },
       {
+        "id": "C",
+        "text": "Duplicate CIs that should be merged"
+      },
+      {
         "id": "D",
-        "text": "An employee's expense report"
+        "text": "CIs missing required attributes"
       }
     ],
     "correct": [
-      "A",
-      "B"
+      "C",
+      "D"
     ],
     "rationale": "Remediation targets data defects: completeness gaps (missing required attributes) and duplicate records are two of the most common. Branch internet speed and expense reports are operational/finance matters with nothing to do with CMDB data quality.",
     "distractor_notes": {
-      "C": "Network performance is an infrastructure issue, not a CMDB data defect.",
-      "D": "Expense reports are a finance process, unrelated to CI quality."
+      "A": "Expense reports are a finance process, unrelated to CI quality.",
+      "B": "Network performance is an infrastructure issue, not a CMDB data defect."
     },
     "references": [
       {
@@ -2459,7 +2459,7 @@
     "options": [
       {
         "id": "A",
-        "text": "A reconciliation rule making HR authoritative for it."
+        "text": "Deleting the field from the table"
       },
       {
         "id": "B",
@@ -2467,21 +2467,21 @@
       },
       {
         "id": "C",
-        "text": "Deleting the field from the table"
+        "text": "A UI macro on the laptop form"
       },
       {
         "id": "D",
-        "text": "A UI macro on the laptop form"
+        "text": "A reconciliation rule making HR authoritative for it."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Attribute-level authority is exactly what reconciliation rules express. Naming the HR integration authoritative for 'managed by' means every other source is blocked from overwriting it at the engine level — enforcement that holds regardless of which integration tries to write.",
     "distractor_notes": {
+      "A": "Deleting the field destroys needed data instead of governing who writes it.",
       "B": "Reminders don't enforce anything technically and won't stop integrations.",
-      "C": "Deleting the field destroys needed data instead of governing who writes it.",
-      "D": "A form macro only affects manual UI use, not API/integration writes."
+      "C": "A form macro only affects manual UI use, not API/integration writes."
     },
     "references": [
       {
@@ -2507,29 +2507,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Randomly, with no schedule"
+        "text": "Only during system upgrades"
       },
       {
         "id": "B",
-        "text": "On a schedule, re-verified before stale."
+        "text": "Randomly, with no schedule"
       },
       {
         "id": "C",
-        "text": "Only when an incident is opened"
+        "text": "On a schedule, re-verified before stale."
       },
       {
         "id": "D",
-        "text": "Only during system upgrades"
+        "text": "Only when an incident is opened"
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Certification is scheduled so verification keeps pace with drift — monthly, quarterly, or whatever cadence fits the data's volatility. Periodic re-attestation is what stops human-maintained fields from quietly becoming wrong between automated scans.",
     "distractor_notes": {
-      "A": "Randomness defeats the purpose; certification is deliberately scheduled.",
-      "C": "Certification isn't incident-triggered; it's a proactive cadence.",
-      "D": "Tying it only to upgrades would leave long verification gaps."
+      "A": "Tying it only to upgrades would leave long verification gaps.",
+      "B": "Randomness defeats the purpose; certification is deliberately scheduled.",
+      "D": "Certification isn't incident-triggered; it's a proactive cadence."
     },
     "references": [
       {
@@ -2559,7 +2559,7 @@
       },
       {
         "id": "B",
-        "text": "Manually un-delete CIs each month"
+        "text": "Switch all CIs back to active"
       },
       {
         "id": "C",
@@ -2567,7 +2567,7 @@
       },
       {
         "id": "D",
-        "text": "Switch all CIs back to active"
+        "text": "Manually un-delete CIs each month"
       }
     ],
     "correct": [
@@ -2575,9 +2575,9 @@
     ],
     "rationale": "Because the lifecycle lives in policy, compliance changes are a policy edit: extend the destroy condition to one year and every in-scope CI now follows the new rule automatically. That's the payoff of declarative lifecycle management over scattered manual deletions.",
     "distractor_notes": {
-      "B": "Manual un-deletion is error-prone and doesn't fix the policy that caused early destruction.",
+      "B": "Reactivating retired CIs misrepresents their real state.",
       "C": "Disabling Data Manager abandons governance instead of adjusting it.",
-      "D": "Reactivating retired CIs misrepresents their real state."
+      "D": "Manual un-deletion is error-prone and doesn't fix the policy that caused early destruction."
     },
     "references": [
       {
@@ -2603,29 +2603,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Faster, cleaner data with fewer records"
-      },
-      {
-        "id": "B",
-        "text": "IRE cannot reliably match incoming data"
-      },
-      {
-        "id": "C",
         "text": "The class becomes read-only"
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "Faster, cleaner data with fewer records"
+      },
+      {
+        "id": "C",
         "text": "CMDB Health automatically reaches 100%"
+      },
+      {
+        "id": "D",
+        "text": "IRE cannot reliably match incoming data"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Identification rules are how IRE recognizes 'this is the same CI.' Without a strong rule, the engine has nothing dependable to match on and keeps inserting new records for things that already exist — the classic root cause of duplicate sprawl.",
     "distractor_notes": {
-      "A": "Weak identification produces more (duplicate) records, not fewer/cleaner ones.",
-      "C": "Missing rules don't lock the class; they degrade matching.",
-      "D": "Duplicates would lower health, not push it to a perfect score."
+      "A": "Missing rules don't lock the class; they degrade matching.",
+      "B": "Weak identification produces more (duplicate) records, not fewer/cleaner ones.",
+      "C": "Duplicates would lower health, not push it to a perfect score."
     },
     "references": [
       {
@@ -2651,29 +2651,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A CMDB governance policy."
-      },
-      {
-        "id": "B",
-        "text": "The firewall ruleset"
-      },
-      {
-        "id": "C",
         "text": "A user's mailbox rules"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "The incident SLA definition"
+      },
+      {
+        "id": "C",
+        "text": "The firewall ruleset"
+      },
+      {
+        "id": "D",
+        "text": "A CMDB governance policy."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "A governance policy or charter is where scope, ownership, roles, and measurable quality targets are written down and agreed. It's the reference point that makes accountability real — without it, 'who owns this data and how good must it be' stays a matter of opinion.",
     "distractor_notes": {
-      "B": "Firewall rules govern network traffic, not CMDB data ownership.",
-      "C": "Mailbox rules are personal email settings.",
-      "D": "Incident SLAs govern incident response times, not CMDB quality targets."
+      "A": "Mailbox rules are personal email settings.",
+      "B": "Incident SLAs govern incident response times, not CMDB quality targets.",
+      "C": "Firewall rules govern network traffic, not CMDB data ownership."
     },
     "references": [
       {
@@ -2699,29 +2699,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Ignore the finding because it's too large"
-      },
-      {
-        "id": "B",
-        "text": "Prioritize by impact, assign owners, track remediation."
-      },
-      {
-        "id": "C",
         "text": "Delete all 5,000 CIs"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Set the health threshold to zero so nothing is flagged"
+      },
+      {
+        "id": "C",
+        "text": "Ignore the finding because it's too large"
+      },
+      {
+        "id": "D",
+        "text": "Prioritize by impact, assign owners, track remediation."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Big findings get triaged, not abandoned. Rank by business impact so the CIs underpinning critical services are fixed first, assign clear owners, and watch the metric improve. That converts an overwhelming number into a managed, trackable program of work.",
     "distractor_notes": {
-      "A": "Ignoring it lets the quality gap persist and grow.",
-      "C": "Mass deletion destroys real infrastructure records to dodge a data-entry gap.",
-      "D": "Lowering thresholds hides the problem instead of fixing it."
+      "A": "Mass deletion destroys real infrastructure records to dodge a data-entry gap.",
+      "B": "Lowering thresholds hides the problem instead of fixing it.",
+      "C": "Ignoring it lets the quality gap persist and grow."
     },
     "references": [
       {
@@ -2755,11 +2755,11 @@
       },
       {
         "id": "C",
-        "text": "It identifies users, not CIs"
+        "text": "It treats every CI as the same class"
       },
       {
         "id": "D",
-        "text": "It treats every CI as the same class"
+        "text": "It identifies users, not CIs"
       }
     ],
     "correct": [
@@ -2768,8 +2768,8 @@
     "rationale": "Rules are defined per class and inherited through the CMDB's class hierarchy, so IRE applies the right identifier and reconciliation logic for, say, a Linux server versus a database instance. Class-awareness is what lets identification be precise instead of one-size-fits-all.",
     "distractor_notes": {
       "B": "IRE works across the extended class model, not just the base table.",
-      "C": "IRE identifies configuration items, not user records.",
-      "D": "Treating all CIs identically would defeat class-specific identification."
+      "C": "Treating all CIs identically would defeat class-specific identification.",
+      "D": "IRE identifies configuration items, not user records."
     },
     "references": [
       {
@@ -2803,11 +2803,11 @@
       },
       {
         "id": "C",
-        "text": "A reconciliation rule naming Discovery authoritative"
+        "text": "Deleting the attributes"
       },
       {
         "id": "D",
-        "text": "Deleting the attributes"
+        "text": "A reconciliation rule naming Discovery authoritative"
       }
     ],
     "correct": [
@@ -2816,8 +2816,8 @@
     "rationale": "When the truth lives in people's heads rather than on the network, certification is the right tool: it routes a verification task to the business owner who actually knows, on a recurring cadence. Automated scanning can't validate ownership or organizational context.",
     "distractor_notes": {
       "B": "Discovery can't see business ownership at all, so scanning faster won't help.",
-      "C": "Making Discovery authoritative for data it can't observe is meaningless.",
-      "D": "Deleting needed business attributes throws away information instead of maintaining it."
+      "C": "Deleting needed business attributes throws away information instead of maintaining it.",
+      "D": "Making Discovery authoritative for data it can't observe is meaningless."
     },
     "references": [
       {
@@ -2843,15 +2843,15 @@
     "options": [
       {
         "id": "A",
-        "text": "It could break maps and erase audit history."
+        "text": "It automatically improved data quality"
       },
       {
         "id": "B",
-        "text": "It made the CMDB load faster"
+        "text": "It could break maps and erase audit history."
       },
       {
         "id": "C",
-        "text": "It automatically improved data quality"
+        "text": "It made the CMDB load faster"
       },
       {
         "id": "D",
@@ -2859,12 +2859,12 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Ad-hoc deletion is dangerous because CIs are connected: dropping one can sever relationships that service maps and impact analysis depend on, and doing it without process leaves no audit trail and inconsistent results. Data Manager replaces that risk with governed, logged lifecycle actions.",
     "distractor_notes": {
-      "B": "Marginal performance is irrelevant next to broken service maps and lost history.",
-      "C": "Reckless deletion degrades quality and trust; it doesn't improve it.",
+      "A": "Reckless deletion degrades quality and trust; it doesn't improve it.",
+      "C": "Marginal performance is irrelevant next to broken service maps and lost history.",
       "D": "Deletion has real, often damaging downstream effects."
     },
     "references": [
@@ -2895,11 +2895,11 @@
       },
       {
         "id": "B",
-        "text": "Authority follows the most reliable source, via reconciliation."
+        "text": "Spreadsheets are always authoritative"
       },
       {
         "id": "C",
-        "text": "Spreadsheets are always authoritative"
+        "text": "Authority follows the most reliable source, via reconciliation."
       },
       {
         "id": "D",
@@ -2907,12 +2907,12 @@
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Recency is a poor proxy for accuracy. Governance assigns authority by trustworthiness for each attribute and lets reconciliation enforce it. If Discovery is the reliable source for serial numbers, a 'newer' but less trustworthy spreadsheet shouldn't be allowed to overwrite it.",
     "distractor_notes": {
       "A": "Last-write-wins is precisely the un-governed behavior reconciliation exists to prevent.",
-      "C": "Spreadsheets are typically less reliable than automated discovery for hardware facts.",
+      "B": "Spreadsheets are typically less reliable than automated discovery for hardware facts.",
       "D": "Serial numbers are valuable identifiers; the issue is who's authoritative, not whether to store them."
     },
     "references": [
@@ -2943,7 +2943,7 @@
       },
       {
         "id": "B",
-        "text": "Sponsorship secures funding and authority across silos."
+        "text": "It removes the need for any roles"
       },
       {
         "id": "C",
@@ -2951,17 +2951,17 @@
       },
       {
         "id": "D",
-        "text": "It removes the need for any roles"
+        "text": "Sponsorship secures funding and authority across silos."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "CMDB governance crosses team boundaries, so it needs authority that crosses them too. Executive sponsorship provides the mandate, budget, and cooperation to enforce shared standards — without it, governance stalls whenever a team declines to participate.",
     "distractor_notes": {
       "A": "Executives sponsor and empower; they don't do the data entry.",
-      "C": "Sponsorship strengthens quality efforts; it doesn't waive them.",
-      "D": "Sponsorship complements defined roles rather than eliminating them."
+      "B": "Sponsorship complements defined roles rather than eliminating them.",
+      "C": "Sponsorship strengthens quality efforts; it doesn't waive them."
     },
     "references": [
       {
@@ -2987,29 +2987,29 @@
     "options": [
       {
         "id": "A",
-        "text": "It guarantees the findings disappear on their own"
-      },
-      {
-        "id": "B",
         "text": "Accountability — someone owns each fix, tracked to closure."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "It hides the issues from reporting"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "It converts CIs into knowledge articles"
+      },
+      {
+        "id": "D",
+        "text": "It guarantees the findings disappear on their own"
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Unowned work doesn't get done. Assigning each finding to an owner or group creates accountability and a closure path you can measure. It's the difference between a list of problems and a managed remediation program.",
     "distractor_notes": {
-      "A": "Issues don't self-resolve; ownership is what drives fixes.",
-      "C": "Assignment makes work visible and trackable, not hidden.",
-      "D": "Remediation fixes CI data; it doesn't turn CIs into KB articles."
+      "B": "Assignment makes work visible and trackable, not hidden.",
+      "C": "Remediation fixes CI data; it doesn't turn CIs into KB articles.",
+      "D": "Issues don't self-resolve; ownership is what drives fixes."
     },
     "references": [
       {
@@ -3039,7 +3039,7 @@
       },
       {
         "id": "B",
-        "text": "The CI's name starts with the letter A"
+        "text": "Whenever any incident is closed"
       },
       {
         "id": "C",
@@ -3047,7 +3047,7 @@
       },
       {
         "id": "D",
-        "text": "Whenever any incident is closed"
+        "text": "The CI's name starts with the letter A"
       }
     ],
     "correct": [
@@ -3055,9 +3055,9 @@
     ],
     "rationale": "Staleness is the meaningful signal: if no authoritative source has confirmed a CI for a defined period, it's likely gone from the environment and is a sound retirement candidate. Arbitrary triggers like first-letter or randomness have no relationship to whether the CI still exists.",
     "distractor_notes": {
-      "B": "A name's first letter says nothing about whether the asset still exists.",
+      "B": "Incident closure is unrelated to a CI's continued existence.",
       "C": "Random retirement would remove live CIs and miss dead ones.",
-      "D": "Incident closure is unrelated to a CI's continued existence."
+      "D": "A name's first letter says nothing about whether the asset still exists."
     },
     "references": [
       {
@@ -3087,15 +3087,15 @@
       },
       {
         "id": "B",
-        "text": "Scanning the network for new devices"
-      },
-      {
-        "id": "C",
         "text": "Designing the CMDB class hierarchy"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Sending a survey to CI owners"
+      },
+      {
+        "id": "D",
+        "text": "Scanning the network for new devices"
       }
     ],
     "correct": [
@@ -3103,9 +3103,9 @@
     ],
     "rationale": "Once identification says 'this is the same CI,' reconciliation arbitrates the data: among competing sources, which values win for which attributes. It's the governance mechanism that keeps a CI's record coherent when many systems contribute to it.",
     "distractor_notes": {
-      "B": "Network scanning is Discovery; reconciliation acts on the data afterward.",
-      "C": "Class design is a Configuration-domain modeling task.",
-      "D": "Surveys relate to certification, not reconciliation."
+      "B": "Class design is a Configuration-domain modeling task.",
+      "C": "Surveys relate to certification, not reconciliation.",
+      "D": "Network scanning is Discovery; reconciliation acts on the data afterward."
     },
     "references": [
       {
@@ -3131,7 +3131,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Scope health metrics/dashboards to active CIs"
+        "text": "Turn off CMDB Health"
       },
       {
         "id": "B",
@@ -3139,21 +3139,21 @@
       },
       {
         "id": "C",
-        "text": "Turn off CMDB Health"
+        "text": "Mark retired CIs as In Use"
       },
       {
         "id": "D",
-        "text": "Mark retired CIs as In Use"
+        "text": "Scope health metrics/dashboards to active CIs"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Metrics should measure the population you actually operate. Scoping health rules and dashboards to active CIs (excluding Retired) keeps the score honest without destroying records that are intentionally being retained for audit. It's a filtering decision, not a deletion one.",
     "distractor_notes": {
+      "A": "Disabling Health removes the metric entirely instead of scoping it.",
       "B": "Immediate deletion may violate retention and isn't necessary to fix scoring.",
-      "C": "Disabling Health removes the metric entirely instead of scoping it.",
-      "D": "Mislabeling retired CIs as In Use corrupts the data to fix a reporting view."
+      "C": "Mislabeling retired CIs as In Use corrupts the data to fix a reporting view."
     },
     "references": [
       {
@@ -3179,29 +3179,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The role accountable for CI data accuracy."
+        "text": "The MID Server service account"
       },
       {
         "id": "B",
-        "text": "The vendor who sold the hardware"
+        "text": "The role accountable for CI data accuracy."
       },
       {
         "id": "C",
-        "text": "Any user who has ever viewed the CI"
+        "text": "The vendor who sold the hardware"
       },
       {
         "id": "D",
-        "text": "The MID Server service account"
+        "text": "Any user who has ever viewed the CI"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "A data owner is accountable for a slice of CI data being correct and kept up to date — they're who certification routes to and who answers for quality in their domain. Ownership is about accountability, not who sold the gear or who happened to open the record.",
     "distractor_notes": {
-      "B": "The hardware vendor has no accountability for your CMDB data accuracy.",
-      "C": "Viewing a record doesn't confer ownership responsibility.",
-      "D": "A service account executes integrations; it isn't an accountable data owner."
+      "A": "A service account executes integrations; it isn't an accountable data owner.",
+      "C": "The hardware vendor has no accountability for your CMDB data accuracy.",
+      "D": "Viewing a record doesn't confer ownership responsibility."
     },
     "references": [
       {
@@ -3227,15 +3227,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Align identification so IRE matches."
+        "text": "Stop all Discovery"
       },
       {
         "id": "B",
-        "text": "Delete the network class"
+        "text": "Align identification so IRE matches."
       },
       {
         "id": "C",
-        "text": "Stop all Discovery"
+        "text": "Delete the network class"
       },
       {
         "id": "D",
@@ -3243,12 +3243,12 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Matching only works when the identifier and the payload speak the same language. Either get the integration to send the expected serial numbers, or extend the identifier with a trustworthy MAC-based entry. Then IRE resolves identity instead of minting duplicates.",
     "distractor_notes": {
-      "B": "Deleting the class destroys legitimate CIs and ignores the matching gap.",
-      "C": "Stopping Discovery sacrifices core data to mask an identifier mismatch.",
+      "A": "Stopping Discovery sacrifices core data to mask an identifier mismatch.",
+      "C": "Deleting the class destroys legitimate CIs and ignores the matching gap.",
       "D": "Tolerating duplicates erodes the CMDB's trustworthiness."
     },
     "references": [
@@ -3275,7 +3275,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Health detects and measures data-quality problems"
+        "text": "Remediation detects problems and Health fixes them"
       },
       {
         "id": "B",
@@ -3283,7 +3283,7 @@
       },
       {
         "id": "C",
-        "text": "Remediation detects problems and Health fixes them"
+        "text": "Health detects and measures data-quality problems"
       },
       {
         "id": "D",
@@ -3291,12 +3291,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Insight (Health) is the sensor; Govern (remediation) is the actuator. Health surfaces and quantifies completeness, compliance, and correctness issues; remediation assigns and resolves them. Detection without action is just reporting; the loop only closes when remediation follows.",
     "distractor_notes": {
+      "A": "Reversed — Health detects, remediation fixes.",
       "B": "They're distinct, complementary stages — measurement vs action.",
-      "C": "Reversed — Health detects, remediation fixes.",
       "D": "Both are squarely about CMDB data quality."
     },
     "references": [
@@ -3323,7 +3323,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Certification tasks are never completed"
+        "text": "All CIs are deleted after each campaign"
       },
       {
         "id": "B",
@@ -3331,11 +3331,11 @@
       },
       {
         "id": "C",
-        "text": "All CIs are deleted after each campaign"
+        "text": "Discovery is no longer needed"
       },
       {
         "id": "D",
-        "text": "Discovery is no longer needed"
+        "text": "Certification tasks are never completed"
       }
     ],
     "correct": [
@@ -3343,9 +3343,9 @@
     ],
     "rationale": "A healthy certification program shows up as sustained accuracy: owners regularly confirm or correct data, drift gets caught before it spreads, and confidence in the CMDB rises. Completed tasks and steady or improving quality are the signals, not deletions or abandoning automated discovery.",
     "distractor_notes": {
-      "A": "Uncompleted tasks signal a failing program, not a working one.",
-      "C": "Certification verifies data; it doesn't wipe CIs.",
-      "D": "Certification complements Discovery; it never replaces it."
+      "A": "Certification verifies data; it doesn't wipe CIs.",
+      "C": "Certification complements Discovery; it never replaces it.",
+      "D": "Uncompleted tasks signal a failing program, not a working one."
     },
     "references": [
       {
@@ -3379,11 +3379,11 @@
       },
       {
         "id": "C",
-        "text": "Reprogram the network switches"
+        "text": "Generate marketing emails"
       },
       {
         "id": "D",
-        "text": "Generate marketing emails"
+        "text": "Reprogram the network switches"
       }
     ],
     "correct": [
@@ -3392,8 +3392,8 @@
     ],
     "rationale": "Data Manager operates on the CI lifecycle: it can retire CIs and then archive or destroy them based on conditions. It does not configure physical network hardware or send marketing communications — those are outside the CMDB data lifecycle entirely.",
     "distractor_notes": {
-      "C": "Configuring switches is network engineering, not CMDB lifecycle management.",
-      "D": "Marketing email is unrelated to CI lifecycle actions."
+      "C": "Marketing email is unrelated to CI lifecycle actions.",
+      "D": "Configuring switches is network engineering, not CMDB lifecycle management."
     },
     "references": [
       {
@@ -3419,29 +3419,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Because OOB rules are always wrong"
+        "text": "Because tuning rules disables IRE"
       },
       {
         "id": "B",
-        "text": "Each environment's sources differ, so rules need tuning."
-      },
-      {
-        "id": "C",
         "text": "Because rules cannot be changed once shipped"
       },
       {
+        "id": "C",
+        "text": "Because OOB rules are always wrong"
+      },
+      {
         "id": "D",
-        "text": "Because tuning rules disables IRE"
+        "text": "Each environment's sources differ, so rules need tuning."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Out-of-box rules are a strong starting point, but the attributes your sources actually populate vary by environment. Reviewing and tuning the identifiers to your real data is how you keep matching accurate and prevent duplicates — a standard part of CMDB onboarding governance.",
     "distractor_notes": {
-      "A": "OOB rules are sensible defaults, not always wrong — they just may need tuning.",
-      "C": "Identification rules are configurable, not frozen.",
-      "D": "Tuning rules refines IRE behavior; it doesn't disable the engine."
+      "A": "Tuning rules refines IRE behavior; it doesn't disable the engine.",
+      "B": "Identification rules are configurable, not frozen.",
+      "C": "OOB rules are sensible defaults, not always wrong — they just may need tuning."
     },
     "references": [
       {
@@ -3467,11 +3467,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Defining what should be in the CMDB"
+        "text": "Never retiring anything"
       },
       {
         "id": "B",
-        "text": "Allowing every tool to push everything it can see"
+        "text": "Defining what should be in the CMDB"
       },
       {
         "id": "C",
@@ -3479,17 +3479,17 @@
       },
       {
         "id": "D",
-        "text": "Never retiring anything"
+        "text": "Allowing every tool to push everything it can see"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Sprawl is controlled at three points: decide what belongs in the CMDB (scope), force all ingestion through IRE so duplicates are caught, and run lifecycle management so dead CIs leave. Letting every tool dump everything and never retiring is exactly how sprawl happens.",
     "distractor_notes": {
-      "B": "Ingesting everything indiscriminately is a primary cause of sprawl.",
+      "A": "Never retiring lets dead CIs accumulate forever.",
       "C": "Killing all sources leaves the CMDB empty and useless — an overcorrection.",
-      "D": "Never retiring lets dead CIs accumulate forever."
+      "D": "Ingesting everything indiscriminately is a primary cause of sprawl."
     },
     "references": [
       {
@@ -3519,15 +3519,15 @@
       },
       {
         "id": "B",
-        "text": "Bypass IRE and write the value directly to the table"
-      },
-      {
-        "id": "C",
         "text": "Duplicate the CI so each source has its own copy"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Delete the reconciliation rules entirely"
+      },
+      {
+        "id": "D",
+        "text": "Bypass IRE and write the value directly to the table"
       }
     ],
     "correct": [
@@ -3535,9 +3535,9 @@
     ],
     "rationale": "Authority is a governance decision, so changing it is a governed change to the reconciliation rule — not a workaround. Update which source is authoritative for that attribute, and IRE will enforce the new, agreed authority consistently. Bypassing IRE or duplicating CIs just creates new problems.",
     "distractor_notes": {
-      "B": "Direct writes defeat reconciliation and reintroduce uncontrolled overwrites.",
-      "C": "Duplicating CIs fragments the record and breaks the single source of truth.",
-      "D": "Deleting all reconciliation rules removes attribute protection everywhere."
+      "B": "Duplicating CIs fragments the record and breaks the single source of truth.",
+      "C": "Deleting all reconciliation rules removes attribute protection everywhere.",
+      "D": "Direct writes defeat reconciliation and reintroduce uncontrolled overwrites."
     },
     "references": [
       {
@@ -3563,29 +3563,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A CI scope plus action and timing."
-      },
-      {
-        "id": "B",
-        "text": "A list of users who can log in"
-      },
-      {
-        "id": "C",
         "text": "A set of email templates"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "A network subnet range only"
+      },
+      {
+        "id": "C",
+        "text": "A list of users who can log in"
+      },
+      {
+        "id": "D",
+        "text": "A CI scope plus action and timing."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "A Data Manager definition pairs a scope (which CIs, by condition) with actions (retire/archive/destroy) and timing. That structure is what makes lifecycle management declarative: say what to act on, what to do, and when, and the tool executes it consistently.",
     "distractor_notes": {
-      "B": "Login access is a security/role concern, not a lifecycle definition.",
-      "C": "Email templates aren't the substance of a lifecycle policy.",
-      "D": "A subnet alone doesn't define CI scope plus lifecycle action and timing."
+      "A": "Email templates aren't the substance of a lifecycle policy.",
+      "B": "A subnet alone doesn't define CI scope plus lifecycle action and timing.",
+      "C": "Login access is a security/role concern, not a lifecycle definition."
     },
     "references": [
       {
@@ -3619,11 +3619,11 @@
       },
       {
         "id": "C",
-        "text": "The owner should certify all 200 regardless"
+        "text": "The CMDB should be deleted"
       },
       {
         "id": "D",
-        "text": "The CMDB should be deleted"
+        "text": "The owner should certify all 200 regardless"
       }
     ],
     "correct": [
@@ -3632,8 +3632,8 @@
     "rationale": "Certification only works when the right person reviews the right records. If an owner is handed CIs they don't control, the scope or assignment logic is off and should be refined so each reviewer gets the population they can actually vouch for. Forcing them to rubber-stamp the rest defeats the control.",
     "distractor_notes": {
       "B": "One misconfiguration is a tuning problem, not a reason to abandon certification.",
-      "C": "Certifying CIs you don't understand produces false assurance.",
-      "D": "Deleting the CMDB is wildly disproportionate to a scoping error."
+      "C": "Deleting the CMDB is wildly disproportionate to a scoping error.",
+      "D": "Certifying CIs you don't understand produces false assurance."
     },
     "references": [
       {
@@ -3659,7 +3659,7 @@
     "options": [
       {
         "id": "A",
-        "text": "It traces who or what changed a value and when."
+        "text": "It hides changes from auditors"
       },
       {
         "id": "B",
@@ -3667,21 +3667,21 @@
       },
       {
         "id": "C",
-        "text": "It hides changes from auditors"
+        "text": "It prevents any future changes"
       },
       {
         "id": "D",
-        "text": "It prevents any future changes"
+        "text": "It traces who or what changed a value and when."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Trustworthy data needs traceability. An audit trail records who/what changed an attribute and when, which supports accountability, root-cause analysis when data looks wrong, and compliance evidence. Governance leans on this history to manage and defend data quality.",
     "distractor_notes": {
+      "A": "An audit trail exposes changes to auditors — the opposite of hiding them.",
       "B": "Auditing is about traceability, not performance.",
-      "C": "An audit trail exposes changes to auditors — the opposite of hiding them.",
-      "D": "History records changes; it doesn't freeze the record."
+      "C": "History records changes; it doesn't freeze the record."
     },
     "references": [
       {
@@ -3707,11 +3707,11 @@
     "options": [
       {
         "id": "A",
-        "text": "No risk; duplicates are harmless"
+        "text": "Duplicates distort reporting, impact analysis, and maps."
       },
       {
         "id": "B",
-        "text": "Duplicates distort reporting, impact analysis, and maps."
+        "text": "No risk; duplicates are harmless"
       },
       {
         "id": "C",
@@ -3723,11 +3723,11 @@
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Unmerged duplicates quietly corrupt everything that reads the CMDB: counts are inflated, impact analysis misses or double-counts dependencies, and service maps fracture. Working the de-duplication queue is how governance keeps the data — and the decisions made on it — trustworthy.",
     "distractor_notes": {
-      "A": "Duplicates are far from harmless; they undermine the CMDB's core value.",
+      "B": "Duplicates are far from harmless; they undermine the CMDB's core value.",
       "C": "Duplicates degrade data quality, not instance memory in that dramatic way.",
       "D": "Duplicate CIs don't affect user authentication."
     },
@@ -3763,11 +3763,11 @@
       },
       {
         "id": "C",
-        "text": "Number of coffee breaks the team takes"
+        "text": "The color of the dashboard background"
       },
       {
         "id": "D",
-        "text": "The color of the dashboard background"
+        "text": "Number of coffee breaks the team takes"
       }
     ],
     "correct": [
@@ -3776,8 +3776,8 @@
     "rationale": "A useful governance KPI is quantifiable and tied to data quality — completeness (percent of CIs with required attributes filled) is a textbook example, alongside compliance and correctness rates. Cosmetic or irrelevant items can't tell you whether the CMDB is trustworthy.",
     "distractor_notes": {
       "B": "Form fonts have no bearing on data quality.",
-      "C": "Coffee breaks are unrelated to CMDB governance.",
-      "D": "Dashboard colors don't measure data trustworthiness."
+      "C": "Dashboard colors don't measure data trustworthiness.",
+      "D": "Coffee breaks are unrelated to CMDB governance."
     },
     "references": [
       {
@@ -3803,29 +3803,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Relationships need care — retiring a CI affects its maps."
-      },
-      {
-        "id": "B",
-        "text": "Relationships are irrelevant when retiring CIs"
-      },
-      {
-        "id": "C",
         "text": "Retiring a CI automatically improves all its relationships"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Relationships must always be deleted before any CI can be viewed"
+      },
+      {
+        "id": "C",
+        "text": "Relationships need care — retiring a CI affects its maps."
+      },
+      {
+        "id": "D",
+        "text": "Relationships are irrelevant when retiring CIs"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Because CIs are nodes in a dependency graph, retiring one ripples into the service maps and impact paths it touches. Governed lifecycle management considers those relationships deliberately — exactly why controlled tooling beats blunt deletion that can silently break a service view.",
     "distractor_notes": {
-      "B": "Relationships are highly relevant — they're what makes the CMDB valuable.",
-      "C": "Retirement doesn't magically improve relationships.",
-      "D": "Viewing a CI doesn't require deleting its relationships."
+      "A": "Retirement doesn't magically improve relationships.",
+      "B": "Viewing a CI doesn't require deleting its relationships.",
+      "D": "Relationships are highly relevant — they're what makes the CMDB valuable."
     },
     "references": [
       {
@@ -3851,7 +3851,7 @@
     "options": [
       {
         "id": "A",
-        "text": "An identifier entry holds criterion attributes to match CIs."
+        "text": "Identifier entries define user login passwords"
       },
       {
         "id": "B",
@@ -3863,17 +3863,17 @@
       },
       {
         "id": "D",
-        "text": "Identifier entries define user login passwords"
+        "text": "An identifier entry holds criterion attributes to match CIs."
       }
     ],
     "correct": [
-      "A",
-      "B"
+      "B",
+      "D"
     ],
     "rationale": "Identifier entries hold the criterion attributes IRE compares (e.g., serial number) and are evaluated in priority order so the most reliable match is attempted first. They have nothing to do with health scheduling or authentication.",
     "distractor_notes": {
-      "C": "Health refresh cadence is a separate dashboard setting.",
-      "D": "Passwords are an identity/security concern, unrelated to CI identifier entries."
+      "A": "Passwords are an identity/security concern, unrelated to CI identifier entries.",
+      "C": "Health refresh cadence is a separate dashboard setting."
     },
     "references": [
       {
@@ -3903,15 +3903,15 @@
       },
       {
         "id": "B",
-        "text": "Merging duplicates faster and faster forever"
-      },
-      {
-        "id": "C",
         "text": "Increasing the dashboard refresh rate"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Hiding the de-duplication module"
+      },
+      {
+        "id": "D",
+        "text": "Merging duplicates faster and faster forever"
       }
     ],
     "correct": [
@@ -3919,9 +3919,9 @@
     ],
     "rationale": "Merging duplicates treats the symptom; preventing them treats the cause. The durable fix is upstream — tighter identification rules and cleaner source payloads so IRE matches correctly and stops minting duplicates. Then the backlog shrinks naturally instead of being perpetually drained.",
     "distractor_notes": {
-      "B": "Endless faster merging never addresses why duplicates keep appearing.",
-      "C": "Refresh rate doesn't change how many duplicates are created.",
-      "D": "Hiding the module conceals the problem rather than preventing it."
+      "B": "Refresh rate doesn't change how many duplicates are created.",
+      "C": "Hiding the module conceals the problem rather than preventing it.",
+      "D": "Endless faster merging never addresses why duplicates keep appearing."
     },
     "references": [
       {
@@ -3951,25 +3951,25 @@
       },
       {
         "id": "B",
-        "text": "Business value depends directly on data quality"
-      },
-      {
-        "id": "C",
         "text": "Only the size of the CMDB matters"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Quality only matters for the IT team's internal use"
+      },
+      {
+        "id": "D",
+        "text": "Business value depends directly on data quality"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Every consumer of the CMDB — change impact, incident routing, security posture, service mapping — is only as reliable as the data underneath. That's why governance frames data quality as the foundation of business value: improve the data and every dependent process gets more trustworthy.",
     "distractor_notes": {
       "A": "Value is tightly coupled to quality; bad data poisons every downstream use.",
-      "C": "Size without quality is a liability, not value.",
-      "D": "The CMDB's data underpins enterprise-wide processes, not just IT's own use."
+      "B": "Size without quality is a liability, not value.",
+      "C": "The CMDB's data underpins enterprise-wide processes, not just IT's own use."
     },
     "references": [
       {
@@ -3995,29 +3995,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Data Manager execution logs and policy run results."
+        "text": "The color of the policy icon"
       },
       {
         "id": "B",
-        "text": "Assuming it works because it was set up once"
-      },
-      {
-        "id": "C",
         "text": "Asking end users to guess"
       },
       {
+        "id": "C",
+        "text": "Assuming it works because it was set up once"
+      },
+      {
         "id": "D",
-        "text": "The color of the policy icon"
+        "text": "Data Manager execution logs and policy run results."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Governance verifies rather than assumes. Data Manager records run history and results, so the team can periodically confirm policies executed, see how many CIs were acted on, and catch policies that silently stopped matching. 'Set it and forget it' is how governance quietly fails.",
     "distractor_notes": {
-      "B": "Assuming continued success is exactly the blind spot reviews are meant to close.",
-      "C": "User guesses aren't evidence of policy execution.",
-      "D": "An icon color tells you nothing about whether policies ran."
+      "A": "An icon color tells you nothing about whether policies ran.",
+      "B": "User guesses aren't evidence of policy execution.",
+      "C": "Assuming continued success is exactly the blind spot reviews are meant to close."
     },
     "references": [
       {
@@ -4047,11 +4047,11 @@
       },
       {
         "id": "B",
-        "text": "A transform map coalesce field only"
+        "text": "A UI policy on the cmdb_ci form"
       },
       {
         "id": "C",
-        "text": "A UI policy on the cmdb_ci form"
+        "text": "A transform map coalesce field only"
       },
       {
         "id": "D",
@@ -4063,8 +4063,8 @@
     ],
     "rationale": "IRE applies identifier rules (like serial number or name+IP) to match incoming data to existing CIs, so multiple sources resolve to one record instead of duplicates. It's the gatekeeper for all CMDB writes, regardless of source.",
     "distractor_notes": {
-      "B": "Coalesce helps a single import, but cross-source CI identity is IRE's job.",
-      "C": "UI policies change form behavior, not CI identification.",
+      "B": "UI policies change form behavior, not CI identification.",
+      "C": "Coalesce helps a single import, but cross-source CI identity is IRE's job.",
       "D": "The Service Portal is an end-user interface, unrelated to identification."
     },
     "references": [
@@ -4091,29 +4091,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Reconciliation so only Discovery updates it."
-      },
-      {
-        "id": "B",
-        "text": "Delete the other data source"
-      },
-      {
-        "id": "C",
         "text": "Add a watch list to the CI"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Mark the attribute read-only on the form"
+      },
+      {
+        "id": "C",
+        "text": "Delete the other data source"
+      },
+      {
+        "id": "D",
+        "text": "Reconciliation so only Discovery updates it."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Reconciliation rules define which data source is authoritative for specific attributes. Granting Discovery precedence for the OS attribute stops the weaker source from overwriting it, without removing that source entirely.",
     "distractor_notes": {
-      "B": "Deleting the source is heavy-handed and loses its other useful data.",
-      "C": "Watch lists notify people; they don't govern attribute precedence.",
-      "D": "A read-only form field doesn't stop server-side ingestion from other sources."
+      "A": "Watch lists notify people; they don't govern attribute precedence.",
+      "B": "A read-only form field doesn't stop server-side ingestion from other sources.",
+      "C": "Deleting the source is heavy-handed and loses its other useful data."
     },
     "references": [
       {
@@ -4143,11 +4143,11 @@
       },
       {
         "id": "B",
-        "text": "A transform map"
+        "text": "A coalesce field"
       },
       {
         "id": "C",
-        "text": "A coalesce field"
+        "text": "A transform map"
       },
       {
         "id": "D",
@@ -4159,8 +4159,8 @@
     ],
     "rationale": "Data Certification generates scheduled tasks asking responsible users to confirm (certify) that specified records/attributes are accurate, creating an auditable cadence for data quality. It's a governance staple for keeping the CMDB trustworthy.",
     "distractor_notes": {
-      "B": "Transform maps move imported data; they don't run certification cycles.",
-      "C": "Coalesce matches records on import.",
+      "B": "Coalesce matches records on import.",
+      "C": "Transform maps move imported data; they don't run certification cycles.",
       "D": "The MID Server bridges connectivity; it doesn't certify data."
     },
     "references": [
@@ -4235,29 +4235,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A de-duplication task"
-      },
-      {
-        "id": "B",
         "text": "A change request"
       },
       {
+        "id": "B",
+        "text": "A catalog item"
+      },
+      {
         "id": "C",
-        "text": "A knowledge article"
+        "text": "A de-duplication task"
       },
       {
         "id": "D",
-        "text": "A catalog item"
+        "text": "A knowledge article"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "When duplicates are detected, IRE/CMDB health creates de-duplication tasks that let a data manager review and merge the records to a single CI, cleaning up the duplication rather than guessing.",
     "distractor_notes": {
-      "B": "A change request manages changes, not CI duplicate resolution.",
-      "C": "Knowledge articles document information.",
-      "D": "Catalog items are orderable services."
+      "A": "A change request manages changes, not CI duplicate resolution.",
+      "B": "Catalog items are orderable services.",
+      "D": "Knowledge articles document information."
     },
     "references": [
       {
@@ -4283,15 +4283,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Multisource CMDB (CMDB 360)"
+        "text": "A simple UI policy."
       },
       {
         "id": "B",
-        "text": "A coalesce field map."
+        "text": "Multisource CMDB (CMDB 360)"
       },
       {
         "id": "C",
-        "text": "A simple UI policy."
+        "text": "A coalesce field map."
       },
       {
         "id": "D",
@@ -4299,12 +4299,12 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Multisource CMDB (CMDB 360) records each data source's reported value per attribute and shows the reconciled authoritative value, giving transparency into where data came from and why a value won.",
     "distractor_notes": {
-      "B": "Coalesce matches import records; it doesn't track per-source values.",
-      "C": "UI policies change form behavior.",
+      "A": "UI policies change form behavior.",
+      "C": "Coalesce matches import records; it doesn't track per-source values.",
       "D": "Watch lists handle notifications."
     },
     "references": [
@@ -4335,7 +4335,7 @@
       },
       {
         "id": "B",
-        "text": "A transform map"
+        "text": "The MID Server"
       },
       {
         "id": "C",
@@ -4343,7 +4343,7 @@
       },
       {
         "id": "D",
-        "text": "The MID Server"
+        "text": "A transform map"
       }
     ],
     "correct": [
@@ -4351,9 +4351,9 @@
     ],
     "rationale": "CMDB Data Manager applies policies across the CI lifecycle — for example, marking absent CIs for retirement and later cleanup — so stale data doesn't accumulate. It's a governance tool for lifecycle hygiene.",
     "distractor_notes": {
-      "B": "Transform maps move imported data; they don't run lifecycle policies.",
+      "B": "The MID Server is a connectivity bridge.",
       "C": "Catalog UI policies control catalog variables.",
-      "D": "The MID Server is a connectivity bridge."
+      "D": "Transform maps move imported data; they don't run lifecycle policies."
     },
     "references": [
       {
@@ -4383,7 +4383,7 @@
       },
       {
         "id": "B",
-        "text": "A coalesce field map."
+        "text": "A scheduled report job."
       },
       {
         "id": "C",
@@ -4391,7 +4391,7 @@
       },
       {
         "id": "D",
-        "text": "A scheduled report job."
+        "text": "A coalesce field map."
       }
     ],
     "correct": [
@@ -4399,9 +4399,9 @@
     ],
     "rationale": "CMDB policies (including required-attribute and data-quality rules) enforce standards on CI data so incomplete records are caught at the source. This is core to keeping completeness high.",
     "distractor_notes": {
-      "B": "Coalesce matches records on import; it doesn't enforce required attributes.",
+      "B": "A scheduled report measures but doesn't enforce.",
       "C": "Favorites are shortcuts.",
-      "D": "A scheduled report measures but doesn't enforce."
+      "D": "Coalesce matches records on import; it doesn't enforce required attributes."
     },
     "references": [
       {
@@ -4427,15 +4427,15 @@
     "options": [
       {
         "id": "A",
-        "text": "IRE identifies and reconciles CIs on any ingestion path."
+        "text": "Each ingestion path must implement its own matching"
       },
       {
         "id": "B",
-        "text": "IRE only runs for Discovery data"
+        "text": "IRE identifies and reconciles CIs on any ingestion path."
       },
       {
         "id": "C",
-        "text": "Each ingestion path must implement its own matching"
+        "text": "IRE only runs for Discovery data"
       },
       {
         "id": "D",
@@ -4443,12 +4443,12 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "IRE is the single, central point that identifies and reconciles CMDB writes from any source — Discovery, Service Graph Connectors, ETL, import, or API. That's why duplicate-prevention logic doesn't need to be rebuilt per path.",
     "distractor_notes": {
-      "B": "IRE governs all ingestion paths, not just Discovery.",
-      "C": "Centralizing matching in IRE is exactly what avoids per-path logic.",
+      "A": "Centralizing matching in IRE is exactly what avoids per-path logic.",
+      "C": "IRE governs all ingestion paths, not just Discovery.",
       "D": "IRE runs as data is written, not only on a nightly schedule."
     },
     "references": [
@@ -4475,7 +4475,7 @@
     "options": [
       {
         "id": "A",
-        "text": "CMDB groups"
+        "text": "A watch list"
       },
       {
         "id": "B",
@@ -4483,21 +4483,21 @@
       },
       {
         "id": "C",
-        "text": "A watch list"
+        "text": "An update set"
       },
       {
         "id": "D",
-        "text": "An update set"
+        "text": "CMDB groups"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "CMDB groups define a saved set of CIs (by query) that you can target for health scoring, dashboards, and remediation — useful for focusing on one business unit or service.",
     "distractor_notes": {
+      "A": "Watch lists handle notifications.",
       "B": "Coalesce is an import-matching concept.",
-      "C": "Watch lists handle notifications.",
-      "D": "Update sets move configuration."
+      "C": "Update sets move configuration."
     },
     "references": [
       {
@@ -4571,29 +4571,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Use reconciliation rules to define authoritative sources per attribute"
-      },
-      {
-        "id": "B",
         "text": "Run data certification so owners periodically verify CI accuracy"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Let every integration overwrite any attribute freely"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Skip identification rules to speed up ingestion"
+      },
+      {
+        "id": "D",
+        "text": "Use reconciliation rules to define authoritative sources per attribute"
       }
     ],
     "correct": [
       "A",
-      "B"
+      "D"
     ],
     "rationale": "Defining authoritative sources via reconciliation rules and running data certification are core governance practices that protect data quality. Letting everything overwrite freely or skipping identification invites duplicates and bad data.",
     "distractor_notes": {
-      "C": "Unrestricted overwrites destroy data integrity; that's what reconciliation prevents.",
-      "D": "Skipping identification rules causes duplicate CIs."
+      "B": "Unrestricted overwrites destroy data integrity; that's what reconciliation prevents.",
+      "C": "Skipping identification rules causes duplicate CIs."
     },
     "references": [
       {

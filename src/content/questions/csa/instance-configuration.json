@@ -11,11 +11,11 @@
     "options": [
       {
         "id": "A",
-        "text": "On the sys_user table."
+        "text": "On the sys_user_group table."
       },
       {
         "id": "B",
-        "text": "On the sys_user_group table."
+        "text": "On the sys_user_has_role table."
       },
       {
         "id": "C",
@@ -23,17 +23,17 @@
       },
       {
         "id": "D",
-        "text": "On the sys_user_has_role table."
+        "text": "On the sys_user table."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "User records live on the sys_user table. The other user-administration tables (groups, roles, role assignments) all reference back to sys_user for the individual user.",
     "distractor_notes": {
-      "B": "sys_user_group holds the groups themselves (one row per group), not individual users.",
-      "C": "sys_user_role is the catalog of roles available in the instance, not where users live.",
-      "D": "sys_user_has_role is the join table that links users to roles — useful, but it doesn't store the user records."
+      "A": "sys_user_group holds the groups themselves (one row per group), not individual users.",
+      "B": "sys_user_has_role is the join table that links users to roles — useful, but it doesn't store the user records.",
+      "C": "sys_user_role is the catalog of roles available in the instance, not where users live."
     },
     "references": [
       {
@@ -59,29 +59,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A collection of users that can be assigned roles, used as approvers."
+        "text": "A role variant scoped to one application."
       },
       {
         "id": "B",
-        "text": "A reusable security ACL applied to specific tables."
-      },
-      {
-        "id": "C",
         "text": "A view of users filtered by department."
       },
       {
+        "id": "C",
+        "text": "A reusable security ACL applied to specific tables."
+      },
+      {
         "id": "D",
-        "text": "A role variant scoped to one application."
+        "text": "A collection of users that can be assigned roles, used as approvers."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "A group is a collection of users (records on sys_user_group). Groups can carry roles that flow to their members, be used as approvers, and be assignment targets on tasks — that's why they're the workhorse for assignment routing.",
     "distractor_notes": {
-      "B": "ACLs are access control rules. They can require roles, but groups themselves aren't ACLs.",
-      "C": "Department is a separate field on the user record. A group isn't just a department filter.",
-      "D": "Roles can be application-scoped, but a group isn't a 'scoped role'. Groups carry roles; they aren't roles."
+      "A": "Roles can be application-scoped, but a group isn't a 'scoped role'. Groups carry roles; they aren't roles.",
+      "B": "Department is a separate field on the user record. A group isn't just a department filter.",
+      "C": "ACLs are access control rules. They can require roles, but groups themselves aren't ACLs."
     },
     "references": [
       {
@@ -107,29 +107,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Directly on the user record, indirectly through group membership."
-      },
-      {
-        "id": "B",
-        "text": "Only by editing the sys_user_has_role table with a SQL update."
-      },
-      {
-        "id": "C",
         "text": "Only by being a member of an organization unit."
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "Directly on the user record, indirectly through group membership."
+      },
+      {
+        "id": "C",
         "text": "Only by activating a plugin that ships the role."
+      },
+      {
+        "id": "D",
+        "text": "Only by editing the sys_user_has_role table with a SQL update."
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Roles can be granted directly on the user, granted to a group the user belongs to (the user inherits the group's roles), or contained by another role (parent roles include their child roles). All three paths produce effective permissions.",
     "distractor_notes": {
-      "B": "You don't run SQL to assign roles — you use the platform UI. sys_user_has_role is the join table behind the scenes.",
-      "C": "Org unit / department doesn't grant roles by itself.",
-      "D": "Plugins can ship new roles, but activating a plugin doesn't assign those roles to users automatically."
+      "A": "Org unit / department doesn't grant roles by itself.",
+      "C": "Plugins can ship new roles, but activating a plugin doesn't assign those roles to users automatically.",
+      "D": "You don't run SQL to assign roles — you use the platform UI. sys_user_has_role is the join table behind the scenes."
     },
     "references": [
       {
@@ -159,15 +159,15 @@
       },
       {
         "id": "B",
-        "text": "Manually add the role to every user one at a time on sys_user."
+        "text": "Make every user a system administrator."
       },
       {
         "id": "C",
-        "text": "Edit the incident table ACL to bypass role checks for ServiceDesk."
+        "text": "Manually add the role to every user one at a time on sys_user."
       },
       {
         "id": "D",
-        "text": "Make every user a system administrator."
+        "text": "Edit the incident table ACL to bypass role checks for ServiceDesk."
       }
     ],
     "correct": [
@@ -175,9 +175,9 @@
     ],
     "rationale": "Assigning the role to the group is the maintainable pattern: every current and future member inherits the role just by being in the group. Removing someone from the group automatically removes the inherited access.",
     "distractor_notes": {
-      "B": "Per-user assignment works once, but it drifts the moment the team changes — exactly what the group-based model is designed to avoid.",
-      "C": "Bypassing ACLs for one group is a security anti-pattern and isn't how role evaluation is supposed to work.",
-      "D": "Granting admin to everyone solves the access problem by destroying the security model. Don't."
+      "B": "Granting admin to everyone solves the access problem by destroying the security model. Don't.",
+      "C": "Per-user assignment works once, but it drifts the moment the team changes — exactly what the group-based model is designed to avoid.",
+      "D": "Bypassing ACLs for one group is a security anti-pattern and isn't how role evaluation is supposed to work."
     },
     "references": [
       {
@@ -203,11 +203,11 @@
     "options": [
       {
         "id": "A",
-        "text": "itil"
+        "text": "snc_internal"
       },
       {
         "id": "B",
-        "text": "admin"
+        "text": "itil"
       },
       {
         "id": "C",
@@ -215,17 +215,17 @@
       },
       {
         "id": "D",
-        "text": "snc_internal"
+        "text": "admin"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "The admin role is the platform's super-role — it inherits and contains a large set of administrative roles and is required to perform broad configuration and security work.",
     "distractor_notes": {
-      "A": "itil is the standard role for ITSM agents (incidents, problems, changes). It is not a platform admin.",
-      "C": "approver_user lets a user act on approval requests assigned to them. It grants no admin power.",
-      "D": "snc_internal is for ServiceNow-internal/HI integrations. It is not the platform admin role."
+      "A": "snc_internal is for ServiceNow-internal/HI integrations. It is not the platform admin role.",
+      "B": "itil is the standard role for ITSM agents (incidents, problems, changes). It is not a platform admin.",
+      "C": "approver_user lets a user act on approval requests assigned to them. It grants no admin power."
     },
     "references": [
       {
@@ -251,29 +251,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Impersonate User"
-      },
-      {
-        "id": "B",
         "text": "Update Set Preview"
       },
       {
+        "id": "B",
+        "text": "Impersonate User"
+      },
+      {
         "id": "C",
-        "text": "Performance Analytics"
+        "text": "System Log Replay"
       },
       {
         "id": "D",
-        "text": "System Log Replay"
+        "text": "Performance Analytics"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Impersonate User lets an admin temporarily browse the platform as another user. It's the supported way to verify what someone with a different role profile actually sees, and the platform logs every impersonation for accountability.",
     "distractor_notes": {
-      "B": "Update Set Preview compares incoming changes to the target instance. It has nothing to do with viewing the UI as another user.",
-      "C": "Performance Analytics is a reporting and KPI tool. It does not switch your view to another user's perspective.",
-      "D": "'System Log Replay' is not a standard platform tool. You can't replay another user's session this way."
+      "A": "Update Set Preview compares incoming changes to the target instance. It has nothing to do with viewing the UI as another user.",
+      "C": "'System Log Replay' is not a standard platform tool. You can't replay another user's session this way.",
+      "D": "Performance Analytics is a reporting and KPI tool. It does not switch your view to another user's perspective."
     },
     "references": [
       {
@@ -307,11 +307,11 @@
       },
       {
         "id": "C",
-        "text": "Third-party Node packages installed through npm."
+        "text": "External services connected by REST that run outside the instance."
       },
       {
         "id": "D",
-        "text": "External services connected by REST that run outside the instance."
+        "text": "Third-party Node packages installed through npm."
       }
     ],
     "correct": [
@@ -320,8 +320,8 @@
     "rationale": "Plugins package platform features (tables, scripts, UI, demo data, roles, etc.) that an admin activates on an instance. Activation enables the functionality and, where applicable, loads demo data.",
     "distractor_notes": {
       "B": "Plugins live in the instance, not in the browser. They aren't browser extensions.",
-      "C": "Plugins are not npm packages. ServiceNow has its own packaging model.",
-      "D": "External services connected by REST are integrations, not plugins. Plugins run inside the instance."
+      "C": "External services connected by REST are integrations, not plugins. Plugins run inside the instance.",
+      "D": "Plugins are not npm packages. ServiceNow has its own packaging model."
     },
     "references": [
       {
@@ -346,7 +346,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The demo data is for evaluation only and is typically not loaded on production instances."
+        "text": "Demo data overwrites any existing records of the same table."
       },
       {
         "id": "B",
@@ -358,17 +358,17 @@
       },
       {
         "id": "D",
-        "text": "Demo data overwrites any existing records of the same table."
+        "text": "The demo data is for evaluation only and is typically not loaded on production instances."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Demo data is intended to help admins and developers evaluate a plugin in a sub-production environment. It's standard practice not to load demo data on a production instance.",
     "distractor_notes": {
+      "A": "Demo data is inserted; it doesn't overwrite existing records of the same table based on field collisions.",
       "B": "Demo data is regular platform data — it isn't encrypted, and it can be removed.",
-      "C": "Plugin activation and the demo data it ships are tracked separately from a developer's current update set.",
-      "D": "Demo data is inserted; it doesn't overwrite existing records of the same table based on field collisions."
+      "C": "Plugin activation and the demo data it ships are tracked separately from a developer's current update set."
     },
     "references": [
       {
@@ -394,7 +394,7 @@
     "options": [
       {
         "id": "A",
-        "text": "It identifies and protects the resources."
+        "text": "It controls which time zone the application runs in."
       },
       {
         "id": "B",
@@ -402,7 +402,7 @@
       },
       {
         "id": "C",
-        "text": "It controls which time zone the application runs in."
+        "text": "It identifies and protects the resources."
       },
       {
         "id": "D",
@@ -410,12 +410,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Application scope namespaces an application's resources and governs cross-scope access. It's how the platform keeps applications from stepping on each other and lets app developers expose only what they intend to share.",
     "distractor_notes": {
+      "A": "Time zone is a system / user setting, not a scope concept.",
       "B": "Application scope is a logical construct. It has nothing to do with data center placement.",
-      "C": "Time zone is a system / user setting, not a scope concept.",
       "D": "User concurrency is a licensing and capacity matter, not what scope governs."
     },
     "references": [
@@ -441,7 +441,7 @@
     "options": [
       {
         "id": "A",
-        "text": "A group of customizations that can be moved from one instance to another."
+        "text": "A scheduled job that runs nightly to clean log tables."
       },
       {
         "id": "B",
@@ -449,21 +449,21 @@
       },
       {
         "id": "C",
-        "text": "A backup of the instance's binary attachments only."
+        "text": "A group of customizations that can be moved from one instance to another."
       },
       {
         "id": "D",
-        "text": "A scheduled job that runs nightly to clean log tables."
+        "text": "A backup of the instance's binary attachments only."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "An update set is a portable container for configuration changes (the things admins and developers customize — UI, scripts, policies, etc.) that can be exported from one instance and applied to another.",
     "distractor_notes": {
+      "A": "Update sets are not scheduled jobs. They're an artifact you move between instances.",
       "B": "Update sets don't capture data records. They capture configuration changes tracked by the platform.",
-      "C": "Update sets are for configuration, not for attachments or binaries.",
-      "D": "Update sets are not scheduled jobs. They're an artifact you move between instances."
+      "D": "Update sets are for configuration, not for attachments or binaries."
     },
     "references": [
       {
@@ -488,29 +488,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Create and select a new, named update set as the current update set on the dev instance."
-      },
-      {
-        "id": "B",
-        "text": "Disable system logging so the changes are not captured."
-      },
-      {
-        "id": "C",
         "text": "Activate the demo-data plugin so the changes capture sample records."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Switch the dev instance into Read-Only mode."
+      },
+      {
+        "id": "C",
+        "text": "Disable system logging so the changes are not captured."
+      },
+      {
+        "id": "D",
+        "text": "Create and select a new, named update set as the current update set on the dev instance."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Before making changes meant for promotion, create a new update set and set it as your current set. Every captured change then lands in that named update set, which you can later export and apply to test and production.",
     "distractor_notes": {
-      "B": "Disabling logging would just blind the admin. Update sets track configuration changes regardless.",
-      "C": "Demo data is for evaluation; it isn't a promotion mechanism.",
-      "D": "Read-Only mode prevents changes — exactly the opposite of what's needed."
+      "A": "Demo data is for evaluation; it isn't a promotion mechanism.",
+      "B": "Read-Only mode prevents changes — exactly the opposite of what's needed.",
+      "C": "Disabling logging would just blind the admin. Update sets track configuration changes regardless."
     },
     "references": [
       {
@@ -536,29 +536,29 @@
     "options": [
       {
         "id": "A",
-        "text": "sys_properties.list"
-      },
-      {
-        "id": "B",
         "text": "sys_user.list"
       },
       {
+        "id": "B",
+        "text": "syslog.list"
+      },
+      {
         "id": "C",
-        "text": "sys_dictionary.list"
+        "text": "sys_properties.list"
       },
       {
         "id": "D",
-        "text": "syslog.list"
+        "text": "sys_dictionary.list"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "System properties live on the sys_properties table. Entering sys_properties.list in the filter opens the full list — the standard way for an admin to view, search, and edit platform configuration values.",
     "distractor_notes": {
-      "B": "sys_user.list opens the users table, not the system properties.",
-      "C": "sys_dictionary.list shows the data dictionary (field metadata), not configuration properties.",
-      "D": "syslog.list shows the system log. It's diagnostic output, not configuration."
+      "A": "sys_user.list opens the users table, not the system properties.",
+      "B": "syslog.list shows the system log. It's diagnostic output, not configuration.",
+      "D": "sys_dictionary.list shows the data dictionary (field metadata), not configuration properties."
     },
     "references": [
       {
@@ -584,29 +584,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A record on a table that defines when and to whom the platform sends an email, SMS."
-      },
-      {
-        "id": "B",
         "text": "A toast popup that always appears at the top of the form when a record is saved."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "An audit log entry of a field change on a record."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "A scheduled job that runs every hour to clean the syslog table."
+      },
+      {
+        "id": "D",
+        "text": "A record on a table that defines when and to whom the platform sends an email, SMS."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Notifications are configuration records that tell the platform when to send a message (email, SMS, push), to whom, and with what content. They can be triggered by record events or by record conditions on insert/update.",
     "distractor_notes": {
-      "B": "Toast popups are UI feedback. They're unrelated to the notifications subsystem.",
-      "C": "Audit log entries are read-only history. They don't drive notifications by themselves.",
-      "D": "Scheduled cleanup jobs maintain log tables. They aren't the notifications feature."
+      "A": "Toast popups are UI feedback. They're unrelated to the notifications subsystem.",
+      "B": "Audit log entries are read-only history. They don't drive notifications by themselves.",
+      "C": "Scheduled cleanup jobs maintain log tables. They aren't the notifications feature."
     },
     "references": [
       {
@@ -631,29 +631,29 @@
     "options": [
       {
         "id": "A",
-        "text": "An email notification on Incident where priority = 1."
+        "text": "Write a client script that calls window.alert when priority changes."
       },
       {
         "id": "B",
-        "text": "Add a UI policy that hides the priority field for non-admins."
+        "text": "An email notification on Incident where priority = 1."
       },
       {
         "id": "C",
-        "text": "Create an ACL that denies write access to incidents with priority 1."
+        "text": "Add a UI policy that hides the priority field for non-admins."
       },
       {
         "id": "D",
-        "text": "Write a client script that calls window.alert when priority changes."
+        "text": "Create an ACL that denies write access to incidents with priority 1."
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "The right tool is an email notification on the Incident table — set the condition to priority = 1, the trigger to record update, and the To/recipients to the assigned_to field. That's exactly the use case notifications are designed for.",
     "distractor_notes": {
-      "B": "UI policies change form visibility/behavior. They don't send email.",
-      "C": "ACLs control access, not communications.",
-      "D": "window.alert is a browser popup for the current user. Notifications need to reach the assignee even when they're not on the form."
+      "A": "window.alert is a browser popup for the current user. Notifications need to reach the assignee even when they're not on the form.",
+      "C": "UI policies change form visibility/behavior. They don't send email.",
+      "D": "ACLs control access, not communications."
     },
     "references": [
       {
@@ -679,7 +679,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Control instance email behavior (send, test, SMTP/IMAP)."
+        "text": "They cache outbound email attachments for performance."
       },
       {
         "id": "B",
@@ -687,7 +687,7 @@
       },
       {
         "id": "C",
-        "text": "They cache outbound email attachments for performance."
+        "text": "Control instance email behavior (send, test, SMTP/IMAP)."
       },
       {
         "id": "D",
@@ -695,12 +695,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Email properties are the instance-level switches that control how the platform sends and receives email — enable/disable sending, test mode, mail server configuration, and how inbound replies are interpreted.",
     "distractor_notes": {
+      "A": "Attachment caching isn't what email properties are for.",
       "B": "Personal signatures are user-level settings, not instance email properties.",
-      "C": "Attachment caching isn't what email properties are for.",
       "D": "Inbox UI fonts are unrelated to email properties."
     },
     "references": [
@@ -727,29 +727,29 @@
     "options": [
       {
         "id": "A",
-        "text": "In Progress"
-      },
-      {
-        "id": "B",
         "text": "Complete"
       },
       {
+        "id": "B",
+        "text": "Build"
+      },
+      {
         "id": "C",
-        "text": "Ignored"
+        "text": "In Progress"
       },
       {
         "id": "D",
-        "text": "Build"
+        "text": "Ignored"
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Setting an update set to Complete signals that you're done making changes inside it and that it's ready to be picked up by a target instance. In Progress sets aren't intended for promotion.",
     "distractor_notes": {
-      "A": "In Progress means you're still capturing changes. Promote a Complete set, not an in-progress one.",
-      "C": "Ignored update sets aren't promoted at all.",
-      "D": "There is no 'Build' state in the update set lifecycle."
+      "B": "There is no 'Build' state in the update set lifecycle.",
+      "C": "In Progress means you're still capturing changes. Promote a Complete set, not an in-progress one.",
+      "D": "Ignored update sets aren't promoted at all."
     },
     "references": [
       {
@@ -826,11 +826,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Investigate the collision, choose to accept remote, skip."
+        "text": "Force-commit without resolving — collisions are informational only."
       },
       {
         "id": "B",
-        "text": "Force-commit without resolving — collisions are informational only."
+        "text": "Restart the instance to clear the collision cache."
       },
       {
         "id": "C",
@@ -838,17 +838,17 @@
       },
       {
         "id": "D",
-        "text": "Restart the instance to clear the collision cache."
+        "text": "Investigate the collision, choose to accept remote, skip."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Collisions surface during preview so the admin can decide what to do per change — accept the incoming change, skip it, or merge — before committing. That deliberation is the whole point of the preview step.",
     "distractor_notes": {
-      "B": "Commits don't ignore unresolved problems quietly. The preview step exists so problems are addressed first.",
-      "C": "Deleting target records by hand is dangerous and not the supported workflow for collision resolution.",
-      "D": "Restarting doesn't change the underlying conflict; the data is still incompatible."
+      "A": "Commits don't ignore unresolved problems quietly. The preview step exists so problems are addressed first.",
+      "B": "Restarting doesn't change the underlying conflict; the data is still incompatible.",
+      "C": "Deleting target records by hand is dangerous and not the supported workflow for collision resolution."
     },
     "references": [
       {
@@ -874,29 +874,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A new business rule script."
-      },
-      {
-        "id": "B",
-        "text": "A new UI policy rule."
-      },
-      {
-        "id": "C",
         "text": "A new incident record."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "A new client script."
+      },
+      {
+        "id": "C",
+        "text": "A new business rule script."
+      },
+      {
+        "id": "D",
+        "text": "A new UI policy rule."
       }
     ],
     "correct": [
-      "C"
+      "A"
     ],
     "rationale": "Update sets capture configuration changes — scripts, policies, forms, fields, and so on. Operational data records (an incident the team logged today) are not configuration and aren't carried in update sets.",
     "distractor_notes": {
-      "A": "Business rules are configuration — they are captured.",
-      "B": "UI policies are configuration — they are captured.",
-      "D": "Client scripts are configuration — they are captured."
+      "B": "Client scripts are configuration — they are captured.",
+      "C": "Business rules are configuration — they are captured.",
+      "D": "UI policies are configuration — they are captured."
     },
     "references": [
       {
@@ -921,29 +921,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The branding/Next Experience setting that updates the logo."
-      },
-      {
-        "id": "B",
-        "text": "By renaming the favicon.svg in the OS file system."
-      },
-      {
-        "id": "C",
         "text": "By writing a script include named CompanyLogo."
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "The branding/Next Experience setting that updates the logo."
+      },
+      {
+        "id": "C",
         "text": "By editing the user's profile picture."
+      },
+      {
+        "id": "D",
+        "text": "By renaming the favicon.svg in the OS file system."
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "The instance logo for the Next Experience header is changed through the platform's branding configuration — the supported, upgrade-safe path. It updates centrally and applies for all users.",
     "distractor_notes": {
-      "B": "Instances aren't browsed as files; you can't rename favicon assets on a host file system.",
-      "C": "Script includes are reusable server scripts. They aren't where you set the logo.",
-      "D": "A user's profile picture is just their avatar — not the company branding."
+      "A": "Script includes are reusable server scripts. They aren't where you set the logo.",
+      "C": "A user's profile picture is just their avatar — not the company branding.",
+      "D": "Instances aren't browsed as files; you can't rename favicon assets on a host file system."
     },
     "references": [
       {
@@ -973,7 +973,7 @@
       },
       {
         "id": "B",
-        "text": "It is automatically global — all scopes have full access by default."
+        "text": "It cannot define roles."
       },
       {
         "id": "C",
@@ -981,7 +981,7 @@
       },
       {
         "id": "D",
-        "text": "It cannot define roles."
+        "text": "It is automatically global — all scopes have full access by default."
       }
     ],
     "correct": [
@@ -989,9 +989,9 @@
     ],
     "rationale": "Scoped apps namespace their resources and use explicit access settings to govern what other scopes can do with them. That isolation is what makes scope a useful packaging boundary.",
     "distractor_notes": {
-      "B": "Scoped apps are not global. Cross-scope access is opt-in.",
+      "B": "Scoped apps can define their own roles.",
       "C": "Scoped apps absolutely have their own update tracking.",
-      "D": "Scoped apps can define their own roles."
+      "D": "Scoped apps are not global. Cross-scope access is opt-in."
     },
     "references": [
       {
@@ -1020,15 +1020,15 @@
       },
       {
         "id": "B",
-        "text": "The CMDB Health dashboard."
-      },
-      {
-        "id": "C",
         "text": "A Service Portal page builder widget."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Performance Analytics."
+      },
+      {
+        "id": "D",
+        "text": "The CMDB Health dashboard."
       }
     ],
     "correct": [
@@ -1036,9 +1036,9 @@
     ],
     "rationale": "Studio is the application development environment for creating and managing custom applications, their files, and source control. It's the supported entry point for new custom apps.",
     "distractor_notes": {
-      "B": "The CMDB Health dashboard is for CMDB data quality. It doesn't create applications.",
-      "C": "Service Portal page builder builds portal pages, not applications.",
-      "D": "Performance Analytics is analytics tooling, not an app dev environment."
+      "B": "Service Portal page builder builds portal pages, not applications.",
+      "C": "Performance Analytics is analytics tooling, not an app dev environment.",
+      "D": "The CMDB Health dashboard is for CMDB data quality. It doesn't create applications."
     },
     "references": [
       {
@@ -1072,11 +1072,11 @@
       },
       {
         "id": "C",
-        "text": "In a temporary in-memory buffer that disappears on logout."
+        "text": "In all open update sets simultaneously."
       },
       {
         "id": "D",
-        "text": "In all open update sets simultaneously."
+        "text": "In a temporary in-memory buffer that disappears on logout."
       }
     ],
     "correct": [
@@ -1085,8 +1085,8 @@
     "rationale": "The Default update set is a catch-all for changes made when no purposeful set is active. It captures the change but is not the right vehicle for moving deliberate work between instances — always select a named set before making changes you intend to promote.",
     "distractor_notes": {
       "B": "Production update sets aren't auto-edited by other instances. There's no remote write.",
-      "C": "Changes persist; they aren't held in memory only.",
-      "D": "There is exactly one current update set at a time per scope."
+      "C": "There is exactly one current update set at a time per scope.",
+      "D": "Changes persist; they aren't held in memory only."
     },
     "references": [
       {
@@ -1112,29 +1112,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Use Back Out on the committed update set, then investigate."
-      },
-      {
-        "id": "B",
-        "text": "Disable the entire instance until next maintenance window."
-      },
-      {
-        "id": "C",
         "text": "Delete the affected related list manually so users don't see it."
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "Use Back Out on the committed update set, then investigate."
+      },
+      {
+        "id": "C",
         "text": "Re-import the same update set a second time."
+      },
+      {
+        "id": "D",
+        "text": "Disable the entire instance until next maintenance window."
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Committed update sets can be backed out, which reverses the changes they applied. It's the right first move when a commit causes a regression — restore the prior state, then root-cause the problem on a sub-prod instance.",
     "distractor_notes": {
-      "B": "Disabling the instance is wildly disproportionate and isn't a normal recovery step.",
-      "C": "Manual deletes create more drift and don't address the root cause.",
-      "D": "Re-importing the same broken change doesn't help."
+      "A": "Manual deletes create more drift and don't address the root cause.",
+      "C": "Re-importing the same broken change doesn't help.",
+      "D": "Disabling the instance is wildly disproportionate and isn't a normal recovery step."
     },
     "references": [
       {
@@ -1160,11 +1160,11 @@
     "options": [
       {
         "id": "A",
-        "text": "active"
+        "text": "vip"
       },
       {
         "id": "B",
-        "text": "vip"
+        "text": "active"
       },
       {
         "id": "C",
@@ -1176,11 +1176,11 @@
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "The vip boolean field on the sys_user record marks a user as a VIP. This field can be used in notification conditions and business rules to apply special handling.",
     "distractor_notes": {
-      "A": "The active field controls whether the user account is enabled or disabled, not VIP status.",
+      "B": "The active field controls whether the user account is enabled or disabled, not VIP status.",
       "C": "priority_user is not a standard sys_user field.",
       "D": "elevated is not a standard sys_user field."
     },
@@ -1207,7 +1207,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The user's records are deleted from the instance"
+        "text": "The user is moved to an archived user table"
       },
       {
         "id": "B",
@@ -1215,11 +1215,11 @@
       },
       {
         "id": "C",
-        "text": "The user's role assignments are permanently removed"
+        "text": "The user's records are deleted from the instance"
       },
       {
         "id": "D",
-        "text": "The user is moved to an archived user table"
+        "text": "The user's role assignments are permanently removed"
       }
     ],
     "correct": [
@@ -1227,9 +1227,9 @@
     ],
     "rationale": "Setting active to false on a sys_user record disables the account, preventing the user from logging in. Their data and records remain intact.",
     "distractor_notes": {
-      "A": "Records are not deleted when a user is deactivated.",
-      "C": "Role assignments are retained when a user is deactivated; they take effect again if the user is reactivated.",
-      "D": "There is no archived user table in the standard platform."
+      "A": "There is no archived user table in the standard platform.",
+      "C": "Records are not deleted when a user is deactivated.",
+      "D": "Role assignments are retained when a user is deactivated; they take effect again if the user is reactivated."
     },
     "references": [
       {
@@ -1254,29 +1254,29 @@
     "options": [
       {
         "id": "A",
-        "text": "sys_user_group"
+        "text": "user_profile"
       },
       {
         "id": "B",
-        "text": "sys_user"
-      },
-      {
-        "id": "C",
         "text": "sys_person"
       },
       {
+        "id": "C",
+        "text": "sys_user"
+      },
+      {
         "id": "D",
-        "text": "user_profile"
+        "text": "sys_user_group"
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "User records in ServiceNow are stored in the sys_user table. Each row represents one authenticated user account.",
     "distractor_notes": {
-      "A": "sys_user_group stores group records, not individual user records.",
-      "C": "sys_person is not a standard ServiceNow table.",
-      "D": "user_profile is not the standard table for user accounts."
+      "A": "user_profile is not the standard table for user accounts.",
+      "B": "sys_person is not a standard ServiceNow table.",
+      "D": "sys_user_group stores group records, not individual user records."
     },
     "references": [
       {
@@ -1301,11 +1301,11 @@
     "options": [
       {
         "id": "A",
-        "text": "sys_user table"
+        "text": "sys_group table"
       },
       {
         "id": "B",
-        "text": "sys_group table"
+        "text": "sys_user table"
       },
       {
         "id": "C",
@@ -1321,8 +1321,8 @@
     ],
     "rationale": "Group records in ServiceNow are stored in the sys_user_group table. Groups are used for assignments, notifications, and role grants.",
     "distractor_notes": {
-      "A": "sys_user stores individual user records.",
-      "B": "sys_group is not a standard ServiceNow table name.",
+      "A": "sys_group is not a standard ServiceNow table name.",
+      "B": "sys_user stores individual user records.",
       "D": "sys_team is not the standard table for groups."
     },
     "references": [
@@ -1348,7 +1348,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Assign the network_admin role directly to each user in the group"
+        "text": "Create a scheduled job that assigns the role nightly"
       },
       {
         "id": "B",
@@ -1356,7 +1356,7 @@
       },
       {
         "id": "C",
-        "text": "Create a scheduled job that assigns the role nightly"
+        "text": "Assign the network_admin role directly to each user in the group"
       },
       {
         "id": "D",
@@ -1368,8 +1368,8 @@
     ],
     "rationale": "Assigning a role to a group grants that role to all current and future members of the group. This is the most efficient way to manage role inheritance for a set of users.",
     "distractor_notes": {
-      "A": "Assigning roles individually to each user is inefficient and requires manual updates as membership changes.",
-      "C": "A scheduled job is unnecessary when role inheritance via group assignment handles this automatically.",
+      "A": "A scheduled job is unnecessary when role inheritance via group assignment handles this automatically.",
+      "C": "Assigning roles individually to each user is inefficient and requires manual updates as membership changes.",
       "D": "ACLs control access to records, not role assignments."
     },
     "references": [
@@ -1396,29 +1396,29 @@
     "options": [
       {
         "id": "A",
-        "text": "owner"
-      },
-      {
-        "id": "B",
         "text": "manager"
       },
       {
+        "id": "B",
+        "text": "supervisor"
+      },
+      {
         "id": "C",
-        "text": "group_lead"
+        "text": "owner"
       },
       {
         "id": "D",
-        "text": "supervisor"
+        "text": "group_lead"
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "The manager field on a sys_user_group record identifies the person responsible for managing the group.",
     "distractor_notes": {
-      "A": "owner is not the standard field for group management in sys_user_group.",
-      "C": "group_lead is not a standard sys_user_group field.",
-      "D": "supervisor is not a standard sys_user_group field."
+      "B": "supervisor is not a standard sys_user_group field.",
+      "C": "owner is not the standard field for group management in sys_user_group.",
+      "D": "group_lead is not a standard sys_user_group field."
     },
     "references": [
       {
@@ -1443,15 +1443,15 @@
     "options": [
       {
         "id": "A",
-        "text": "itil"
-      },
-      {
-        "id": "B",
         "text": "admin"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "security_admin"
+      },
+      {
+        "id": "C",
+        "text": "itil"
       },
       {
         "id": "D",
@@ -1459,12 +1459,12 @@
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "The admin role in ServiceNow grants full administrative access to the core platform configuration. It contains all other roles implicitly.",
     "distractor_notes": {
-      "A": "itil grants access to ITSM process modules but is a limited operational role, not a superadmin role.",
-      "C": "security_admin is a specialized role for security administration, not a full admin role.",
+      "B": "security_admin is a specialized role for security administration, not a full admin role.",
+      "C": "itil grants access to ITSM process modules but is a limited operational role, not a superadmin role.",
       "D": "superuser is not a standard ServiceNow role."
     },
     "references": [
@@ -1490,7 +1490,7 @@
     "options": [
       {
         "id": "A",
-        "text": "It is automatically granted to all admin users"
+        "text": "It is inherited from the itil role automatically"
       },
       {
         "id": "B",
@@ -1498,7 +1498,7 @@
       },
       {
         "id": "C",
-        "text": "It is inherited from the itil role automatically"
+        "text": "It is automatically granted to all admin users"
       },
       {
         "id": "D",
@@ -1510,8 +1510,8 @@
     ],
     "rationale": "Application-specific roles defined in a scoped app (like x_acme_app.approver) must be explicitly assigned to users or groups through the Roles related list on the user or group record.",
     "distractor_notes": {
-      "A": "Admin does not automatically inherit application-specific scoped roles unless explicitly configured.",
-      "C": "itil is an ITSM role unrelated to custom scoped application roles.",
+      "A": "itil is an ITSM role unrelated to custom scoped application roles.",
+      "C": "Admin does not automatically inherit application-specific scoped roles unless explicitly configured.",
       "D": "Plugin installation activates features but does not auto-grant scoped roles to users."
     },
     "references": [
@@ -1537,29 +1537,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The child role is deprecated when the parent role is assigned"
-      },
-      {
-        "id": "B",
-        "text": "Users with the parent role automatically have the permissions of all contained roles"
-      },
-      {
-        "id": "C",
         "text": "The contained role must also be assigned separately to take effect"
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "The child role is deprecated when the parent role is assigned"
+      },
+      {
+        "id": "C",
         "text": "Contained roles only apply in global scope"
+      },
+      {
+        "id": "D",
+        "text": "Users with the parent role automatically have the permissions of all contained roles"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "When a role contains another role, users assigned the parent role automatically receive all permissions granted by the contained (child) roles. This is how role inheritance works in ServiceNow.",
     "distractor_notes": {
-      "A": "Contained roles are not deprecated; they are inherited.",
-      "C": "Contained roles do not need to be separately assigned; the parent role grants them automatically.",
-      "D": "Role containment works across scopes, not just global scope."
+      "A": "Contained roles do not need to be separately assigned; the parent role grants them automatically.",
+      "B": "Contained roles are not deprecated; they are inherited.",
+      "C": "Role containment works across scopes, not just global scope."
     },
     "references": [
       {
@@ -1584,15 +1584,15 @@
     "options": [
       {
         "id": "A",
-        "text": "That the plugin is listed in the ServiceNow Store"
-      },
-      {
-        "id": "B",
         "text": "That the plugin has not already been activated on the instance"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "That all existing update sets have been committed"
+      },
+      {
+        "id": "C",
+        "text": "That the plugin is listed in the ServiceNow Store"
       },
       {
         "id": "D",
@@ -1600,12 +1600,12 @@
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Before requesting or activating a plugin, admins should check whether the plugin has already been activated on the instance to avoid duplicate activation attempts.",
     "distractor_notes": {
-      "A": "Not all plugins are in the Store; some are available through the Application Manager regardless.",
-      "C": "Committing update sets is a pre-deployment best practice but is not the first verification step for plugin activation.",
+      "B": "Committing update sets is a pre-deployment best practice but is not the first verification step for plugin activation.",
+      "C": "Not all plugins are in the Store; some are available through the Application Manager regardless.",
       "D": "Plugin activation is not restricted to the latest release."
     },
     "references": [
@@ -1631,7 +1631,7 @@
     "options": [
       {
         "id": "A",
-        "text": "System Properties > Plugins."
+        "text": "Admin Center > Plugins."
       },
       {
         "id": "B",
@@ -1639,11 +1639,11 @@
       },
       {
         "id": "C",
-        "text": "All > System Definition > Plugins"
+        "text": "System Properties > Plugins."
       },
       {
         "id": "D",
-        "text": "Admin Center > Plugins."
+        "text": "All > System Definition > Plugins"
       }
     ],
     "correct": [
@@ -1651,9 +1651,9 @@
     ],
     "rationale": "To activate a plugin, navigate to All > System Applications > All Available Applications > All, then find the plugin using filter criteria or search and select Install.",
     "distractor_notes": {
-      "A": "System Properties is for configuration settings, not plugin activation.",
-      "C": "All > System Definition > Plugins is an older navigation path; the current path is through System Applications.",
-      "D": "Admin Center is a configuration hub, not where plugins are activated."
+      "A": "Admin Center is a configuration hub, not where plugins are activated.",
+      "C": "System Properties is for configuration settings, not plugin activation.",
+      "D": "All > System Definition > Plugins is an older navigation path; the current path is through System Applications."
     },
     "references": [
       {
@@ -1678,7 +1678,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The top-level domain of the organization"
+        "text": "Any domain with the plugin_admin role"
       },
       {
         "id": "B",
@@ -1690,7 +1690,7 @@
       },
       {
         "id": "D",
-        "text": "Any domain with the plugin_admin role"
+        "text": "The top-level domain of the organization"
       }
     ],
     "correct": [
@@ -1698,9 +1698,9 @@
     ],
     "rationale": "When domain separation and delegated admin are enabled, the administrative user activating a plugin must be in the global domain. Otherwise, an error appears indicating another operation is running.",
     "distractor_notes": {
-      "A": "The top-level organizational domain is not the same as the global domain in domain separation.",
+      "A": "plugin_admin is not a documented role for this requirement; being in the global domain is the requirement.",
       "C": "The admin's home domain is insufficient; global domain is required.",
-      "D": "plugin_admin is not a documented role for this requirement; being in the global domain is the requirement."
+      "D": "The top-level organizational domain is not the same as the global domain in domain separation."
     },
     "references": [
       {
@@ -1725,15 +1725,15 @@
     "options": [
       {
         "id": "A",
-        "text": "In the System Dictionary"
+        "text": "In the System Definition > Scripts module"
       },
       {
         "id": "B",
-        "text": "In the System Property [sys_properties] table"
+        "text": "In the System Dictionary"
       },
       {
         "id": "C",
-        "text": "In the System Definition > Scripts module"
+        "text": "In the System Property [sys_properties] table"
       },
       {
         "id": "D",
@@ -1741,12 +1741,12 @@
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Some lesser-used system properties exist only in the System Property [sys_properties] table and are not available on the standard system properties forms. Admins can access and add them directly from this table.",
     "distractor_notes": {
-      "A": "The System Dictionary defines table and field schema, not system properties.",
-      "C": "Scripts module is for server-side scripts, not property configuration.",
+      "A": "Scripts module is for server-side scripts, not property configuration.",
+      "B": "The System Dictionary defines table and field schema, not system properties.",
       "D": "The Update Set picker tracks configuration changes, not property values."
     },
     "references": [
@@ -1772,7 +1772,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The maximum number of attachments per record"
+        "text": "The maximum total storage for all attachments"
       },
       {
         "id": "B",
@@ -1784,7 +1784,7 @@
       },
       {
         "id": "D",
-        "text": "The maximum total storage for all attachments"
+        "text": "The maximum number of attachments per record"
       }
     ],
     "correct": [
@@ -1792,9 +1792,9 @@
     ],
     "rationale": "The com.glide.attachment.max_size property sets the maximum file attachment size in megabytes. The default value is 1024 (1GB).",
     "distractor_notes": {
-      "A": "There is no standard property limiting the number of attachments per record.",
+      "A": "This property controls per-file size, not total instance storage.",
       "C": "Allowed file extensions are controlled through a separate security property, not com.glide.attachment.max_size.",
-      "D": "This property controls per-file size, not total instance storage."
+      "D": "There is no standard property limiting the number of attachments per record."
     },
     "references": [
       {
@@ -1819,15 +1819,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Edit the global CSS to add a shortcut link"
+        "text": "Create a homepage widget linking to the property list"
       },
       {
         "id": "B",
-        "text": "Add a module pointing to sys_properties."
+        "text": "Edit the global CSS to add a shortcut link"
       },
       {
         "id": "C",
-        "text": "Create a homepage widget linking to the property list"
+        "text": "Add a module pointing to sys_properties."
       },
       {
         "id": "D",
@@ -1835,12 +1835,12 @@
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Administrators can add a module in the application navigator to access the list of system properties. This module provides easy access to add or edit properties in the System Properties table.",
     "distractor_notes": {
-      "A": "CSS modifications are for styling, not application navigator modules.",
-      "C": "A homepage widget is a reporting/visualization tool, not the recommended approach for property access.",
+      "A": "A homepage widget is a reporting/visualization tool, not the recommended approach for property access.",
+      "B": "CSS modifications are for styling, not application navigator modules.",
       "D": "Admin Center is for application management, not creating custom navigator modules."
     },
     "references": [
@@ -1866,15 +1866,15 @@
     "options": [
       {
         "id": "A",
-        "text": "When to send the notification"
-      },
-      {
-        "id": "B",
         "text": "Who receives the notification"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "The physical email server to use"
+      },
+      {
+        "id": "C",
+        "text": "When to send the notification"
       },
       {
         "id": "D",
@@ -1882,12 +1882,12 @@
       }
     ],
     "correct": [
-      "C"
+      "B"
     ],
     "rationale": "When creating an email notification, administrators specify when to send it, who receives it, what content it contains, and whether it can be delivered as a digest. The physical email server is an instance-level configuration, not part of the individual notification record.",
     "distractor_notes": {
-      "A": "When to send is one of the four key notification components.",
-      "B": "Who receives is one of the four key notification components.",
+      "A": "Who receives is one of the four key notification components.",
+      "C": "When to send is one of the four key notification components.",
       "D": "Content is one of the four key notification components."
     },
     "references": [
@@ -1917,25 +1917,25 @@
       },
       {
         "id": "B",
-        "text": "A unique label matching incoming email to records."
+        "text": "A read-receipt request attached to each notification"
       },
       {
         "id": "C",
-        "text": "A legal disclaimer automatically appended to all outgoing emails"
+        "text": "A unique label matching incoming email to records."
       },
       {
         "id": "D",
-        "text": "A read-receipt request attached to each notification"
+        "text": "A legal disclaimer automatically appended to all outgoing emails"
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "By default, a unique watermark label is generated at the bottom of each notification email. It allows the system to match incoming email replies to the correct existing records.",
     "distractor_notes": {
       "A": "A watermark is a unique tracking label, not a logo image.",
-      "C": "Legal disclaimers are a separate configuration from watermarks.",
-      "D": "Watermarks enable record matching, not read receipts."
+      "B": "Watermarks enable record matching, not read receipts.",
+      "D": "Legal disclaimers are a separate configuration from watermarks."
     },
     "references": [
       {
@@ -1960,29 +1960,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Yes, using the Encrypted Email plugin"
+        "text": "Yes, but only for outgoing emails"
       },
       {
         "id": "B",
-        "text": "Yes, if TLS is configured on the mail server"
-      },
-      {
-        "id": "C",
         "text": "No — the system strips encrypted email bodies."
       },
       {
+        "id": "C",
+        "text": "Yes, if TLS is configured on the mail server"
+      },
+      {
         "id": "D",
-        "text": "Yes, but only for outgoing emails"
+        "text": "Yes, using the Encrypted Email plugin"
       }
     ],
     "correct": [
-      "C"
+      "B"
     ],
     "rationale": "ServiceNow instances cannot send or receive encrypted email messages. The system strips out the body of the encrypted email because it cannot process the encrypted content in plain text or HTML.",
     "distractor_notes": {
-      "A": "There is no Encrypted Email plugin that enables this capability.",
-      "B": "TLS encrypts the transport channel but the email body encryption ServiceNow cannot process is end-to-end content encryption.",
-      "D": "The limitation applies to both sending and receiving encrypted emails."
+      "A": "The limitation applies to both sending and receiving encrypted emails.",
+      "C": "TLS encrypts the transport channel but the email body encryption ServiceNow cannot process is end-to-end content encryption.",
+      "D": "There is no Encrypted Email plugin that enables this capability."
     },
     "references": [
       {
@@ -2008,11 +2008,11 @@
     "options": [
       {
         "id": "A",
-        "text": "A log of all sent email notifications for a day"
+        "text": "A single email summarizing activity over an interval."
       },
       {
         "id": "B",
-        "text": "A single email summarizing activity over an interval."
+        "text": "A log of all sent email notifications for a day"
       },
       {
         "id": "C",
@@ -2024,11 +2024,11 @@
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "An email digest is a single email summarizing activity for a selected notification and its target records during a specified time interval, reducing notification volume when frequent updates occur.",
     "distractor_notes": {
-      "A": "An email digest is not a log; it is a consolidated outgoing summary email.",
+      "B": "An email digest is not a log; it is a consolidated outgoing summary email.",
       "C": "Email archives are managed through the email retention feature, not digests.",
       "D": "A digest is a consolidated notification email, not a compressed attachment."
     },
@@ -2055,11 +2055,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Data records such as incidents and changes"
+        "text": "Configuration changes such as form layouts, business rules"
       },
       {
         "id": "B",
-        "text": "Configuration changes such as form layouts, business rules"
+        "text": "All database transactions since the last commit"
       },
       {
         "id": "C",
@@ -2067,17 +2067,17 @@
       },
       {
         "id": "D",
-        "text": "All database transactions since the last commit"
+        "text": "Data records such as incidents and changes"
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Update sets capture configuration changes — such as form layouts, business rules, client scripts, and UI policies — allowing them to be moved between instances. Data records are not captured.",
     "distractor_notes": {
-      "A": "Data records (incidents, changes) are not captured in standard update sets.",
+      "B": "Update sets capture specific configuration changes, not all database transactions.",
       "C": "User account changes and role assignments are data-level changes not typically captured in update sets.",
-      "D": "Update sets capture specific configuration changes, not all database transactions."
+      "D": "Data records (incidents, changes) are not captured in standard update sets."
     },
     "references": [
       {
@@ -2102,29 +2102,29 @@
     "options": [
       {
         "id": "A",
-        "text": "In Progress"
-      },
-      {
-        "id": "B",
-        "text": "Complete"
-      },
-      {
-        "id": "C",
         "text": "Loaded"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Previewed"
+      },
+      {
+        "id": "C",
+        "text": "Complete"
+      },
+      {
+        "id": "D",
+        "text": "In Progress"
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "An update set must be set to Complete state before it can be exported. This signals that the changes are finalized and ready for migration.",
     "distractor_notes": {
-      "A": "An In Progress update set is still being built; it cannot be exported yet.",
-      "C": "Loaded is a state on the target instance after import, not a source export state.",
-      "D": "Previewed is a state on the target instance during the review process before committing."
+      "A": "Loaded is a state on the target instance after import, not a source export state.",
+      "B": "Previewed is a state on the target instance during the review process before committing.",
+      "D": "An In Progress update set is still being built; it cannot be exported yet."
     },
     "references": [
       {
@@ -2149,29 +2149,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The changes are committed to the instance immediately"
-      },
-      {
-        "id": "B",
         "text": "The system checks for collisions and potential issues before committing"
       },
       {
+        "id": "B",
+        "text": "The system creates a backup of all current configuration"
+      },
+      {
         "id": "C",
-        "text": "The update set is exported back to the source instance for review"
+        "text": "The changes are committed to the instance immediately"
       },
       {
         "id": "D",
-        "text": "The system creates a backup of all current configuration"
+        "text": "The update set is exported back to the source instance for review"
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "During preview, the target instance checks for collisions with existing configuration and flags potential issues. The admin reviews these before deciding to commit or skip individual changes.",
     "distractor_notes": {
-      "A": "Preview does not commit changes; it is a pre-commit review step.",
-      "C": "Preview is performed on the target, not exported back to source.",
-      "D": "ServiceNow does not create a full configuration backup automatically during preview."
+      "B": "ServiceNow does not create a full configuration backup automatically during preview.",
+      "C": "Preview does not commit changes; it is a pre-commit review step.",
+      "D": "Preview is performed on the target, not exported back to source."
     },
     "references": [
       {
@@ -2201,7 +2201,7 @@
       },
       {
         "id": "B",
-        "text": "The change is recorded in the Default update set for the current application scope"
+        "text": "The change is recorded in the last used named update set"
       },
       {
         "id": "C",
@@ -2209,17 +2209,17 @@
       },
       {
         "id": "D",
-        "text": "The change is recorded in the last used named update set"
+        "text": "The change is recorded in the Default update set for the current application scope"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "When the Default update set is selected, any configuration changes are recorded into it. The Default set captures changes that were made without explicitly selecting a named update set.",
     "distractor_notes": {
       "A": "The Default update set does record changes; it is a valid (if undesirable) destination.",
-      "C": "The system does not prompt the developer; it silently records to the Default set.",
-      "D": "The change goes to whatever update set is currently selected, which in this case is Default."
+      "B": "The change goes to whatever update set is currently selected, which in this case is Default.",
+      "C": "The system does not prompt the developer; it silently records to the Default set."
     },
     "references": [
       {
@@ -2244,7 +2244,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Business rule scripts."
+        "text": "Form layout configs."
       },
       {
         "id": "B",
@@ -2252,21 +2252,21 @@
       },
       {
         "id": "C",
-        "text": "Data records like users."
+        "text": "Business rule scripts."
       },
       {
         "id": "D",
-        "text": "Form layout configs."
+        "text": "Data records like users."
       }
     ],
     "correct": [
-      "C"
+      "D"
     ],
     "rationale": "Standard update sets capture configuration metadata (business rules, scripts, form layouts, etc.) but do not capture data records such as user accounts or incident records.",
     "distractor_notes": {
-      "A": "Business rules are configuration and are captured in update sets.",
+      "A": "Form layouts are configuration and are captured in update sets.",
       "B": "Client scripts are configuration and are captured in update sets.",
-      "D": "Form layouts are configuration and are captured in update sets."
+      "C": "Business rules are configuration and are captured in update sets."
     },
     "references": [
       {
@@ -2291,7 +2291,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Delete the update set records from the production database"
+        "text": "Re-import and re-commit the same update set"
       },
       {
         "id": "B",
@@ -2299,11 +2299,11 @@
       },
       {
         "id": "C",
-        "text": "Re-import and re-commit the same update set"
+        "text": "Manually restore the previous form layout from memory"
       },
       {
         "id": "D",
-        "text": "Manually restore the previous form layout from memory"
+        "text": "Delete the update set records from the production database"
       }
     ],
     "correct": [
@@ -2311,9 +2311,9 @@
     ],
     "rationale": "Update sets support a Back Out option that reverts committed changes. This is the proper mechanism to undo a problematic committed update set.",
     "distractor_notes": {
-      "A": "Deleting database records directly is destructive and not the proper approach.",
-      "C": "Re-committing the same update set would not fix the issue; it would apply the same broken changes again.",
-      "D": "Manual restoration is error-prone and unnecessary when the Back Out feature exists."
+      "A": "Re-committing the same update set would not fix the issue; it would apply the same broken changes again.",
+      "C": "Manual restoration is error-prone and unnecessary when the Back Out feature exists.",
+      "D": "Deleting database records directly is destructive and not the proper approach."
     },
     "references": [
       {
@@ -2338,29 +2338,29 @@
     "options": [
       {
         "id": "A",
-        "text": "To limit the number of records a user can create per day"
+        "text": "To specify the ServiceNow release a custom application targets"
       },
       {
         "id": "B",
-        "text": "To isolate application artifacts and prevent naming conflicts between applications"
-      },
-      {
-        "id": "C",
         "text": "To define which users have access to a given module"
       },
       {
+        "id": "C",
+        "text": "To isolate application artifacts and prevent naming conflicts between applications"
+      },
+      {
         "id": "D",
-        "text": "To specify the ServiceNow release a custom application targets"
+        "text": "To limit the number of records a user can create per day"
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Application scope in ServiceNow isolates artifacts (tables, scripts, forms) within a namespace, preventing naming conflicts between different applications and protecting application integrity.",
     "distractor_notes": {
-      "A": "Record creation limits are not the purpose of application scope.",
-      "C": "Access to modules is controlled by roles and ACLs, not application scope directly.",
-      "D": "Application scope defines a namespace, not the target release."
+      "A": "Application scope defines a namespace, not the target release.",
+      "B": "Access to modules is controlled by roles and ACLs, not application scope directly.",
+      "D": "Record creation limits are not the purpose of application scope."
     },
     "references": [
       {
@@ -2385,29 +2385,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The sys_ prefix."
-      },
-      {
-        "id": "B",
         "text": "The custom_ prefix."
       },
       {
+        "id": "B",
+        "text": "The sys_ prefix."
+      },
+      {
         "id": "C",
-        "text": "x_<vendor>_<app>_"
+        "text": "The app_ prefix."
       },
       {
         "id": "D",
-        "text": "The app_ prefix."
+        "text": "x_<vendor>_<app>_"
       }
     ],
     "correct": [
-      "C"
+      "D"
     ],
     "rationale": "Custom scoped application artifacts use the prefix x_<vendor>_<app>_ (e.g., x_acme_procurement_) to namespace them and prevent conflicts with other applications or the base platform.",
     "distractor_notes": {
-      "A": "sys_ is the prefix for core ServiceNow platform tables and artifacts.",
-      "B": "custom_ is not a standard ServiceNow prefix.",
-      "D": "app_ is not a standard ServiceNow scoped application prefix."
+      "A": "custom_ is not a standard ServiceNow prefix.",
+      "B": "sys_ is the prefix for core ServiceNow platform tables and artifacts.",
+      "C": "app_ is not a standard ServiceNow scoped application prefix."
     },
     "references": [
       {
@@ -2479,11 +2479,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Plain text"
+        "text": "Rich HTML"
       },
       {
         "id": "B",
-        "text": "Rich HTML"
+        "text": "Plain text"
       },
       {
         "id": "C",
@@ -2495,11 +2495,11 @@
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Rich HTML is the default format for all new email notifications. It provides advantages including WYSIWYG editing, reusable mail scripts, and automatic conversion of relative URLs to absolute links.",
     "distractor_notes": {
-      "A": "Plain text is not the default; rich HTML is.",
+      "B": "Plain text is not the default; rich HTML is.",
       "C": "Markdown is not a supported format for ServiceNow email notifications.",
       "D": "XML is not the email format for notifications."
     },
@@ -2526,29 +2526,29 @@
     "options": [
       {
         "id": "A",
-        "text": "System Properties > General"
-      },
-      {
-        "id": "B",
         "text": "System Properties > Security"
       },
       {
+        "id": "B",
+        "text": "System Properties > General"
+      },
+      {
         "id": "C",
-        "text": "System Properties > Email"
+        "text": "System Properties > Attachments"
       },
       {
         "id": "D",
-        "text": "System Properties > Attachments"
+        "text": "System Properties > Email"
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Attachment-related security properties, including the maximum file size and MIME type checking, are found under System Properties > Security.",
     "distractor_notes": {
-      "A": "System Properties > General controls general instance settings, not attachment security.",
-      "C": "System Properties > Email controls email server configuration, not attachments.",
-      "D": "There is no standard System Properties > Attachments category; security-related attachment settings are under Security."
+      "B": "System Properties > General controls general instance settings, not attachment security.",
+      "C": "There is no standard System Properties > Attachments category; security-related attachment settings are under Security.",
+      "D": "System Properties > Email controls email server configuration, not attachments."
     },
     "references": [
       {
@@ -2574,29 +2574,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Email digest settings."
-      },
-      {
-        "id": "B",
-        "text": "Subscription-based notifications"
-      },
-      {
-        "id": "C",
         "text": "Email watermark labels."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Email template records."
+      },
+      {
+        "id": "C",
+        "text": "Email digest settings."
+      },
+      {
+        "id": "D",
+        "text": "Subscription-based notifications"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Subscription-based notifications allow users to subscribe to or unsubscribe from notifications that are not mandatory, giving users control over which alerts they receive.",
     "distractor_notes": {
-      "A": "Email digests consolidate frequency, not which notifications are received.",
-      "C": "Watermarks match incoming emails to records; they do not control subscription preferences.",
-      "D": "Email templates define content structure; they do not control subscription."
+      "A": "Watermarks match incoming emails to records; they do not control subscription preferences.",
+      "B": "Email templates define content structure; they do not control subscription.",
+      "C": "Email digests consolidate frequency, not which notifications are received."
     },
     "references": [
       {
@@ -2621,15 +2621,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Export the update set from UAT to production directly"
+        "text": "Set the update set state back to In Progress on UAT"
       },
       {
         "id": "B",
-        "text": "Commit the update set on UAT to apply the changes"
+        "text": "Export the update set from UAT to production directly"
       },
       {
         "id": "C",
-        "text": "Set the update set state back to In Progress on UAT"
+        "text": "Commit the update set on UAT to apply the changes"
       },
       {
         "id": "D",
@@ -2637,12 +2637,12 @@
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "After preview with no collisions, the next step is to commit the update set on the target instance, which applies all captured configuration changes.",
     "distractor_notes": {
-      "A": "The update set must be committed to UAT first; you would then go through the same import/preview/commit process for production.",
-      "C": "Setting the state back to In Progress is for source instances where more changes need to be added, not for target instances after a clean preview.",
+      "A": "Setting the state back to In Progress is for source instances where more changes need to be added, not for target instances after a clean preview.",
+      "B": "The update set must be committed to UAT first; you would then go through the same import/preview/commit process for production.",
       "D": "validate-questions is a GlideUp project tool, not a ServiceNow platform step."
     },
     "references": [
@@ -2669,7 +2669,7 @@
     "options": [
       {
         "id": "A",
-        "text": "To permanently assume another user's identity for administrative tasks"
+        "text": "To elevate the impersonated user's roles for a single transaction"
       },
       {
         "id": "B",
@@ -2677,7 +2677,7 @@
       },
       {
         "id": "C",
-        "text": "To elevate the impersonated user's roles for a single transaction"
+        "text": "To permanently assume another user's identity for administrative tasks"
       },
       {
         "id": "D",
@@ -2689,8 +2689,8 @@
     ],
     "rationale": "User impersonation allows an admin to temporarily simulate another user's session — seeing exactly what that user sees — which is useful for testing configurations, troubleshooting access issues, and verifying role-based behavior.",
     "distractor_notes": {
-      "A": "Impersonation is temporary and session-scoped, not permanent.",
-      "C": "Impersonation does not elevate the target user's roles; it simulates their existing access.",
+      "A": "Impersonation does not elevate the target user's roles; it simulates their existing access.",
+      "C": "Impersonation is temporary and session-scoped, not permanent.",
       "D": "No copy of the user account is created during impersonation."
     },
     "references": [
@@ -2716,7 +2716,7 @@
     "options": [
       {
         "id": "A",
-        "text": "itil"
+        "text": "security_admin"
       },
       {
         "id": "B",
@@ -2724,7 +2724,7 @@
       },
       {
         "id": "C",
-        "text": "security_admin"
+        "text": "itil"
       },
       {
         "id": "D",
@@ -2736,8 +2736,8 @@
     ],
     "rationale": "The admin role is required to impersonate another user. The keyboard shortcut Control+Shift+i (Windows) / Command+Shift+i (macOS) opens the impersonation dialog.",
     "distractor_notes": {
-      "A": "itil is an ITSM operational role and does not grant impersonation capability.",
-      "C": "security_admin is for security features, not user impersonation.",
+      "A": "security_admin is for security features, not user impersonation.",
+      "C": "itil is an ITSM operational role and does not grant impersonation capability.",
       "D": "impersonator is not a standard ServiceNow role."
     },
     "references": [
@@ -2763,15 +2763,15 @@
     "options": [
       {
         "id": "A",
-        "text": "An email digest."
-      },
-      {
-        "id": "B",
         "text": "Mandatory notification"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "An email template."
+      },
+      {
+        "id": "C",
+        "text": "An email digest."
       },
       {
         "id": "D",
@@ -2779,12 +2779,12 @@
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Mandatory notifications cannot be unsubscribed from by users. Admins can make specific notifications mandatory to ensure critical communications are always delivered.",
     "distractor_notes": {
-      "A": "Email digests consolidate frequency but do not override user subscription settings.",
-      "C": "Email templates define notification content structure; they do not control mandatory delivery.",
+      "B": "Email templates define notification content structure; they do not control mandatory delivery.",
+      "C": "Email digests consolidate frequency but do not override user subscription settings.",
       "D": "Watermarks are for record matching on inbound emails, not controlling delivery."
     },
     "references": [
@@ -2814,7 +2814,7 @@
       },
       {
         "id": "B",
-        "text": "Request ServiceNow support to enable it"
+        "text": "Install a plugin to activate the property"
       },
       {
         "id": "C",
@@ -2822,7 +2822,7 @@
       },
       {
         "id": "D",
-        "text": "Install a plugin to activate the property"
+        "text": "Request ServiceNow support to enable it"
       }
     ],
     "correct": [
@@ -2831,8 +2831,8 @@
     "rationale": "Some system properties do not exist in a base instance but can be added by creating a new record in the System Property [sys_properties] table and setting the desired value.",
     "distractor_notes": {
       "A": "Upgrading releases does not add custom system properties.",
-      "B": "Standard system properties can be added without contacting support.",
-      "D": "Installing a plugin is unrelated to adding a custom system property."
+      "B": "Installing a plugin is unrelated to adding a custom system property.",
+      "D": "Standard system properties can be added without contacting support."
     },
     "references": [
       {
@@ -2861,7 +2861,7 @@
       },
       {
         "id": "B",
-        "text": "sys_user_grmember"
+        "text": "sys_group_member"
       },
       {
         "id": "C",
@@ -2869,17 +2869,17 @@
       },
       {
         "id": "D",
-        "text": "sys_group_member"
+        "text": "sys_user_grmember"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "The sys_user_grmember table stores the many-to-many relationships between users and groups, recording which users are members of which groups.",
     "distractor_notes": {
       "A": "sys_user_group stores the group definitions themselves, not the membership relationships.",
-      "C": "sys_user_has_group is not a standard ServiceNow table.",
-      "D": "sys_group_member is not a standard ServiceNow table."
+      "B": "sys_group_member is not a standard ServiceNow table.",
+      "C": "sys_user_has_group is not a standard ServiceNow table."
     },
     "references": [
       {
@@ -2905,29 +2905,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Complete"
-      },
-      {
-        "id": "B",
         "text": "In Progress"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Loaded"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Committed"
+      },
+      {
+        "id": "D",
+        "text": "Complete"
       }
     ],
     "correct": [
-      "C"
+      "B"
     ],
     "rationale": "After an update set is imported to the target instance, it enters the Loaded state. The admin then runs Preview before committing.",
     "distractor_notes": {
-      "A": "Complete is the state set on the source instance before export.",
-      "B": "In Progress means the update set is being actively modified on the source instance.",
-      "D": "Committed is the state after the update set has been successfully applied to the target."
+      "A": "In Progress means the update set is being actively modified on the source instance.",
+      "C": "Committed is the state after the update set has been successfully applied to the target.",
+      "D": "Complete is the state set on the source instance before export."
     },
     "references": [
       {
@@ -2953,11 +2953,11 @@
     "options": [
       {
         "id": "A",
-        "text": "They are delivered faster than plain text emails"
+        "text": "Relative URLs are converted to absolute links."
       },
       {
         "id": "B",
-        "text": "Relative URLs are converted to absolute links."
+        "text": "They are delivered faster than plain text emails"
       },
       {
         "id": "C",
@@ -2969,11 +2969,11 @@
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Rich HTML notifications automatically convert relative URLs (such as incident links) to absolute links, preventing broken links in the email content.",
     "distractor_notes": {
-      "A": "Rich HTML does not affect email delivery speed.",
+      "B": "Rich HTML does not affect email delivery speed.",
       "C": "Rich HTML does not bypass spam filters; deliverability depends on server configuration.",
       "D": "ServiceNow cannot send or receive encrypted emails."
     },
@@ -3000,15 +3000,15 @@
     "options": [
       {
         "id": "A",
-        "text": "The developer is automatically granted admin role to make the change"
+        "text": "The change is allowed but is logged for security review"
       },
       {
         "id": "B",
-        "text": "A scoped app can't modify base artifacts without a grant."
+        "text": "The developer is automatically granted admin role to make the change"
       },
       {
         "id": "C",
-        "text": "The change is allowed but is logged for security review"
+        "text": "A scoped app can't modify base artifacts without a grant."
       },
       {
         "id": "D",
@@ -3016,12 +3016,12 @@
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Application scope protects platform integrity by restricting scoped applications from modifying artifacts outside their scope. Cross-scope access must be explicitly granted.",
     "distractor_notes": {
-      "A": "Scope does not auto-grant admin access.",
-      "C": "The change is blocked, not just logged.",
+      "A": "The change is blocked, not just logged.",
+      "B": "Scope does not auto-grant admin access.",
       "D": "Scope restrictions apply regardless of the instance type."
     },
     "references": [
@@ -3047,7 +3047,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The email body"
+        "text": "The first paragraph of the email body"
       },
       {
         "id": "B",
@@ -3055,11 +3055,11 @@
       },
       {
         "id": "C",
-        "text": "The first paragraph of the email body"
+        "text": "A separately stored SMS template"
       },
       {
         "id": "D",
-        "text": "A separately stored SMS template"
+        "text": "The email body"
       }
     ],
     "correct": [
@@ -3067,9 +3067,9 @@
     ],
     "rationale": "When a notification is delivered via SMS, the system uses the subject line of the email notification and converts it to the SMS message by default. Admins can define an alternate SMS message if needed.",
     "distractor_notes": {
-      "A": "The email body is not used by default for SMS; the subject line is.",
-      "C": "Only the first paragraph is not the default; it is the subject line.",
-      "D": "A separate SMS template can be defined but is not the default behavior."
+      "A": "Only the first paragraph is not the default; it is the subject line.",
+      "C": "A separate SMS template can be defined but is not the default behavior.",
+      "D": "The email body is not used by default for SMS; the subject line is."
     },
     "references": [
       {
@@ -3094,29 +3094,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Check if the plugin is already active using the Application Manager"
-      },
-      {
-        "id": "B",
-        "text": "Request the plugin from ServiceNow personnel"
-      },
-      {
-        "id": "C",
         "text": "Install it from the ServiceNow developer portal"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Increase the filter limit in the All Available Applications module"
+      },
+      {
+        "id": "C",
+        "text": "Check if the plugin is already active using the Application Manager"
+      },
+      {
+        "id": "D",
+        "text": "Request the plugin from ServiceNow personnel"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "If a plugin cannot be found in the available plugins list, the admin may need to request it from ServiceNow personnel, as some plugins require special licensing or activation.",
     "distractor_notes": {
-      "A": "Checking if it is already active is the first pre-activation step, but if it is not found at all in the list, requesting from ServiceNow is appropriate.",
-      "C": "There is no general developer portal for downloading plugins to install manually.",
-      "D": "Increasing a filter limit is not the solution for a missing plugin."
+      "A": "There is no general developer portal for downloading plugins to install manually.",
+      "B": "Increasing a filter limit is not the solution for a missing plugin.",
+      "C": "Checking if it is already active is the first pre-activation step, but if it is not found at all in the list, requesting from ServiceNow is appropriate."
     },
     "references": [
       {
@@ -3145,11 +3145,11 @@
       },
       {
         "id": "B",
-        "text": "The incidents remain assigned to the group"
+        "text": "All incidents are set to Unassigned automatically"
       },
       {
         "id": "C",
-        "text": "All incidents are set to Unassigned automatically"
+        "text": "The incidents remain assigned to the group"
       },
       {
         "id": "D",
@@ -3157,12 +3157,12 @@
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Deactivating a user's sys_user record only disables their login. Group membership and record assignments are not automatically changed. Incidents assigned to the group remain assigned to the group for other members to work.",
     "distractor_notes": {
       "A": "No automatic reassignment to the group manager occurs when a user is deactivated.",
-      "C": "Incidents are not automatically unassigned when a group member or manager is deactivated.",
+      "B": "Incidents are not automatically unassigned when a group member or manager is deactivated.",
       "D": "The group record is independent of any individual user's active status."
     },
     "references": [
@@ -3190,29 +3190,29 @@
     "options": [
       {
         "id": "A",
-        "text": "All file uploads are blocked until a value is entered"
-      },
-      {
-        "id": "B",
-        "text": "Attachments are allowed up to a maximum of 1KB"
-      },
-      {
-        "id": "C",
         "text": "The default of 1024MB applies automatically"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Attachments of unlimited size are allowed"
+      },
+      {
+        "id": "C",
+        "text": "All file uploads are blocked until a value is entered"
+      },
+      {
+        "id": "D",
+        "text": "Attachments are allowed up to a maximum of 1KB"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "An empty value in the com.glide.attachment.max_size field allows attachments up to a maximum of 1KB. This is a known edge case — the default 1024MB applies when the property holds the value '1024', not when it is blank.",
     "distractor_notes": {
-      "A": "File uploads are not blocked by an empty property; they are limited to 1KB.",
-      "C": "The 1024MB default applies when the property value is set to 1024, not when it is empty.",
-      "D": "An empty value does not unlock unlimited upload size; it restricts to 1KB."
+      "A": "The 1024MB default applies when the property value is set to 1024, not when it is empty.",
+      "B": "An empty value does not unlock unlimited upload size; it restricts to 1KB.",
+      "C": "File uploads are not blocked by an empty property; they are limited to 1KB."
     },
     "references": [
       {
@@ -3238,11 +3238,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Alphabetical order by update set name"
+        "text": "Apply them in any order since ServiceNow resolves dependencies automatically"
       },
       {
         "id": "B",
-        "text": "Apply them in the order they were created on the source instance"
+        "text": "Alphabetical order by update set name"
       },
       {
         "id": "C",
@@ -3250,17 +3250,17 @@
       },
       {
         "id": "D",
-        "text": "Apply them in any order since ServiceNow resolves dependencies automatically"
+        "text": "Apply them in the order they were created on the source instance"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Related update sets should be applied in the same order they were created on the source instance to respect dependencies between configuration changes.",
     "distractor_notes": {
-      "A": "Alphabetical order does not respect creation sequence or dependencies.",
-      "C": "Size of the update set is not the correct ordering criterion.",
-      "D": "ServiceNow does not automatically resolve dependency order between related update sets."
+      "A": "ServiceNow does not automatically resolve dependency order between related update sets.",
+      "B": "Alphabetical order does not respect creation sequence or dependencies.",
+      "C": "Size of the update set is not the correct ordering criterion."
     },
     "references": [
       {
@@ -3285,29 +3285,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Assign the role on the user's Roles related list."
-      },
-      {
-        "id": "B",
-        "text": "Assign the user to a group that has the role"
-      },
-      {
-        "id": "C",
         "text": "Set the user's department to a department that has the role"
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "Assign the role on the user's Roles related list."
+      },
+      {
+        "id": "C",
         "text": "Enable the role via a system property"
+      },
+      {
+        "id": "D",
+        "text": "Assign the user to a group that has the role"
       }
     ],
     "correct": [
-      "A",
-      "B"
+      "B",
+      "D"
     ],
     "rationale": "Roles can be granted to users either directly via the Roles related list on the user record, or indirectly by assigning the user to a group that has been granted the role.",
     "distractor_notes": {
-      "C": "Departments do not directly grant roles to users.",
-      "D": "System properties do not grant roles to users; roles are assigned through user or group records."
+      "A": "Departments do not directly grant roles to users.",
+      "C": "System properties do not grant roles to users; roles are assigned through user or group records."
     },
     "references": [
       {
@@ -3333,29 +3333,29 @@
     "options": [
       {
         "id": "A",
-        "text": "In the Email Template field"
+        "text": "In the Business Rule condition field"
       },
       {
         "id": "B",
-        "text": "In the When to send section of the notification"
-      },
-      {
-        "id": "C",
         "text": "In the System Property for email triggers"
       },
       {
+        "id": "C",
+        "text": "In the Email Template field"
+      },
+      {
         "id": "D",
-        "text": "In the Business Rule condition field"
+        "text": "In the When to send section of the notification"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "The 'When to send' section of a notification record defines the conditions that trigger the notification, such as when Priority = 1. The 'Who receives' section specifies the assignee as a recipient.",
     "distractor_notes": {
-      "A": "The Email Template defines the content structure, not the trigger conditions.",
-      "C": "System properties configure the email server behavior, not individual notification triggers.",
-      "D": "Business rules are separate automation records; notification conditions are defined on the notification itself."
+      "A": "Business rules are separate automation records; notification conditions are defined on the notification itself.",
+      "B": "System properties configure the email server behavior, not individual notification triggers.",
+      "C": "The Email Template defines the content structure, not the trigger conditions."
     },
     "references": [
       {
@@ -3381,29 +3381,29 @@
     "options": [
       {
         "id": "A",
-        "text": "When two update sets are exported at the same time from different instances"
-      },
-      {
-        "id": "B",
         "text": "When a change in the update set conflicts with an existing customization on the target instance"
       },
       {
+        "id": "B",
+        "text": "When a plugin is activated while an update set is in progress"
+      },
+      {
         "id": "C",
-        "text": "When an update set exceeds the maximum allowed file size for import"
+        "text": "When two update sets are exported at the same time from different instances"
       },
       {
         "id": "D",
-        "text": "When a plugin is activated while an update set is in progress"
+        "text": "When an update set exceeds the maximum allowed file size for import"
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "A collision occurs during preview when the update set tries to apply a change that conflicts with a customization already present on the target instance. The admin must resolve these before committing.",
     "distractor_notes": {
-      "A": "Simultaneous exports from different instances do not constitute a collision.",
-      "C": "There is no standard maximum file size for update set import that creates a 'collision'.",
-      "D": "Plugin activation during an update set does not create an update set collision."
+      "B": "Plugin activation during an update set does not create an update set collision.",
+      "C": "Simultaneous exports from different instances do not constitute a collision.",
+      "D": "There is no standard maximum file size for update set import that creates a 'collision'."
     },
     "references": [
       {
@@ -3428,29 +3428,29 @@
     "options": [
       {
         "id": "A",
-        "text": "It is a restricted scope used only by ServiceNow for platform tables"
-      },
-      {
-        "id": "B",
         "text": "The default scope for cross-application configurations."
       },
       {
+        "id": "B",
+        "text": "It is a restricted scope used only by ServiceNow for platform tables"
+      },
+      {
         "id": "C",
-        "text": "It is the scope for the ServiceNow Store applications"
+        "text": "It is a read-only scope for viewing platform configurations"
       },
       {
         "id": "D",
-        "text": "It is a read-only scope for viewing platform configurations"
+        "text": "It is the scope for the ServiceNow Store applications"
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "The global scope is the default application scope where configurations that apply across the platform (not isolated to a specific application) are stored. Many core platform configurations exist in global scope.",
     "distractor_notes": {
-      "A": "Global scope is accessible to admins, not restricted to ServiceNow only.",
-      "C": "Store applications use their own scoped namespaces, not global scope.",
-      "D": "Global scope is not read-only; it is the primary scope for cross-application configurations."
+      "B": "Global scope is accessible to admins, not restricted to ServiceNow only.",
+      "C": "Global scope is not read-only; it is the primary scope for cross-application configurations.",
+      "D": "Store applications use their own scoped namespaces, not global scope."
     },
     "references": [
       {
@@ -3475,7 +3475,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Explicit role assignment only"
+        "text": "Temporary role escalation"
       },
       {
         "id": "B",
@@ -3487,7 +3487,7 @@
       },
       {
         "id": "D",
-        "text": "Temporary role escalation"
+        "text": "Explicit role assignment only"
       }
     ],
     "correct": [
@@ -3495,9 +3495,9 @@
     ],
     "rationale": "When a role is assigned to a group, all users who are members of that group immediately inherit the role. This is role inheritance via group membership.",
     "distractor_notes": {
-      "A": "Explicit role assignment is when the role is directly added to the user record, not via a group.",
+      "A": "Temporary role escalation is not a standard group membership mechanism.",
       "C": "Delegated roles are a different mechanism for temporary role grants, not the immediate group inheritance described.",
-      "D": "Temporary role escalation is not a standard group membership mechanism."
+      "D": "Explicit role assignment is when the role is directly added to the user record, not via a group."
     },
     "references": [
       {
@@ -3523,29 +3523,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The plugin downloads a zip file that the admin must manually extract"
-      },
-      {
-        "id": "B",
-        "text": "An application with components such as tables, roles, and scheduled jobs is installed"
-      },
-      {
-        "id": "C",
         "text": "The platform is temporarily taken offline during installation"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "The plugin is applied only to the sandbox environment until promoted"
+      },
+      {
+        "id": "C",
+        "text": "The plugin downloads a zip file that the admin must manually extract"
+      },
+      {
+        "id": "D",
+        "text": "An application with components such as tables, roles, and scheduled jobs is installed"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Activating a plugin installs an application on the instance. Each application consists of components such as tables, user roles, scheduled jobs, and more.",
     "distractor_notes": {
-      "A": "Plugin activation is server-side; there is no zip download or manual extraction for the admin.",
-      "C": "Instances do not go offline during plugin activation in standard scenarios.",
-      "D": "Plugins are activated directly on the instance; there is no sandbox promotion step."
+      "A": "Instances do not go offline during plugin activation in standard scenarios.",
+      "B": "Plugins are activated directly on the instance; there is no sandbox promotion step.",
+      "C": "Plugin activation is server-side; there is no zip download or manual extraction for the admin."
     },
     "references": [
       {
@@ -3574,11 +3574,11 @@
       },
       {
         "id": "B",
-        "text": "System Properties > Email"
+        "text": "System Properties > Security"
       },
       {
         "id": "C",
-        "text": "System Properties > Security"
+        "text": "System Properties > Email"
       },
       {
         "id": "D",
@@ -3586,12 +3586,12 @@
       }
     ],
     "correct": [
-      "C"
+      "B"
     ],
     "rationale": "MIME type validation for file attachments is controlled through System Properties > Security. The default setting for MIME type validation on a new instance is No (disabled).",
     "distractor_notes": {
       "A": "General properties control broad platform settings, not MIME validation.",
-      "B": "Email properties control mail server behavior, not file attachment MIME checking.",
+      "C": "Email properties control mail server behavior, not file attachment MIME checking.",
       "D": "CMDB properties relate to configuration management, not file attachments."
     },
     "references": [
@@ -3618,7 +3618,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Enable tracking mode in System Diagnostics"
+        "text": "Create a backup of the production database"
       },
       {
         "id": "B",
@@ -3630,7 +3630,7 @@
       },
       {
         "id": "D",
-        "text": "Create a backup of the production database"
+        "text": "Enable tracking mode in System Diagnostics"
       }
     ],
     "correct": [
@@ -3638,9 +3638,9 @@
     ],
     "rationale": "Before making configuration changes intended for a specific update set, the admin should create a new named update set and set it as the current update set so all subsequent changes are captured in it.",
     "distractor_notes": {
-      "A": "System Diagnostics does not include an update set tracking mode.",
+      "A": "Creating a database backup is good practice but is unrelated to update set management.",
       "C": "Exporting the current default update set does not create a new capture container for the new changes.",
-      "D": "Creating a database backup is good practice but is unrelated to update set management."
+      "D": "System Diagnostics does not include an update set tracking mode."
     },
     "references": [
       {
@@ -3665,29 +3665,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The trigger conditions for when a notification fires"
-      },
-      {
-        "id": "B",
         "text": "Reusable content for the subject line and message body of notifications"
       },
       {
+        "id": "B",
+        "text": "The delivery channel selection (email vs SMS)"
+      },
+      {
         "id": "C",
-        "text": "The list of recipients for a notification"
+        "text": "The trigger conditions for when a notification fires"
       },
       {
         "id": "D",
-        "text": "The delivery channel selection (email vs SMS)"
+        "text": "The list of recipients for a notification"
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Email templates provide reusable content for the subject line and message body of email notifications. They can be referenced across multiple notifications to maintain consistent messaging.",
     "distractor_notes": {
-      "A": "Trigger conditions are defined in the 'When to send' section of the notification, not the template.",
-      "C": "Recipients are defined in the 'Who receives' section of the notification.",
-      "D": "Delivery channel (email vs SMS) is a notification-level setting, not part of the email template."
+      "B": "Delivery channel (email vs SMS) is a notification-level setting, not part of the email template.",
+      "C": "Trigger conditions are defined in the 'When to send' section of the notification, not the template.",
+      "D": "Recipients are defined in the 'Who receives' section of the notification."
     },
     "references": [
       {
@@ -3716,11 +3716,11 @@
       },
       {
         "id": "B",
-        "text": "The admin can accept the incoming version, skip the colliding record"
+        "text": "The collision is automatically resolved using the most recent timestamp"
       },
       {
         "id": "C",
-        "text": "The collision is automatically resolved using the most recent timestamp"
+        "text": "The admin can accept the incoming version, skip the colliding record"
       },
       {
         "id": "D",
@@ -3728,12 +3728,12 @@
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "When a collision is detected during preview, the admin can choose to accept the incoming version from the update set, skip that individual record, or manually resolve by merging both sets of changes.",
     "distractor_notes": {
       "A": "Partial commits are possible; individual colliding records can be skipped.",
-      "C": "Collisions are not automatically resolved by timestamp; they require manual admin decision.",
+      "B": "Collisions are not automatically resolved by timestamp; they require manual admin decision.",
       "D": "The local version is not automatically preserved; the admin makes the decision."
     },
     "references": [
@@ -3765,25 +3765,25 @@
       },
       {
         "id": "B",
-        "text": "A server-side script that runs when a record is read, created, updated, or deleted"
+        "text": "A scheduled job that runs at defined time intervals"
       },
       {
         "id": "C",
-        "text": "A UI policy that shows or hides fields based on conditions"
+        "text": "A server-side script that runs when a record is read, created, updated, or deleted"
       },
       {
         "id": "D",
-        "text": "A scheduled job that runs at defined time intervals"
+        "text": "A UI policy that shows or hides fields based on conditions"
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "A Business Rule is a server-side script that executes automatically when a record is read, created, updated, or deleted in the database. Business rules run on the server, not the browser.",
     "distractor_notes": {
       "A": "Client-side scripts run in the browser — that describes Client Scripts, not Business Rules.",
-      "C": "Showing/hiding fields based on conditions describes UI Policies.",
-      "D": "Scheduled jobs run on a time-based schedule — that is a different automation type."
+      "B": "Scheduled jobs run on a time-based schedule — that is a different automation type.",
+      "D": "Showing/hiding fields based on conditions describes UI Policies."
     },
     "references": [
       {
@@ -3859,25 +3859,25 @@
       },
       {
         "id": "B",
-        "text": "After"
+        "text": "Async"
       },
       {
         "id": "C",
-        "text": "Display"
+        "text": "After"
       },
       {
         "id": "D",
-        "text": "Async"
+        "text": "Display"
       }
     ],
     "correct": [
-      "D"
+      "B"
     ],
     "rationale": "Async Business Rules execute after the database commit in a background thread, which means the save operation returns to the user immediately without waiting for the script to complete — ideal for non-critical operations like sending notifications.",
     "distractor_notes": {
       "A": "Before rules run before the DB write; they would delay the user's save.",
-      "B": "After rules run synchronously after the DB write; they still block the user's response.",
-      "C": "Display rules run when a form loads to set display values — they are not for post-save non-blocking operations."
+      "C": "After rules run synchronously after the DB write; they still block the user's response.",
+      "D": "Display rules run when a form loads to set display values — they are not for post-save non-blocking operations."
     },
     "references": [
       {
@@ -3902,15 +3902,15 @@
     "options": [
       {
         "id": "A",
-        "text": "onChange"
-      },
-      {
-        "id": "B",
         "text": "onSubmit"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "onLoad"
+      },
+      {
+        "id": "C",
+        "text": "onChange"
       },
       {
         "id": "D",
@@ -3918,12 +3918,12 @@
       }
     ],
     "correct": [
-      "C"
+      "B"
     ],
     "rationale": "An onLoad Client Script runs each time a form is loaded into the browser, before the user sees or interacts with the form. It is typically used to set initial field values or visibility.",
     "distractor_notes": {
-      "A": "onChange runs when the value of a specific field changes.",
-      "B": "onSubmit runs when the user saves or submits the form.",
+      "A": "onSubmit runs when the user saves or submits the form.",
+      "C": "onChange runs when the value of a specific field changes.",
       "D": "onCellEdit runs when a value is edited inline in a list view."
     },
     "references": [
@@ -3949,29 +3949,29 @@
     "options": [
       {
         "id": "A",
-        "text": "onLoad"
-      },
-      {
-        "id": "B",
         "text": "onSubmit"
       },
       {
+        "id": "B",
+        "text": "onLoad"
+      },
+      {
         "id": "C",
-        "text": "onChange"
+        "text": "onCellEdit"
       },
       {
         "id": "D",
-        "text": "onCellEdit"
+        "text": "onChange"
       }
     ],
     "correct": [
-      "C"
+      "D"
     ],
     "rationale": "An onChange Client Script runs when the value of the specified field changes on the form. It is commonly used to set other field values or visibility based on the changed field.",
     "distractor_notes": {
-      "A": "onLoad runs when the form loads, not when a field changes.",
-      "B": "onSubmit runs at form save/submit, not on field value change.",
-      "D": "onCellEdit runs for list-based inline cell edits, not form field changes."
+      "A": "onSubmit runs at form save/submit, not on field value change.",
+      "B": "onLoad runs when the form loads, not when a field changes.",
+      "C": "onCellEdit runs for list-based inline cell edits, not form field changes."
     },
     "references": [
       {
@@ -3996,29 +3996,29 @@
     "options": [
       {
         "id": "A",
-        "text": "onLoad"
+        "text": "onCellEdit"
       },
       {
         "id": "B",
-        "text": "onChange"
-      },
-      {
-        "id": "C",
         "text": "onSubmit"
       },
       {
+        "id": "C",
+        "text": "onChange"
+      },
+      {
         "id": "D",
-        "text": "onCellEdit"
+        "text": "onLoad"
       }
     ],
     "correct": [
-      "C"
+      "B"
     ],
     "rationale": "An onSubmit Client Script runs when the user saves/submits the form and can return false to block the save if validation fails. This is appropriate for save-time validation.",
     "distractor_notes": {
-      "A": "onLoad runs when the form opens and cannot block a save.",
-      "B": "onChange runs on field change and is better for reactive field updates, not final save validation.",
-      "D": "onCellEdit applies to list inline editing, not form save validation."
+      "A": "onCellEdit applies to list inline editing, not form save validation.",
+      "C": "onChange runs on field change and is better for reactive field updates, not final save validation.",
+      "D": "onLoad runs when the form opens and cannot block a save."
     },
     "references": [
       {
@@ -4044,29 +4044,29 @@
     "options": [
       {
         "id": "A",
-        "text": "To run server-side logic when a record is saved"
+        "text": "To send notifications when a form condition is met"
       },
       {
         "id": "B",
-        "text": "To dynamically control field attributes"
-      },
-      {
-        "id": "C",
         "text": "To define ACL rules for field-level security"
       },
       {
+        "id": "C",
+        "text": "To run server-side logic when a record is saved"
+      },
+      {
         "id": "D",
-        "text": "To send notifications when a form condition is met"
+        "text": "To dynamically control field attributes"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "UI Policies dynamically control form field attributes — making fields mandatory, read-only, or hidden/visible — based on configurable conditions, without requiring scripting.",
     "distractor_notes": {
-      "A": "Server-side logic on record save is handled by Business Rules.",
-      "C": "Field-level security is handled by ACL rules, not UI Policies.",
-      "D": "Notifications are handled by the Notifications module, not UI Policies."
+      "A": "Notifications are handled by the Notifications module, not UI Policies.",
+      "B": "Field-level security is handled by ACL rules, not UI Policies.",
+      "C": "Server-side logic on record save is handled by Business Rules."
     },
     "references": [
       {
@@ -4094,25 +4094,25 @@
       },
       {
         "id": "B",
-        "text": "Automatically reverses the policy's field actions when the condition is no longer true"
+        "text": "Makes the UI Policy apply globally regardless of condition"
       },
       {
         "id": "C",
-        "text": "Runs a separate script when the condition evaluates to false"
+        "text": "Automatically reverses the policy's field actions when the condition is no longer true"
       },
       {
         "id": "D",
-        "text": "Makes the UI Policy apply globally regardless of condition"
+        "text": "Runs a separate script when the condition evaluates to false"
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "The 'Reverse if false' option causes the UI Policy to automatically undo its field actions (e.g., make a field non-mandatory, visible) when the condition evaluates to false.",
     "distractor_notes": {
       "A": "The policy is not deleted; it remains and reverses its actions.",
-      "C": "There is no separate script triggered by reverse if false; it automatically undoes the actions.",
-      "D": "Reverse if false does not make the policy global; it governs the policy's behavior on condition state change."
+      "B": "Reverse if false does not make the policy global; it governs the policy's behavior on condition state change.",
+      "D": "There is no separate script triggered by reverse if false; it automatically undoes the actions."
     },
     "references": [
       {
@@ -4137,29 +4137,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The network connection between the browser and the instance"
+        "text": "The ServiceNow upgrade process"
       },
       {
         "id": "B",
-        "text": "Records, fields, and operations on tables"
-      },
-      {
-        "id": "C",
         "text": "The physical server running the ServiceNow instance"
       },
       {
+        "id": "C",
+        "text": "Records, fields, and operations on tables"
+      },
+      {
         "id": "D",
-        "text": "The ServiceNow upgrade process"
+        "text": "The network connection between the browser and the instance"
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "ACL rules in ServiceNow protect access to records, specific fields, and operations (read, write, create, delete) on tables, ensuring users can only perform actions they are authorized for.",
     "distractor_notes": {
-      "A": "Network security is handled at the infrastructure level, not by ServiceNow ACLs.",
-      "C": "Physical server security is outside the scope of ServiceNow ACL rules.",
-      "D": "The upgrade process is managed by ServiceNow operations, not ACL rules."
+      "A": "The upgrade process is managed by ServiceNow operations, not ACL rules.",
+      "B": "Physical server security is outside the scope of ServiceNow ACL rules.",
+      "D": "Network security is handled at the infrastructure level, not by ServiceNow ACLs."
     },
     "references": [
       {
@@ -4188,7 +4188,7 @@
       },
       {
         "id": "B",
-        "text": "Whether a user can save changes to a record"
+        "text": "Whether a user can create a new record"
       },
       {
         "id": "C",
@@ -4196,17 +4196,17 @@
       },
       {
         "id": "D",
-        "text": "Whether a user can create a new record"
+        "text": "Whether a user can save changes to a record"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "A 'write' operation ACL on a record type controls whether a user can save (write) changes to that record.",
     "distractor_notes": {
       "A": "Seeing a record is controlled by the 'read' operation ACL.",
-      "C": "Deleting a record is controlled by the 'delete' operation ACL.",
-      "D": "Creating a record is controlled by the 'create' operation ACL."
+      "B": "Creating a record is controlled by the 'create' operation ACL.",
+      "C": "Deleting a record is controlled by the 'delete' operation ACL."
     },
     "references": [
       {
@@ -4235,11 +4235,11 @@
       },
       {
         "id": "B",
-        "text": "Record-level write ACL"
+        "text": "Field-level read ACL"
       },
       {
         "id": "C",
-        "text": "Field-level read ACL"
+        "text": "Record-level write ACL"
       },
       {
         "id": "D",
@@ -4247,12 +4247,12 @@
       }
     ],
     "correct": [
-      "C"
+      "B"
     ],
     "rationale": "A field-level read ACL controls visibility of a specific field. Setting it to require the hr_admin role means only users with that role can see the field.",
     "distractor_notes": {
       "A": "Table-level ACLs control access to the entire table, not a specific field.",
-      "B": "A write ACL controls editing, not visibility/reading.",
+      "C": "A write ACL controls editing, not visibility/reading.",
       "D": "A create ACL controls new record creation, not field visibility."
     },
     "references": [
@@ -4286,11 +4286,11 @@
       },
       {
         "id": "C",
-        "text": "A report showing catalog usage metrics"
+        "text": "An ACL rule that restricts catalog access by role"
       },
       {
         "id": "D",
-        "text": "An ACL rule that restricts catalog access by role"
+        "text": "A report showing catalog usage metrics"
       }
     ],
     "correct": [
@@ -4299,8 +4299,8 @@
     "rationale": "A Catalog Item is a requestable offering presented to users in the Service Catalog. When a user orders a catalog item, a request and request item are created.",
     "distractor_notes": {
       "A": "Business rules are server-side automations, not catalog offerings.",
-      "C": "Catalog usage metrics are reports, not catalog items.",
-      "D": "ACL rules control access; they are not catalog items."
+      "C": "ACL rules control access; they are not catalog items.",
+      "D": "Catalog usage metrics are reports, not catalog items."
     },
     "references": [
       {
@@ -4325,29 +4325,29 @@
     "options": [
       {
         "id": "A",
-        "text": "To define which users can view a catalog item"
-      },
-      {
-        "id": "B",
-        "text": "To collect input from the user when they order a catalog item"
-      },
-      {
-        "id": "C",
         "text": "To set the pricing of catalog items"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "To schedule when a catalog item becomes available"
+      },
+      {
+        "id": "C",
+        "text": "To collect input from the user when they order a catalog item"
+      },
+      {
+        "id": "D",
+        "text": "To define which users can view a catalog item"
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Catalog variables are form fields that collect input from users when they are submitting a catalog item request, such as the name of the new hire or the type of equipment needed.",
     "distractor_notes": {
-      "A": "User access to catalog items is controlled by user criteria, not variables.",
-      "C": "Pricing in the catalog uses a different pricing mechanism, not variables.",
-      "D": "Availability scheduling is separate from variables."
+      "A": "Pricing in the catalog uses a different pricing mechanism, not variables.",
+      "B": "Availability scheduling is separate from variables.",
+      "D": "User access to catalog items is controlled by user criteria, not variables."
     },
     "references": [
       {
@@ -4372,15 +4372,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Standard catalog item"
+        "text": "Order Guide"
       },
       {
         "id": "B",
-        "text": "Record Producer"
+        "text": "Standard catalog item"
       },
       {
         "id": "C",
-        "text": "Order Guide"
+        "text": "Record Producer"
       },
       {
         "id": "D",
@@ -4388,12 +4388,12 @@
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "A Record Producer is a special type of catalog item that creates a record in a specified target table (e.g., Incident or HR Case) when submitted, rather than creating a standard request item.",
     "distractor_notes": {
-      "A": "Standard catalog items create records in sc_req_item.",
-      "C": "Order Guides group multiple catalog items into a single request, they do not target a custom table.",
+      "A": "Order Guides group multiple catalog items into a single request, they do not target a custom table.",
+      "B": "Standard catalog items create records in sc_req_item.",
       "D": "Content Items are informational catalog entries, not request-generating items."
     },
     "references": [
@@ -4419,29 +4419,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A document explaining how to configure the Service Catalog"
-      },
-      {
-        "id": "B",
         "text": "A catalog item grouping multiple items into one order."
       },
       {
+        "id": "B",
+        "text": "A category used to organize catalog items visually"
+      },
+      {
         "id": "C",
-        "text": "A workflow that automates fulfillment of catalog requests"
+        "text": "A document explaining how to configure the Service Catalog"
       },
       {
         "id": "D",
-        "text": "A category used to organize catalog items visually"
+        "text": "A workflow that automates fulfillment of catalog requests"
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "An Order Guide groups multiple catalog items into a single guided ordering experience, allowing users to request several related items together in one request.",
     "distractor_notes": {
-      "A": "Order Guides are functional catalog constructs, not documentation.",
-      "C": "Fulfillment workflows are separate from order guides.",
-      "D": "Categories organize items visually; order guides group items for ordering."
+      "B": "Categories organize items visually; order guides group items for ordering.",
+      "C": "Order Guides are functional catalog constructs, not documentation.",
+      "D": "Fulfillment workflows are separate from order guides."
     },
     "references": [
       {
@@ -4466,29 +4466,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A client-side script that runs when a user logs in"
-      },
-      {
-        "id": "B",
-        "text": "A server-side script that runs on a schedule."
-      },
-      {
-        "id": "C",
         "text": "A notification triggered by a calendar event"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "A flow that activates on a record insert"
+      },
+      {
+        "id": "C",
+        "text": "A client-side script that runs when a user logs in"
+      },
+      {
+        "id": "D",
+        "text": "A server-side script that runs on a schedule."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "A Scheduled Job is a server-side script configured to run automatically at defined time intervals (e.g., daily, hourly, weekly). They are stored in the sys_trigger table.",
     "distractor_notes": {
-      "A": "Client-side scripts run in the browser; scheduled jobs are server-side.",
-      "C": "Scheduled jobs are not calendar notifications; they execute scripts automatically.",
-      "D": "Flows triggered on record insert are Flow Designer triggers, not scheduled jobs."
+      "A": "Scheduled jobs are not calendar notifications; they execute scripts automatically.",
+      "B": "Flows triggered on record insert are Flow Designer triggers, not scheduled jobs.",
+      "C": "Client-side scripts run in the browser; scheduled jobs are server-side."
     },
     "references": [
       {
@@ -4564,7 +4564,7 @@
       },
       {
         "id": "B",
-        "text": "Basic Configuration UI16 properties."
+        "text": "User Preferences > Theme."
       },
       {
         "id": "C",
@@ -4572,17 +4572,17 @@
       },
       {
         "id": "D",
-        "text": "User Preferences > Theme."
+        "text": "Basic Configuration UI16 properties."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "The company logo shown in the Next Experience top bar is configured in System Properties > Basic Configuration UI16, which includes banner/branding settings.",
     "distractor_notes": {
       "A": "System Properties > CSS controls custom styling, not the logo upload.",
-      "C": "System Definition > Tables is for data model management, not branding.",
-      "D": "User Preferences > Theme lets individual users change their theme, not the instance-wide company logo."
+      "B": "User Preferences > Theme lets individual users change their theme, not the instance-wide company logo.",
+      "C": "System Definition > Tables is for data model management, not branding."
     },
     "references": [
       {
@@ -4607,7 +4607,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Before"
+        "text": "Async"
       },
       {
         "id": "B",
@@ -4615,21 +4615,21 @@
       },
       {
         "id": "C",
-        "text": "Display"
+        "text": "Before"
       },
       {
         "id": "D",
-        "text": "Async"
+        "text": "Display"
       }
     ],
     "correct": [
-      "C"
+      "D"
     ],
     "rationale": "A Display Business Rule runs when a record is loaded into a form and can set display-only (g_scratchpad) values that are visible to the user without modifying the actual database record.",
     "distractor_notes": {
-      "A": "Before rules run before the DB write; they modify actual record values.",
+      "A": "Async rules run after commit in a background thread, not for display value computation.",
       "B": "After rules run after the DB write; they are not for display-only values.",
-      "D": "Async rules run after commit in a background thread, not for display value computation."
+      "C": "Before rules run before the DB write; they modify actual record values."
     },
     "references": [
       {
@@ -4654,29 +4654,29 @@
     "options": [
       {
         "id": "A",
-        "text": "onLoad"
-      },
-      {
-        "id": "B",
-        "text": "onChange"
-      },
-      {
-        "id": "C",
         "text": "onSubmit"
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "onLoad"
+      },
+      {
+        "id": "C",
         "text": "onCellEdit"
+      },
+      {
+        "id": "D",
+        "text": "onChange"
       }
     ],
     "correct": [
-      "D"
+      "C"
     ],
     "rationale": "An onCellEdit Client Script runs when a user edits a cell value directly in a list, as opposed to editing on a form. This is specific to inline list editing.",
     "distractor_notes": {
-      "A": "onLoad runs when a form is loaded, not during list cell edits.",
-      "B": "onChange runs on form fields, not list cell edits specifically.",
-      "C": "onSubmit runs when a form is saved, not during list cell edits."
+      "A": "onSubmit runs when a form is saved, not during list cell edits.",
+      "B": "onLoad runs when a form is loaded, not during list cell edits.",
+      "D": "onChange runs on form fields, not list cell edits specifically."
     },
     "references": [
       {
@@ -4701,11 +4701,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Create a second UI Policy for all other states"
+        "text": "Set the field mandatory flag to false in the dictionary"
       },
       {
         "id": "B",
-        "text": "Enable the 'Reverse if false' option on the UI Policy"
+        "text": "Create a second UI Policy for all other states"
       },
       {
         "id": "C",
@@ -4713,17 +4713,17 @@
       },
       {
         "id": "D",
-        "text": "Set the field mandatory flag to false in the dictionary"
+        "text": "Enable the 'Reverse if false' option on the UI Policy"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "The 'Reverse if false' option automatically removes the mandatory attribute from Resolution Notes when the condition (State = Resolved) is no longer true, without needing a second UI Policy.",
     "distractor_notes": {
-      "A": "A second UI Policy is unnecessary when Reverse if false handles the reversal automatically.",
-      "C": "An onLoad Client Script could achieve this but is more complex and not the intended approach for UI Policies.",
-      "D": "Setting mandatory in the dictionary makes it always mandatory, which is the opposite of what is needed."
+      "A": "Setting mandatory in the dictionary makes it always mandatory, which is the opposite of what is needed.",
+      "B": "A second UI Policy is unnecessary when Reverse if false handles the reversal automatically.",
+      "C": "An onLoad Client Script could achieve this but is more complex and not the intended approach for UI Policies."
     },
     "references": [
       {
@@ -4749,15 +4749,15 @@
     "options": [
       {
         "id": "A",
-        "text": "The ACL is disabled and does not apply"
+        "text": "Only the admin role can perform the operation"
       },
       {
         "id": "B",
-        "text": "Any authenticated user can perform the operation"
+        "text": "The ACL is disabled and does not apply"
       },
       {
         "id": "C",
-        "text": "Only the admin role can perform the operation"
+        "text": "Any authenticated user can perform the operation"
       },
       {
         "id": "D",
@@ -4765,12 +4765,12 @@
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "When the Role field in an ACL rule is left empty, any authenticated user can perform the protected operation, regardless of their roles, as long as any script conditions also pass.",
     "distractor_notes": {
-      "A": "An empty role means open access, not disabled.",
-      "C": "Admin-only access requires explicitly specifying the admin role.",
+      "A": "Admin-only access requires explicitly specifying the admin role.",
+      "B": "An empty role means open access, not disabled.",
       "D": "Guest user access is controlled separately; an empty role applies to authenticated users."
     },
     "references": [
@@ -4796,11 +4796,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Immediately when the script executes"
+        "text": "At the end of the Before rule, before the DB write."
       },
       {
         "id": "B",
-        "text": "At the end of the Before rule, before the DB write."
+        "text": "Immediately when the script executes"
       },
       {
         "id": "C",
@@ -4812,11 +4812,11 @@
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "In a Before Business Rule, changes to current fields (like current.priority = 1) are applied to the record object and then written to the database as part of the pending insert/update that happens at the end of the Before phase.",
     "distractor_notes": {
-      "A": "The value is queued to be written as part of the database operation, not immediately in isolation.",
+      "B": "The value is queued to be written as part of the database operation, not immediately in isolation.",
       "C": "After rules run after the DB write; the Before rule's changes are already committed by then.",
       "D": "The user does not need to save again; the Before rule's changes are included in the current save operation."
     },
@@ -4844,29 +4844,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The CSS stylesheet applied to all instance pages"
-      },
-      {
-        "id": "B",
-        "text": "Reusable content for the message body of email templates"
-      },
-      {
-        "id": "C",
         "text": "The page structure definition for Service Portal"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "A responsive dashboard layout for email clients"
+      },
+      {
+        "id": "C",
+        "text": "Reusable content for the message body of email templates"
+      },
+      {
+        "id": "D",
+        "text": "The CSS stylesheet applied to all instance pages"
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Email layouts provide reusable content for the message body of email templates, allowing admins to create consistent HTML structures that can be applied across multiple templates.",
     "distractor_notes": {
-      "A": "CSS stylesheets control instance page appearance, not email notification layouts.",
-      "C": "Service Portal page structure uses separate layout components, not email layouts.",
-      "D": "Email layouts are for notification templates, not dashboards."
+      "A": "Service Portal page structure uses separate layout components, not email layouts.",
+      "B": "Email layouts are for notification templates, not dashboards.",
+      "D": "CSS stylesheets control instance page appearance, not email notification layouts."
     },
     "references": [
       {
@@ -4891,29 +4891,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The role is automatically assigned to all admin users"
+        "text": "The role grants access to all tables in global scope"
       },
       {
         "id": "B",
-        "text": "The role can only be used in production instances"
-      },
-      {
-        "id": "C",
         "text": "Users must elevate to the role during a session."
       },
       {
+        "id": "C",
+        "text": "The role is automatically assigned to all admin users"
+      },
+      {
         "id": "D",
-        "text": "The role grants access to all tables in global scope"
+        "text": "The role can only be used in production instances"
       }
     ],
     "correct": [
-      "C"
+      "B"
     ],
     "rationale": "Roles with the 'Elevated privilege' flag require users to explicitly request elevation to that role within their session, adding a layer of security for sensitive operations. Simply being assigned the role is not enough — elevation is required each session.",
     "distractor_notes": {
-      "A": "Elevated privilege roles are not auto-assigned to admins.",
-      "B": "Elevated privilege is a session security feature, not an environment restriction.",
-      "D": "The role's elevated privilege flag does not automatically grant access to all global tables."
+      "A": "The role's elevated privilege flag does not automatically grant access to all global tables.",
+      "C": "Elevated privilege roles are not auto-assigned to admins.",
+      "D": "Elevated privilege is a session security feature, not an environment restriction."
     },
     "references": [
       {
@@ -4938,15 +4938,15 @@
     "options": [
       {
         "id": "A",
-        "text": "A Flow Designer scheduled trigger"
-      },
-      {
-        "id": "B",
         "text": "A Business Rule with Async timing"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "A Scheduled Job (Scheduled Script Execution)"
+      },
+      {
+        "id": "C",
+        "text": "A Flow Designer scheduled trigger"
       },
       {
         "id": "D",
@@ -4954,12 +4954,12 @@
       }
     ],
     "correct": [
-      "C"
+      "B"
     ],
     "rationale": "A Scheduled Job (Scheduled Script Execution) is designed exactly for running server-side scripts on a defined time schedule such as nightly at midnight.",
     "distractor_notes": {
-      "A": "Flow Designer scheduled triggers can also work but Scheduled Jobs are the traditional and direct tool for time-based GlideRecord scripts.",
-      "B": "Async Business Rules trigger on database operations, not on a clock schedule.",
+      "A": "Async Business Rules trigger on database operations, not on a clock schedule.",
+      "C": "Flow Designer scheduled triggers can also work but Scheduled Jobs are the traditional and direct tool for time-based GlideRecord scripts.",
       "D": "Client Scripts run in the browser and cannot execute timed server-side cleanup scripts."
     },
     "references": [
@@ -4985,7 +4985,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Whether a specific field value can be read"
+        "text": "Whether a user can see the table in the system dictionary"
       },
       {
         "id": "B",
@@ -4993,11 +4993,11 @@
       },
       {
         "id": "C",
-        "text": "Whether a user can run a specific UI action"
+        "text": "Whether a specific field value can be read"
       },
       {
         "id": "D",
-        "text": "Whether a user can see the table in the system dictionary"
+        "text": "Whether a user can run a specific UI action"
       }
     ],
     "correct": [
@@ -5005,9 +5005,9 @@
     ],
     "rationale": "A table-level read ACL determines whether a user can see any records from that table at all. If a user fails the table-level read ACL, they cannot see any records even if they would pass row-level checks.",
     "distractor_notes": {
-      "A": "Field-value read access is controlled by field-level ACLs, not table-level ACLs.",
-      "C": "UI action access is controlled by UI Action conditions, not table read ACLs.",
-      "D": "System dictionary visibility is an admin-level concern, not governed by table read ACLs for end users."
+      "A": "System dictionary visibility is an admin-level concern, not governed by table read ACLs for end users.",
+      "C": "Field-value read access is controlled by field-level ACLs, not table-level ACLs.",
+      "D": "UI action access is controlled by UI Action conditions, not table read ACLs."
     },
     "references": [
       {
@@ -5033,11 +5033,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Complete"
+        "text": "Committed"
       },
       {
         "id": "B",
-        "text": "Loaded"
+        "text": "Complete"
       },
       {
         "id": "C",
@@ -5045,17 +5045,17 @@
       },
       {
         "id": "D",
-        "text": "Committed"
+        "text": "Loaded"
       }
     ],
     "correct": [
-      "D"
+      "A"
     ],
     "rationale": "After running commit on a target instance, the update set enters the Committed state, indicating all configuration changes have been successfully applied.",
     "distractor_notes": {
-      "A": "Complete is set on the source instance before export, not the target after applying.",
-      "B": "Loaded means the update set has been imported but not yet previewed or committed.",
-      "C": "Previewed means the system has checked for collisions but has not yet applied the changes."
+      "B": "Complete is set on the source instance before export, not the target after applying.",
+      "C": "Previewed means the system has checked for collisions but has not yet applied the changes.",
+      "D": "Loaded means the update set has been imported but not yet previewed or committed."
     },
     "references": [
       {
@@ -5080,29 +5080,29 @@
     "options": [
       {
         "id": "A",
-        "text": "sc_catalog"
-      },
-      {
-        "id": "B",
-        "text": "sc_request"
-      },
-      {
-        "id": "C",
         "text": "sc_req_item"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "sc_cat_item"
+      },
+      {
+        "id": "C",
+        "text": "sc_catalog"
+      },
+      {
+        "id": "D",
+        "text": "sc_request"
       }
     ],
     "correct": [
-      "C"
+      "A"
     ],
     "rationale": "When a user orders a catalog item, a Requested Item record is created in the sc_req_item table. The sc_request table holds the parent request record.",
     "distractor_notes": {
-      "A": "sc_catalog stores catalog definitions, not ordered items.",
-      "B": "sc_request holds the parent request, not the individual line item.",
-      "D": "sc_cat_item stores the catalog item definitions (the offerings), not the orders."
+      "B": "sc_cat_item stores the catalog item definitions (the offerings), not the orders.",
+      "C": "sc_catalog stores catalog definitions, not ordered items.",
+      "D": "sc_request holds the parent request, not the individual line item."
     },
     "references": [
       {
@@ -5127,15 +5127,15 @@
     "options": [
       {
         "id": "A",
-        "text": "current.active == true"
+        "text": "previous.priority != 1"
       },
       {
         "id": "B",
-        "text": "current.priority.changesTo(1)"
+        "text": "current.active == true"
       },
       {
         "id": "C",
-        "text": "previous.priority != 1"
+        "text": "current.priority.changesTo(1)"
       },
       {
         "id": "D",
@@ -5143,12 +5143,12 @@
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Using current.priority.changesTo(1) in the Business Rule condition ensures it only fires when the priority field changes TO the value 1, preventing unnecessary executions when the record is updated for other reasons.",
     "distractor_notes": {
-      "A": "Checking active status does not prevent the rule from firing on unchanged priority updates.",
-      "C": "previous.priority != 1 would fire when priority was not previously 1, which could include updates where priority didn't change.",
+      "A": "previous.priority != 1 would fire when priority was not previously 1, which could include updates where priority didn't change.",
+      "B": "Checking active status does not prevent the rule from firing on unchanged priority updates.",
       "D": "This condition works logically but current.priority.changesTo(1) is the cleaner and more idiomatic ServiceNow approach."
     },
     "references": [
@@ -5175,29 +5175,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The user must have the specified role"
+        "text": "The record must be in an active state"
       },
       {
         "id": "B",
-        "text": "The user must be in the global domain"
-      },
-      {
-        "id": "C",
         "text": "Any script condition must return true"
       },
       {
+        "id": "C",
+        "text": "The user must have the specified role"
+      },
+      {
         "id": "D",
-        "text": "The record must be in an active state"
+        "text": "The user must be in the global domain"
       }
     ],
     "correct": [
-      "A",
+      "B",
       "C"
     ],
     "rationale": "For an ACL rule to grant access, the user must have the required role (if specified) AND any script condition defined on the ACL must return true. Both conditions must be satisfied.",
     "distractor_notes": {
-      "B": "Domain membership is not a universal ACL requirement unless domain separation is configured.",
-      "D": "Record active state is not a built-in ACL evaluation criterion."
+      "A": "Record active state is not a built-in ACL evaluation criterion.",
+      "D": "Domain membership is not a universal ACL requirement unless domain separation is configured."
     },
     "references": [
       {
@@ -5223,29 +5223,29 @@
     "options": [
       {
         "id": "A",
-        "text": "To collect input from users ordering the item"
+        "text": "To set pricing rules for different user groups"
       },
       {
         "id": "B",
-        "text": "To control which users can see or order the catalog item"
+        "text": "To collect input from users ordering the item"
       },
       {
         "id": "C",
-        "text": "To define approval workflows for the item"
+        "text": "To control which users can see or order the catalog item"
       },
       {
         "id": "D",
-        "text": "To set pricing rules for different user groups"
+        "text": "To define approval workflows for the item"
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "User Criteria on a catalog item defines which users can see or order the item, based on conditions such as role, department, location, or company. This replaces the older role-based catalog visibility approach.",
     "distractor_notes": {
-      "A": "Collecting user input is the purpose of catalog variables, not user criteria.",
-      "C": "Approval workflows are defined in the catalog item's workflow/flow, not user criteria.",
-      "D": "Pricing rules are a separate catalog configuration, not user criteria."
+      "A": "Pricing rules are a separate catalog configuration, not user criteria.",
+      "B": "Collecting user input is the purpose of catalog variables, not user criteria.",
+      "D": "Approval workflows are defined in the catalog item's workflow/flow, not user criteria."
     },
     "references": [
       {
@@ -5270,29 +5270,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Grants full administrative access to all platform settings"
-      },
-      {
-        "id": "B",
         "text": "Grants access to ITSM process modules such as Incident, Problem, and Change"
       },
       {
+        "id": "B",
+        "text": "Grants access to the Service Catalog only"
+      },
+      {
         "id": "C",
-        "text": "Grants read-only access to all tables"
+        "text": "Grants full administrative access to all platform settings"
       },
       {
         "id": "D",
-        "text": "Grants access to the Service Catalog only"
+        "text": "Grants read-only access to all tables"
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "The itil role grants users access to ITSM process modules including Incident, Problem, Change, and related applications. It is the standard role for service desk agents and ITSM practitioners.",
     "distractor_notes": {
-      "A": "Full admin access is granted by the admin role, not itil.",
-      "C": "Read-only access to all tables is not what itil provides; it grants ITSM operational access.",
-      "D": "Service Catalog access is controlled by user criteria, not specifically by the itil role."
+      "B": "Service Catalog access is controlled by user criteria, not specifically by the itil role.",
+      "C": "Full admin access is granted by the admin role, not itil.",
+      "D": "Read-only access to all tables is not what itil provides; it grants ITSM operational access."
     },
     "references": [
       {
@@ -5317,29 +5317,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Group and identify related notifications in user notification settings"
+        "text": "Restrict notifications to specific user groups"
       },
       {
         "id": "B",
-        "text": "Set priority levels for notification delivery"
+        "text": "Group and identify related notifications in user notification settings"
       },
       {
         "id": "C",
-        "text": "Archive notifications after a defined period"
+        "text": "Set priority levels for notification delivery"
       },
       {
         "id": "D",
-        "text": "Restrict notifications to specific user groups"
+        "text": "Archive notifications after a defined period"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Notification categories let admins create groupings that identify related notifications in user notification settings, making it easier for users to manage their subscription preferences.",
     "distractor_notes": {
-      "B": "Notification priority/delivery order is not set through categories.",
-      "C": "Archival is handled by email retention, not notification categories.",
-      "D": "Restricting notifications to user groups is done through the notification's Who receives settings, not categories."
+      "A": "Restricting notifications to user groups is done through the notification's Who receives settings, not categories.",
+      "C": "Notification priority/delivery order is not set through categories.",
+      "D": "Archival is handled by email retention, not notification categories."
     },
     "references": [
       {
@@ -5364,29 +5364,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Business Rules run in the browser; Client Scripts run on the server"
-      },
-      {
-        "id": "B",
-        "text": "Both run on the server"
-      },
-      {
-        "id": "C",
         "text": "Business Rules run on the server"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Both run in the browser"
+      },
+      {
+        "id": "C",
+        "text": "Business Rules run in the browser; Client Scripts run on the server"
+      },
+      {
+        "id": "D",
+        "text": "Both run on the server"
       }
     ],
     "correct": [
-      "C"
+      "A"
     ],
     "rationale": "Business Rules are server-side scripts that execute on the ServiceNow server. Client Scripts are client-side scripts that execute in the user's browser.",
     "distractor_notes": {
-      "A": "This is backwards — Business Rules are server-side, Client Scripts are client-side.",
-      "B": "Client Scripts specifically run in the browser, not the server.",
-      "D": "Business Rules specifically run on the server, not the browser."
+      "B": "Business Rules specifically run on the server, not the browser.",
+      "C": "This is backwards — Business Rules are server-side, Client Scripts are client-side.",
+      "D": "Client Scripts specifically run in the browser, not the server."
     },
     "references": [
       {
@@ -5412,11 +5412,11 @@
     "options": [
       {
         "id": "A",
-        "text": "It pushes update sets from source to target via the network"
+        "text": "It pulls update sets from a remote source instance into the current target instance"
       },
       {
         "id": "B",
-        "text": "It pulls update sets from a remote source instance into the current target instance"
+        "text": "It pushes update sets from source to target via the network"
       },
       {
         "id": "C",
@@ -5428,11 +5428,11 @@
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "The Retrieve Update Sets step allows a target instance to pull update sets directly from a connected source instance over the network, rather than requiring a manual XML export and import.",
     "distractor_notes": {
-      "A": "The target pulls, the source does not push — the direction is pull from target.",
+      "B": "The target pulls, the source does not push — the direction is pull from target.",
       "C": "Validation happens during Preview, which is a separate step after retrieval.",
       "D": "No backup is created during the retrieve step."
     },
@@ -5459,11 +5459,11 @@
     "options": [
       {
         "id": "A",
-        "text": "glide.email.from.address"
+        "text": "glide.email.override.url"
       },
       {
         "id": "B",
-        "text": "glide.email.override.url"
+        "text": "glide.system.url"
       },
       {
         "id": "C",
@@ -5471,17 +5471,17 @@
       },
       {
         "id": "D",
-        "text": "glide.system.url"
+        "text": "glide.email.from.address"
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "The glide.email.override.url property is used to display a custom base URL in email notifications instead of the default instance URL.",
     "distractor_notes": {
-      "A": "glide.email.from.address controls the sender email address, not the base URL.",
+      "B": "glide.system.url is not the documented property for overriding email notification URLs.",
       "C": "glide.email.base_url is not a documented standard property for this purpose.",
-      "D": "glide.system.url is not the documented property for overriding email notification URLs."
+      "D": "glide.email.from.address controls the sender email address, not the base URL."
     },
     "references": [
       {
@@ -5506,29 +5506,29 @@
     "options": [
       {
         "id": "A",
-        "text": "sc_request"
-      },
-      {
-        "id": "B",
-        "text": "sc_req_item"
-      },
-      {
-        "id": "C",
         "text": "sc_cat_item"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "sc_catalog"
+      },
+      {
+        "id": "C",
+        "text": "sc_request"
+      },
+      {
+        "id": "D",
+        "text": "sc_req_item"
       }
     ],
     "correct": [
-      "C"
+      "A"
     ],
     "rationale": "Catalog item definitions — the offerings shown to users in the Service Catalog — are stored in the sc_cat_item table.",
     "distractor_notes": {
-      "A": "sc_request stores the parent request record when a user places an order.",
-      "B": "sc_req_item stores the request item (ordered instance) records.",
-      "D": "sc_catalog stores the catalog containers/groupings, not individual item definitions."
+      "B": "sc_catalog stores the catalog containers/groupings, not individual item definitions.",
+      "C": "sc_request stores the parent request record when a user places an order.",
+      "D": "sc_req_item stores the request item (ordered instance) records."
     },
     "references": [
       {
@@ -5553,29 +5553,29 @@
     "options": [
       {
         "id": "A",
-        "text": "current.field.changed()"
-      },
-      {
-        "id": "B",
-        "text": "current.field.changesTo(value)"
-      },
-      {
-        "id": "C",
         "text": "current.field.changesFrom(value)"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "previous.field != current.field"
+      },
+      {
+        "id": "C",
+        "text": "current.field.changesTo(value)"
+      },
+      {
+        "id": "D",
+        "text": "current.field.changed()"
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "current.field.changesTo(value) returns true when the field's value has changed to the specified value during this update. It checks both that the field changed AND that the new value equals the specified value.",
     "distractor_notes": {
-      "A": "current.field.changed() returns true if the field changed to any value, not a specific one.",
-      "C": "current.field.changesFrom(value) checks if the field changed FROM a specific previous value, not TO one.",
-      "D": "previous.field != current.field checks if the value changed at all, not if it changed to a specific value."
+      "A": "current.field.changesFrom(value) checks if the field changed FROM a specific previous value, not TO one.",
+      "B": "previous.field != current.field checks if the value changed at all, not if it changed to a specific value.",
+      "D": "current.field.changed() returns true if the field changed to any value, not a specific one."
     },
     "references": [
       {
@@ -5604,7 +5604,7 @@
       },
       {
         "id": "B",
-        "text": "A UI Policy with condition State = Resolved and the Visible action on Resolution Code"
+        "text": "An ACL that hides the field for non-Resolved states"
       },
       {
         "id": "C",
@@ -5612,17 +5612,17 @@
       },
       {
         "id": "D",
-        "text": "An ACL that hides the field for non-Resolved states"
+        "text": "A UI Policy with condition State = Resolved and the Visible action on Resolution Code"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "A UI Policy is the recommended no-code/low-code approach for showing or hiding fields based on field conditions. It handles the toggle automatically including the Reverse if false behavior.",
     "distractor_notes": {
       "A": "An onChange Client Script can work but requires scripting; UI Policy is the recommended declarative approach.",
-      "C": "Business Rules are server-side and cannot control UI field visibility in real-time.",
-      "D": "ACLs control access based on roles, not real-time form state conditions."
+      "B": "ACLs control access based on roles, not real-time form state conditions.",
+      "C": "Business Rules are server-side and cannot control UI field visibility in real-time."
     },
     "references": [
       {
@@ -5652,25 +5652,25 @@
       },
       {
         "id": "B",
-        "text": "The Roles related list on the role record"
-      },
-      {
-        "id": "C",
         "text": "The sys_user_has_role table, filtering by role sys_id"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "The audit log for recent role assignment changes"
+      },
+      {
+        "id": "D",
+        "text": "The Roles related list on the role record"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "The Roles related list on a role record shows all users who have that role, including those who have it directly and those who inherited it through group membership.",
     "distractor_notes": {
       "A": "The sys_user table does not have a direct 'role' field that lists all assigned roles.",
-      "C": "sys_user_has_role is not the standard table name for this query; sys_user_role is the junction table.",
-      "D": "The audit log shows changes, not a current list of all users with a role."
+      "B": "sys_user_has_role is not the standard table name for this query; sys_user_role is the junction table.",
+      "C": "The audit log shows changes, not a current list of all users with a role."
     },
     "references": [
       {
@@ -5696,11 +5696,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Create and select a current update set."
+        "text": "Switch the application scope to Global"
       },
       {
         "id": "B",
-        "text": "Switch the application scope to Global"
+        "text": "Impersonate an admin user."
       },
       {
         "id": "C",
@@ -5708,17 +5708,17 @@
       },
       {
         "id": "D",
-        "text": "Impersonate an admin user."
+        "text": "Create and select a current update set."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Set a current update set before making changes — captured configuration is recorded into the active set so it can be moved later. If you build first with Default selected, those changes aren't grouped for transport.",
     "distractor_notes": {
-      "B": "Scope affects where artifacts live, not whether changes are captured for transport.",
-      "C": "Activating a plugin adds features; it doesn't capture your changes.",
-      "D": "Impersonation tests another user's experience; it doesn't record changes."
+      "A": "Scope affects where artifacts live, not whether changes are captured for transport.",
+      "B": "Impersonation tests another user's experience; it doesn't record changes.",
+      "C": "Activating a plugin adds features; it doesn't capture your changes."
     },
     "references": [
       {
@@ -5796,7 +5796,7 @@
       },
       {
         "id": "B",
-        "text": "The update set is empty and can be ignored"
+        "text": "The instance must be reinstalled"
       },
       {
         "id": "C",
@@ -5804,7 +5804,7 @@
       },
       {
         "id": "D",
-        "text": "The instance must be reinstalled"
+        "text": "The update set is empty and can be ignored"
       }
     ],
     "correct": [
@@ -5812,9 +5812,9 @@
     ],
     "rationale": "Collisions flag where the incoming update set conflicts with changes already on the target. Preview lets you review and resolve (accept/skip) each one before committing, so you don't overwrite something important by accident.",
     "distractor_notes": {
-      "B": "Collisions mean there ARE changes that conflict — not that the set is empty.",
+      "B": "Reinstalling is unnecessary and unrelated to update set collisions.",
       "C": "Committing without resolving can overwrite or break things; resolve first.",
-      "D": "Reinstalling is unnecessary and unrelated to update set collisions."
+      "D": "Collisions mean there ARE changes that conflict — not that the set is empty."
     },
     "references": [
       {
@@ -5840,11 +5840,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Assign the roles to a group, add users to it."
+        "text": "Share one login among the team"
       },
       {
         "id": "B",
-        "text": "Assign each role to each user individually"
+        "text": "Assign the roles to a group, add users to it."
       },
       {
         "id": "C",
@@ -5852,17 +5852,17 @@
       },
       {
         "id": "D",
-        "text": "Share one login among the team"
+        "text": "Assign each role to each user individually"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Granting roles to a group and managing membership means access updates automatically as people join or leave — far easier than per-user role grants. It's the standard, maintainable access pattern.",
     "distractor_notes": {
-      "B": "Per-user grants multiply maintenance and drift as the team changes.",
+      "A": "Shared logins break accountability and violate security practice.",
       "C": "Admin is a massive over-grant and a security risk.",
-      "D": "Shared logins break accountability and violate security practice."
+      "D": "Per-user grants multiply maintenance and drift as the team changes."
     },
     "references": [
       {
@@ -5888,29 +5888,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Impersonate the user"
-      },
-      {
-        "id": "B",
         "text": "Reset the user's password and log in as them"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Grant themselves the user's manager role"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Edit the user's session record"
+      },
+      {
+        "id": "D",
+        "text": "Impersonate the user"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Impersonation lets an admin temporarily experience the platform exactly as that user — same roles and ACL outcomes — to confirm access is correct, then switch back. It's logged and far safer than borrowing credentials.",
     "distractor_notes": {
-      "B": "Logging in as someone via a password reset is insecure and unnecessary.",
-      "C": "Adding roles to yourself changes your own access, not a test of theirs.",
-      "D": "Editing session records isn't a supported way to test access."
+      "A": "Logging in as someone via a password reset is insecure and unnecessary.",
+      "B": "Adding roles to yourself changes your own access, not a test of theirs.",
+      "C": "Editing session records isn't a supported way to test access."
     },
     "references": [
       {
@@ -5936,29 +5936,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Application scope protects artifacts"
-      },
-      {
-        "id": "B",
         "text": "Their account lacks the itil role"
       },
       {
+        "id": "B",
+        "text": "Scoped apps cannot contain any records"
+      },
+      {
         "id": "C",
-        "text": "The instance is in maintenance mode"
+        "text": "Application scope protects artifacts"
       },
       {
         "id": "D",
-        "text": "Scoped apps cannot contain any records"
+        "text": "The instance is in maintenance mode"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Application scope isolates and protects each app's artifacts. Editing across scopes is restricted by default (and governed by the target app's settings), which prevents one app from accidentally changing another's components.",
     "distractor_notes": {
-      "B": "This is a scope boundary, not an itil-role issue.",
-      "C": "Maintenance mode blocks logins generally, not specific cross-scope edits.",
-      "D": "Scoped apps absolutely contain records; they're just protected by scope."
+      "A": "This is a scope boundary, not an itil-role issue.",
+      "B": "Scoped apps absolutely contain records; they're just protected by scope.",
+      "D": "Maintenance mode blocks logins generally, not specific cross-scope edits."
     },
     "references": [
       {
@@ -5984,7 +5984,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Activate it on a sub-production"
+        "text": "Edit the plugin's source files manually"
       },
       {
         "id": "B",
@@ -5992,7 +5992,7 @@
       },
       {
         "id": "C",
-        "text": "Edit the plugin's source files manually"
+        "text": "Activate it on a sub-production"
       },
       {
         "id": "D",
@@ -6000,12 +6000,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Plugins should be activated and evaluated in a sub-production instance first, often with the optional demo data, so you can validate behavior before touching production. Some plugins can't be deactivated cleanly, which makes testing first important.",
     "distractor_notes": {
+      "A": "You don't hand-edit plugin source; you activate it.",
       "B": "Activating untested in production risks disruption during business hours.",
-      "C": "You don't hand-edit plugin source; you activate it.",
       "D": "Plugin activation isn't captured by update sets the way configuration is."
     },
     "references": [
@@ -6036,11 +6036,11 @@
       },
       {
         "id": "B",
-        "text": "A UI policy on the incident form"
+        "text": "A favorite shortcut."
       },
       {
         "id": "C",
-        "text": "A favorite shortcut."
+        "text": "A UI policy on the incident form"
       },
       {
         "id": "D",
@@ -6052,8 +6052,8 @@
     ],
     "rationale": "Email notifications send messages when their trigger conditions are met — here, when Priority becomes 1 — to the recipients you define. UI policies and favorites don't send email.",
     "distractor_notes": {
-      "B": "UI policies change form behavior; they don't send notifications.",
-      "C": "Favorites are personal shortcuts, not alerts.",
+      "B": "Favorites are personal shortcuts, not alerts.",
+      "C": "UI policies change form behavior; they don't send notifications.",
       "D": "Coalesce is an import-matching concept."
     },
     "references": [
@@ -6080,11 +6080,11 @@
     "options": [
       {
         "id": "A",
-        "text": "The sys_properties list."
+        "text": "A transform map row."
       },
       {
         "id": "B",
-        "text": "The user's watch list."
+        "text": "The sys_properties list."
       },
       {
         "id": "C",
@@ -6092,17 +6092,17 @@
       },
       {
         "id": "D",
-        "text": "A transform map row."
+        "text": "The user's watch list."
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "System properties (sys_properties) hold instance-wide configuration values; you can browse the available properties to find and adjust the right one. Changing the wrong property can have broad effects, so confirm before editing.",
     "distractor_notes": {
-      "B": "Watch lists handle notifications, not configuration values.",
+      "A": "Transform maps handle imports, not system properties.",
       "C": "Form layout controls one form's fields, not instance-wide settings.",
-      "D": "Transform maps handle imports, not system properties."
+      "D": "Watch lists handle notifications, not configuration values."
     },
     "references": [
       {
@@ -6128,7 +6128,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The instance logo/branding setting."
+        "text": "A scheduled job record."
       },
       {
         "id": "B",
@@ -6136,21 +6136,21 @@
       },
       {
         "id": "C",
-        "text": "An ACL on the logo field"
+        "text": "The instance logo/branding setting."
       },
       {
         "id": "D",
-        "text": "A scheduled job record."
+        "text": "An ACL on the logo field"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Branding settings let an admin replace the header logo (and related visual elements) with the organization's own. It's a configuration setting, not something you script.",
     "distractor_notes": {
+      "A": "Scheduled jobs run on timers, unrelated to branding.",
       "B": "Business rules run record logic; they don't set the header logo.",
-      "C": "ACLs control access, not branding.",
-      "D": "Scheduled jobs run on timers, unrelated to branding."
+      "D": "ACLs control access, not branding."
     },
     "references": [
       {
@@ -6180,7 +6180,7 @@
       },
       {
         "id": "B",
-        "text": "The set should be marked Complete in the source before transport"
+        "text": "Committing in the source instance moves it to the target automatically"
       },
       {
         "id": "C",
@@ -6188,17 +6188,17 @@
       },
       {
         "id": "D",
-        "text": "Committing in the source instance moves it to the target automatically"
+        "text": "The set should be marked Complete in the source before transport"
       }
     ],
     "correct": [
       "A",
-      "B"
+      "D"
     ],
     "rationale": "Two safe-transport truths: mark the set Complete in the source before moving it, and Preview in the target before Commit to catch collisions. Update sets carry configuration, not operational data, and committing in the source doesn't transport anything.",
     "distractor_notes": {
-      "C": "Update sets capture configuration changes, not data records like incidents or users.",
-      "D": "Committing applies the set where you commit; transport requires retrieving it in the target."
+      "B": "Committing applies the set where you commit; transport requires retrieving it in the target.",
+      "C": "Update sets capture configuration changes, not data records like incidents or users."
     },
     "references": [
       {
@@ -6224,29 +6224,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Roles can be granted to users directly or through groups"
-      },
-      {
-        "id": "B",
         "text": "A role can contain other roles"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Only the admin can ever hold more than one role"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Granting a group a role removes it from all individual users"
+      },
+      {
+        "id": "D",
+        "text": "Roles can be granted to users directly or through groups"
       }
     ],
     "correct": [
       "A",
-      "B"
+      "D"
     ],
     "rationale": "Roles are flexible: assign them directly or via group membership, and a role can contain other roles that come along when granted. Users can hold many roles, and group grants add access rather than stripping it from individuals.",
     "distractor_notes": {
-      "C": "Any user can hold multiple roles — that's normal.",
-      "D": "Group role grants are additive; they don't remove users' existing roles."
+      "B": "Any user can hold multiple roles — that's normal.",
+      "C": "Group role grants are additive; they don't remove users' existing roles."
     },
     "references": [
       {
@@ -6276,15 +6276,15 @@
       },
       {
         "id": "B",
-        "text": "Make changes in the Default set, then rename it later"
-      },
-      {
-        "id": "C",
         "text": "Edit records directly in the test instance instead"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Export each changed record by hand"
+      },
+      {
+        "id": "D",
+        "text": "Make changes in the Default set, then rename it later"
       }
     ],
     "correct": [
@@ -6292,9 +6292,9 @@
     ],
     "rationale": "Changes captured in the Default set aren't meant to be transported. Selecting a named update set before working ensures the changes are grouped and movable. It's the core update-set discipline.",
     "distractor_notes": {
-      "B": "The Default set isn't designed for transport; renaming after the fact isn't the supported flow.",
-      "C": "Editing directly in test skips change control and won't promote consistently.",
-      "D": "Hand-exporting records is error-prone and defeats update sets."
+      "B": "Editing directly in test skips change control and won't promote consistently.",
+      "C": "Hand-exporting records is error-prone and defeats update sets.",
+      "D": "The Default set isn't designed for transport; renaming after the fact isn't the supported flow."
     },
     "references": [
       {
@@ -6328,11 +6328,11 @@
       },
       {
         "id": "C",
-        "text": "Add recipients with a coalesce field"
+        "text": "Set recipients in a UI policy"
       },
       {
         "id": "D",
-        "text": "Set recipients in a UI policy"
+        "text": "Add recipients with a coalesce field"
       }
     ],
     "correct": [
@@ -6341,8 +6341,8 @@
     "rationale": "Notifications define recipients through the 'Who will receive' settings — specific users/groups, the user in a field (like Assigned to), and options such as the record's watch list. That keeps recipients dynamic per record.",
     "distractor_notes": {
       "B": "Hard-coding addresses can't follow the record's actual assignee or watchers.",
-      "C": "Coalesce is an import-matching concept.",
-      "D": "UI policies change form behavior, not notification recipients."
+      "C": "UI policies change form behavior, not notification recipients.",
+      "D": "Coalesce is an import-matching concept."
     },
     "references": [
       {
@@ -6372,15 +6372,15 @@
       },
       {
         "id": "B",
-        "text": "A coalesce field"
+        "text": "A dictionary override"
       },
       {
         "id": "C",
-        "text": "A watch list"
+        "text": "A coalesce field"
       },
       {
         "id": "D",
-        "text": "A dictionary override"
+        "text": "A watch list"
       }
     ],
     "correct": [
@@ -6388,9 +6388,9 @@
     ],
     "rationale": "Email templates store reusable message content (and can include field variables), so multiple notifications share consistent, branded text without duplication.",
     "distractor_notes": {
-      "B": "Coalesce matches import records.",
-      "C": "Watch lists define recipients, not reusable content.",
-      "D": "Dictionary overrides change field behavior on extended tables."
+      "B": "Dictionary overrides change field behavior on extended tables.",
+      "C": "Coalesce matches import records.",
+      "D": "Watch lists define recipients, not reusable content."
     },
     "references": [
       {
@@ -6416,11 +6416,11 @@
     "options": [
       {
         "id": "A",
-        "text": "The security_admin role."
+        "text": "The itil role."
       },
       {
         "id": "B",
-        "text": "The itil role."
+        "text": "The security_admin role."
       },
       {
         "id": "C",
@@ -6432,11 +6432,11 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Editing access controls under high security requires elevating to the security_admin role for the session — an extra safeguard so ACL changes are deliberate. The other roles don't grant ACL editing.",
     "distractor_notes": {
-      "B": "itil supports ITSM work, not ACL administration.",
+      "A": "itil supports ITSM work, not ACL administration.",
       "C": "approver_user handles approvals.",
       "D": "catalog_admin manages the service catalog, not ACLs."
     },
@@ -6464,29 +6464,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A scoped application"
-      },
-      {
-        "id": "B",
-        "text": "The Global scope"
-      },
-      {
-        "id": "C",
         "text": "A single business rule"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "An update set"
+      },
+      {
+        "id": "C",
+        "text": "A scoped application"
+      },
+      {
+        "id": "D",
+        "text": "The Global scope"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Scoped applications namespace and protect their own artifacts, with controlled boundaries for cross-scope access. Global is the legacy shared space without that isolation.",
     "distractor_notes": {
-      "B": "Global lacks the isolation/protection that scoping provides.",
-      "C": "A business rule is logic, not an application container.",
-      "D": "Update sets move configuration; they don't define app isolation."
+      "A": "A business rule is logic, not an application container.",
+      "B": "Update sets move configuration; they don't define app isolation.",
+      "D": "Global lacks the isolation/protection that scoping provides."
     },
     "references": [
       {
@@ -6512,29 +6512,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A true/false (boolean) property."
-      },
-      {
-        "id": "B",
-        "text": "A reference to a user."
-      },
-      {
-        "id": "C",
         "text": "A coalesce field map."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "A watch list entry."
+      },
+      {
+        "id": "C",
+        "text": "A true/false (boolean) property."
+      },
+      {
+        "id": "D",
+        "text": "A reference to a user."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "System properties come in types including true/false, string, and integer. A boolean property is the right choice for an on/off, instance-wide toggle.",
     "distractor_notes": {
-      "B": "A user reference points to a person, not an on/off setting.",
-      "C": "Coalesce is an import concept.",
-      "D": "Watch lists define notification recipients."
+      "A": "Coalesce is an import concept.",
+      "B": "Watch lists define notification recipients.",
+      "D": "A user reference points to a person, not an on/off setting."
     },
     "references": [
       {
@@ -6560,15 +6560,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Query the user role assignments"
+        "text": "Check each user's favorites"
       },
       {
         "id": "B",
-        "text": "Read the update set log"
+        "text": "Query the user role assignments"
       },
       {
         "id": "C",
-        "text": "Check each user's favorites"
+        "text": "Read the update set log"
       },
       {
         "id": "D",
@@ -6576,12 +6576,12 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Role grants are stored as user-to-role records (sys_user_has_role). Filtering that for the admin role lists exactly who holds it — the standard way to audit role membership.",
     "distractor_notes": {
-      "B": "Update set logs track configuration moves, not role membership.",
-      "C": "Favorites are personal shortcuts.",
+      "A": "Favorites are personal shortcuts.",
+      "C": "Update set logs track configuration moves, not role membership.",
       "D": "Import set tables stage incoming data."
     },
     "references": [
@@ -6608,15 +6608,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Back out the committed update set"
+        "text": "Re-import the data via a transform map"
       },
       {
         "id": "B",
-        "text": "Delete the instance database"
+        "text": "Back out the committed update set"
       },
       {
         "id": "C",
-        "text": "Re-import the data via a transform map"
+        "text": "Delete the instance database"
       },
       {
         "id": "D",
@@ -6624,12 +6624,12 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "A committed update set can be backed out, reversing the captured changes it applied. It's the controlled way to undo a problematic promotion rather than scrambling to fix things manually.",
     "distractor_notes": {
-      "B": "Dropping the database is catastrophic and unnecessary.",
-      "C": "Transform maps move data, not undo configuration changes.",
+      "A": "Transform maps move data, not undo configuration changes.",
+      "C": "Dropping the database is catastrophic and unnecessary.",
       "D": "Watch lists send notifications; they don't revert changes."
     },
     "references": [
@@ -6660,11 +6660,11 @@
       },
       {
         "id": "B",
-        "text": "Create a business rule"
+        "text": "Add a coalesce field"
       },
       {
         "id": "C",
-        "text": "Add a coalesce field"
+        "text": "Create a business rule"
       },
       {
         "id": "D",
@@ -6676,8 +6676,8 @@
     ],
     "rationale": "Plugins package optional features; activating the plugin makes its capabilities available. Best practice is to try it in a sub-production instance first.",
     "distractor_notes": {
-      "B": "Business rules add logic but don't enable shipped feature sets.",
-      "C": "Coalesce is an import concept.",
+      "B": "Coalesce is an import concept.",
+      "C": "Business rules add logic but don't enable shipped feature sets.",
       "D": "Form personalization changes a view, not platform features."
     },
     "references": [
@@ -6708,15 +6708,15 @@
       },
       {
         "id": "B",
-        "text": "It permanently grants you their roles"
-      },
-      {
-        "id": "C",
         "text": "It disables ACLs while active"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "It edits the user's stored password"
+      },
+      {
+        "id": "D",
+        "text": "It permanently grants you their roles"
       }
     ],
     "correct": [
@@ -6724,9 +6724,9 @@
     ],
     "rationale": "Impersonation runs as the real user — their exact roles and ACL outcomes — and is logged for accountability, with a quick return to your own session. A separate test account may not match the real user's access.",
     "distractor_notes": {
-      "B": "Impersonation is temporary; it doesn't permanently grant roles.",
-      "C": "ACLs still apply — that's the point of testing access accurately.",
-      "D": "It doesn't touch the user's password."
+      "B": "ACLs still apply — that's the point of testing access accurately.",
+      "C": "It doesn't touch the user's password.",
+      "D": "Impersonation is temporary; it doesn't permanently grant roles."
     },
     "references": [
       {
@@ -6752,11 +6752,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Use a named update set rather than Default for changes you intend to move"
+        "text": "Preview a retrieved set and resolve collisions before committing"
       },
       {
         "id": "B",
-        "text": "Preview a retrieved set and resolve collisions before committing"
+        "text": "Store imported incident data in the update set"
       },
       {
         "id": "C",
@@ -6764,17 +6764,17 @@
       },
       {
         "id": "D",
-        "text": "Store imported incident data in the update set"
+        "text": "Use a named update set rather than Default for changes you intend to move"
       }
     ],
     "correct": [
       "A",
-      "B"
+      "D"
     ],
     "rationale": "Use a named set (not Default) and preview/resolve collisions before commit — two pillars of safe promotion. Committing in the source doesn't transport it, and update sets carry configuration, not operational data.",
     "distractor_notes": {
-      "C": "Committing applies the set where you commit; transport requires retrieving it in the target.",
-      "D": "Update sets capture configuration, not data records like incidents."
+      "B": "Update sets capture configuration, not data records like incidents.",
+      "C": "Committing applies the set where you commit; transport requires retrieving it in the target."
     },
     "references": [
       {
@@ -6800,29 +6800,29 @@
     "options": [
       {
         "id": "A",
-        "text": "They can be triggered by record conditions or events"
-      },
-      {
-        "id": "B",
         "text": "Recipients can come from record fields like Assigned to."
       },
       {
+        "id": "B",
+        "text": "They can only be sent to a single hard-coded address"
+      },
+      {
         "id": "C",
-        "text": "They require a coalesce field to send"
+        "text": "They can be triggered by record conditions or events"
       },
       {
         "id": "D",
-        "text": "They can only be sent to a single hard-coded address"
+        "text": "They require a coalesce field to send"
       }
     ],
     "correct": [
       "A",
-      "B"
+      "C"
     ],
     "rationale": "Notifications fire on conditions/events and can target dynamic recipients pulled from record fields (Assigned to, watch list, and more). No coalesce is involved, and recipients aren't limited to one hard-coded address.",
     "distractor_notes": {
-      "C": "Coalesce is an import-matching concept, unrelated to notifications.",
-      "D": "Recipients can be multiple and dynamic, not a single fixed address."
+      "B": "Recipients can be multiple and dynamic, not a single fixed address.",
+      "D": "Coalesce is an import-matching concept, unrelated to notifications."
     },
     "references": [
       {

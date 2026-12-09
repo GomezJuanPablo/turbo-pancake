@@ -11,7 +11,7 @@
     "options": [
       {
         "id": "A",
-        "text": "A staging table for incoming external data."
+        "text": "A type of UI policy rule."
       },
       {
         "id": "B",
@@ -23,17 +23,17 @@
       },
       {
         "id": "D",
-        "text": "A type of UI policy rule."
+        "text": "A staging table for incoming external data."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Import Sets are staging tables. Incoming data lands there first; transform maps then move and reshape it into the target table. Staging gives you a chance to inspect and transform before touching live data.",
     "distractor_notes": {
+      "A": "UI policies govern form behavior.",
       "B": "Import sets aren't mirrors of production tables.",
-      "C": "Saved queries are stored on sys_user_filter or similar — not import sets.",
-      "D": "UI policies govern form behavior."
+      "C": "Saved queries are stored on sys_user_filter or similar — not import sets."
     },
     "references": [
       {
@@ -58,7 +58,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Describes where incoming data comes from."
+        "text": "A favorite saved by the user."
       },
       {
         "id": "B",
@@ -66,21 +66,21 @@
       },
       {
         "id": "C",
-        "text": "A category on a KB article."
+        "text": "Describes where incoming data comes from."
       },
       {
         "id": "D",
-        "text": "A favorite saved by the user."
+        "text": "A category on a KB article."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Data Sources tell the platform where the data is coming from and how to retrieve and parse it — file, FTP, REST, JDBC, etc. They feed import sets, which feed transform maps.",
     "distractor_notes": {
+      "A": "Favorites are nav shortcuts.",
       "B": "Audit rows are change history.",
-      "C": "KB categories are unrelated.",
-      "D": "Favorites are nav shortcuts."
+      "D": "KB categories are unrelated."
     },
     "references": [
       {
@@ -109,15 +109,15 @@
       },
       {
         "id": "B",
-        "text": "Edit the production table by hand to add the rows one by one."
-      },
-      {
-        "id": "C",
         "text": "Open the CSV in a browser tab and copy values into incidents."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Move the CSV to a KB article."
+      },
+      {
+        "id": "D",
+        "text": "Edit the production table by hand to add the rows one by one."
       }
     ],
     "correct": [
@@ -125,9 +125,9 @@
     ],
     "rationale": "Data Source → Import Set → Transform Map → Target is the canonical pipeline. Each step is inspectable and reusable.",
     "distractor_notes": {
-      "B": "Manual editing doesn't scale and skips every safeguard.",
-      "C": "Copy/paste isn't a supported pattern.",
-      "D": "KBs aren't data targets."
+      "B": "Copy/paste isn't a supported pattern.",
+      "C": "KBs aren't data targets.",
+      "D": "Manual editing doesn't scale and skips every safeguard."
     },
     "references": [
       {
@@ -153,29 +153,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Staging lets you inspect, validate, and transform raw data."
+        "text": "Because the target table is read-only."
       },
       {
         "id": "B",
-        "text": "Because the target table cannot accept writes."
+        "text": "Staging lets you inspect, validate, and transform raw data."
       },
       {
         "id": "C",
-        "text": "Because import sets are encrypted and target tables are not."
+        "text": "Because the target table cannot accept writes."
       },
       {
         "id": "D",
-        "text": "Because the target table is read-only."
+        "text": "Because import sets are encrypted and target tables are not."
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Staging is the point: it lets you transform, validate, and recover before the data lands in the target. Without it, errors get expensive fast.",
     "distractor_notes": {
-      "B": "Target tables accept writes; the staging step is an architectural choice.",
-      "C": "Encryption isn't the reason.",
-      "D": "Target tables aren't read-only."
+      "A": "Target tables aren't read-only.",
+      "C": "Target tables accept writes; the staging step is an architectural choice.",
+      "D": "Encryption isn't the reason."
     },
     "references": [
       {
@@ -200,29 +200,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A live Word .docx file."
-      },
-      {
-        "id": "B",
         "text": "A plain CSV file."
       },
       {
+        "id": "B",
+        "text": "An XML or JSON file."
+      },
+      {
         "id": "C",
-        "text": "Excel (XLS/XLSX) file."
+        "text": "A live Word .docx file."
       },
       {
         "id": "D",
-        "text": "An XML or JSON file."
+        "text": "Excel (XLS/XLSX) file."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Out-of-the-box import data sources support CSV, Excel, XML/JSON, and similar structured formats — plus JDBC, REST, FTP. Word documents are document format, not a structured data source.",
     "distractor_notes": {
-      "B": "CSV is supported.",
-      "C": "Excel (XLS/XLSX) is supported.",
-      "D": "XML / JSON are supported."
+      "A": "CSV is supported.",
+      "B": "XML / JSON are supported.",
+      "D": "Excel (XLS/XLSX) is supported."
     },
     "references": [
       {
@@ -247,7 +247,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Use the platform's import set cleanup mechanism."
+        "text": "Delete the target table to start over."
       },
       {
         "id": "B",
@@ -255,7 +255,7 @@
       },
       {
         "id": "C",
-        "text": "Delete the target table to start over."
+        "text": "Use the platform's import set cleanup mechanism."
       },
       {
         "id": "D",
@@ -263,12 +263,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Import set staging rows accumulate. The platform supports cleanup so old runs don't bloat the staging tables indefinitely.",
     "distractor_notes": {
+      "A": "Deleting the target nukes the legitimate data.",
       "B": "Disabling halts the work but doesn't clean.",
-      "C": "Deleting the target nukes the legitimate data.",
       "D": "Monitor size is unrelated."
     },
     "references": [
@@ -298,15 +298,15 @@
       },
       {
         "id": "B",
-        "text": "Imports bypass all ACLs by design."
+        "text": "ACLs only apply if the import is run by a guest user."
       },
       {
         "id": "C",
-        "text": "ACLs apply only after the import is committed for a week."
+        "text": "Imports bypass all ACLs by design."
       },
       {
         "id": "D",
-        "text": "ACLs only apply if the import is run by a guest user."
+        "text": "ACLs apply only after the import is committed for a week."
       }
     ],
     "correct": [
@@ -314,9 +314,9 @@
     ],
     "rationale": "Transforms write to the target like any other server-side write, and ACLs evaluate accordingly. Import users (or the configured run-as user) need the right permissions on the target — otherwise the writes fail.",
     "distractor_notes": {
-      "B": "Imports don't bypass ACLs.",
-      "C": "ACLs evaluate at write-time, not on a delay.",
-      "D": "Guest users are a different (typically unauthenticated) context entirely."
+      "B": "Guest users are a different (typically unauthenticated) context entirely.",
+      "C": "Imports don't bypass ACLs.",
+      "D": "ACLs evaluate at write-time, not on a delay."
     },
     "references": [
       {
@@ -389,29 +389,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Inspect errored rows, fix the data or transform map."
+        "text": "Run the import 10 more times and hope it works."
       },
       {
         "id": "B",
-        "text": "Delete the target table and start over."
+        "text": "Inspect errored rows, fix the data or transform map."
       },
       {
         "id": "C",
-        "text": "Ignore the errors and disable error logging."
+        "text": "Delete the target table and start over."
       },
       {
         "id": "D",
-        "text": "Run the import 10 more times and hope it works."
+        "text": "Ignore the errors and disable error logging."
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Staging exists exactly for this. Inspect the failing rows, fix the input or the transform, and re-process only the errors. No need to re-import everything.",
     "distractor_notes": {
-      "B": "Deleting the target nukes successful imports too.",
-      "C": "Hiding errors doesn't fix them.",
-      "D": "Re-running without understanding doesn't fix anything."
+      "A": "Re-running without understanding doesn't fix anything.",
+      "C": "Deleting the target nukes successful imports too.",
+      "D": "Hiding errors doesn't fix them."
     },
     "references": [
       {
@@ -437,29 +437,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Each staging row mirrors a source record with a state."
-      },
-      {
-        "id": "B",
-        "text": "Staging rows are written directly to the target table."
-      },
-      {
-        "id": "C",
         "text": "Staging rows live forever and cannot be deleted."
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "Each staging row mirrors a source record with a state."
+      },
+      {
+        "id": "C",
         "text": "Staging rows are visible only to the system admin user."
+      },
+      {
+        "id": "D",
+        "text": "Staging rows are written directly to the target table."
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Each staging row tracks what happened to it during the transform — useful for both auditing and re-running just the failed rows.",
     "distractor_notes": {
-      "B": "Staging is separate from the target.",
-      "C": "Staging rows can be cleaned up.",
-      "D": "Visibility depends on role/ACL, not just admin."
+      "A": "Staging rows can be cleaned up.",
+      "C": "Visibility depends on role/ACL, not just admin.",
+      "D": "Staging is separate from the target."
     },
     "references": [
       {
@@ -484,7 +484,7 @@
     "options": [
       {
         "id": "A",
-        "text": "On the Data Source's parsing configuration."
+        "text": "On the favicon.svg."
       },
       {
         "id": "B",
@@ -492,21 +492,21 @@
       },
       {
         "id": "C",
-        "text": "On the favicon.svg."
+        "text": "On the incident table form layout."
       },
       {
         "id": "D",
-        "text": "On the incident table form layout."
+        "text": "On the Data Source's parsing configuration."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Parsing options on the Data Source — including whether the first row is headers, what delimiter to use, and what character encoding to assume — control how the file is interpreted.",
     "distractor_notes": {
+      "A": "Favicon is unrelated.",
       "B": "User profile doesn't influence CSV parsing.",
-      "C": "Favicon is unrelated.",
-      "D": "Form layout doesn't change imports."
+      "C": "Form layout doesn't change imports."
     },
     "references": [
       {
@@ -532,15 +532,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Reuse the Data Source and Transform Map for both initial and weekly delta loads."
+        "text": "Always run a full reload from scratch every week."
       },
       {
         "id": "B",
-        "text": "Build two completely different pipelines so nothing is shared."
+        "text": "Reuse the Data Source and Transform Map for both initial and weekly delta loads."
       },
       {
         "id": "C",
-        "text": "Always run a full reload from scratch every week."
+        "text": "Build two completely different pipelines so nothing is shared."
       },
       {
         "id": "D",
@@ -548,12 +548,12 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Coalesce on the transform map makes the same pipeline handle both initial and delta loads — match by a stable key, update existing, insert new. Reusing the artifacts keeps maintenance manageable.",
     "distractor_notes": {
-      "B": "Duplicate pipelines drift.",
-      "C": "Weekly full reloads waste resources and can churn user records.",
+      "A": "Weekly full reloads waste resources and can churn user records.",
+      "C": "Duplicate pipelines drift.",
       "D": "Disabling the table breaks dependent workflows."
     },
     "references": [
@@ -580,11 +580,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Maps staging fields to target fields, with coalesce."
+        "text": "A type of business rule that fires on form load."
       },
       {
         "id": "B",
-        "text": "A type of business rule that fires on form load."
+        "text": "Maps staging fields to target fields, with coalesce."
       },
       {
         "id": "C",
@@ -596,11 +596,11 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Transform Maps define how each source column maps to each target field, plus how to identify existing records via coalesce, plus optional scripts at the row/field/event level.",
     "distractor_notes": {
-      "B": "Business rules and transform maps are different mechanisms.",
+      "A": "Business rules and transform maps are different mechanisms.",
       "C": "A KB article documents; it doesn't transform.",
       "D": "Scheduled jobs aren't transform maps."
     },
@@ -631,15 +631,15 @@
       },
       {
         "id": "B",
-        "text": "A type of UI policy rule."
-      },
-      {
-        "id": "C",
         "text": "A pointer between two unrelated tables."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "A free-text field on the user record."
+      },
+      {
+        "id": "D",
+        "text": "A type of UI policy rule."
       }
     ],
     "correct": [
@@ -647,9 +647,9 @@
     ],
     "rationale": "Field Maps are the individual pairings inside a Transform Map. Each one says how one source column lands on one target field, with optional scripting in between.",
     "distractor_notes": {
-      "B": "UI policy is form behavior.",
-      "C": "Field maps are inside a transform map, not random table pointers.",
-      "D": "Free-text fields aren't field maps."
+      "B": "Field maps are inside a transform map, not random table pointers.",
+      "C": "Free-text fields aren't field maps.",
+      "D": "UI policy is form behavior."
     },
     "references": [
       {
@@ -678,7 +678,7 @@
       },
       {
         "id": "B",
-        "text": "Encrypts the value in transit."
+        "text": "Removes the field from the import."
       },
       {
         "id": "C",
@@ -686,7 +686,7 @@
       },
       {
         "id": "D",
-        "text": "Removes the field from the import."
+        "text": "Encrypts the value in transit."
       }
     ],
     "correct": [
@@ -694,9 +694,9 @@
     ],
     "rationale": "Coalesce defines the match key for the transform. If the target table has a row matching the coalesce value, the transform updates that row. If not, it inserts a new one. This is how the same pipeline supports both updates and inserts.",
     "distractor_notes": {
-      "B": "Coalesce is a match rule, not encryption.",
+      "B": "Coalesce includes the field; it doesn't remove it.",
       "C": "Case folding is a separate transformation step.",
-      "D": "Coalesce includes the field; it doesn't remove it."
+      "D": "Coalesce is a match rule, not encryption."
     },
     "references": [
       {
@@ -721,29 +721,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Mark employee_number as a Coalesce field."
-      },
-      {
-        "id": "B",
         "text": "Set the target table to read-only."
       },
       {
+        "id": "B",
+        "text": "Mark employee_number as a Coalesce field."
+      },
+      {
         "id": "C",
-        "text": "Delete the user table before each import."
+        "text": "Disable ACLs during import."
       },
       {
         "id": "D",
-        "text": "Disable ACLs during import."
+        "text": "Delete the user table before each import."
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Coalesce on employee_number says 'if a row with this number exists, update; else insert.' Exactly the upsert behavior the admin wants.",
     "distractor_notes": {
-      "B": "Read-only would block the upsert.",
-      "C": "Deleting before import loses every other field's history.",
-      "D": "Disabling ACLs is a security disaster and doesn't help."
+      "A": "Read-only would block the upsert.",
+      "C": "Disabling ACLs is a security disaster and doesn't help.",
+      "D": "Deleting before import loses every other field's history."
     },
     "references": [
       {
@@ -769,15 +769,15 @@
     "options": [
       {
         "id": "A",
-        "text": "All coalesce fields together form a composite match key."
+        "text": "Each coalesce field creates a separate duplicate record."
       },
       {
         "id": "B",
-        "text": "Only the first coalesce is used and the rest are ignored."
+        "text": "All coalesce fields together form a composite match key."
       },
       {
         "id": "C",
-        "text": "Each coalesce field creates a separate duplicate record."
+        "text": "Only the first coalesce is used and the rest are ignored."
       },
       {
         "id": "D",
@@ -785,12 +785,12 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Multiple coalesce fields form a composite key. A target row matches only when every coalesce field matches. Useful when no single column is unique on its own.",
     "distractor_notes": {
-      "B": "All coalesce fields contribute to the match.",
-      "C": "Coalesce prevents duplicates, not creates them.",
+      "A": "Coalesce prevents duplicates, not creates them.",
+      "C": "All coalesce fields contribute to the match.",
       "D": "Composite coalesce is supported and common."
     },
     "references": [
@@ -816,7 +816,7 @@
     "options": [
       {
         "id": "A",
-        "text": "onStart"
+        "text": "onAfter"
       },
       {
         "id": "B",
@@ -824,7 +824,7 @@
       },
       {
         "id": "C",
-        "text": "onAfter"
+        "text": "onStart"
       },
       {
         "id": "D",
@@ -832,12 +832,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "onStart fires once at the beginning of the transform run — useful for setting up counters, looking up reference data, or one-time logging.",
     "distractor_notes": {
+      "A": "onAfter runs after each row.",
       "B": "onBefore runs before each row.",
-      "C": "onAfter runs after each row.",
       "D": "onComplete runs once after all rows."
     },
     "references": [
@@ -863,11 +863,11 @@
     "options": [
       {
         "id": "A",
-        "text": "onBefore"
+        "text": "onStart"
       },
       {
         "id": "B",
-        "text": "onStart"
+        "text": "onSubmit"
       },
       {
         "id": "C",
@@ -875,17 +875,17 @@
       },
       {
         "id": "D",
-        "text": "onSubmit"
+        "text": "onBefore"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "onBefore runs for each row before the target write. It's where you'd transform values, set defaults, look up references, or decide to skip the row entirely.",
     "distractor_notes": {
-      "B": "onStart runs once before any rows.",
-      "C": "onComplete runs once after all rows.",
-      "D": "onSubmit is a UI/Client Script concept, not a transform script type."
+      "A": "onStart runs once before any rows.",
+      "B": "onSubmit is a UI/Client Script concept, not a transform script type.",
+      "C": "onComplete runs once after all rows."
     },
     "references": [
       {
@@ -918,11 +918,11 @@
       },
       {
         "id": "C",
-        "text": "Deleting every archived row from the production table after the import."
+        "text": "Renaming the column to 'maybe_skip'."
       },
       {
         "id": "D",
-        "text": "Renaming the column to 'maybe_skip'."
+        "text": "Deleting every archived row from the production table after the import."
       }
     ],
     "correct": [
@@ -931,8 +931,8 @@
     "rationale": "onBefore is where per-row filtering belongs. Inspect the source, decide whether to process, and skip when the rule says skip — all before the target write.",
     "distractor_notes": {
       "B": "Form UI policies don't affect imports.",
-      "C": "Cleanup after the fact is brittle and expensive.",
-      "D": "Renaming columns doesn't filter."
+      "C": "Renaming columns doesn't filter.",
+      "D": "Cleanup after the fact is brittle and expensive."
     },
     "references": [
       {
@@ -958,7 +958,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Use a script on the Field Map."
+        "text": "Set the target field to type Boolean."
       },
       {
         "id": "B",
@@ -966,7 +966,7 @@
       },
       {
         "id": "C",
-        "text": "Set the target field to type Boolean."
+        "text": "Use a script on the Field Map."
       },
       {
         "id": "D",
@@ -974,12 +974,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Reference fields need sys_ids, not strings. A script normalizes the source string, looks up the matching record, and sets the reference. That bridges loose string input to clean relational data.",
     "distractor_notes": {
+      "A": "Boolean can't represent a department.",
       "B": "Reference fields don't take literal strings.",
-      "C": "Boolean can't represent a department.",
       "D": "Skipping the data abandons the requirement."
     },
     "references": [
@@ -1010,15 +1010,15 @@
       },
       {
         "id": "B",
-        "text": "Disable inserts entirely on the target table."
+        "text": "Delete duplicates after the run with a script."
       },
       {
         "id": "C",
-        "text": "Set the target field to read-only."
+        "text": "Disable inserts entirely on the target table."
       },
       {
         "id": "D",
-        "text": "Delete duplicates after the run with a script."
+        "text": "Set the target field to read-only."
       }
     ],
     "correct": [
@@ -1026,9 +1026,9 @@
     ],
     "rationale": "Duplicates are a missing match-key. Coalesce on the natural key tells the transform to treat repeats as updates. Cleaner than after-the-fact deletes.",
     "distractor_notes": {
-      "B": "Disabling inserts breaks the legitimate flow.",
-      "C": "Read-only blocks the update path too.",
-      "D": "Post-run cleanup is fragile and slow."
+      "B": "Post-run cleanup is fragile and slow.",
+      "C": "Disabling inserts breaks the legitimate flow.",
+      "D": "Read-only blocks the update path too."
     },
     "references": [
       {
@@ -1053,7 +1053,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Data sources and transform maps can be scheduled together."
+        "text": "Transforms cannot be scheduled at all."
       },
       {
         "id": "B",
@@ -1065,17 +1065,17 @@
       },
       {
         "id": "D",
-        "text": "Transforms cannot be scheduled at all."
+        "text": "Data sources and transform maps can be scheduled together."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Scheduled imports + transforms are a built-in pattern. The platform pulls/parses the source on a schedule and runs the transform automatically.",
     "distractor_notes": {
+      "A": "Scheduling is well-supported.",
       "B": "Scheduling is supported.",
-      "C": "Server-side jobs don't require interactive presence.",
-      "D": "Scheduling is well-supported."
+      "C": "Server-side jobs don't require interactive presence."
     },
     "references": [
       {
@@ -1100,29 +1100,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Move work that doesn't need per-row context."
-      },
-      {
-        "id": "B",
-        "text": "Delete every row that failed once."
-      },
-      {
-        "id": "C",
         "text": "Disable the target table during imports."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Always re-import every record from scratch."
+      },
+      {
+        "id": "C",
+        "text": "Move work that doesn't need per-row context."
+      },
+      {
+        "id": "D",
+        "text": "Delete every row that failed once."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Per-row scripts amplify costs. Push lookups and setup into onStart/onComplete, cache where possible, and keep the per-row work tight. That's the classic transform performance pattern.",
     "distractor_notes": {
-      "B": "Deleting failed rows isn't a perf fix.",
-      "C": "Disabling the target breaks the import.",
-      "D": "Full reloads make things worse."
+      "A": "Disabling the target breaks the import.",
+      "B": "Full reloads make things worse.",
+      "D": "Deleting failed rows isn't a perf fix."
     },
     "references": [
       {
@@ -1151,11 +1151,11 @@
       },
       {
         "id": "B",
-        "text": "A way to log in to the instance using a USB key."
+        "text": "A read-only feed of the platform's marketing pages."
       },
       {
         "id": "C",
-        "text": "A read-only feed of the platform's marketing pages."
+        "text": "A way to log in to the instance using a USB key."
       },
       {
         "id": "D",
@@ -1167,8 +1167,8 @@
     ],
     "rationale": "Inbound REST exposes the instance's tables (and custom endpoints) over HTTP with JSON. External systems use it to push and pull data — the canonical 'how things talk to ServiceNow' interface.",
     "distractor_notes": {
-      "B": "USB key login isn't a thing here.",
-      "C": "Marketing pages aren't the REST API.",
+      "B": "Marketing pages aren't the REST API.",
+      "C": "USB key login isn't a thing here.",
       "D": "Scheduled jobs aren't REST endpoints."
     },
     "references": [
@@ -1195,11 +1195,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Letting the instance call external HTTP/JSON APIs."
+        "text": "Sending physical mail."
       },
       {
         "id": "B",
-        "text": "Sending physical mail."
+        "text": "Letting the instance call external HTTP/JSON APIs."
       },
       {
         "id": "C",
@@ -1211,11 +1211,11 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Outbound REST is the platform's mechanism for calling external HTTP APIs. Use it from Flow Designer, scripts, or business rules to push data or fetch from another system.",
     "distractor_notes": {
-      "B": "Physical mail is unrelated.",
+      "A": "Physical mail is unrelated.",
       "C": "Push notifications are a separate channel.",
       "D": "The browser isn't replaced."
     },
@@ -1243,7 +1243,7 @@
     "options": [
       {
         "id": "A",
-        "text": "SOAP is supported both ways, though REST is preferred."
+        "text": "SOAP is the only supported integration protocol."
       },
       {
         "id": "B",
@@ -1251,7 +1251,7 @@
       },
       {
         "id": "C",
-        "text": "SOAP is the only supported integration protocol."
+        "text": "SOAP is supported both ways, though REST is preferred."
       },
       {
         "id": "D",
@@ -1259,12 +1259,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "SOAP support is still there — important for legacy integrations. New work typically uses REST because it's lighter and easier to debug, but SOAP isn't going anywhere yet.",
     "distractor_notes": {
+      "A": "REST exists alongside SOAP.",
       "B": "SOAP is supported.",
-      "C": "REST exists alongside SOAP.",
       "D": "SOAP runs server-to-server."
     },
     "references": [
@@ -1294,15 +1294,15 @@
       },
       {
         "id": "B",
-        "text": "A browser plugin installed on every user's laptop."
-      },
-      {
-        "id": "C",
         "text": "A type of access rule."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "A scheduled job that emails the admin."
+      },
+      {
+        "id": "D",
+        "text": "A browser plugin installed on every user's laptop."
       }
     ],
     "correct": [
@@ -1310,9 +1310,9 @@
     ],
     "rationale": "MID Server is the bridge into the customer's internal network. The instance (cloud) talks to MID; MID reaches into on-prem systems on its behalf. It's how Discovery, IntegrationHub, and JDBC imports reach private systems.",
     "distractor_notes": {
-      "B": "Browser plugins are unrelated.",
-      "C": "MID Servers aren't ACLs.",
-      "D": "Scheduled jobs run inside the instance, not on a MID Server."
+      "B": "MID Servers aren't ACLs.",
+      "C": "Scheduled jobs run inside the instance, not on a MID Server.",
+      "D": "Browser plugins are unrelated."
     },
     "references": [
       {
@@ -1338,7 +1338,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Install a MID Server and configure a JDBC data source."
+        "text": "Copy/paste rows from a SQL client into a KB article."
       },
       {
         "id": "B",
@@ -1350,17 +1350,17 @@
       },
       {
         "id": "D",
-        "text": "Copy/paste rows from a SQL client into a KB article."
+        "text": "Install a MID Server and configure a JDBC data source."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "MID Server is the supported pattern for reaching private databases. The DB stays inside the network; the MID Server queries it and relays the data to the instance.",
     "distractor_notes": {
+      "A": "Copy/paste isn't an integration pattern.",
       "B": "Internet-exposing a corporate DB is unsafe.",
-      "C": "Manual emailing doesn't scale or audit well.",
-      "D": "Copy/paste isn't an integration pattern."
+      "C": "Manual emailing doesn't scale or audit well."
     },
     "references": [
       {
@@ -1385,11 +1385,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Adds integration to Flow Designer."
+        "text": "A type of incident record."
       },
       {
         "id": "B",
-        "text": "A type of incident record."
+        "text": "Adds integration to Flow Designer."
       },
       {
         "id": "C",
@@ -1401,11 +1401,11 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "IntegrationHub is the platform's integration story for Flow Designer. Spokes pre-build the actions for popular external systems; custom actions cover the rest; connections manage credentials and endpoints. Low-code integration as a first-class pattern.",
     "distractor_notes": {
-      "B": "Not an incident.",
+      "A": "Not an incident.",
       "C": "Not an audit log.",
       "D": "Not a scheduled job."
     },
@@ -1433,29 +1433,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A pack of actions for a system."
-      },
-      {
-        "id": "B",
-        "text": "A wheel on a server rack."
-      },
-      {
-        "id": "C",
         "text": "A new field data type."
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "A pack of actions for a system."
+      },
+      {
+        "id": "C",
         "text": "A type of UI policy."
+      },
+      {
+        "id": "D",
+        "text": "A wheel on a server rack."
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "A spoke bundles ready-made actions targeting a specific system — install, configure the connection, and you've got low-code actions to use inside flows.",
     "distractor_notes": {
-      "B": "Different kind of spoke.",
-      "C": "Not a field type.",
-      "D": "Not a UI policy."
+      "A": "Not a field type.",
+      "C": "Not a UI policy.",
+      "D": "Different kind of spoke."
     },
     "references": [
       {
@@ -1480,29 +1480,29 @@
     "options": [
       {
         "id": "A",
-        "text": "GET /api/now/table/incident/{sys_id}"
+        "text": "PUT /api/now/table/incident"
       },
       {
         "id": "B",
-        "text": "DELETE /api/now/table/incident/{sys_id}"
+        "text": "GET /api/now/table/incident/{sys_id}"
       },
       {
         "id": "C",
-        "text": "POST /api/now/table/incident"
+        "text": "DELETE /api/now/table/incident/{sys_id}"
       },
       {
         "id": "D",
-        "text": "PUT /api/now/table/incident"
+        "text": "POST /api/now/table/incident"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Table API uses GET on /api/now/table/incident/{sys_id} for retrieve-by-id. POST creates, PATCH/PUT updates, DELETE deletes — REST verb semantics map to the underlying operations.",
     "distractor_notes": {
-      "B": "DELETE would remove the record.",
-      "C": "POST creates a new record.",
-      "D": "PUT updates a record (typically with full body)."
+      "A": "PUT updates a record (typically with full body).",
+      "C": "DELETE would remove the record.",
+      "D": "POST creates a new record."
     },
     "references": [
       {
@@ -1532,11 +1532,11 @@
       },
       {
         "id": "B",
-        "text": "Use the admin's personal password embedded in the partner's code."
+        "text": "Disable authentication on REST endpoints."
       },
       {
         "id": "C",
-        "text": "Disable authentication on REST endpoints."
+        "text": "Use the admin's personal password embedded in the partner's code."
       },
       {
         "id": "D",
@@ -1548,8 +1548,8 @@
     ],
     "rationale": "Machine-to-machine integrations belong on OAuth client credentials with a dedicated service account, least-privilege roles, and secret rotation. That's how you make integrations safe and auditable.",
     "distractor_notes": {
-      "B": "Embedding personal passwords is unsafe and unauditable.",
-      "C": "Open APIs are an instant breach.",
+      "B": "Open APIs are an instant breach.",
+      "C": "Embedding personal passwords is unsafe and unauditable.",
       "D": "Passwords in URLs leak through logs and history."
     },
     "references": [
@@ -1576,7 +1576,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Check whether an IntegrationHub spoke exists for that partner."
+        "text": "Ignore the requirement."
       },
       {
         "id": "B",
@@ -1584,21 +1584,21 @@
       },
       {
         "id": "C",
-        "text": "Run a scheduled job that uses curl on a MID Server."
+        "text": "Check whether an IntegrationHub spoke exists for that partner."
       },
       {
         "id": "D",
-        "text": "Ignore the requirement."
+        "text": "Run a scheduled job that uses curl on a MID Server."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Spokes are the low-code path. If one exists, use it; if not, a custom action wrapping the REST step keeps the integration inside Flow Designer's framework rather than spilling into ad-hoc scripts.",
     "distractor_notes": {
+      "A": "Ignoring isn't an option.",
       "B": "Raw business rules dodge the integration framework.",
-      "C": "curl on a MID Server is wildly off the supported path.",
-      "D": "Ignoring isn't an option."
+      "D": "curl on a MID Server is wildly off the supported path."
     },
     "references": [
       {
@@ -1624,7 +1624,7 @@
     "options": [
       {
         "id": "A",
-        "text": "JSON"
+        "text": "PDF"
       },
       {
         "id": "B",
@@ -1632,7 +1632,7 @@
       },
       {
         "id": "C",
-        "text": "PDF"
+        "text": "JSON"
       },
       {
         "id": "D",
@@ -1640,12 +1640,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Table API responses are JSON by default. XML is supported via Accept headers; CSV/Excel are supported in other contexts. JSON is the default and the most common.",
     "distractor_notes": {
+      "A": "PDF isn't a Table API response.",
       "B": "Plain text isn't the default.",
-      "C": "PDF isn't a Table API response.",
       "D": "CSV isn't the default."
     },
     "references": [
@@ -1672,7 +1672,7 @@
     "options": [
       {
         "id": "A",
-        "text": "A dedicated MID Server account with minimum roles."
+        "text": "Run the MID Server as root with no auditing."
       },
       {
         "id": "B",
@@ -1680,21 +1680,21 @@
       },
       {
         "id": "C",
-        "text": "Disable authentication on the MID Server."
+        "text": "A dedicated MID Server account with minimum roles."
       },
       {
         "id": "D",
-        "text": "Run the MID Server as root with no auditing."
+        "text": "Disable authentication on the MID Server."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Dedicated service account with least privilege is the standard, supportable posture. Personal accounts conflate ownership with operation; disabled auth is a non-starter.",
     "distractor_notes": {
+      "A": "Root with no auditing is an audit failure waiting to happen.",
       "B": "Personal accounts make audits painful and access fragile to staffing changes.",
-      "C": "Disabled auth is wide-open.",
-      "D": "Root with no auditing is an audit failure waiting to happen."
+      "D": "Disabled auth is wide-open."
     },
     "references": [
       {
@@ -1724,25 +1724,25 @@
       },
       {
         "id": "B",
-        "text": "File (FTP/SFTP)"
-      },
-      {
-        "id": "C",
         "text": "JDBC source."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Email source."
+      },
+      {
+        "id": "D",
+        "text": "File (FTP/SFTP)"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "The File (FTP/SFTP) data source type is configured to retrieve a file from an FTP or SFTP server, enabling scheduled automated ingestion of files placed on remote servers.",
     "distractor_notes": {
       "A": "HTTP data sources retrieve content from a web URL, not FTP/SFTP.",
-      "C": "JDBC data sources connect directly to a relational database, not a file server.",
-      "D": "Email data sources process inbound email content, not FTP/SFTP files."
+      "B": "JDBC data sources connect directly to a relational database, not a file server.",
+      "C": "Email data sources process inbound email content, not FTP/SFTP files."
     },
     "references": [
       {
@@ -1772,25 +1772,25 @@
       },
       {
         "id": "B",
-        "text": "Holds raw imported data temporarily before transform."
-      },
-      {
-        "id": "C",
         "text": "To validate imported data against ACL rules"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "To replicate data to a secondary instance"
+      },
+      {
+        "id": "D",
+        "text": "Holds raw imported data temporarily before transform."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "The Import Set staging table temporarily holds raw imported data. The transform map then processes these rows and writes them to the target table. The staging table acts as a buffer between the source data and the target.",
     "distractor_notes": {
       "A": "Import Set tables are temporary staging areas, not permanent archives.",
-      "C": "ACL validation happens on target table records, not the staging table.",
-      "D": "Import Sets are for data ingestion, not instance replication."
+      "B": "ACL validation happens on target table records, not the staging table.",
+      "C": "Import Sets are for data ingestion, not instance replication."
     },
     "references": [
       {
@@ -1819,25 +1819,25 @@
       },
       {
         "id": "B",
-        "text": "Inserted, Updated, Deleted, Errored"
-      },
-      {
-        "id": "C",
         "text": "Inserted, Updated, Ignored, Error"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Committed, Rolled Back, Pending"
+      },
+      {
+        "id": "D",
+        "text": "Inserted, Updated, Deleted, Errored"
       }
     ],
     "correct": [
-      "C"
+      "B"
     ],
     "rationale": "After a transform, each Import Set row receives a state of Inserted (new record created), Updated (existing record modified), Ignored (row skipped per script logic), or Error (transform failed for that row).",
     "distractor_notes": {
       "A": "'Skipped' and 'Failed' are not the standard row state labels.",
-      "B": "'Deleted' and 'Errored' are not the standard row states for Import Sets.",
-      "D": "Committed/Rolled Back are database transaction concepts, not Import Set row states."
+      "C": "Committed/Rolled Back are database transaction concepts, not Import Set row states.",
+      "D": "'Deleted' and 'Errored' are not the standard row states for Import Sets."
     },
     "references": [
       {
@@ -1866,25 +1866,25 @@
       },
       {
         "id": "B",
-        "text": "A direct connection querying a relational database."
-      },
-      {
-        "id": "C",
         "text": "A file-based source that reads CSV files from a local directory"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "A connection to a SOAP web service"
+      },
+      {
+        "id": "D",
+        "text": "A direct connection querying a relational database."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "A JDBC (Java Database Connectivity) data source establishes a direct connection to a relational database system (such as Oracle, SQL Server, or MySQL) to retrieve records for import into ServiceNow via Import Sets.",
     "distractor_notes": {
       "A": "REST API connections use the REST data source type, not JDBC.",
-      "C": "CSV files use the File or HTTP data source types.",
-      "D": "SOAP connections use the SOAP web service data source type."
+      "B": "CSV files use the File or HTTP data source types.",
+      "C": "SOAP connections use the SOAP web service data source type."
     },
     "references": [
       {
@@ -1910,7 +1910,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The coalesce field found matching records and skipped the update because nothing changed"
+        "text": "The data source file was corrupted for those rows"
       },
       {
         "id": "B",
@@ -1918,7 +1918,7 @@
       },
       {
         "id": "C",
-        "text": "The data source file was corrupted for those rows"
+        "text": "The coalesce field found matching records and skipped the update because nothing changed"
       },
       {
         "id": "D",
@@ -1930,8 +1930,8 @@
     ],
     "rationale": "Ignored rows in an Import Set transform run are typically caused by a transform script (onBefore, onTransform) explicitly returning IGNORE, instructing the system to skip processing of that row.",
     "distractor_notes": {
-      "A": "Coalesce matching that finds no changes typically results in an Updated row with no changes, not Ignored.",
-      "C": "Corrupted rows would typically result in Error state, not Ignored.",
+      "A": "Corrupted rows would typically result in Error state, not Ignored.",
+      "C": "Coalesce matching that finds no changes typically results in an Updated row with no changes, not Ignored.",
       "D": "ACL issues would cause errors, not Ignored rows."
     },
     "references": [
@@ -1962,25 +1962,25 @@
       },
       {
         "id": "B",
-        "text": "onStart"
-      },
-      {
-        "id": "C",
         "text": "onAfter"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "onComplete"
+      },
+      {
+        "id": "D",
+        "text": "onStart"
       }
     ],
     "correct": [
-      "D"
+      "C"
     ],
     "rationale": "The onComplete script in a Transform Map runs once after all rows have been processed, making it suitable for post-import cleanup, summary logging, or sending a completion notification.",
     "distractor_notes": {
       "A": "onBefore runs per row, before the row is transformed.",
-      "B": "onStart runs once before any rows are processed (pre-transform initialization).",
-      "C": "onAfter runs per row, after the row has been transformed."
+      "B": "onAfter runs per row, after the row has been transformed.",
+      "D": "onStart runs once before any rows are processed (pre-transform initialization)."
     },
     "references": [
       {
@@ -2005,29 +2005,29 @@
     "options": [
       {
         "id": "A",
-        "text": "It validates the field value against a list of allowed values"
-      },
-      {
-        "id": "B",
-        "text": "It looks up a record in another table by a specified field to resolve a reference field value"
-      },
-      {
-        "id": "C",
         "text": "It creates a new record in the target table if no match is found"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "It copies the field value verbatim without transformation"
+      },
+      {
+        "id": "C",
+        "text": "It validates the field value against a list of allowed values"
+      },
+      {
+        "id": "D",
+        "text": "It looks up a record in another table by a specified field to resolve a reference field value"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "A Reference Lookup in a Field Map resolves a reference field by looking up a record in the referenced table using a specified field value (e.g., finding a User record by email address to populate the Assigned To field).",
     "distractor_notes": {
-      "A": "Choice field validation is a different mechanism; Reference Lookup resolves reference fields.",
-      "C": "Creating a new record on no match is an option on the transform map, not specifically a Reference Lookup behavior.",
-      "D": "Copying verbatim is a direct field map without any lookup."
+      "A": "Creating a new record on no match is an option on the transform map, not specifically a Reference Lookup behavior.",
+      "B": "Copying verbatim is a direct field map without any lookup.",
+      "C": "Choice field validation is a different mechanism; Reference Lookup resolves reference fields."
     },
     "references": [
       {
@@ -2052,7 +2052,7 @@
     "options": [
       {
         "id": "A",
-        "text": "GET /api/now/table/{tableName}/{sys_id}"
+        "text": "POST /api/now/table/{tableName}"
       },
       {
         "id": "B",
@@ -2060,7 +2060,7 @@
       },
       {
         "id": "C",
-        "text": "POST /api/now/table/{tableName}"
+        "text": "GET /api/now/table/{tableName}/{sys_id}"
       },
       {
         "id": "D",
@@ -2072,8 +2072,8 @@
     ],
     "rationale": "The GET /api/now/table/{tableName} endpoint retrieves multiple records from the specified table. Adding /{sys_id} at the end retrieves a single specific record.",
     "distractor_notes": {
-      "A": "Including /{sys_id} retrieves a single record, not a list.",
-      "C": "POST creates a new record, it does not retrieve records.",
+      "A": "POST creates a new record, it does not retrieve records.",
+      "C": "Including /{sys_id} retrieves a single record, not a list.",
       "D": "The attachment endpoint is for file attachments, not table records."
     },
     "references": [
@@ -2100,29 +2100,29 @@
     "options": [
       {
         "id": "A",
-        "text": "sysparm_fields"
+        "text": "sysparm_count"
       },
       {
         "id": "B",
-        "text": "sysparm_query"
-      },
-      {
-        "id": "C",
         "text": "sysparm_limit"
       },
       {
+        "id": "C",
+        "text": "sysparm_fields"
+      },
+      {
         "id": "D",
-        "text": "sysparm_count"
+        "text": "sysparm_query"
       }
     ],
     "correct": [
-      "C"
+      "B"
     ],
     "rationale": "The sysparm_limit parameter in a Table API GET request controls the maximum number of records returned. For example, sysparm_limit=10 returns at most 10 records.",
     "distractor_notes": {
-      "A": "sysparm_fields controls which fields are returned in the response, not the record count.",
-      "B": "sysparm_query filters records by condition, not by count.",
-      "D": "sysparm_count is used to return only the count of matching records, not to limit a list result."
+      "A": "sysparm_count is used to return only the count of matching records, not to limit a list result.",
+      "C": "sysparm_fields controls which fields are returned in the response, not the record count.",
+      "D": "sysparm_query filters records by condition, not by count."
     },
     "references": [
       {
@@ -2147,11 +2147,11 @@
     "options": [
       {
         "id": "A",
-        "text": "sysparm_limit"
+        "text": "sysparm_columns"
       },
       {
         "id": "B",
-        "text": "sysparm_fields"
+        "text": "sysparm_limit"
       },
       {
         "id": "C",
@@ -2159,17 +2159,17 @@
       },
       {
         "id": "D",
-        "text": "sysparm_columns"
+        "text": "sysparm_fields"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "The sysparm_fields parameter accepts a comma-separated list of field names to include in the API response, reducing payload size by returning only the needed fields.",
     "distractor_notes": {
-      "A": "sysparm_limit controls the number of records returned, not which fields.",
-      "C": "sysparm_select is not a documented Table API parameter.",
-      "D": "sysparm_columns is not the correct parameter name; sysparm_fields is."
+      "A": "sysparm_columns is not the correct parameter name; sysparm_fields is.",
+      "B": "sysparm_limit controls the number of records returned, not which fields.",
+      "C": "sysparm_select is not a documented Table API parameter."
     },
     "references": [
       {
@@ -2194,29 +2194,29 @@
     "options": [
       {
         "id": "A",
-        "text": "GET"
+        "text": "PATCH"
       },
       {
         "id": "B",
-        "text": "PUT"
-      },
-      {
-        "id": "C",
         "text": "POST"
       },
       {
+        "id": "C",
+        "text": "GET"
+      },
+      {
         "id": "D",
-        "text": "PATCH"
+        "text": "PUT"
       }
     ],
     "correct": [
-      "C"
+      "B"
     ],
     "rationale": "The POST method on the Table API endpoint /api/now/table/{tableName} creates a new record in the specified table with the field values provided in the request body.",
     "distractor_notes": {
-      "A": "GET retrieves records; it does not create them.",
-      "B": "PUT replaces an existing record entirely; it requires a sys_id.",
-      "D": "PATCH partially updates an existing record; it requires a sys_id."
+      "A": "PATCH partially updates an existing record; it requires a sys_id.",
+      "C": "GET retrieves records; it does not create them.",
+      "D": "PUT replaces an existing record entirely; it requires a sys_id."
     },
     "references": [
       {
@@ -2242,15 +2242,15 @@
     "options": [
       {
         "id": "A",
-        "text": "POST"
-      },
-      {
-        "id": "B",
         "text": "GET"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "PATCH"
+      },
+      {
+        "id": "C",
+        "text": "POST"
       },
       {
         "id": "D",
@@ -2258,12 +2258,12 @@
       }
     ],
     "correct": [
-      "C"
+      "B"
     ],
     "rationale": "PATCH on /api/now/table/{tableName}/{sys_id} partially updates an existing record, modifying only the fields included in the request body without replacing the entire record.",
     "distractor_notes": {
-      "A": "POST creates a new record.",
-      "B": "GET retrieves records.",
+      "A": "GET retrieves records.",
+      "C": "POST creates a new record.",
       "D": "DELETE removes a record."
     },
     "references": [
@@ -2294,25 +2294,25 @@
       },
       {
         "id": "B",
-        "text": "Username and password Base64-encoded in the header."
+        "text": "An API key passed as a query parameter"
       },
       {
         "id": "C",
-        "text": "A mutual TLS certificate exchange"
+        "text": "Username and password Base64-encoded in the header."
       },
       {
         "id": "D",
-        "text": "An API key passed as a query parameter"
+        "text": "A mutual TLS certificate exchange"
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Basic Authentication passes the username and password encoded in Base64 in the HTTP Authorization header. It is the simplest authentication method for ServiceNow REST APIs.",
     "distractor_notes": {
       "A": "OAuth 2.0 token exchange is a different, more secure authentication method than Basic Auth.",
-      "C": "Mutual TLS is a certificate-based method, not Basic Auth.",
-      "D": "API keys passed as query parameters is a different authentication pattern, not Basic Auth."
+      "B": "API keys passed as query parameters is a different authentication pattern, not Basic Auth.",
+      "D": "Mutual TLS is a certificate-based method, not Basic Auth."
     },
     "references": [
       {
@@ -2338,11 +2338,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Specifies the fields to return in the response"
+        "text": "Specifies the response format (JSON or XML)"
       },
       {
         "id": "B",
-        "text": "Filters records using an encoded query string"
+        "text": "Specifies the fields to return in the response"
       },
       {
         "id": "C",
@@ -2350,17 +2350,17 @@
       },
       {
         "id": "D",
-        "text": "Specifies the response format (JSON or XML)"
+        "text": "Filters records using an encoded query string"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "sysparm_query filters the records returned by the API using an encoded query string (e.g., sysparm_query=active=true^priority=1) — the same query format used in the platform URL.",
     "distractor_notes": {
-      "A": "sysparm_fields specifies which fields to return.",
-      "C": "sysparm_limit sets the maximum number of records.",
-      "D": "Response format is controlled by the Accept header or sysparm_excludeReferenceLink, not sysparm_query."
+      "A": "Response format is controlled by the Accept header or sysparm_excludeReferenceLink, not sysparm_query.",
+      "B": "sysparm_fields specifies which fields to return.",
+      "C": "sysparm_limit sets the maximum number of records."
     },
     "references": [
       {
@@ -2379,45 +2379,46 @@
     "release": "Australia",
     "domain": "Data Migration and Integration",
     "subdomain": "IntegrationHub",
-    "difficulty": "recall",
+    "difficulty": "application",
     "type": "single_select",
-    "stem": "What is a Spoke in IntegrationHub?",
+    "stem": "An admin needs a flow to create Jira issues when a P1 incident opens, without writing custom REST code. What is the most direct approach?",
     "options": [
       {
         "id": "A",
-        "text": "A MID Server component that connects to external networks"
+        "text": "Write a Scripted REST API on the instance for Jira to call"
       },
       {
         "id": "B",
-        "text": "A package of pre-built actions for a specific third-party application or service"
+        "text": "Install the Jira spoke and use its actions in Flow Designer"
       },
       {
         "id": "C",
-        "text": "A REST endpoint exposed by ServiceNow for external consumption"
+        "text": "Configure a MID Server to forward incident records to Jira"
       },
       {
         "id": "D",
-        "text": "A SOAP web service definition"
+        "text": "Set up an import set that loads incidents into Jira"
       }
     ],
     "correct": [
       "B"
     ],
-    "rationale": "A Spoke in IntegrationHub is a scoped application containing pre-built actions for integrating with a specific third-party platform (e.g., Slack, Jira, AWS). Spokes are available from the ServiceNow Store.",
+    "rationale": "Spokes are IntegrationHub packages of ready-made actions for a specific third-party system. Installing the Jira spoke gives Flow Designer drag-in actions like creating an issue, so the integration needs no hand-written REST calls.",
     "distractor_notes": {
-      "A": "MID Servers are mid-tier connection agents; Spokes are Flow Designer action packages.",
-      "C": "REST endpoints exposed by ServiceNow are part of the Scripted REST API feature, not Spokes.",
-      "D": "SOAP web service definitions are a separate integration mechanism."
+      "A": "A Scripted REST API exposes an endpoint for other systems to call into ServiceNow; it does not push records out to Jira.",
+      "C": "A MID Server relays traffic to resources behind a firewall; it does not create Jira issues by itself.",
+      "D": "Import sets bring data into ServiceNow, not out to another tool."
     },
     "references": [
       {
-        "title": "IntegrationHub",
-        "url": "https://www.servicenow.com/docs/r/australia/platform-administration/intro-now-platform-landing.html"
+        "title": "Integration Hub spokes",
+        "url": "https://www.servicenow.com/docs/r/integrate-applications/integration-hub/spokes-list.html"
       }
     ],
     "tags": [
       "integrationhub",
-      "spoke"
+      "spoke",
+      "flow-designer"
     ]
   },
   {
@@ -2432,7 +2433,7 @@
     "options": [
       {
         "id": "A",
-        "text": "A trigger that starts a flow"
+        "text": "A subflow that groups multiple actions"
       },
       {
         "id": "B",
@@ -2440,11 +2441,11 @@
       },
       {
         "id": "C",
-        "text": "A subflow that groups multiple actions"
+        "text": "A condition that branches flow execution"
       },
       {
         "id": "D",
-        "text": "A condition that branches flow execution"
+        "text": "A trigger that starts a flow"
       }
     ],
     "correct": [
@@ -2452,9 +2453,9 @@
     ],
     "rationale": "A Step is the smallest unit of work within an IntegrationHub Action. A step might perform an HTTP request, run a script, or process data. Actions are composed of one or more steps.",
     "distractor_notes": {
-      "A": "Triggers start flows; they are not steps within actions.",
-      "C": "Subflows group multiple actions into a reusable unit; they are not individual steps.",
-      "D": "Conditions branch flow logic; they are not IntegrationHub steps."
+      "A": "Subflows group multiple actions into a reusable unit; they are not individual steps.",
+      "C": "Conditions branch flow logic; they are not IntegrationHub steps.",
+      "D": "Triggers start flows; they are not steps within actions."
     },
     "references": [
       {
@@ -2483,25 +2484,25 @@
       },
       {
         "id": "B",
-        "text": "Connects the instance to a private network's resources."
+        "text": "To replicate the ServiceNow database to a disaster recovery site"
       },
       {
         "id": "C",
-        "text": "To host the ServiceNow web application server"
+        "text": "Connects the instance to a private network's resources."
       },
       {
         "id": "D",
-        "text": "To replicate the ServiceNow database to a disaster recovery site"
+        "text": "To host the ServiceNow web application server"
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "A MID (Management, Instrumentation, and Discovery) Server is a Java application installed on a server within a private network. It facilitates communication and data transfer between the ServiceNow cloud instance and internal network resources that are not directly accessible from the internet.",
     "distractor_notes": {
       "A": "MID Servers do not parallelize Import Sets; they bridge network boundaries.",
-      "C": "ServiceNow runs as a cloud SaaS application; the MID Server is not the application host.",
-      "D": "Database replication and DR are handled by ServiceNow infrastructure, not MID Servers."
+      "B": "Database replication and DR are handled by ServiceNow infrastructure, not MID Servers.",
+      "D": "ServiceNow runs as a cloud SaaS application; the MID Server is not the application host."
     },
     "references": [
       {
@@ -2526,7 +2527,7 @@
     "options": [
       {
         "id": "A",
-        "text": "On the ServiceNow cloud infrastructure"
+        "text": "On a dedicated ServiceNow-managed server"
       },
       {
         "id": "B",
@@ -2534,11 +2535,11 @@
       },
       {
         "id": "C",
-        "text": "On the user's local workstation"
+        "text": "On the ServiceNow cloud infrastructure"
       },
       {
         "id": "D",
-        "text": "On a dedicated ServiceNow-managed server"
+        "text": "On the user's local workstation"
       }
     ],
     "correct": [
@@ -2546,9 +2547,9 @@
     ],
     "rationale": "A MID Server is installed as a Java application on a server that exists within the customer's internal (private) network, allowing it to access on-premises resources while communicating back to the cloud instance.",
     "distractor_notes": {
-      "A": "The MID Server runs on customer infrastructure, not ServiceNow's cloud.",
-      "C": "MID Servers are server-class installations, not workstations.",
-      "D": "ServiceNow does not manage MID Server hardware; the customer manages it."
+      "A": "ServiceNow does not manage MID Server hardware; the customer manages it.",
+      "C": "The MID Server runs on customer infrastructure, not ServiceNow's cloud.",
+      "D": "MID Servers are server-class installations, not workstations."
     },
     "references": [
       {
@@ -2577,15 +2578,15 @@
       },
       {
         "id": "B",
-        "text": "Import Set processing"
-      },
-      {
-        "id": "C",
         "text": "Outbound REST calls"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Table API queries"
+      },
+      {
+        "id": "D",
+        "text": "Import Set processing"
       }
     ],
     "correct": [
@@ -2593,9 +2594,9 @@
     ],
     "rationale": "MID Server Probes send instructions out to network devices to gather information, and Sensors process the returned data, creating or updating CI records in the CMDB. This is the core mechanism for ServiceNow Discovery.",
     "distractor_notes": {
-      "B": "Import Set processing handles file-based data ingestion, not live network discovery.",
-      "C": "Outbound REST calls are used for API integrations, not CMDB discovery.",
-      "D": "Table API queries retrieve existing records; they do not discover new network devices."
+      "B": "Outbound REST calls are used for API integrations, not CMDB discovery.",
+      "C": "Table API queries retrieve existing records; they do not discover new network devices.",
+      "D": "Import Set processing handles file-based data ingestion, not live network discovery."
     },
     "references": [
       {
@@ -2622,29 +2623,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A notification sent to users via REST webhook"
+        "text": "A REST-based import set data source"
       },
       {
         "id": "B",
-        "text": "A definition for calling an external REST API."
-      },
-      {
-        "id": "C",
         "text": "An inbound REST endpoint that external systems call"
       },
       {
+        "id": "C",
+        "text": "A definition for calling an external REST API."
+      },
+      {
         "id": "D",
-        "text": "A REST-based import set data source"
+        "text": "A notification sent to users via REST webhook"
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "An Outbound REST Message (REST Message record) defines the connection details, authentication, and HTTP methods for calling an external REST API from ServiceNow, typically used in scripts or business rules.",
     "distractor_notes": {
-      "A": "Outbound REST Messages are API call configurations, not user notification webhooks.",
-      "C": "Inbound endpoints are Scripted REST APIs; Outbound REST Messages are for calling external APIs.",
-      "D": "Import Set data sources are a different configuration from Outbound REST Messages."
+      "A": "Import Set data sources are a different configuration from Outbound REST Messages.",
+      "B": "Inbound endpoints are Scripted REST APIs; Outbound REST Messages are for calling external APIs.",
+      "D": "Outbound REST Messages are API call configurations, not user notification webhooks."
     },
     "references": [
       {
@@ -2669,29 +2670,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Whether to return the record's display value"
-      },
-      {
-        "id": "B",
-        "text": "Whether to show the form view or list view of the record"
-      },
-      {
-        "id": "C",
         "text": "Whether to include null field values in the response"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Whether the response is paginated"
+      },
+      {
+        "id": "C",
+        "text": "Whether to return the record's display value"
+      },
+      {
+        "id": "D",
+        "text": "Whether to show the form view or list view of the record"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "sysparm_display_value controls whether the API returns the display value (human-readable label) or internal value (sys_id or choice value) for reference and choice fields. Setting it to 'true' returns display values; 'false' returns internal values; 'all' returns both.",
     "distractor_notes": {
-      "B": "Form vs. list view is a UI concept, not an API parameter.",
-      "C": "Null fields are handled differently; sysparm_display_value controls reference/choice value format.",
-      "D": "Pagination is controlled by sysparm_limit and sysparm_offset, not sysparm_display_value."
+      "A": "Null fields are handled differently; sysparm_display_value controls reference/choice value format.",
+      "B": "Pagination is controlled by sysparm_limit and sysparm_offset, not sysparm_display_value.",
+      "D": "Form vs. list view is a UI concept, not an API parameter."
     },
     "references": [
       {
@@ -2716,29 +2717,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Encrypting the payload of REST API calls"
+        "text": "Logging all inbound REST API calls for auditing"
       },
       {
         "id": "B",
-        "text": "Token-based API auth without sending credentials each call."
-      },
-      {
-        "id": "C",
         "text": "Defining the structure of REST API request bodies"
       },
       {
+        "id": "C",
+        "text": "Token-based API auth without sending credentials each call."
+      },
+      {
         "id": "D",
-        "text": "Logging all inbound REST API calls for auditing"
+        "text": "Encrypting the payload of REST API calls"
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "OAuth 2.0 provides a token-based authentication mechanism. A client obtains an access token by authenticating once, then uses that token on subsequent API calls instead of passing credentials (username/password) every time.",
     "distractor_notes": {
-      "A": "OAuth 2.0 is about authentication/authorization, not payload encryption.",
-      "C": "Request body structure is defined by the API contract, not OAuth.",
-      "D": "API logging is a separate auditing feature, not OAuth."
+      "A": "API logging is a separate auditing feature, not OAuth.",
+      "B": "Request body structure is defined by the API contract, not OAuth.",
+      "D": "OAuth 2.0 is about authentication/authorization, not payload encryption."
     },
     "references": [
       {
@@ -2764,29 +2765,29 @@
     "options": [
       {
         "id": "A",
-        "text": "They are automatically purged every 7 days by default"
+        "text": "They are archived to a cold storage read-only table"
       },
       {
         "id": "B",
-        "text": "They accumulate rows and can consume significant database space"
-      },
-      {
-        "id": "C",
         "text": "They are merged into the target table automatically"
       },
       {
+        "id": "C",
+        "text": "They are automatically purged every 7 days by default"
+      },
+      {
         "id": "D",
-        "text": "They are archived to a cold storage read-only table"
+        "text": "They accumulate rows and can consume significant database space"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Import Set staging tables accumulate rows with each import run and do not clean themselves automatically. Admins should periodically clean up or configure scheduled cleanup to prevent excessive database growth.",
     "distractor_notes": {
-      "A": "There is no universal 7-day auto-purge for Import Set tables; cleanup must be configured.",
-      "C": "Staging tables are not merged into target tables; they hold the raw source data separately.",
-      "D": "Import Set tables are not automatically archived to cold storage."
+      "A": "Import Set tables are not automatically archived to cold storage.",
+      "B": "Staging tables are not merged into target tables; they hold the raw source data separately.",
+      "C": "There is no universal 7-day auto-purge for Import Set tables; cleanup must be configured."
     },
     "references": [
       {
@@ -2812,29 +2813,29 @@
     "options": [
       {
         "id": "A",
-        "text": "It triggers Business Rules on the Import Set staging table during transform"
-      },
-      {
-        "id": "B",
-        "text": "It controls whether Business Rules on the target table run for records created or updated by the transform"
-      },
-      {
-        "id": "C",
         "text": "It prevents duplicate records by running coalesce rules before inserting"
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "It triggers Business Rules on the Import Set staging table during transform"
+      },
+      {
+        "id": "C",
         "text": "It schedules the transform to run as a Business Rule instead of a scheduled job"
+      },
+      {
+        "id": "D",
+        "text": "It controls whether Business Rules on the target table run for records created or updated by the transform"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "The 'Run Business Rules' option on a Transform Map determines whether Business Rules defined on the target table (e.g., the Incident table) will execute for records created or updated during the transform. It is unchecked by default for performance.",
     "distractor_notes": {
-      "A": "Business Rules on the Import Set staging table are not the subject of this option.",
-      "C": "Coalesce is a separate field map attribute for deduplication, not related to this option.",
-      "D": "This is not a scheduling option; it controls Business Rule execution on the target table."
+      "A": "Coalesce is a separate field map attribute for deduplication, not related to this option.",
+      "B": "Business Rules on the Import Set staging table are not the subject of this option.",
+      "C": "This is not a scheduling option; it controls Business Rule execution on the target table."
     },
     "references": [
       {
@@ -2859,15 +2860,15 @@
     "options": [
       {
         "id": "A",
-        "text": "JSON"
+        "text": "CSV"
       },
       {
         "id": "B",
-        "text": "XML"
+        "text": "JSON"
       },
       {
         "id": "C",
-        "text": "CSV"
+        "text": "XML"
       },
       {
         "id": "D",
@@ -2875,12 +2876,12 @@
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "SOAP (Simple Object Access Protocol) web services use XML for both request and response messages. This distinguishes SOAP from REST, which commonly uses JSON.",
     "distractor_notes": {
-      "A": "JSON is the common format for REST APIs, not SOAP.",
-      "C": "CSV is used for data file exchange, not SOAP messaging.",
+      "A": "CSV is used for data file exchange, not SOAP messaging.",
+      "B": "JSON is the common format for REST APIs, not SOAP.",
       "D": "YAML is a configuration format, not used for SOAP messages."
     },
     "references": [
@@ -2906,29 +2907,29 @@
     "options": [
       {
         "id": "A",
-        "text": "/api/now/table/incident?sysparm_query=priority,1"
-      },
-      {
-        "id": "B",
-        "text": "/api/now/table/incident?sysparm_query=priority=1"
-      },
-      {
-        "id": "C",
         "text": "/api/now/table/incident/priority=1"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "/api/now/table/incident?filter=priority:1"
+      },
+      {
+        "id": "C",
+        "text": "/api/now/table/incident?sysparm_query=priority,1"
+      },
+      {
+        "id": "D",
+        "text": "/api/now/table/incident?sysparm_query=priority=1"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "The correct format uses sysparm_query with the encoded query syntax: /api/now/table/incident?sysparm_query=priority=1. The encoded query format matches the platform's standard query string.",
     "distractor_notes": {
-      "A": "priority,1 is not valid encoded query syntax; it must use the = operator.",
-      "C": "Query conditions cannot be appended directly to the table path without a parameter name.",
-      "D": "filter= is not a valid Table API parameter; sysparm_query is the correct parameter."
+      "A": "Query conditions cannot be appended directly to the table path without a parameter name.",
+      "B": "filter= is not a valid Table API parameter; sysparm_query is the correct parameter.",
+      "C": "priority,1 is not valid encoded query syntax; it must use the = operator."
     },
     "references": [
       {
@@ -2954,11 +2955,11 @@
     "options": [
       {
         "id": "A",
-        "text": "A Scripted REST API."
+        "text": "REST Step in a Flow Designer Action"
       },
       {
         "id": "B",
-        "text": "REST Step in a Flow Designer Action"
+        "text": "An Outbound Email Action."
       },
       {
         "id": "C",
@@ -2966,17 +2967,17 @@
       },
       {
         "id": "D",
-        "text": "An Outbound Email Action."
+        "text": "A Scripted REST API."
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "IntegrationHub provides a REST Step that can be added to a Flow Designer Action, allowing flows to call external REST APIs declaratively without writing custom scripts.",
     "distractor_notes": {
-      "A": "Scripted REST APIs are for exposing inbound endpoints, not for calling external APIs.",
+      "B": "Outbound Email Action sends emails, not REST calls.",
       "C": "MID Server REST probes are for network device interaction, not general outbound REST calls in flows.",
-      "D": "Outbound Email Action sends emails, not REST calls."
+      "D": "Scripted REST APIs are for exposing inbound endpoints, not for calling external APIs."
     },
     "references": [
       {
@@ -3001,29 +3002,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The notification is defined on the Import Set table, not the Incident table"
-      },
-      {
-        "id": "B",
-        "text": "With Business Rules off, their event notifications don't fire."
-      },
-      {
-        "id": "C",
         "text": "The MID Server is blocking email delivery"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "The transform map needs to be run in foreground mode"
+      },
+      {
+        "id": "C",
+        "text": "With Business Rules off, their event notifications don't fire."
+      },
+      {
+        "id": "D",
+        "text": "The notification is defined on the Import Set table, not the Incident table"
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "When 'Run Business Rules' is unchecked on a transform map, Business Rules on the target table do not execute. If the assignment notification is triggered by a Business Rule (firing an event), it will not fire during the transform.",
     "distractor_notes": {
-      "A": "Notifications on the Import Set table would not send assignment alerts; they belong on the Incident table.",
-      "C": "MID Servers facilitate network connectivity; they do not block instance email delivery.",
-      "D": "Foreground vs background mode affects visibility of progress, not Business Rule execution."
+      "A": "MID Servers facilitate network connectivity; they do not block instance email delivery.",
+      "B": "Foreground vs background mode affects visibility of progress, not Business Rule execution.",
+      "D": "Notifications on the Import Set table would not send assignment alerts; they belong on the Incident table."
     },
     "references": [
       {
@@ -3054,11 +3055,11 @@
       },
       {
         "id": "B",
-        "text": "Scheduled transforms run automatically at defined intervals without admin intervention"
+        "text": "Manual transforms use a MID Server; scheduled transforms run on the server directly"
       },
       {
         "id": "C",
-        "text": "Manual transforms use a MID Server; scheduled transforms run on the server directly"
+        "text": "Scheduled transforms run automatically at defined intervals without admin intervention"
       },
       {
         "id": "D",
@@ -3066,12 +3067,12 @@
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Scheduled transforms are configured to run automatically at defined time intervals (e.g., nightly) without requiring an admin to manually trigger them, enabling automated recurring data ingestion.",
     "distractor_notes": {
       "A": "Scheduled transforms work with all supported data source types, not just JDBC.",
-      "C": "Both scheduled and manual transforms run on the server; MID Server usage depends on data source configuration.",
+      "B": "Both scheduled and manual transforms run on the server; MID Server usage depends on data source configuration.",
       "D": "Coalesce checks always apply regardless of how the transform is triggered."
     },
     "references": [
@@ -3097,7 +3098,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The instance pushes jobs to the MID Server via SSH"
+        "text": "The instance connects directly to the MID Server via RDP"
       },
       {
         "id": "B",
@@ -3109,7 +3110,7 @@
       },
       {
         "id": "D",
-        "text": "The instance connects directly to the MID Server via RDP"
+        "text": "The instance pushes jobs to the MID Server via SSH"
       }
     ],
     "correct": [
@@ -3117,9 +3118,9 @@
     ],
     "rationale": "The MID Server initiates an outbound HTTPS connection to the ServiceNow cloud instance and polls for work (ECC queue). This outbound connection model means only port 443 outbound from the customer network needs to be open.",
     "distractor_notes": {
-      "A": "SSH is not used for MID Server-instance communication; HTTPS is.",
+      "A": "RDP is a desktop remote access protocol, not used for MID Server communication.",
       "C": "No dedicated VPN tunnel is required; the HTTPS connection over port 443 is sufficient.",
-      "D": "RDP is a desktop remote access protocol, not used for MID Server communication."
+      "D": "SSH is not used for MID Server-instance communication; HTTPS is."
     },
     "references": [
       {
@@ -3145,7 +3146,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Add an index on the coalesce field in the target table"
+        "text": "Disable the Run Business Rules option on the transform map"
       },
       {
         "id": "B",
@@ -3153,7 +3154,7 @@
       },
       {
         "id": "C",
-        "text": "Disable the Run Business Rules option on the transform map"
+        "text": "Add an index on the coalesce field in the target table"
       },
       {
         "id": "D",
@@ -3161,12 +3162,12 @@
       }
     ],
     "correct": [
-      "C"
+      "A"
     ],
     "rationale": "Disabling 'Run Business Rules' on the transform map prevents Business Rules on the target table from executing for each imported row, which can significantly improve transform performance for large datasets.",
     "distractor_notes": {
-      "A": "Adding a database index is not directly configurable through the ServiceNow admin UI for this purpose.",
       "B": "Switching data source type does not affect transform processing speed.",
+      "C": "Adding a database index is not directly configurable through the ServiceNow admin UI for this purpose.",
       "D": "MID Server handles data retrieval, not the server-side transform processing speed."
     },
     "references": [
@@ -3240,29 +3241,29 @@
     "options": [
       {
         "id": "A",
-        "text": "They are built-in and available on all instances by default"
-      },
-      {
-        "id": "B",
         "text": "They are downloaded from the ServiceNow Store as scoped applications"
       },
       {
+        "id": "B",
+        "text": "They are built-in and available on all instances by default"
+      },
+      {
         "id": "C",
-        "text": "They are generated automatically when a MID Server connects"
+        "text": "They must be developed by the admin using the REST Message tool"
       },
       {
         "id": "D",
-        "text": "They must be developed by the admin using the REST Message tool"
+        "text": "They are generated automatically when a MID Server connects"
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "IntegrationHub Spokes are scoped applications available in the ServiceNow Store. Admins install them from the Store to gain pre-built actions for specific third-party platforms.",
     "distractor_notes": {
-      "A": "Spokes are not built-in; they require Store installation.",
-      "C": "MID Servers enable connectivity; they do not generate Spokes.",
-      "D": "While custom actions can be built, pre-built Spokes come from the Store."
+      "B": "Spokes are not built-in; they require Store installation.",
+      "C": "While custom actions can be built, pre-built Spokes come from the Store.",
+      "D": "MID Servers enable connectivity; they do not generate Spokes."
     },
     "references": [
       {
@@ -3292,7 +3293,7 @@
       },
       {
         "id": "B",
-        "text": "onStart"
+        "text": "onComplete"
       },
       {
         "id": "C",
@@ -3300,17 +3301,17 @@
       },
       {
         "id": "D",
-        "text": "onComplete"
+        "text": "onStart"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "The onStart script runs once before the transform processes any rows. It is suitable for initialization tasks, such as setting up variables used across the entire transform run.",
     "distractor_notes": {
       "A": "onBefore runs per row, before each individual row is processed.",
-      "C": "onAfter runs per row, after each individual row is processed.",
-      "D": "onComplete runs once after all rows have been processed."
+      "B": "onComplete runs once after all rows have been processed.",
+      "C": "onAfter runs per row, after each individual row is processed."
     },
     "references": [
       {
@@ -3335,7 +3336,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Basic Authentication with a shared admin password"
+        "text": "A shared itil user with full ITSM access"
       },
       {
         "id": "B",
@@ -3343,11 +3344,11 @@
       },
       {
         "id": "C",
-        "text": "A shared itil user with full ITSM access"
+        "text": "A certificate-only authentication with no user account"
       },
       {
         "id": "D",
-        "text": "A certificate-only authentication with no user account"
+        "text": "Basic Authentication with a shared admin password"
       }
     ],
     "correct": [
@@ -3355,9 +3356,9 @@
     ],
     "rationale": "Best practice is to create a dedicated integration user with the web_service_access_only role, which restricts the account to API access only. This account uses Basic Auth or OAuth, limiting its footprint and impact if compromised.",
     "distractor_notes": {
-      "A": "Using a shared admin password is a security risk; dedicated integration accounts with limited roles are recommended.",
-      "C": "A shared itil user provides broader access than needed and creates an audit trail issue.",
-      "D": "Certificate-only authentication without a user account is not a standard ServiceNow REST integration pattern."
+      "A": "A shared itil user provides broader access than needed and creates an audit trail issue.",
+      "C": "Certificate-only authentication without a user account is not a standard ServiceNow REST integration pattern.",
+      "D": "Using a shared admin password is a security risk; dedicated integration accounts with limited roles are recommended."
     },
     "references": [
       {
@@ -3387,15 +3388,15 @@
       },
       {
         "id": "B",
-        "text": "If the coalesce lookup finds no matching record, the row is skipped"
-      },
-      {
-        "id": "C",
         "text": "If the coalesce lookup finds multiple matches, only the first is updated"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "The coalesce check is bypassed and all rows are inserted as new records"
+      },
+      {
+        "id": "D",
+        "text": "If the coalesce lookup finds no matching record, the row is skipped"
       }
     ],
     "correct": [
@@ -3403,9 +3404,9 @@
     ],
     "rationale": "When Coalesce is enabled and 'Insert if no match found' (or the equivalent option) is set, the transform creates a new record in the target table when the coalesce lookup finds no matching record, instead of skipping the row.",
     "distractor_notes": {
-      "B": "Skipping no-match rows is the default behavior without the insert option; enabling it creates new records.",
-      "C": "Multiple coalesce matches generate an error or use the first match, independent of this option.",
-      "D": "The coalesce check still runs; this option only governs the behavior when no match is found."
+      "B": "Multiple coalesce matches generate an error or use the first match, independent of this option.",
+      "C": "The coalesce check still runs; this option only governs the behavior when no match is found.",
+      "D": "Skipping no-match rows is the default behavior without the insert option; enabling it creates new records."
     },
     "references": [
       {
@@ -3431,15 +3432,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Calling external REST APIs from server-side scripts"
-      },
-      {
-        "id": "B",
         "text": "Creating custom inbound REST API endpoints on the ServiceNow instance"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Automatically documenting existing Table API endpoints"
+      },
+      {
+        "id": "C",
+        "text": "Calling external REST APIs from server-side scripts"
       },
       {
         "id": "D",
@@ -3447,12 +3448,12 @@
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Scripted REST APIs allow admins to create custom inbound REST endpoints on the ServiceNow instance, with configurable paths, HTTP methods, and server-side script logic for handling requests.",
     "distractor_notes": {
-      "A": "Calling external REST APIs uses Outbound REST Messages, not Scripted REST APIs.",
-      "C": "Documentation is separate from Scripted REST API functionality.",
+      "B": "Documentation is separate from Scripted REST API functionality.",
+      "C": "Calling external REST APIs uses Outbound REST Messages, not Scripted REST APIs.",
       "D": "IP restrictions are a security configuration, not a Scripted REST API feature."
     },
     "references": [
@@ -3478,29 +3479,29 @@
     "options": [
       {
         "id": "A",
-        "text": "An email distribution list for MID Server alerts"
-      },
-      {
-        "id": "B",
         "text": "A table storing input/output messages with MID Servers."
       },
       {
+        "id": "B",
+        "text": "A dedicated server that routes traffic between multiple MID Servers"
+      },
+      {
         "id": "C",
-        "text": "A message queue on the MID Server that holds outbound network requests"
+        "text": "An email distribution list for MID Server alerts"
       },
       {
         "id": "D",
-        "text": "A dedicated server that routes traffic between multiple MID Servers"
+        "text": "A message queue on the MID Server that holds outbound network requests"
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "The ECC (External Communication Channel) Queue is a table (ecc_queue) on the ServiceNow instance that stores input and output messages exchanged between the instance and MID Servers. The MID Server polls this queue for work.",
     "distractor_notes": {
-      "A": "The ECC Queue is a database table, not an email list.",
-      "C": "The queue is on the ServiceNow instance, not on the MID Server itself.",
-      "D": "The ECC Queue is not a separate server; it is a table within the instance."
+      "B": "The ECC Queue is not a separate server; it is a table within the instance.",
+      "C": "The ECC Queue is a database table, not an email list.",
+      "D": "The queue is on the ServiceNow instance, not on the MID Server itself."
     },
     "references": [
       {
@@ -3525,11 +3526,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Automatically generates a complete transform map by matching column names to target table fields"
+        "text": "Runs the existing transform map on the current import set"
       },
       {
         "id": "B",
-        "text": "Creates a blank transform map pointing to a user-specified target table for manual configuration"
+        "text": "Automatically generates a complete transform map by matching column names to target table fields"
       },
       {
         "id": "C",
@@ -3537,17 +3538,17 @@
       },
       {
         "id": "D",
-        "text": "Runs the existing transform map on the current import set"
+        "text": "Creates a blank transform map pointing to a user-specified target table for manual configuration"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "The 'Auto Map Matching Fields' or 'Create Transform Map' shortcut helps generate a transform map by automatically matching source column names from the Import Set to field names in the target table, saving manual field mapping effort.",
     "distractor_notes": {
-      "B": "It does not create a fully blank map; it auto-matches fields where names align.",
+      "A": "Running the transform is a separate action.",
       "C": "Scheduled transforms are configured separately.",
-      "D": "Running the transform is a separate action."
+      "D": "It does not create a fully blank map; it auto-matches fields where names align."
     },
     "references": [
       {
@@ -3572,15 +3573,15 @@
     "options": [
       {
         "id": "A",
-        "text": "The admin role."
-      },
-      {
-        "id": "B",
         "text": "The itil role."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "web_service_access_only"
+      },
+      {
+        "id": "C",
+        "text": "The admin role."
       },
       {
         "id": "D",
@@ -3588,12 +3589,12 @@
       }
     ],
     "correct": [
-      "C"
+      "B"
     ],
     "rationale": "The web_service_access_only role restricts the user account to API interactions only, preventing them from logging into the UI. This is the recommended role for integration service accounts.",
     "distractor_notes": {
-      "A": "Admin grants full access, which is excessive for an integration account.",
-      "B": "itil grants ITSM operational access, not just API access.",
+      "A": "itil grants ITSM operational access, not just API access.",
+      "C": "Admin grants full access, which is excessive for an integration account.",
       "D": "rest_api_explorer is a role for testing APIs in the browser, not for service account restrictions."
     },
     "references": [
@@ -3620,11 +3621,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Actions and Flows are the same thing with different names"
+        "text": "Actions are reusable units of work that can be called as steps within a Flow"
       },
       {
         "id": "B",
-        "text": "Actions are reusable units of work that can be called as steps within a Flow"
+        "text": "Actions and Flows are the same thing with different names"
       },
       {
         "id": "C",
@@ -3636,11 +3637,11 @@
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "IntegrationHub Actions are reusable, pre-built or custom operations that can be called as steps within a Flow Designer Flow. Flows orchestrate the overall process by using Actions as building blocks.",
     "distractor_notes": {
-      "A": "Actions and Flows are distinct constructs; Actions are called within Flows.",
+      "B": "Actions and Flows are distinct constructs; Actions are called within Flows.",
       "C": "Flows can call Actions, and Flows can also call Subflows; Actions are not limited from calling Flows, but typically they are self-contained operations.",
       "D": "Both Actions and Flows execute on the ServiceNow server; MID Server is for external network operations."
     },
@@ -3668,29 +3669,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Delete the Import Set and start over with a new file"
-      },
-      {
-        "id": "B",
         "text": "Fix the data/script for the mandatory field, then re-run."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Disable the mandatory flag on the target field and re-run the transform"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Manually update the 2,000 error records in the Import Set table"
+      },
+      {
+        "id": "D",
+        "text": "Delete the Import Set and start over with a new file"
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "The correct approach is to fix the root cause — either the source data is missing the value or the transform script is not populating the mandatory field — then re-run the transform for the errored rows.",
     "distractor_notes": {
-      "A": "Deleting and re-importing is unnecessary; transform errors can be corrected and re-run.",
-      "C": "Disabling mandatory flags in production data structures is risky and should be avoided.",
-      "D": "Manually updating 2,000 records in the staging table is impractical and error-prone."
+      "B": "Disabling mandatory flags in production data structures is risky and should be avoided.",
+      "C": "Manually updating 2,000 records in the staging table is impractical and error-prone.",
+      "D": "Deleting and re-importing is unnecessary; transform errors can be corrected and re-run."
     },
     "references": [
       {
@@ -3716,11 +3717,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Sets the starting record position for pagination"
+        "text": "Excludes the first N fields from the response"
       },
       {
         "id": "B",
-        "text": "Excludes the first N fields from the response"
+        "text": "Sets the starting record position for pagination"
       },
       {
         "id": "C",
@@ -3732,11 +3733,11 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "sysparm_offset specifies the starting index for the records returned, enabling pagination. Combined with sysparm_limit, it allows retrieving records in pages (e.g., offset=0, limit=100 for page 1; offset=100, limit=100 for page 2).",
     "distractor_notes": {
-      "B": "sysparm_offset does not affect fields; it controls record position.",
+      "A": "sysparm_offset does not affect fields; it controls record position.",
       "C": "String field truncation is not what sysparm_offset does.",
       "D": "Date field offsets are unrelated to sysparm_offset."
     },
@@ -3764,7 +3765,7 @@
     "options": [
       {
         "id": "A",
-        "text": "A Scripted REST API endpoint"
+        "text": "An IntegrationHub Spoke"
       },
       {
         "id": "B",
@@ -3772,11 +3773,11 @@
       },
       {
         "id": "C",
-        "text": "An IntegrationHub Spoke"
+        "text": "An Import Set data source connector"
       },
       {
         "id": "D",
-        "text": "An Import Set data source connector"
+        "text": "A Scripted REST API endpoint"
       }
     ],
     "correct": [
@@ -3784,9 +3785,9 @@
     ],
     "rationale": "A MID Server must be installed inside the network segment to act as a bridge between ServiceNow and the internally-accessible servers. The MID Server reaches the servers locally and communicates results back to the cloud instance.",
     "distractor_notes": {
-      "A": "Scripted REST APIs are inbound endpoints on ServiceNow, not network bridge agents.",
-      "C": "IntegrationHub Spokes extend Flow Designer capabilities; they do not provide network discovery access.",
-      "D": "Import Set connectors handle data ingestion from files or databases, not live network discovery."
+      "A": "IntegrationHub Spokes extend Flow Designer capabilities; they do not provide network discovery access.",
+      "C": "Import Set connectors handle data ingestion from files or databases, not live network discovery.",
+      "D": "Scripted REST APIs are inbound endpoints on ServiceNow, not network bridge agents."
     },
     "references": [
       {
@@ -3813,29 +3814,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Data Policies enforce mandatory/read-only on import and API."
-      },
-      {
-        "id": "B",
-        "text": "Data Policies run per-row transform logic like onBefore scripts"
-      },
-      {
-        "id": "C",
         "text": "Data Policies replace transform maps for simple CSV imports"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Data Policies define which users can run transform maps"
+      },
+      {
+        "id": "C",
+        "text": "Data Policies run per-row transform logic like onBefore scripts"
+      },
+      {
+        "id": "D",
+        "text": "Data Policies enforce mandatory/read-only on import and API."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Data Policies enforce field-level rules (such as making fields mandatory or read-only) when records are created or updated via Import Sets, REST API, or other non-UI methods, complementing transform script logic.",
     "distractor_notes": {
-      "B": "Per-row transform logic is handled by transform scripts (onBefore, onAfter), not Data Policies.",
-      "C": "Data Policies supplement transform maps; they do not replace them.",
-      "D": "Transform map access is controlled by roles and ACLs, not Data Policies."
+      "A": "Data Policies supplement transform maps; they do not replace them.",
+      "B": "Transform map access is controlled by roles and ACLs, not Data Policies.",
+      "C": "Per-row transform logic is handled by transform scripts (onBefore, onAfter), not Data Policies."
     },
     "references": [
       {
@@ -3860,7 +3861,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Only the sys_id and number fields"
+        "text": "The fields visible in the default list view"
       },
       {
         "id": "B",
@@ -3868,11 +3869,11 @@
       },
       {
         "id": "C",
-        "text": "The fields visible in the default list view"
+        "text": "The fields specified in the user's personal list preferences"
       },
       {
         "id": "D",
-        "text": "The fields specified in the user's personal list preferences"
+        "text": "Only the sys_id and number fields"
       }
     ],
     "correct": [
@@ -3880,9 +3881,9 @@
     ],
     "rationale": "When sysparm_fields is not specified, the Table API returns all fields on the record by default. This can result in large response payloads, which is why specifying sysparm_fields is recommended for efficiency.",
     "distractor_notes": {
-      "A": "Only returning sys_id and number would require specifying those in sysparm_fields.",
-      "C": "The API returns all fields, not just those in the default list view.",
-      "D": "Personal list preferences do not affect API responses."
+      "A": "The API returns all fields, not just those in the default list view.",
+      "C": "Personal list preferences do not affect API responses.",
+      "D": "Only returning sys_id and number would require specifying those in sysparm_fields."
     },
     "references": [
       {
@@ -3908,11 +3909,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Ignores the field and leaves it blank"
+        "text": "Marks the entire row as Error and stops processing it"
       },
       {
         "id": "B",
-        "text": "Marks the entire row as Error and stops processing it"
+        "text": "Sets the field to the first valid choice value"
       },
       {
         "id": "C",
@@ -3920,17 +3921,17 @@
       },
       {
         "id": "D",
-        "text": "Sets the field to the first valid choice value"
+        "text": "Ignores the field and leaves it blank"
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "A Choice Action of 'Reject' causes the entire row to be set to Error state when an unrecognized choice value is encountered in the source data, halting further processing of that row.",
     "distractor_notes": {
-      "A": "Ignoring and leaving blank is the behavior of 'Ignore' choice action, not 'Reject'.",
+      "B": "Using the first valid choice is not a standard choice action behavior.",
       "C": "Creating new choice entries is the behavior of 'Create' choice action.",
-      "D": "Using the first valid choice is not a standard choice action behavior."
+      "D": "Ignoring and leaving blank is the behavior of 'Ignore' choice action, not 'Reject'."
     },
     "references": [
       {
@@ -3956,7 +3957,7 @@
     "options": [
       {
         "id": "A",
-        "text": "REMOVE"
+        "text": "PATCH with active=false"
       },
       {
         "id": "B",
@@ -3968,7 +3969,7 @@
       },
       {
         "id": "D",
-        "text": "PATCH with active=false"
+        "text": "REMOVE"
       }
     ],
     "correct": [
@@ -3976,9 +3977,9 @@
     ],
     "rationale": "The HTTP DELETE method on /api/now/table/{tableName}/{sys_id} removes the specified record from the table.",
     "distractor_notes": {
-      "A": "REMOVE is not a standard HTTP method; DELETE is the correct verb.",
+      "A": "Setting active=false deactivates the record but does not delete it; DELETE removes the record.",
       "B": "There is no action=delete parameter on POST; DELETE is the standard HTTP method for this.",
-      "D": "Setting active=false deactivates the record but does not delete it; DELETE removes the record."
+      "D": "REMOVE is not a standard HTTP method; DELETE is the correct verb."
     },
     "references": [
       {
@@ -4003,15 +4004,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Exposing a ServiceNow table as an HTTP endpoint"
+        "text": "Receiving push notifications from external HTTP webhooks"
       },
       {
         "id": "B",
-        "text": "Retrieving a file from a web URL"
+        "text": "Exposing a ServiceNow table as an HTTP endpoint"
       },
       {
         "id": "C",
-        "text": "Receiving push notifications from external HTTP webhooks"
+        "text": "Retrieving a file from a web URL"
       },
       {
         "id": "D",
@@ -4019,12 +4020,12 @@
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "An HTTP data source type retrieves a file from a specified HTTP or HTTPS URL, allowing ServiceNow to pull a remote file (such as a CSV) for import into an Import Set.",
     "distractor_notes": {
-      "A": "Exposing ServiceNow tables as HTTP endpoints is the function of the Table API or Scripted REST APIs.",
-      "C": "Inbound webhooks are handled through Scripted REST APIs, not Import Set HTTP data sources.",
+      "A": "Inbound webhooks are handled through Scripted REST APIs, not Import Set HTTP data sources.",
+      "B": "Exposing ServiceNow tables as HTTP endpoints is the function of the Table API or Scripted REST APIs.",
       "D": "REST API JSON responses can be imported but require a specific REST data source type configuration."
     },
     "references": [
@@ -4050,15 +4051,15 @@
     "options": [
       {
         "id": "A",
-        "text": "sysparm_limit"
-      },
-      {
-        "id": "B",
         "text": "sysparm_fields"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "sysparm_offset"
+      },
+      {
+        "id": "C",
+        "text": "sysparm_limit"
       },
       {
         "id": "D",
@@ -4066,12 +4067,12 @@
       }
     ],
     "correct": [
-      "A",
+      "B",
       "C"
     ],
     "rationale": "Pagination requires sysparm_limit (to set the page size, e.g., 100 records per page) and sysparm_offset (to set the starting index for each page, e.g., 0, 100, 200...).",
     "distractor_notes": {
-      "B": "sysparm_fields controls which fields are returned, not pagination.",
+      "A": "sysparm_fields controls which fields are returned, not pagination.",
       "D": "sysparm_display_value controls value format, not pagination."
     },
     "references": [
@@ -4098,7 +4099,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Write a Business Rule using GlideHTTPRequest to call the Jira REST API"
+        "text": "Install a MID Server in the Jira network to relay the data"
       },
       {
         "id": "B",
@@ -4110,7 +4111,7 @@
       },
       {
         "id": "D",
-        "text": "Install a MID Server in the Jira network to relay the data"
+        "text": "Write a Business Rule using GlideHTTPRequest to call the Jira REST API"
       }
     ],
     "correct": [
@@ -4118,9 +4119,9 @@
     ],
     "rationale": "The Jira Spoke provides pre-built actions for Jira integration. Combined with a Flow Designer flow triggered on incident insert, this is the most efficient and low-code approach.",
     "distractor_notes": {
-      "A": "A scripted Business Rule using GlideHTTPRequest works but requires custom code and is more maintenance-heavy than using a Spoke.",
+      "A": "MID Servers facilitate internal network access; they are not the primary mechanism for pushing to cloud SaaS like Jira.",
       "C": "Import Sets are for pulling data into ServiceNow, not pushing to external systems.",
-      "D": "MID Servers facilitate internal network access; they are not the primary mechanism for pushing to cloud SaaS like Jira."
+      "D": "A scripted Business Rule using GlideHTTPRequest works but requires custom code and is more maintenance-heavy than using a Spoke."
     },
     "references": [
       {
@@ -4147,29 +4148,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A record for each user who accessed the import set"
-      },
-      {
-        "id": "B",
         "text": "Details of each row's transform result including state, errors"
       },
       {
+        "id": "B",
+        "text": "A diff of changes made to system properties during the import"
+      },
+      {
         "id": "C",
-        "text": "The business rules that fired during the transform"
+        "text": "A record for each user who accessed the import set"
       },
       {
         "id": "D",
-        "text": "A diff of changes made to system properties during the import"
+        "text": "The business rules that fired during the transform"
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "The Import Set log provides details of each row's transform outcome, including its final state (Inserted, Updated, Ignored, Error), any error messages, and a link to the created or updated target record.",
     "distractor_notes": {
-      "A": "User access logs are captured in the system audit, not the Import Set log.",
-      "C": "Business rule execution details are in the system log, not the Import Set transform log.",
-      "D": "System property changes are tracked in the update set, not the Import Set log."
+      "B": "System property changes are tracked in the update set, not the Import Set log.",
+      "C": "User access logs are captured in the system audit, not the Import Set log.",
+      "D": "Business rule execution details are in the system log, not the Import Set transform log."
     },
     "references": [
       {
@@ -4194,29 +4195,29 @@
     "options": [
       {
         "id": "A",
-        "text": "sysparm_no_links=true"
+        "text": "sysparm_references=false"
       },
       {
         "id": "B",
-        "text": "sysparm_excludeReferenceLink=true"
-      },
-      {
-        "id": "C",
         "text": "sysparm_fields=no_ref"
       },
       {
+        "id": "C",
+        "text": "sysparm_no_links=true"
+      },
+      {
         "id": "D",
-        "text": "sysparm_references=false"
+        "text": "sysparm_excludeReferenceLink=true"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "sysparm_excludeReferenceLink=true removes the link property from reference fields in the response, reducing payload size when the caller only needs the display value or sys_id.",
     "distractor_notes": {
-      "A": "sysparm_no_links is not a documented Table API parameter.",
-      "C": "sysparm_fields=no_ref is not a valid parameter value.",
-      "D": "sysparm_references=false is not the documented parameter; sysparm_excludeReferenceLink is."
+      "A": "sysparm_references=false is not the documented parameter; sysparm_excludeReferenceLink is.",
+      "B": "sysparm_fields=no_ref is not a valid parameter value.",
+      "C": "sysparm_no_links is not a documented Table API parameter."
     },
     "references": [
       {
@@ -4241,15 +4242,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Running multiple ServiceNow instances on the same hardware"
+        "text": "Grouping unrelated MID Servers for management purposes only"
       },
       {
         "id": "B",
-        "text": "High availability and load distribution across MID Servers."
+        "text": "Running multiple ServiceNow instances on the same hardware"
       },
       {
         "id": "C",
-        "text": "Grouping unrelated MID Servers for management purposes only"
+        "text": "High availability and load distribution across MID Servers."
       },
       {
         "id": "D",
@@ -4257,12 +4258,12 @@
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "A MID Server cluster groups multiple MID Servers to provide high availability and load distribution. If one MID Server in a cluster becomes unavailable, others in the cluster continue processing work.",
     "distractor_notes": {
-      "A": "MID Servers are agents on customer networks, not ServiceNow instance hosts.",
-      "C": "Clustering provides active redundancy, not just management grouping.",
+      "A": "Clustering provides active redundancy, not just management grouping.",
+      "B": "MID Servers are agents on customer networks, not ServiceNow instance hosts.",
       "D": "Network zone isolation is an infrastructure concept separate from MID Server clustering."
     },
     "references": [
@@ -4289,29 +4290,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Specifies the Import Set staging table to read from"
+        "text": "Sets the role required to run the transform"
       },
       {
         "id": "B",
-        "text": "The table where transformed records are created/updated."
-      },
-      {
-        "id": "C",
         "text": "Defines which fields are mandatory in the imported data"
       },
       {
+        "id": "C",
+        "text": "The table where transformed records are created/updated."
+      },
+      {
         "id": "D",
-        "text": "Sets the role required to run the transform"
+        "text": "Specifies the Import Set staging table to read from"
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "The Target table field on a Transform Map defines which ServiceNow table (e.g., sys_user, incident) will receive the records after transformation. The transform map maps source columns to target table fields.",
     "distractor_notes": {
-      "A": "The Import Set staging table is the source; Target table is the destination.",
-      "C": "Mandatory field definitions are in the data dictionary, not the transform map target table setting.",
-      "D": "Role requirements for running transforms are not defined on the transform map's target table field."
+      "A": "Role requirements for running transforms are not defined on the transform map's target table field.",
+      "B": "Mandatory field definitions are in the data dictionary, not the transform map target table setting.",
+      "D": "The Import Set staging table is the source; Target table is the destination."
     },
     "references": [
       {
@@ -4340,11 +4341,11 @@
       },
       {
         "id": "B",
-        "text": "sysparm_display_value=true"
+        "text": "sysparm_resolve_refs=true"
       },
       {
         "id": "C",
-        "text": "sysparm_resolve_refs=true"
+        "text": "sysparm_display_value=true"
       },
       {
         "id": "D",
@@ -4352,12 +4353,12 @@
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Setting sysparm_display_value=true causes the Table API to return display values (like a user's full name) for reference and choice fields instead of their internal values (sys_ids or raw choice values).",
     "distractor_notes": {
       "A": "sysparm_fields controls which fields are returned, not the value format of reference fields.",
-      "C": "sysparm_resolve_refs is not a documented Table API parameter.",
+      "B": "sysparm_resolve_refs is not a documented Table API parameter.",
       "D": "sysparm_reference_format is not a documented Table API parameter."
     },
     "references": [
@@ -4384,29 +4385,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A Scheduled Job triggers the load and transform steps automatically"
+        "text": "An email notification triggers the import when the source file arrives"
       },
       {
         "id": "B",
-        "text": "A user must manually click Load and Transform each time"
+        "text": "A Scheduled Job triggers the load and transform steps automatically"
       },
       {
         "id": "C",
-        "text": "The MID Server initiates the import on its own schedule"
+        "text": "A user must manually click Load and Transform each time"
       },
       {
         "id": "D",
-        "text": "An email notification triggers the import when the source file arrives"
+        "text": "The MID Server initiates the import on its own schedule"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Scheduled imports use a Scheduled Job that automatically triggers the data source load and transform map execution at the configured interval, enabling hands-free recurring data ingestion.",
     "distractor_notes": {
-      "B": "Manual triggering defeats the purpose of scheduling; scheduled imports run automatically.",
-      "C": "MID Servers facilitate connectivity but do not independently schedule import runs.",
-      "D": "Email-triggered imports would require a custom integration; scheduled imports use Scheduled Jobs."
+      "A": "Email-triggered imports would require a custom integration; scheduled imports use Scheduled Jobs.",
+      "C": "Manual triggering defeats the purpose of scheduling; scheduled imports run automatically.",
+      "D": "MID Servers facilitate connectivity but do not independently schedule import runs."
     },
     "references": [
       {
@@ -4432,29 +4433,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Combining multiple REST requests into a single batch request"
-      },
-      {
-        "id": "B",
         "text": "Performing aggregate operations like COUNT, SUM, AVG on table data"
       },
       {
+        "id": "B",
+        "text": "Combining multiple REST requests into a single batch request"
+      },
+      {
         "id": "C",
-        "text": "Aggregating records from multiple tables into a single response"
+        "text": "Compressing REST API responses to reduce bandwidth"
       },
       {
         "id": "D",
-        "text": "Compressing REST API responses to reduce bandwidth"
+        "text": "Aggregating records from multiple tables into a single response"
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "The ServiceNow Aggregate API (/api/now/stats/{tableName}) allows callers to perform aggregate operations such as COUNT, SUM, MIN, MAX, and AVG on table data, useful for reporting and statistics without retrieving individual records.",
     "distractor_notes": {
-      "A": "Batch requests are handled by the Batch API, not the Aggregate API.",
-      "C": "Aggregating across multiple tables is not the function of the Aggregate API.",
-      "D": "Response compression is an HTTP-level concern, not an API feature."
+      "B": "Batch requests are handled by the Batch API, not the Aggregate API.",
+      "C": "Response compression is an HTTP-level concern, not an API feature.",
+      "D": "Aggregating across multiple tables is not the function of the Aggregate API."
     },
     "references": [
       {
@@ -4479,29 +4480,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The coalesce field matched records and the manager field was not in the source CSV"
+        "text": "The MID Server was offline during the import"
       },
       {
         "id": "B",
-        "text": "A UI Policy is hiding the manager field in the form view"
+        "text": "The coalesce field matched records and the manager field was not in the source CSV"
       },
       {
         "id": "C",
-        "text": "The target table's manager field is read-only via an ACL"
+        "text": "A UI Policy is hiding the manager field in the form view"
       },
       {
         "id": "D",
-        "text": "The MID Server was offline during the import"
+        "text": "The target table's manager field is read-only via an ACL"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "If the source CSV does not include the manager column, or the transform map does not have a field map for the manager field, the existing manager value would be left unchanged (or blanked if overwrite is configured). The most likely cause here is the manager field not being in the source data or mapped.",
     "distractor_notes": {
-      "B": "UI Policies affect form display, not data import outcomes.",
-      "C": "If the ACL blocked the write, the rows would show as Error, not Updated.",
-      "D": "A MID Server outage would prevent the import from running at all; 300 Updated rows means the import ran successfully."
+      "A": "A MID Server outage would prevent the import from running at all; 300 Updated rows means the import ran successfully.",
+      "C": "UI Policies affect form display, not data import outcomes.",
+      "D": "If the ACL blocked the write, the rows would show as Error, not Updated."
     },
     "references": [
       {
@@ -4528,29 +4529,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A coalesce field set on the department column ensures case-insensitive matching against the target table"
+        "text": "A Field Map script on the department field that normalizes the value to the correct case before the choice action evaluates it"
       },
       {
         "id": "B",
-        "text": "A choice action of 'Translate' combined with a transform script that calls .toLowerCase() and then capitalizes the first letter"
-      },
-      {
-        "id": "C",
         "text": "A Reference Lookup against the sys_choice table to find the canonical label value"
       },
       {
+        "id": "C",
+        "text": "A coalesce field set on the department column ensures case-insensitive matching against the target table"
+      },
+      {
         "id": "D",
-        "text": "A Field Map script on the department field that normalizes the value to the correct case before the choice action evaluates it"
+        "text": "A choice action of 'Translate' combined with a transform script that calls .toLowerCase() and then capitalizes the first letter"
       }
     ],
     "correct": [
-      "D"
+      "A"
     ],
     "rationale": "A Field Map script can transform the raw source value before it is evaluated by the choice action. Running a normalization script (e.g., lowercase then capitalize) ensures that all variants map to the correct canonical choice value.",
     "distractor_notes": {
-      "A": "Coalesce is for deduplication against the target table based on a matching field, not for normalizing text case within a field value.",
-      "B": "A 'Translate' choice action and a separate script are not a built-in combination; the transform script on the field map is the right mechanism.",
-      "C": "sys_choice lookup would only confirm the choice exists, not normalize inconsistent incoming values."
+      "B": "sys_choice lookup would only confirm the choice exists, not normalize inconsistent incoming values.",
+      "C": "Coalesce is for deduplication against the target table based on a matching field, not for normalizing text case within a field value.",
+      "D": "A 'Translate' choice action and a separate script are not a built-in combination; the transform script on the field map is the right mechanism."
     },
     "references": [
       {
@@ -4580,11 +4581,11 @@
       },
       {
         "id": "B",
-        "text": "That the request body is formatted as JSON, so the API should parse it as JSON"
+        "text": "That the API should compress the response using JSON encoding"
       },
       {
         "id": "C",
-        "text": "That the API should compress the response using JSON encoding"
+        "text": "That the request body is formatted as JSON, so the API should parse it as JSON"
       },
       {
         "id": "D",
@@ -4592,12 +4593,12 @@
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "The Content-Type header tells the server how the request body is formatted. Setting it to application/json instructs the Table API to parse the incoming request body as JSON.",
     "distractor_notes": {
       "A": "The response format preference is communicated through the Accept header, not Content-Type.",
-      "C": "Content-Type describes the body format, not compression — compression uses the Accept-Encoding header.",
+      "B": "Content-Type describes the body format, not compression — compression uses the Accept-Encoding header.",
       "D": "Authentication is communicated through the Authorization header, not Content-Type."
     },
     "references": [
@@ -4624,29 +4625,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Windows only support."
+        "text": "macOS, Windows, Linux."
       },
       {
         "id": "B",
-        "text": "Linux only support."
+        "text": "Windows only support."
       },
       {
         "id": "C",
-        "text": "Both Windows and Linux."
+        "text": "Linux only support."
       },
       {
         "id": "D",
-        "text": "macOS, Windows, Linux."
+        "text": "Both Windows and Linux."
       }
     ],
     "correct": [
-      "C"
+      "D"
     ],
     "rationale": "ServiceNow MID Server supports installation on both Windows and Linux operating systems, giving organizations flexibility to deploy on their existing server infrastructure.",
     "distractor_notes": {
-      "A": "Limiting to Windows is incorrect; Linux is also fully supported and commonly used.",
-      "B": "Linux-only is incorrect; Windows is also a fully supported MID Server platform.",
-      "D": "macOS is not a supported MID Server OS; only Windows and Linux are officially supported."
+      "A": "macOS is not a supported MID Server OS; only Windows and Linux are officially supported.",
+      "B": "Limiting to Windows is incorrect; Linux is also fully supported and commonly used.",
+      "C": "Linux-only is incorrect; Windows is also a fully supported MID Server platform."
     },
     "references": [
       {
@@ -4671,15 +4672,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Manually delete rows using a GlideRecord script in a background script"
+        "text": "Drop and recreate the staging table after each import run"
       },
       {
         "id": "B",
-        "text": "Use the 'Clean up import sets' scheduled job."
+        "text": "Manually delete rows using a GlideRecord script in a background script"
       },
       {
         "id": "C",
-        "text": "Drop and recreate the staging table after each import run"
+        "text": "Use the 'Clean up import sets' scheduled job."
       },
       {
         "id": "D",
@@ -4687,12 +4688,12 @@
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "ServiceNow provides a built-in 'Clean up import sets' mechanism (available as a scheduled job or manual option) to remove processed rows from staging tables, keeping them manageable without direct database manipulation.",
     "distractor_notes": {
-      "A": "While a GlideRecord script could work, it is not the recommended built-in approach for routine cleanup.",
-      "C": "Dropping and recreating the table would destroy the table definition and transform map relationships.",
+      "A": "Dropping and recreating the table would destroy the table definition and transform map relationships.",
+      "B": "While a GlideRecord script could work, it is not the recommended built-in approach for routine cleanup.",
       "D": "Direct database truncation bypasses ServiceNow's application layer and is not a supported maintenance approach."
     },
     "references": [
@@ -4718,15 +4719,15 @@
     "options": [
       {
         "id": "A",
-        "text": "sysparm_query=active=true&sysparm_fields=number,short_description,assigned_to"
-      },
-      {
-        "id": "B",
         "text": "sysparm_filter=active:true&sysparm_select=number|short_description|assigned_to"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "sysparm_query=active==true&sysparm_columns=number;short_description;assigned_to"
+      },
+      {
+        "id": "C",
+        "text": "sysparm_query=active=true&sysparm_fields=number,short_description,assigned_to"
       },
       {
         "id": "D",
@@ -4734,12 +4735,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "sysparm_query uses encoded query syntax (active=true) and sysparm_fields accepts a comma-separated list of field names. Together they filter records and limit the response payload efficiently.",
     "distractor_notes": {
-      "B": "sysparm_filter and sysparm_select are not valid Table API parameters; the correct names are sysparm_query and sysparm_fields.",
-      "C": "sysparm_query uses single = (not ==) for equality, and sysparm_columns is not the correct parameter name for field selection.",
+      "A": "sysparm_filter and sysparm_select are not valid Table API parameters; the correct names are sysparm_query and sysparm_fields.",
+      "B": "sysparm_query uses single = (not ==) for equality, and sysparm_columns is not the correct parameter name for field selection.",
       "D": "filter= and fields= without the sysparm_ prefix are not valid Table API parameter names."
     },
     "references": [
@@ -4767,15 +4768,15 @@
     "options": [
       {
         "id": "A",
-        "text": "A JSON Schema file."
-      },
-      {
-        "id": "B",
         "text": "OpenAPI/Swagger specification"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "A WSDL description file."
+      },
+      {
+        "id": "C",
+        "text": "A JSON Schema file."
       },
       {
         "id": "D",
@@ -4783,12 +4784,12 @@
       }
     ],
     "correct": [
-      "C"
+      "B"
     ],
     "rationale": "A WSDL (Web Services Description Language) file describes a SOAP web service's operations, the parameters required for each operation, and the structure of input/output messages, allowing clients to understand and consume the service.",
     "distractor_notes": {
-      "A": "JSON Schema describes JSON data structures, not SOAP services.",
-      "B": "OpenAPI/Swagger describes REST APIs, not SOAP services.",
+      "A": "OpenAPI/Swagger describes REST APIs, not SOAP services.",
+      "C": "JSON Schema describes JSON data structures, not SOAP services.",
       "D": "XSD describes XML document structure and is often referenced by a WSDL but is not itself the service description."
     },
     "references": [
@@ -4814,29 +4815,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A Subflow that contains a hardcoded Slack API REST call and is shared via a Flow Designer template"
+        "text": "A Scheduled Job that periodically checks for new records and posts updates to Slack"
       },
       {
         "id": "B",
-        "text": "A custom IntegrationHub Action with a REST Step configured for the Slack API, published as a reusable spoke action"
-      },
-      {
-        "id": "C",
         "text": "A Business Rule that triggers on any record update and calls the Slack API using GlideHTTPRequest"
       },
       {
+        "id": "C",
+        "text": "A custom IntegrationHub Action with a REST Step configured for the Slack API, published as a reusable spoke action"
+      },
+      {
         "id": "D",
-        "text": "A Scheduled Job that periodically checks for new records and posts updates to Slack"
+        "text": "A Subflow that contains a hardcoded Slack API REST call and is shared via a Flow Designer template"
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "A custom IntegrationHub Action with a REST Step is the correct construct for a reusable, flow-callable integration unit. It encapsulates the Slack API call and its inputs/outputs, making it consumable across multiple flows like a spoke action.",
     "distractor_notes": {
-      "A": "Subflows are for orchestrating multi-step processes, not for encapsulating a single API call as a reusable action primitive.",
-      "C": "A Business Rule with GlideHTTPRequest is a valid scripted approach but is less reusable, harder to maintain, and bypasses the low-code IntegrationHub approach.",
-      "D": "A Scheduled Job is for time-based execution, not for creating a reusable on-demand integration action."
+      "A": "A Scheduled Job is for time-based execution, not for creating a reusable on-demand integration action.",
+      "B": "A Business Rule with GlideHTTPRequest is a valid scripted approach but is less reusable, harder to maintain, and bypasses the low-code IntegrationHub approach.",
+      "D": "Subflows are for orchestrating multi-step processes, not for encapsulating a single API call as a reusable action primitive."
     },
     "references": [
       {
@@ -4862,29 +4863,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Querying records in an Import Set staging table via REST"
+        "text": "Exporting completed Import Set logs to a CSV via REST"
       },
       {
         "id": "B",
-        "text": "Load data into a staging table via REST, no file upload."
+        "text": "Querying records in an Import Set staging table via REST"
       },
       {
         "id": "C",
-        "text": "Triggering a scheduled transform run via an external API call"
+        "text": "Load data into a staging table via REST, no file upload."
       },
       {
         "id": "D",
-        "text": "Exporting completed Import Set logs to a CSV via REST"
+        "text": "Triggering a scheduled transform run via an external API call"
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "The Import Set API (/api/now/import/{stagingTableName}) allows external systems to POST data directly into an Import Set staging table and optionally trigger a transform, without needing to upload a file through the UI.",
     "distractor_notes": {
-      "A": "Querying staging table records is done via the Table API, not the Import Set API.",
-      "C": "Triggering scheduled transforms is done through Scheduled Jobs or the transform map run option, not a dedicated Import Set API endpoint.",
-      "D": "Log export functionality is not the purpose of the Import Set API."
+      "A": "Log export functionality is not the purpose of the Import Set API.",
+      "B": "Querying staging table records is done via the Table API, not the Import Set API.",
+      "D": "Triggering scheduled transforms is done through Scheduled Jobs or the transform map run option, not a dedicated Import Set API endpoint."
     },
     "references": [
       {
@@ -4909,11 +4910,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Tells the API server that the request body is formatted as JSON"
+        "text": "Restricts the response to only JSON-type fields from the target table"
       },
       {
         "id": "B",
-        "text": "Tells the API server that the caller wants the response body formatted as JSON"
+        "text": "Tells the API server that the request body is formatted as JSON"
       },
       {
         "id": "C",
@@ -4921,17 +4922,17 @@
       },
       {
         "id": "D",
-        "text": "Restricts the response to only JSON-type fields from the target table"
+        "text": "Tells the API server that the caller wants the response body formatted as JSON"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "The Accept header communicates the desired response format to the server. Setting Accept: application/json tells the Table API to return the response body as JSON. This is distinct from Content-Type, which describes the request body format.",
     "distractor_notes": {
-      "A": "The request body format is indicated by Content-Type, not Accept.",
-      "C": "JWT authentication uses the Authorization header, not Accept.",
-      "D": "The Accept header controls response serialization format, not which database fields are included."
+      "A": "The Accept header controls response serialization format, not which database fields are included.",
+      "B": "The request body format is indicated by Content-Type, not Accept.",
+      "C": "JWT authentication uses the Authorization header, not Accept."
     },
     "references": [
       {
@@ -5009,11 +5010,11 @@
       },
       {
         "id": "B",
-        "text": "Outbound port 443 (HTTPS) open from the MID Server to the ServiceNow instance"
+        "text": "A dedicated leased line between the customer data center and ServiceNow's data center"
       },
       {
         "id": "C",
-        "text": "A dedicated leased line between the customer data center and ServiceNow's data center"
+        "text": "Outbound port 443 (HTTPS) open from the MID Server to the ServiceNow instance"
       },
       {
         "id": "D",
@@ -5021,12 +5022,12 @@
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "The MID Server only needs outbound port 443 (HTTPS) open from the server to the ServiceNow instance. It initiates the connection outbound, so no inbound ports need to be opened on the customer firewall.",
     "distractor_notes": {
       "A": "Inbound connections from ServiceNow to the customer network are not required; the MID Server makes outbound connections only.",
-      "C": "A dedicated leased line is not required; standard internet HTTPS connectivity is sufficient.",
+      "B": "A dedicated leased line is not required; standard internet HTTPS connectivity is sufficient.",
       "D": "The MID Server makes outbound connections only; no inbound ports need to be opened to the MID Server from the internet."
     },
     "references": [
@@ -5053,11 +5054,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Forces a new record to be created even if a coalesce match is found"
+        "text": "Makes the coalesce check case-sensitive for that field"
       },
       {
         "id": "B",
-        "text": "Overwrites the target field value even when the incoming source value is empty or null"
+        "text": "Forces a new record to be created even if a coalesce match is found"
       },
       {
         "id": "C",
@@ -5065,17 +5066,17 @@
       },
       {
         "id": "D",
-        "text": "Makes the coalesce check case-sensitive for that field"
+        "text": "Overwrites the target field value even when the incoming source value is empty or null"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "The Force Update option on a field map forces the target field to be overwritten even if the incoming source value is empty or null. Without it, null source values typically do not overwrite existing target field values.",
     "distractor_notes": {
-      "A": "Creating a new record despite a coalesce match is not what Force Update does; it controls whether null values overwrite existing data.",
-      "C": "Transform execution mode (foreground vs background) is not controlled by Force Update on a field map.",
-      "D": "Case sensitivity in coalesce matching is not controlled by Force Update."
+      "A": "Case sensitivity in coalesce matching is not controlled by Force Update.",
+      "B": "Creating a new record despite a coalesce match is not what Force Update does; it controls whether null values overwrite existing data.",
+      "C": "Transform execution mode (foreground vs background) is not controlled by Force Update on a field map."
     },
     "references": [
       {
@@ -5100,29 +5101,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Table API"
-      },
-      {
-        "id": "B",
         "text": "Aggregate API"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Scripted REST API"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Import Set API"
+      },
+      {
+        "id": "D",
+        "text": "Table API"
       }
     ],
     "correct": [
-      "C"
+      "B"
     ],
     "rationale": "The Scripted REST API allows developers to create custom named REST endpoints with configurable URLs, HTTP methods, and server-side script logic, providing more control over the API contract than the generic Table API.",
     "distractor_notes": {
-      "A": "The Table API provides generic CRUD on any table by table name, not a named custom API endpoint.",
-      "B": "The Aggregate API is for statistics operations (COUNT, SUM, AVG), not general CRUD.",
-      "D": "The Import Set API loads data into staging tables, not general CRUD on any record type."
+      "A": "The Aggregate API is for statistics operations (COUNT, SUM, AVG), not general CRUD.",
+      "C": "The Import Set API loads data into staging tables, not general CRUD on any record type.",
+      "D": "The Table API provides generic CRUD on any table by table name, not a named custom API endpoint."
     },
     "references": [
       {
@@ -5147,11 +5148,11 @@
     "options": [
       {
         "id": "A",
-        "text": "IntegrationHub bypasses authentication requirements for external APIs"
+        "text": "IntegrationHub is the only way to call external REST APIs from ServiceNow flows"
       },
       {
         "id": "B",
-        "text": "IntegrationHub provides a declarative, low-code interface with pre-built error handling, retry logic"
+        "text": "IntegrationHub bypasses authentication requirements for external APIs"
       },
       {
         "id": "C",
@@ -5159,17 +5160,17 @@
       },
       {
         "id": "D",
-        "text": "IntegrationHub is the only way to call external REST APIs from ServiceNow flows"
+        "text": "IntegrationHub provides a declarative, low-code interface with pre-built error handling, retry logic"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "IntegrationHub's primary advantage is its declarative, low-code approach with built-in features like error handling, retry logic, connection management, and reusable Spoke actions, reducing the complexity and maintenance burden of hand-coded GlideHTTPRequest scripts.",
     "distractor_notes": {
-      "A": "IntegrationHub still requires proper authentication configuration; it does not bypass security.",
-      "C": "While IntegrationHub provides visibility into integrations, it does not auto-generate external API documentation.",
-      "D": "GlideHTTPRequest and Outbound REST Messages also allow external REST calls; IntegrationHub is not the exclusive mechanism."
+      "A": "GlideHTTPRequest and Outbound REST Messages also allow external REST calls; IntegrationHub is not the exclusive mechanism.",
+      "B": "IntegrationHub still requires proper authentication configuration; it does not bypass security.",
+      "C": "While IntegrationHub provides visibility into integrations, it does not auto-generate external API documentation."
     },
     "references": [
       {
@@ -5203,11 +5204,11 @@
       },
       {
         "id": "C",
-        "text": "Whether the transform copies all fields not explicitly mapped from the staging table to the target table"
+        "text": "Whether transform errors are copied to a separate error log table"
       },
       {
         "id": "D",
-        "text": "Whether transform errors are copied to a separate error log table"
+        "text": "Whether the transform copies all fields not explicitly mapped from the staging table to the target table"
       }
     ],
     "correct": [
@@ -5216,8 +5217,8 @@
     "rationale": "The 'Copy empty fields' option determines whether a null or empty incoming value in a mapped field will overwrite an existing non-null value in the target record when updating via coalesce. If unchecked, empty values do not overwrite existing data.",
     "distractor_notes": {
       "A": "There is no archive table copying behavior tied to this option.",
-      "C": "Unmapped fields are not automatically copied; each field requires an explicit field map.",
-      "D": "Error logging is a separate transform map feature unrelated to 'Copy empty fields'."
+      "C": "Error logging is a separate transform map feature unrelated to 'Copy empty fields'.",
+      "D": "Unmapped fields are not automatically copied; each field requires an explicit field map."
     },
     "references": [
       {
@@ -5246,11 +5247,11 @@
       },
       {
         "id": "B",
-        "text": "The user's account is locked or inactive, or their instance requires MFA that is not configured for the API user"
+        "text": "The Table API requires a separate API key that must be generated in the user's profile"
       },
       {
         "id": "C",
-        "text": "The Table API requires a separate API key that must be generated in the user's profile"
+        "text": "The user's account is locked or inactive, or their instance requires MFA that is not configured for the API user"
       },
       {
         "id": "D",
@@ -5258,12 +5259,12 @@
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "A 401 Unauthorized with correct credentials most commonly indicates the user account is locked, inactive, or the instance has MFA enabled for all users including API accounts (which requires special configuration for service accounts).",
     "distractor_notes": {
       "A": "web_service_access_only is the correct and sufficient role for API access; adding admin is not the solution.",
-      "C": "ServiceNow's Table API does not use a separate API key mechanism separate from user credentials or OAuth tokens.",
+      "B": "ServiceNow's Table API does not use a separate API key mechanism separate from user credentials or OAuth tokens.",
       "D": "Incorrect sysparm_query syntax produces 200 responses with empty result sets, not 401 errors."
     },
     "references": [
@@ -5291,29 +5292,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The transform updates all matching records"
-      },
-      {
-        "id": "B",
         "text": "The transform updates the most recently modified matching record"
       },
       {
+        "id": "B",
+        "text": "The transform skips the row and marks it as Ignored"
+      },
+      {
         "id": "C",
-        "text": "The row is marked as Error because the coalesce match is ambiguous"
+        "text": "The transform updates all matching records"
       },
       {
         "id": "D",
-        "text": "The transform skips the row and marks it as Ignored"
+        "text": "The row is marked as Error because the coalesce match is ambiguous"
       }
     ],
     "correct": [
-      "C"
+      "D"
     ],
     "rationale": "When a coalesce lookup finds multiple matching records in the target table, the row is marked as Error because the match is ambiguous — the system cannot determine which record to update.",
     "distractor_notes": {
-      "A": "Updating all matching records would risk unintended bulk updates; ServiceNow marks the row as Error instead.",
-      "B": "Selecting the most recently modified record is not the default behavior; ambiguous matches produce an error.",
-      "D": "Multiple matches produce an Error state, not Ignored — Ignored is used when a transform script explicitly skips the row."
+      "A": "Selecting the most recently modified record is not the default behavior; ambiguous matches produce an error.",
+      "B": "Multiple matches produce an Error state, not Ignored — Ignored is used when a transform script explicitly skips the row.",
+      "C": "Updating all matching records would risk unintended bulk updates; ServiceNow marks the row as Error instead."
     },
     "references": [
       {
@@ -5340,29 +5341,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Managing email attachments in the notification system"
+        "text": "Attaching Scripted REST API definitions to specific table records"
       },
       {
         "id": "B",
-        "text": "Uploading and downloading file attachments to and from ServiceNow records via REST"
-      },
-      {
-        "id": "C",
         "text": "Configuring allowed file extensions for the import set data source"
       },
       {
+        "id": "C",
+        "text": "Managing email attachments in the notification system"
+      },
+      {
         "id": "D",
-        "text": "Attaching Scripted REST API definitions to specific table records"
+        "text": "Uploading and downloading file attachments to and from ServiceNow records via REST"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "The ServiceNow Attachment API (/api/now/attachment) allows external systems to upload file attachments to records and download existing attachments from records via REST, enabling file-based integration workflows.",
     "distractor_notes": {
-      "A": "Email notification attachments are managed through the notification configuration, not the REST Attachment API.",
-      "C": "Import set file extension settings are a system property configuration, not the Attachment API.",
-      "D": "Scripted REST API definitions are their own configuration artifacts, not attached to records via the Attachment API."
+      "A": "Scripted REST API definitions are their own configuration artifacts, not attached to records via the Attachment API.",
+      "B": "Import set file extension settings are a system property configuration, not the Attachment API.",
+      "C": "Email notification attachments are managed through the notification configuration, not the REST Attachment API."
     },
     "references": [
       {
@@ -5387,29 +5388,29 @@
     "options": [
       {
         "id": "A",
-        "text": "One MID Server with a VPN connection bridging both data centers"
-      },
-      {
-        "id": "B",
-        "text": "One MID Server per data center, each reporting to the same ServiceNow instance"
-      },
-      {
-        "id": "C",
         "text": "A single MID Server cluster in the primary data center, relying on routing to reach the secondary"
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "One MID Server with a VPN connection bridging both data centers"
+      },
+      {
+        "id": "C",
         "text": "Two separate ServiceNow instances, one per data center, each with its own MID Server"
+      },
+      {
+        "id": "D",
+        "text": "One MID Server per data center, each reporting to the same ServiceNow instance"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Deploying one MID Server per data center, each connected to the same ServiceNow instance, ensures local network access to servers in each location. This avoids cross-data-center network dependencies and improves discovery reliability.",
     "distractor_notes": {
-      "A": "A VPN bridge approach introduces complexity and a single point of failure; separate MID Servers per location is cleaner.",
-      "C": "Relying on routing through the primary data center for secondary discovery is unreliable and may not reach all servers.",
-      "D": "Two separate ServiceNow instances would require duplicate configuration and cannot consolidate CMDB data easily."
+      "A": "Relying on routing through the primary data center for secondary discovery is unreliable and may not reach all servers.",
+      "B": "A VPN bridge approach introduces complexity and a single point of failure; separate MID Servers per location is cleaner.",
+      "C": "Two separate ServiceNow instances would require duplicate configuration and cannot consolidate CMDB data easily."
     },
     "references": [
       {
@@ -5436,7 +5437,7 @@
     "options": [
       {
         "id": "A",
-        "text": "A hyperlink to the ServiceNow form for that referenced record"
+        "text": "The internal choice key for the referenced table"
       },
       {
         "id": "B",
@@ -5448,7 +5449,7 @@
       },
       {
         "id": "D",
-        "text": "The internal choice key for the referenced table"
+        "text": "A hyperlink to the ServiceNow form for that referenced record"
       }
     ],
     "correct": [
@@ -5456,9 +5457,9 @@
     ],
     "rationale": "For reference fields in a Table API response, the link property contains a REST API URL (e.g., /api/now/table/{table}/{sys_id}) that callers can use to fetch the full details of the referenced record.",
     "distractor_notes": {
-      "A": "The link is a REST API endpoint URL, not a browser navigation link to a form.",
+      "A": "Choice keys are for choice fields; reference fields return a link to the referenced record's API endpoint.",
       "C": "The display value is returned in the display_value property, not the link property.",
-      "D": "Choice keys are for choice fields; reference fields return a link to the referenced record's API endpoint."
+      "D": "The link is a REST API endpoint URL, not a browser navigation link to a form."
     },
     "references": [
       {
@@ -5488,15 +5489,15 @@
       },
       {
         "id": "B",
-        "text": "The scheduled time at which the transform should run automatically"
+        "text": "The application scope in which the transform map is registered"
       },
       {
         "id": "C",
-        "text": "The MID Server that should execute the transform processing"
+        "text": "The scheduled time at which the transform should run automatically"
       },
       {
         "id": "D",
-        "text": "The application scope in which the transform map is registered"
+        "text": "The MID Server that should execute the transform processing"
       }
     ],
     "correct": [
@@ -5504,9 +5505,9 @@
     ],
     "rationale": "The 'Run as' field on a Transform Map specifies which user account's permissions are used when the transform creates or updates records in the target table. This controls ACL evaluation during the transform.",
     "distractor_notes": {
-      "B": "Scheduled execution time is configured on the Scheduled Job associated with the data source, not the Run as field on the Transform Map.",
-      "C": "Transform maps execute on the ServiceNow application server, not on a MID Server.",
-      "D": "Application scope is a different attribute; Run as controls the executing user context."
+      "B": "Application scope is a different attribute; Run as controls the executing user context.",
+      "C": "Scheduled execution time is configured on the Scheduled Job associated with the data source, not the Run as field on the Transform Map.",
+      "D": "Transform maps execute on the ServiceNow application server, not on a MID Server."
     },
     "references": [
       {
@@ -5532,29 +5533,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The web_service_access_only role does not permit any data access and must be paired with table-specific roles"
+        "text": "Port 443 is blocked on the integration user's network"
       },
       {
         "id": "B",
-        "text": "The user's account has expired and needs to be renewed"
-      },
-      {
-        "id": "C",
         "text": "The HR table has ACL rules that require a specific HR role"
       },
       {
+        "id": "C",
+        "text": "The user's account has expired and needs to be renewed"
+      },
+      {
         "id": "D",
-        "text": "Port 443 is blocked on the integration user's network"
+        "text": "The web_service_access_only role does not permit any data access and must be paired with table-specific roles"
       }
     ],
     "correct": [
-      "C"
+      "B"
     ],
     "rationale": "A 403 Forbidden means authentication succeeded but authorization failed. The most likely cause is that the HR table has specific ACL rules requiring an HR role the integration user does not have, even with web_service_access_only.",
     "distractor_notes": {
-      "A": "web_service_access_only restricts to API access; it does not itself grant data access — the user still needs appropriate data roles. But the issue is a missing HR-specific role, not that web_service_access_only forbids all data access.",
-      "B": "An expired account would produce a 401 Unauthorized, not a 403 Forbidden.",
-      "D": "A network port block would prevent the connection entirely, resulting in a connection timeout rather than a 403 response from the server."
+      "A": "A network port block would prevent the connection entirely, resulting in a connection timeout rather than a 403 response from the server.",
+      "C": "An expired account would produce a 401 Unauthorized, not a 403 Forbidden.",
+      "D": "web_service_access_only restricts to API access; it does not itself grant data access — the user still needs appropriate data roles. But the issue is a missing HR-specific role, not that web_service_access_only forbids all data access."
     },
     "references": [
       {
@@ -5582,29 +5583,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A way to store multiple MID Server configurations under a single name"
+        "text": "A group of import set data sources managed under a single alias"
       },
       {
         "id": "B",
-        "text": "A named config for external connection details and credentials."
-      },
-      {
-        "id": "C",
         "text": "An alias for a Scripted REST API endpoint that masks the actual URL"
       },
       {
+        "id": "C",
+        "text": "A named config for external connection details and credentials."
+      },
+      {
         "id": "D",
-        "text": "A group of import set data sources managed under a single alias"
+        "text": "A way to store multiple MID Server configurations under a single name"
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Connection and Credential aliases in IntegrationHub provide a centralized, named configuration for external system connection URLs and authentication credentials, which can then be referenced by multiple actions and flows. Updating the alias updates all references at once.",
     "distractor_notes": {
-      "A": "MID Server configurations are separate from Connection aliases; they serve different purposes.",
-      "C": "Scripted REST API endpoint aliasing is not the purpose of Connection and Credential aliases.",
-      "D": "Import set data sources are not grouped through Connection aliases."
+      "A": "Import set data sources are not grouped through Connection aliases.",
+      "B": "Scripted REST API endpoint aliasing is not the purpose of Connection and Credential aliases.",
+      "D": "MID Server configurations are separate from Connection aliases; they serve different purposes."
     },
     "references": [
       {
@@ -5630,11 +5631,11 @@
     "options": [
       {
         "id": "A",
-        "text": "onBefore — by returning IGNORE for the current row"
+        "text": "onBefore — by calling producer.abort() or setting the answer to ERROR and stopping the thread"
       },
       {
         "id": "B",
-        "text": "onAfter — by setting the row state to Error"
+        "text": "onBefore — by returning IGNORE for the current row"
       },
       {
         "id": "C",
@@ -5642,7 +5643,7 @@
       },
       {
         "id": "D",
-        "text": "onBefore — by calling producer.abort() or setting the answer to ERROR and stopping the thread"
+        "text": "onAfter — by setting the row state to Error"
       }
     ],
     "correct": [
@@ -5650,9 +5651,9 @@
     ],
     "rationale": "The onStart script runs once before any rows are processed. If a critical pre-condition fails (such as a required configuration being absent), calling the appropriate abort mechanism in onStart prevents any rows from being processed.",
     "distractor_notes": {
-      "A": "Returning IGNORE in onBefore skips only the current row, not the entire remaining transform run.",
-      "B": "Setting a row state to Error in onAfter marks only that row as failed; subsequent rows continue processing.",
-      "D": "While onBefore scripts can mark individual rows, the cleanest way to abort the entire run before any processing is in onStart."
+      "A": "While onBefore scripts can mark individual rows, the cleanest way to abort the entire run before any processing is in onStart.",
+      "B": "Returning IGNORE in onBefore skips only the current row, not the entire remaining transform run.",
+      "D": "Setting a row state to Error in onAfter marks only that row as failed; subsequent rows continue processing."
     },
     "references": [
       {
@@ -5678,15 +5679,15 @@
     "options": [
       {
         "id": "A",
-        "text": "The integration user lacks write permissions — switching to admin credentials will prevent duplicates"
-      },
-      {
-        "id": "B",
         "text": "The POST calls are being retried on timeout, and each retry creates a new record because POST is not idempotent"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "The Table API adds duplicate records when sysparm_limit is not set — adding sysparm_limit=1 to POST requests prevents this"
+      },
+      {
+        "id": "C",
+        "text": "The integration user lacks write permissions — switching to admin credentials will prevent duplicates"
       },
       {
         "id": "D",
@@ -5694,12 +5695,12 @@
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "POST requests are not idempotent — each call creates a new record regardless of existing data. If the integration retries on timeouts, each retry creates a duplicate. Using the Import Set API with a coalesce-capable transform, or checking for existing records before POSTing, prevents duplicates.",
     "distractor_notes": {
-      "A": "Permissions affect whether records can be created at all, not whether duplicates are created; the issue is the non-idempotent POST pattern.",
-      "C": "sysparm_limit is a query parameter for GET requests and does not affect POST behavior or prevent duplicates.",
+      "B": "sysparm_limit is a query parameter for GET requests and does not affect POST behavior or prevent duplicates.",
+      "C": "Permissions affect whether records can be created at all, not whether duplicates are created; the issue is the non-idempotent POST pattern.",
       "D": "No built-in audit duplication rule exists in ServiceNow's Incident table."
     },
     "references": [
@@ -5728,29 +5729,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Mark the matching field (e.g., email) as a coalesce field"
-      },
-      {
-        "id": "B",
         "text": "Increase the import set batch size"
       },
       {
+        "id": "B",
+        "text": "Add an onComplete transform script"
+      },
+      {
         "id": "C",
-        "text": "Set the transform map to run business rules"
+        "text": "Mark the matching field (e.g., email) as a coalesce field"
       },
       {
         "id": "D",
-        "text": "Add an onComplete transform script"
+        "text": "Set the transform map to run business rules"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Coalesce tells the transform engine which field identifies an existing record. When the coalesce value matches, that record is updated instead of inserted — no more duplicates. Pick a field that's truly unique, like email or a correlation ID.",
     "distractor_notes": {
-      "B": "Batch size affects throughput, not whether matching records are updated.",
-      "C": "Running business rules changes what fires during transform, not duplicate detection.",
-      "D": "onComplete runs once after the whole transform; it doesn't match rows to existing records."
+      "A": "Batch size affects throughput, not whether matching records are updated.",
+      "B": "onComplete runs once after the whole transform; it doesn't match rows to existing records.",
+      "D": "Running business rules changes what fires during transform, not duplicate detection."
     },
     "references": [
       {
@@ -5776,29 +5777,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Both coalesce values must match the same record (AND)"
-      },
-      {
-        "id": "B",
         "text": "Either coalesce value matching is enough (OR)"
       },
       {
+        "id": "B",
+        "text": "Both coalesce values must match the same record (AND)"
+      },
+      {
         "id": "C",
-        "text": "Only the first coalesce field is used"
+        "text": "Coalescing is disabled when more than one field is set"
       },
       {
         "id": "D",
-        "text": "Coalescing is disabled when more than one field is set"
+        "text": "Only the first coalesce field is used"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "With multiple coalesce fields, a record is considered a match only when ALL coalesce values match the same target record — it's an AND. Useful when no single field is unique but a combination is.",
     "distractor_notes": {
-      "B": "OR matching would risk false matches; the engine requires all coalesce fields to agree.",
-      "C": "All coalesce fields participate, not just the first.",
-      "D": "Multiple coalesce fields are explicitly supported."
+      "A": "OR matching would risk false matches; the engine requires all coalesce fields to agree.",
+      "C": "Multiple coalesce fields are explicitly supported.",
+      "D": "All coalesce fields participate, not just the first."
     },
     "references": [
       {
@@ -5828,11 +5829,11 @@
       },
       {
         "id": "B",
-        "text": "Directly in the target table, then cleaned up"
+        "text": "In the sys_audit table"
       },
       {
         "id": "C",
-        "text": "In the sys_audit table"
+        "text": "Directly in the target table, then cleaned up"
       },
       {
         "id": "D",
@@ -5844,8 +5845,8 @@
     ],
     "rationale": "Imports use a staging pattern: data first loads into an import set table, then a transform map maps and writes it to the target table. Staging lets you validate and transform without touching production data directly.",
     "distractor_notes": {
-      "B": "The target is only written by the transform — raw data never lands there first.",
-      "C": "sys_audit stores field-change history, not import staging.",
+      "B": "sys_audit stores field-change history, not import staging.",
+      "C": "The target is only written by the transform — raw data never lands there first.",
       "D": "Update sets capture configuration changes, not imported data rows."
     },
     "references": [
@@ -5872,7 +5873,7 @@
     "options": [
       {
         "id": "A",
-        "text": "A Data Source"
+        "text": "An ACL"
       },
       {
         "id": "B",
@@ -5880,21 +5881,21 @@
       },
       {
         "id": "C",
-        "text": "A coalesce field"
+        "text": "A Data Source"
       },
       {
         "id": "D",
-        "text": "An ACL"
+        "text": "A coalesce field"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "A Data Source defines where the data comes from and how it's formatted (file, FTP, JDBC, etc.). It feeds the import set table; a transform map then maps those rows onto the target table.",
     "distractor_notes": {
+      "A": "ACLs govern access, not data ingestion.",
       "B": "A transform map maps staged rows to the target — it doesn't define the external connection.",
-      "C": "Coalesce controls match-on-update behavior, not the source connection.",
-      "D": "ACLs govern access, not data ingestion."
+      "D": "Coalesce controls match-on-update behavior, not the source connection."
     },
     "references": [
       {
@@ -5920,29 +5921,29 @@
     "options": [
       {
         "id": "A",
-        "text": "An onBefore transform script"
-      },
-      {
-        "id": "B",
         "text": "An onComplete transform script"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "A scheduled job"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "A UI policy"
+      },
+      {
+        "id": "D",
+        "text": "An onBefore transform script"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "onBefore transform scripts run for each row just before it's written, so you can clean or reshape the value (like normalizing phone formats) before it lands. onComplete runs once at the end — too late for per-row edits.",
     "distractor_notes": {
-      "B": "onComplete fires once after the whole transform, not per row before write.",
-      "C": "A scheduled job runs on a timer, unrelated to per-row transform logic.",
-      "D": "UI policies act on forms, not on server-side imports."
+      "A": "onComplete fires once after the whole transform, not per row before write.",
+      "B": "A scheduled job runs on a timer, unrelated to per-row transform logic.",
+      "C": "UI policies act on forms, not on server-side imports."
     },
     "references": [
       {
@@ -5968,11 +5969,11 @@
     "options": [
       {
         "id": "A",
-        "text": "A MID Server using outbound connections"
+        "text": "Opening an inbound firewall rule to the database"
       },
       {
         "id": "B",
-        "text": "Opening an inbound firewall rule to the database"
+        "text": "A MID Server using outbound connections"
       },
       {
         "id": "C",
@@ -5984,11 +5985,11 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "A MID Server is a lightweight app installed inside the customer network. It initiates outbound connections to the instance, so internal systems stay reachable without exposing inbound ports — the secure bridge for on-prem integrations and Discovery.",
     "distractor_notes": {
-      "B": "Opening inbound ports is exactly the exposure the MID Server avoids.",
+      "A": "Opening inbound ports is exactly the exposure the MID Server avoids.",
       "C": "Inbound email actions process email, not database access.",
       "D": "Client scripts run in the browser and can't reach an on-prem database."
     },
@@ -6016,29 +6017,29 @@
     "options": [
       {
         "id": "A",
-        "text": "IntegrationHub"
+        "text": "Access control rules"
       },
       {
         "id": "B",
-        "text": "Import sets"
+        "text": "IntegrationHub"
       },
       {
         "id": "C",
-        "text": "Update sets"
+        "text": "Import sets"
       },
       {
         "id": "D",
-        "text": "Access control rules"
+        "text": "Update sets"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "IntegrationHub delivers spokes — packaged, low-code actions usable inside Flow Designer to talk to external systems without writing REST by hand. It's how you wire integrations into automations quickly.",
     "distractor_notes": {
-      "B": "Import sets bring data in for transformation; they don't provide flow actions.",
-      "C": "Update sets move configuration between instances.",
-      "D": "ACLs control access, not integrations."
+      "A": "ACLs control access, not integrations.",
+      "C": "Import sets bring data in for transformation; they don't provide flow actions.",
+      "D": "Update sets move configuration between instances."
     },
     "references": [
       {
@@ -6064,29 +6065,29 @@
     "options": [
       {
         "id": "A",
-        "text": "An outbound REST message"
+        "text": "A coalesce field"
       },
       {
         "id": "B",
-        "text": "An inbound email action"
-      },
-      {
-        "id": "C",
         "text": "A transform map"
       },
       {
+        "id": "C",
+        "text": "An inbound email action"
+      },
+      {
         "id": "D",
-        "text": "A coalesce field"
+        "text": "An outbound REST message"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Outbound REST is the standard way to call modern JSON/HTTP APIs from ServiceNow. You define the endpoint, method, and auth, then invoke it from scripts or flows. SOAP exists for legacy XML services, but REST fits a modern JSON API.",
     "distractor_notes": {
-      "B": "Inbound email actions handle incoming email, not outbound API calls.",
-      "C": "Transform maps move imported rows to tables; they don't call external APIs.",
-      "D": "Coalesce is about matching records on import."
+      "A": "Coalesce is about matching records on import.",
+      "B": "Transform maps move imported rows to tables; they don't call external APIs.",
+      "C": "Inbound email actions handle incoming email, not outbound API calls."
     },
     "references": [
       {
@@ -6116,15 +6117,15 @@
       },
       {
         "id": "B",
-        "text": "Coalesce is recalculated twice per row"
+        "text": "Business rules only run on the staging table"
       },
       {
         "id": "C",
-        "text": "The import set table is encrypted on write"
+        "text": "Coalesce is recalculated twice per row"
       },
       {
         "id": "D",
-        "text": "Business rules only run on the staging table"
+        "text": "The import set table is encrypted on write"
       }
     ],
     "correct": [
@@ -6132,9 +6133,9 @@
     ],
     "rationale": "With 'Run business rules' on, writing each transformed row fires the target table's business rules — which can mean notifications, recalculations, and slower imports. It's sometimes necessary for correctness, but it's a known performance and side-effect trade-off.",
     "distractor_notes": {
-      "B": "Coalesce isn't doubled by this setting.",
-      "C": "Encryption isn't toggled by the run-business-rules option.",
-      "D": "The point of the setting is that rules run on the TARGET table during transform, not only staging."
+      "B": "The point of the setting is that rules run on the TARGET table during transform, not only staging.",
+      "C": "Coalesce isn't doubled by this setting.",
+      "D": "Encryption isn't toggled by the run-business-rules option."
     },
     "references": [
       {
@@ -6164,15 +6165,15 @@
       },
       {
         "id": "B",
-        "text": "A data source"
-      },
-      {
-        "id": "C",
         "text": "A business rule"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "A dictionary override"
+      },
+      {
+        "id": "D",
+        "text": "A data source"
       }
     ],
     "correct": [
@@ -6180,9 +6181,9 @@
     ],
     "rationale": "A transform map is the bridge: it defines how each import set column maps to a target table field, plus coalesce and scripts. The data source brings rows in; the transform map decides where each value goes.",
     "distractor_notes": {
-      "B": "The data source defines the external connection/format, not the field mapping.",
-      "C": "Business rules run logic on records; they don't define import field mappings.",
-      "D": "Dictionary overrides change field behavior on extended tables, unrelated to import mapping."
+      "B": "Business rules run logic on records; they don't define import field mappings.",
+      "C": "Dictionary overrides change field behavior on extended tables, unrelated to import mapping.",
+      "D": "The data source defines the external connection/format, not the field mapping."
     },
     "references": [
       {
@@ -6212,7 +6213,7 @@
       },
       {
         "id": "B",
-        "text": "A coalesce match updates the existing record instead of inserting a new one"
+        "text": "Import sets permanently replace the target table"
       },
       {
         "id": "C",
@@ -6220,17 +6221,17 @@
       },
       {
         "id": "D",
-        "text": "Import sets permanently replace the target table"
+        "text": "A coalesce match updates the existing record instead of inserting a new one"
       }
     ],
     "correct": [
       "A",
-      "B"
+      "D"
     ],
     "rationale": "Two core truths: data stages in an import set table first, and coalescing on a matching field updates the existing record rather than duplicating it. Together they make repeatable imports safe and idempotent.",
     "distractor_notes": {
-      "C": "Transform maps write to the TARGET table, not back to the data source.",
-      "D": "Imports add or update rows; they don't replace the entire target table."
+      "B": "Imports add or update rows; they don't replace the entire target table.",
+      "C": "Transform maps write to the TARGET table, not back to the data source."
     },
     "references": [
       {
@@ -6256,29 +6257,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Running Discovery against on-premises infrastructure"
-      },
-      {
-        "id": "B",
         "text": "Reaching an internal database behind the firewall without inbound ports"
       },
       {
+        "id": "B",
+        "text": "Replacing the need for any authentication on integrations"
+      },
+      {
         "id": "C",
-        "text": "Storing the instance's encrypted attachments"
+        "text": "Running Discovery against on-premises infrastructure"
       },
       {
         "id": "D",
-        "text": "Replacing the need for any authentication on integrations"
+        "text": "Storing the instance's encrypted attachments"
       }
     ],
     "correct": [
       "A",
-      "B"
+      "C"
     ],
     "rationale": "MID Servers shine for on-prem work: they run Discovery inside the network and bridge to internal systems via outbound connections, so no inbound ports are exposed. They don't store data or remove the need for authentication.",
     "distractor_notes": {
-      "C": "Attachment storage is handled by the platform, not the MID Server.",
-      "D": "Integrations still authenticate; the MID Server is a connectivity bridge, not an auth bypass."
+      "B": "Integrations still authenticate; the MID Server is a connectivity bridge, not an auth bypass.",
+      "D": "Attachment storage is handled by the platform, not the MID Server."
     },
     "references": [
       {
@@ -6304,7 +6305,7 @@
     "options": [
       {
         "id": "A",
-        "text": "A scheduled data import."
+        "text": "A watch list entry."
       },
       {
         "id": "B",
@@ -6316,17 +6317,17 @@
       },
       {
         "id": "D",
-        "text": "A watch list entry."
+        "text": "A scheduled data import."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "A scheduled import runs a data source load on a defined cadence (for example, nightly), then the transform map processes the staged rows — fully hands-off recurring ingestion.",
     "distractor_notes": {
+      "A": "Watch lists handle notifications.",
       "B": "Coalesce controls record matching, not scheduling.",
-      "C": "UI policies act on forms.",
-      "D": "Watch lists handle notifications."
+      "C": "UI policies act on forms."
     },
     "references": [
       {
@@ -6352,29 +6353,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Apply multiple transform maps to different target tables."
-      },
-      {
-        "id": "B",
         "text": "It's impossible; you need two separate files"
       },
       {
+        "id": "B",
+        "text": "Store both in one record via a watch list"
+      },
+      {
         "id": "C",
-        "text": "Use a coalesce field to split the file"
+        "text": "Apply multiple transform maps to different target tables."
       },
       {
         "id": "D",
-        "text": "Store both in one record via a watch list"
+        "text": "Use a coalesce field to split the file"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "An import set table can have more than one transform map, each writing to a different target table. That lets a single load populate users and locations from the same staged data.",
     "distractor_notes": {
-      "B": "Multiple transform maps make a single file workable for several targets.",
-      "C": "Coalesce matches records; it doesn't split files across tables.",
-      "D": "Watch lists are for notifications, not data routing."
+      "A": "Multiple transform maps make a single file workable for several targets.",
+      "B": "Watch lists are for notifications, not data routing.",
+      "D": "Coalesce matches records; it doesn't split files across tables."
     },
     "references": [
       {
@@ -6400,15 +6401,15 @@
     "options": [
       {
         "id": "A",
-        "text": "A source script on the field map."
-      },
-      {
-        "id": "B",
         "text": "Add an ACL on the field"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Create a UI policy rule."
+      },
+      {
+        "id": "C",
+        "text": "A source script on the field map."
       },
       {
         "id": "D",
@@ -6416,12 +6417,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "A field map can use a source script to derive the target value (for example, concatenating two columns) instead of a straight column-to-field copy. It's the per-field hook for light transformation logic.",
     "distractor_notes": {
-      "B": "ACLs control access, not value derivation during import.",
-      "C": "UI policies run on forms, not server-side transforms.",
+      "A": "ACLs control access, not value derivation during import.",
+      "B": "UI policies run on forms, not server-side transforms.",
       "D": "Coalesce decides match-on-update, not value computation."
     },
     "references": [
@@ -6448,11 +6449,11 @@
     "options": [
       {
         "id": "A",
-        "text": "The inbound REST Table API"
+        "text": "An outbound REST message"
       },
       {
         "id": "B",
-        "text": "An outbound REST message"
+        "text": "The inbound REST Table API"
       },
       {
         "id": "C",
@@ -6464,11 +6465,11 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "The Table API (inbound REST) lets external systems create, read, update, and delete records over HTTP using standard methods — the direct path for an outside app to insert incidents.",
     "distractor_notes": {
-      "B": "Outbound REST is ServiceNow calling out, not receiving inbound calls.",
+      "A": "Outbound REST is ServiceNow calling out, not receiving inbound calls.",
       "C": "Scheduled jobs run internal tasks on a timer.",
       "D": "Coalesce is an import-matching concept."
     },
@@ -6496,29 +6497,29 @@
     "options": [
       {
         "id": "A",
-        "text": "OAuth 2.0"
-      },
-      {
-        "id": "B",
         "text": "Basic auth with a shared admin password"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "No authentication"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "A coalesce token"
+      },
+      {
+        "id": "D",
+        "text": "OAuth 2.0"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "OAuth 2.0 issues scoped, revocable tokens, avoiding stored passwords — a stronger choice for ongoing integrations. Basic auth embeds credentials, and no auth is insecure.",
     "distractor_notes": {
-      "B": "Basic auth stores a reusable password and is weaker for ongoing integrations.",
-      "C": "No authentication exposes the endpoint to anyone.",
-      "D": "There's no such thing as a coalesce token; coalesce is for imports."
+      "A": "Basic auth stores a reusable password and is weaker for ongoing integrations.",
+      "B": "No authentication exposes the endpoint to anyone.",
+      "C": "There's no such thing as a coalesce token; coalesce is for imports."
     },
     "references": [
       {
@@ -6544,29 +6545,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A scheduled import of the file."
+        "text": "A simple UI policy."
       },
       {
         "id": "B",
-        "text": "A real-time inbound REST call per record"
-      },
-      {
-        "id": "C",
         "text": "An outbound SOAP call every minute"
       },
       {
+        "id": "C",
+        "text": "A real-time inbound REST call per record"
+      },
+      {
         "id": "D",
-        "text": "A simple UI policy."
+        "text": "A scheduled import of the file."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "When the source is a periodic file, batch ingestion via a scheduled import (data source plus transform map) matches the cadence. Real-time APIs suit event-driven, per-record integration — not a nightly file.",
     "distractor_notes": {
-      "B": "Real-time REST doesn't fit a once-nightly file export.",
-      "C": "Polling SOAP every minute is wasteful for nightly data.",
-      "D": "UI policies are form-only and unrelated to ingestion."
+      "A": "UI policies are form-only and unrelated to ingestion.",
+      "B": "Polling SOAP every minute is wasteful for nightly data.",
+      "C": "Real-time REST doesn't fit a once-nightly file export."
     },
     "references": [
       {
@@ -6592,29 +6593,29 @@
     "options": [
       {
         "id": "A",
-        "text": "With no coalesce match, a new record is inserted"
+        "text": "The instance reboots"
       },
       {
         "id": "B",
-        "text": "The entire import aborts"
-      },
-      {
-        "id": "C",
         "text": "The row updates every existing record"
       },
       {
+        "id": "C",
+        "text": "With no coalesce match, a new record is inserted"
+      },
+      {
         "id": "D",
-        "text": "The instance reboots"
+        "text": "The entire import aborts"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "If there's no value to match on, the engine can't find an existing record, so it inserts a new one. That's why a poorly chosen or empty coalesce field can produce unexpected duplicates.",
     "distractor_notes": {
-      "B": "A single empty coalesce value doesn't abort the whole import.",
-      "C": "It won't mass-update every record; an empty value just fails to match.",
-      "D": "Imports don't reboot the instance."
+      "A": "Imports don't reboot the instance.",
+      "B": "It won't mass-update every record; an empty value just fails to match.",
+      "D": "A single empty coalesce value doesn't abort the whole import."
     },
     "references": [
       {
@@ -6640,7 +6641,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Periodically clear old import set data"
+        "text": "Move the rows into the Incident table"
       },
       {
         "id": "B",
@@ -6648,7 +6649,7 @@
       },
       {
         "id": "C",
-        "text": "Move the rows into the Incident table"
+        "text": "Periodically clear old import set data"
       },
       {
         "id": "D",
@@ -6656,12 +6657,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Import set tables are staging; processed rows can be cleared on a schedule to control growth without affecting the transformed target data. Leaving them to balloon wastes storage.",
     "distractor_notes": {
+      "A": "Staging rows shouldn't be repurposed as incidents.",
       "B": "They don't auto-purge instantly; cleanup is a maintenance task.",
-      "C": "Staging rows shouldn't be repurposed as incidents.",
       "D": "Encryption doesn't address table growth."
     },
     "references": [
@@ -6688,15 +6689,15 @@
     "options": [
       {
         "id": "A",
-        "text": "The transform map Order value."
+        "text": "The alphabetical table name"
       },
       {
         "id": "B",
-        "text": "A coalesce field map."
+        "text": "The transform map Order value."
       },
       {
         "id": "C",
-        "text": "The alphabetical table name"
+        "text": "A coalesce field map."
       },
       {
         "id": "D",
@@ -6704,12 +6705,12 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Transform maps have an Order field that controls execution sequence when multiple maps run against the same import set — lower runs first. That lets you populate prerequisite data before dependent data.",
     "distractor_notes": {
-      "B": "Coalesce affects matching, not run order.",
-      "C": "Order is explicit, not based on table name spelling.",
+      "A": "Order is explicit, not based on table name spelling.",
+      "C": "Coalesce affects matching, not run order.",
       "D": "UI policies run on forms."
     },
     "references": [
@@ -6740,11 +6741,11 @@
       },
       {
         "id": "B",
-        "text": "Only by typing rows into a UI policy"
+        "text": "Only through a watch list"
       },
       {
         "id": "C",
-        "text": "Only through a watch list"
+        "text": "Only by typing rows into a UI policy"
       },
       {
         "id": "D",
@@ -6756,8 +6757,8 @@
     ],
     "rationale": "Data sources support multiple formats and connections — file uploads (CSV/Excel), JDBC to a database, and more — defining how rows are pulled in before transformation.",
     "distractor_notes": {
-      "B": "UI policies don't ingest data.",
-      "C": "Watch lists handle notifications.",
+      "B": "Watch lists handle notifications.",
+      "C": "UI policies don't ingest data.",
       "D": "Encryption protects data; it isn't an ingestion method."
     },
     "references": [
@@ -6784,11 +6785,11 @@
     "options": [
       {
         "id": "A",
-        "text": "The inbound Table API lets external systems create and update records"
+        "text": "REST replaces the need for ACLs on the affected tables"
       },
       {
         "id": "B",
-        "text": "Outbound REST lets ServiceNow call an external API"
+        "text": "The inbound Table API lets external systems create and update records"
       },
       {
         "id": "C",
@@ -6796,17 +6797,17 @@
       },
       {
         "id": "D",
-        "text": "REST replaces the need for ACLs on the affected tables"
+        "text": "Outbound REST lets ServiceNow call an external API"
       }
     ],
     "correct": [
-      "A",
-      "B"
+      "B",
+      "D"
     ],
     "rationale": "Inbound (Table API) supports external create/update; outbound REST calls external services. REST integrations authenticate (basic, OAuth), and ACLs still govern what the integration user can do.",
     "distractor_notes": {
-      "C": "REST supports authentication such as basic and OAuth 2.0.",
-      "D": "ACLs still apply to the integration user's access."
+      "A": "ACLs still apply to the integration user's access.",
+      "C": "REST supports authentication such as basic and OAuth 2.0."
     },
     "references": [
       {
@@ -6832,29 +6833,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A data source defining the connection."
-      },
-      {
-        "id": "B",
         "text": "A transform map to the target table."
       },
       {
+        "id": "B",
+        "text": "A UI policy that validates the file"
+      },
+      {
         "id": "C",
-        "text": "A watch list that routes the rows"
+        "text": "A data source defining the connection."
       },
       {
         "id": "D",
-        "text": "A UI policy that validates the file"
+        "text": "A watch list that routes the rows"
       }
     ],
     "correct": [
       "A",
-      "B"
+      "C"
     ],
     "rationale": "The pipeline is: data source brings rows into a staging import set table, then a transform map writes them to the target. Watch lists and UI policies aren't part of importing.",
     "distractor_notes": {
-      "C": "Watch lists handle notifications, not data routing.",
-      "D": "UI policies act on forms, not server-side import validation."
+      "B": "UI policies act on forms, not server-side import validation.",
+      "D": "Watch lists handle notifications, not data routing."
     },
     "references": [
       {

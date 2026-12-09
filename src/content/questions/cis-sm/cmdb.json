@@ -11,7 +11,7 @@
     "options": [
       {
         "id": "A",
-        "text": "CIs in cmdb_ci_server and all of its parent classes"
+        "text": "CIs in cmdb_ci_server and all of its child classes"
       },
       {
         "id": "B",
@@ -19,21 +19,21 @@
       },
       {
         "id": "C",
-        "text": "Only CIs defined directly in cmdb_ci_server"
+        "text": "CIs in cmdb_ci_server and all of its parent classes"
       },
       {
         "id": "D",
-        "text": "CIs in cmdb_ci_server and all of its child classes"
+        "text": "Only CIs defined directly in cmdb_ci_server"
       }
     ],
     "correct": [
-      "D"
+      "A"
     ],
     "rationale": "Querying a parent table returns that class plus everything that extends it, because child classes inherit from the parent. So cmdb_ci_server returns all server subtypes — a comprehensive 'all servers' view.",
     "distractor_notes": {
-      "A": "Querying a table never pulls in its parent (more abstract) classes.",
       "B": "It returns every server subtype, not just Windows.",
-      "C": "Direct-class-only isn't the default; descendants are included."
+      "C": "Querying a table never pulls in its parent (more abstract) classes.",
+      "D": "Direct-class-only isn't the default; descendants are included."
     },
     "references": [
       {
@@ -59,15 +59,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Class Downgrade type."
-      },
-      {
-        "id": "B",
         "text": "Upgrade to a subclass."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Class Change type."
+      },
+      {
+        "id": "C",
+        "text": "Class Downgrade type."
       },
       {
         "id": "D",
@@ -75,12 +75,12 @@
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Going from a base class to a more specific child class is a Class Upgrade — the CI becomes more precisely typed. The opposite (specific to general) is a Class Downgrade; switching between unrelated classes is a Class Switch.",
     "distractor_notes": {
-      "A": "Downgrade is moving to a more general/parent class, the reverse.",
-      "C": "'Class Change' isn't the specific term for base-to-subclass refinement.",
+      "B": "'Class Change' isn't the specific term for base-to-subclass refinement.",
+      "C": "Downgrade is moving to a more general/parent class, the reverse.",
       "D": "A switch moves between sibling/unrelated classes, not parent-to-child."
     },
     "references": [
@@ -107,7 +107,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The Shazzam probe"
+        "text": "The CMDB Health scanner"
       },
       {
         "id": "B",
@@ -119,7 +119,7 @@
       },
       {
         "id": "D",
-        "text": "The CMDB Health scanner"
+        "text": "The Shazzam probe"
       }
     ],
     "correct": [
@@ -127,9 +127,9 @@
     ],
     "rationale": "IRE is the single front door to the CMDB. Routing discovery and integrations through it applies consistent identification (preventing duplicate CIs) and reconciliation (preventing weak sources from overwriting authoritative data).",
     "distractor_notes": {
-      "A": "Shazzam scans ports; it doesn't resolve identity.",
+      "A": "Health scanning measures quality after the fact; it isn't the ingestion gate.",
       "B": "The MID Server executes work; identity resolution happens in IRE.",
-      "D": "Health scanning measures quality after the fact; it isn't the ingestion gate."
+      "D": "Shazzam scans ports; it doesn't resolve identity."
     },
     "references": [
       {
@@ -155,11 +155,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Class Merge"
+        "text": "Class Switch"
       },
       {
         "id": "B",
-        "text": "Class Switch"
+        "text": "Class Merge"
       },
       {
         "id": "C",
@@ -175,8 +175,8 @@
     ],
     "rationale": "Going from a more specific class to a more general (parent) class is a Class Downgrade — the CI becomes less precisely typed. The reverse (parent to child) is a Class Upgrade.",
     "distractor_notes": {
-      "A": "Merge combines duplicate CIs; it isn't a reclassification direction.",
-      "B": "Switch moves between unrelated/sibling classes.",
+      "A": "Switch moves between unrelated/sibling classes.",
+      "B": "Merge combines duplicate CIs; it isn't a reclassification direction.",
       "D": "Upgrade is the opposite — toward a more specific class."
     },
     "references": [
@@ -203,29 +203,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Opens ports on the target"
+        "text": "Matches or creates the CI."
       },
       {
         "id": "B",
-        "text": "Calculates CMDB Health"
-      },
-      {
-        "id": "C",
         "text": "Sends notification emails"
       },
       {
+        "id": "C",
+        "text": "Calculates CMDB Health"
+      },
+      {
         "id": "D",
-        "text": "Matches or creates the CI."
+        "text": "Opens ports on the target"
       }
     ],
     "correct": [
-      "D"
+      "A"
     ],
     "rationale": "Identification takes the classified device's data, applies the identifier rules, and resolves identity — update the matched CI or insert a new one. It's the create/update decision point that keeps the CMDB free of duplicates.",
     "distractor_notes": {
-      "A": "Opening/scanning ports is the port scan phase.",
-      "B": "Health calculation is a separate, later function.",
-      "C": "Emails are unrelated to the identification phase."
+      "B": "Emails are unrelated to the identification phase.",
+      "C": "Health calculation is a separate, later function.",
+      "D": "Opening/scanning ports is the port scan phase."
     },
     "references": [
       {
@@ -251,29 +251,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Set priority among sources updating the same attributes."
-      },
-      {
-        "id": "B",
         "text": "Specify the criterion attributes that uniquely identify a CI"
       },
       {
+        "id": "B",
+        "text": "Control which users can edit a CI form"
+      },
+      {
         "id": "C",
-        "text": "Reclassify CIs into parent or child tables"
+        "text": "Set priority among sources updating the same attributes."
       },
       {
         "id": "D",
-        "text": "Control which users can edit a CI form"
+        "text": "Reclassify CIs into parent or child tables"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "When several authorized sources can write the same attribute, precedence breaks the tie — the higher-precedence source's value wins, making updates deterministic instead of last-write-wins. It governs whose data prevails, not how CIs are matched.",
     "distractor_notes": {
-      "B": "That describes identifier entries (identification), not precedence.",
-      "C": "Reclassification moves CIs between classes; it's unrelated to source priority.",
-      "D": "Edit access is controlled by roles/ACLs, not precedence rules."
+      "A": "That describes identifier entries (identification), not precedence.",
+      "B": "Edit access is controlled by roles/ACLs, not precedence rules.",
+      "D": "Reclassification moves CIs between classes; it's unrelated to source priority."
     },
     "references": [
       {
@@ -299,11 +299,11 @@
     "options": [
       {
         "id": "A",
-        "text": "The criterion attributes that uniquely identify a CI"
+        "text": "Which sources may update a table or attributes."
       },
       {
         "id": "B",
-        "text": "Which sources may update a table or attributes."
+        "text": "How duplicate CIs are tracked until resolved"
       },
       {
         "id": "C",
@@ -311,17 +311,17 @@
       },
       {
         "id": "D",
-        "text": "How duplicate CIs are tracked until resolved"
+        "text": "The criterion attributes that uniquely identify a CI"
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Reconciliation rules enforce data authority: they name which source(s) may write a given table or attribute, so a less trustworthy integration can't overwrite values owned by the authoritative one. Identity matching is a separate job done by identifiers.",
     "distractor_notes": {
-      "A": "Identifying a CI is the role of identifier entries, not reconciliation.",
+      "B": "Tracking duplicates is the de-duplication mechanism, not reconciliation.",
       "C": "Reclassification is a different CMDB function entirely.",
-      "D": "Tracking duplicates is the de-duplication mechanism, not reconciliation."
+      "D": "Identifying a CI is the role of identifier entries, not reconciliation."
     },
     "references": [
       {
@@ -351,25 +351,25 @@
       },
       {
         "id": "B",
-        "text": "It uses identifier entries"
+        "text": "It controls which users can edit a CI class"
       },
       {
         "id": "C",
-        "text": "It defines how long a CI is retained before deletion"
+        "text": "It uses identifier entries"
       },
       {
         "id": "D",
-        "text": "It controls which users can edit a CI class"
+        "text": "It defines how long a CI is retained before deletion"
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Identification rules answer 'is this the same CI I already have?' Each rule holds identifier entries whose criterion attributes (serial, name, etc.) are compared to existing records to match, insert, or flag a duplicate.",
     "distractor_notes": {
       "A": "Choosing the authoritative source is a reconciliation rule's job.",
-      "C": "Retention/deletion is a lifecycle (Data Manager) concern.",
-      "D": "Edit access is governed by roles/ACLs, not identification rules."
+      "B": "Edit access is governed by roles/ACLs, not identification rules.",
+      "D": "Retention/deletion is a lifecycle (Data Manager) concern."
     },
     "references": [
       {
@@ -395,29 +395,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A CI first discovered by ServiceNow is then discovered by Altiris — the update is allowed"
-      },
-      {
-        "id": "B",
-        "text": "A CI first discovered by Altiris is then discovered by ServiceNow"
-      },
-      {
-        "id": "C",
         "text": "A CI first discovered by ServiceNow is then discovered by SCCM — the update is allowed"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "A CI first discovered by Altiris is then discovered by SCCM — the update is allowed"
+      },
+      {
+        "id": "C",
+        "text": "A CI first discovered by ServiceNow is then discovered by Altiris — the update is allowed"
+      },
+      {
+        "id": "D",
+        "text": "A CI first discovered by Altiris is then discovered by ServiceNow"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "With lower order = higher precedence, ServiceNow (100) outranks Altiris (200) and SCCM (300). A higher-precedence source may overwrite a lower one, so when ServiceNow (100) follows Altiris (200), the update is allowed. The reverse — lower-precedence overwriting higher — is blocked.",
     "distractor_notes": {
-      "A": "Altiris (200) is lower precedence than ServiceNow (100), so it can't overwrite it.",
-      "C": "SCCM (300) is lower precedence than ServiceNow (100); the update is blocked.",
-      "D": "SCCM (300) is lower precedence than Altiris (200); it can't overwrite Altiris."
+      "A": "SCCM (300) is lower precedence than ServiceNow (100); the update is blocked.",
+      "B": "SCCM (300) is lower precedence than Altiris (200); it can't overwrite Altiris.",
+      "C": "Altiris (200) is lower precedence than ServiceNow (100), so it can't overwrite it."
     },
     "references": [
       {
@@ -443,29 +443,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The two values are concatenated"
+        "text": "Discovery's value overwrites SCCM because Discovery always wins"
       },
       {
         "id": "B",
-        "text": "The CI is deleted due to the conflict"
-      },
-      {
-        "id": "C",
         "text": "The SCCM-sourced OS value is retained"
       },
       {
+        "id": "C",
+        "text": "The two values are concatenated"
+      },
+      {
         "id": "D",
-        "text": "Discovery's value overwrites SCCM because Discovery always wins"
+        "text": "The CI is deleted due to the conflict"
       }
     ],
     "correct": [
-      "C"
+      "B"
     ],
     "rationale": "That's the whole point of reconciliation: the rule makes SCCM authoritative for OS, so Discovery — even though it can update other attributes — can't clobber the OS field. The authoritative value stands, keeping the attribute trustworthy.",
     "distractor_notes": {
-      "A": "Reconciliation keeps one authoritative value; it never concatenates.",
-      "B": "Conflicting values don't delete CIs.",
-      "D": "Discovery does not automatically win; reconciliation overrides that per attribute."
+      "A": "Discovery does not automatically win; reconciliation overrides that per attribute.",
+      "C": "Reconciliation keeps one authoritative value; it never concatenates.",
+      "D": "Conflicting values don't delete CIs."
     },
     "references": [
       {
@@ -495,7 +495,7 @@
       },
       {
         "id": "B",
-        "text": "Insert a new CI when no match is found"
+        "text": "Update an existing CI it matched via identifier entries"
       },
       {
         "id": "C",
@@ -503,7 +503,7 @@
       },
       {
         "id": "D",
-        "text": "Update an existing CI it matched via identifier entries"
+        "text": "Insert a new CI when no match is found"
       }
     ],
     "correct": [
@@ -539,15 +539,15 @@
     "options": [
       {
         "id": "A",
-        "text": "A CMDB Health completeness alert"
-      },
-      {
-        "id": "B",
         "text": "A data certification filter"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "A de-duplication task."
+      },
+      {
+        "id": "C",
+        "text": "A CMDB Health completeness alert"
       },
       {
         "id": "D",
@@ -555,12 +555,12 @@
       }
     ],
     "correct": [
-      "C"
+      "B"
     ],
     "rationale": "When records resolve to the same real-world item, IRE raises de-duplication tasks. An admin confirms the duplicate set and merges them, collapsing the records into one CI while preserving relationships.",
     "distractor_notes": {
-      "A": "Completeness measures missing attributes, not duplicate identity collisions.",
-      "B": "Certification asks humans to verify data; it isn't the merge mechanism.",
+      "A": "Certification asks humans to verify data; it isn't the merge mechanism.",
+      "C": "Completeness measures missing attributes, not duplicate identity collisions.",
       "D": "Reconciliation governs attribute authority; it doesn't create duplicate-merge tasks."
     },
     "references": [
@@ -587,29 +587,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A reconciliation exclusion"
-      },
-      {
-        "id": "B",
-        "text": "An independent identifier"
-      },
-      {
-        "id": "C",
         "text": "A dependent identifier."
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "A reconciliation exclusion"
+      },
+      {
+        "id": "C",
         "text": "A data certification task"
+      },
+      {
+        "id": "D",
+        "text": "An independent identifier"
       }
     ],
     "correct": [
-      "C"
+      "A"
     ],
     "rationale": "Dependent identifiers handle CIs that aren't unique alone. IRE identifies them only in combination with a qualifying related CI (the hosting server), using the relationship plus the dependent CI's attributes to pin down identity.",
     "distractor_notes": {
-      "A": "Reconciliation governs attribute authority, not contextual identity.",
-      "B": "An independent identifier assumes the CI is uniquely identifiable on its own — exactly what's not true here.",
-      "D": "Certification is a human verification process, not identity resolution."
+      "B": "Reconciliation governs attribute authority, not contextual identity.",
+      "C": "Certification is a human verification process, not identity resolution.",
+      "D": "An independent identifier assumes the CI is uniquely identifiable on its own — exactly what's not true here."
     },
     "references": [
       {
@@ -631,19 +631,19 @@
     "subdomain": "CI identifier",
     "difficulty": "recall",
     "type": "single_select",
-    "stem": "What is a CI Identifier (cmdb_identifier) in the IRE framework?",
+    "stem": "When you write identification rules for Discovery-sourced CIs, what does a CI Identifier (cmdb_identifier) record represent?",
     "options": [
       {
         "id": "A",
-        "text": "The reconciliation precedence number for a source"
+        "text": "The sys_id automatically assigned to every record"
       },
       {
         "id": "B",
-        "text": "A physical asset tag on hardware"
+        "text": "The reconciliation precedence number for a source"
       },
       {
         "id": "C",
-        "text": "The sys_id automatically assigned to every record"
+        "text": "A physical asset tag on hardware"
       },
       {
         "id": "D",
@@ -655,9 +655,9 @@
     ],
     "rationale": "A CI Identifier is the class-level container for the identifier entries (ordered sets of criterion attributes) IRE evaluates to match incoming data. Independent vs dependent identifiers determine whether the CI can be identified alone or only via a related CI.",
     "distractor_notes": {
-      "A": "Source precedence is part of reconciliation, not the identifier definition.",
-      "B": "Asset tags are physical labels, unrelated to the IRE construct.",
-      "C": "sys_id is the platform's internal key, not a configurable matching definition."
+      "A": "sys_id is the platform's internal key, not a configurable matching definition.",
+      "B": "Source precedence is part of reconciliation, not the identifier definition.",
+      "C": "Asset tags are physical labels, unrelated to the IRE construct."
     },
     "references": [
       {
@@ -683,7 +683,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Compliance, Correctness, Completeness"
+        "text": "Correctness, Completeness, Duplicates"
       },
       {
         "id": "B",
@@ -691,21 +691,21 @@
       },
       {
         "id": "C",
-        "text": "Correctness, Completeness, Duplicates"
+        "text": "Compliance, Completeness, Audit"
       },
       {
         "id": "D",
-        "text": "Compliance, Completeness, Audit"
+        "text": "Compliance, Correctness, Completeness"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "CMDB Health rolls up three dimensions: Compliance (do CIs meet required attributes/standards), Correctness (are values/relationships accurate, e.g., no stale or orphan data), and Completeness (are expected records and fields present). Together they give a single read on data quality.",
     "distractor_notes": {
+      "A": "Duplicates are a symptom measured under correctness, not one of the three top scores; this set also omits Compliance.",
       "B": "'Reconciled' isn't a standard health-score dimension.",
-      "C": "Duplicates are a symptom measured under correctness, not one of the three top scores; this set also omits Compliance.",
-      "D": "'Audit' isn't one of the three calculated health scores."
+      "C": "'Audit' isn't one of the three calculated health scores."
     },
     "references": [
       {
@@ -731,7 +731,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Compliance"
+        "text": "Completeness"
       },
       {
         "id": "B",
@@ -739,21 +739,21 @@
       },
       {
         "id": "C",
-        "text": "Reconciliation"
+        "text": "Compliance"
       },
       {
         "id": "D",
-        "text": "Completeness"
+        "text": "Reconciliation"
       }
     ],
     "correct": [
-      "D"
+      "A"
     ],
     "rationale": "Completeness asks 'is anything missing?' — are the records that should exist there, and are the required fields populated. Correctness is about accuracy of what's present; Compliance is about meeting defined standards/policies.",
     "distractor_notes": {
-      "A": "Compliance checks adherence to standards, not whether data is present.",
       "B": "Correctness measures accuracy (e.g., stale/orphan data), not presence.",
-      "C": "Reconciliation isn't one of the three health dimensions."
+      "C": "Compliance checks adherence to standards, not whether data is present.",
+      "D": "Reconciliation isn't one of the three health dimensions."
     },
     "references": [
       {
@@ -779,11 +779,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Service Groups, Identification Rules, and Dependency Rules"
+        "text": "Service Candidates, Service Groups, and Data Refresh Rules"
       },
       {
         "id": "B",
-        "text": "Service Candidates, Service Groups, and Data Refresh Rules"
+        "text": "Service Groups, Identification Rules, and Dependency Rules"
       },
       {
         "id": "C",
@@ -799,8 +799,8 @@
     ],
     "rationale": "CI Class Manager is the data-model cockpit: from a class you create/manage its tables and columns, its identification rules and identifier entries, its dependencies, and its reconciliation rules. Service candidates/groups are Service Mapping constructs, not CI Class Manager items.",
     "distractor_notes": {
-      "A": "Service groups aren't CI Class Manager items, and this omits the core tables/identifiers.",
-      "B": "Service candidates and groups belong to Service Mapping, not CI Class Manager.",
+      "A": "Service candidates and groups belong to Service Mapping, not CI Class Manager.",
+      "B": "Service groups aren't CI Class Manager items, and this omits the core tables/identifiers.",
       "D": "Process classifiers are a discovery construct, not created here."
     },
     "references": [
@@ -827,29 +827,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Reclassification Tasks"
+        "text": "Reconciliation Rules"
       },
       {
         "id": "B",
-        "text": "Datasource Precedence Rules"
-      },
-      {
-        "id": "C",
         "text": "Identification Rules"
       },
       {
+        "id": "C",
+        "text": "Datasource Precedence Rules"
+      },
+      {
         "id": "D",
-        "text": "Reconciliation Rules"
+        "text": "Reclassification Tasks"
       }
     ],
     "correct": [
-      "D"
+      "A"
     ],
     "rationale": "Reconciliation rules name which sources may write a table or specific attributes, preventing unauthorized or low-trust sources from overwriting trusted data. Precedence then breaks ties among multiple authorized sources.",
     "distractor_notes": {
-      "A": "Reclassification moves CIs between classes; unrelated to source authority.",
-      "B": "Precedence ranks authorized sources but doesn't itself authorize them.",
-      "C": "Identification rules match CIs; they don't authorize writers."
+      "B": "Identification rules match CIs; they don't authorize writers.",
+      "C": "Precedence ranks authorized sources but doesn't itself authorize them.",
+      "D": "Reclassification moves CIs between classes; unrelated to source authority."
     },
     "references": [
       {
@@ -875,29 +875,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Precedence decides whose value wins on update"
-      },
-      {
-        "id": "B",
-        "text": "Precedence deletes lower-priority CIs"
-      },
-      {
-        "id": "C",
         "text": "Precedence controls which source can create new records only"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Precedence reclassifies CIs automatically"
+      },
+      {
+        "id": "C",
+        "text": "Precedence decides whose value wins on update"
+      },
+      {
+        "id": "D",
+        "text": "Precedence deletes lower-priority CIs"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Precedence is about update conflicts — when multiple authorized sources report the same attribute, the higher-precedence source's value is retained. It doesn't grant or restrict the right to create records (that's identification/authorization), and it never deletes or reclassifies CIs.",
     "distractor_notes": {
-      "B": "Precedence doesn't delete CIs.",
-      "C": "Creation rights aren't governed by precedence; precedence arbitrates updates.",
-      "D": "Reclassification is a separate function."
+      "A": "Creation rights aren't governed by precedence; precedence arbitrates updates.",
+      "B": "Reclassification is a separate function.",
+      "D": "Precedence doesn't delete CIs."
     },
     "references": [
       {
@@ -931,11 +931,11 @@
       },
       {
         "id": "C",
-        "text": "It hides all but one data source from the CI form"
+        "text": "It deletes any CI touched by more than one source"
       },
       {
         "id": "D",
-        "text": "It deletes any CI touched by more than one source"
+        "text": "It hides all but one data source from the CI form"
       }
     ],
     "correct": [
@@ -944,8 +944,8 @@
     "rationale": "Multisource CMDB keeps a per-source record of what each integration reported and what the reconciled (winning) value is. That transparency lets governance see exactly where sources disagree and why a value won, instead of silently overwriting and losing the trail.",
     "distractor_notes": {
       "B": "It doesn't block Discovery; it records what each source reported.",
-      "C": "It surfaces source contributions rather than hiding them.",
-      "D": "Multiple sources on one CI is normal; nothing is deleted for it."
+      "C": "Multiple sources on one CI is normal; nothing is deleted for it.",
+      "D": "It surfaces source contributions rather than hiding them."
     },
     "references": [
       {
@@ -971,29 +971,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A label of which source supplied the data."
+        "text": "The physical disk where the CMDB is stored"
       },
       {
         "id": "B",
-        "text": "The CI's install status"
-      },
-      {
-        "id": "C",
         "text": "The user who last viewed the CI"
       },
       {
+        "id": "C",
+        "text": "The CI's install status"
+      },
+      {
         "id": "D",
-        "text": "The physical disk where the CMDB is stored"
+        "text": "A label of which source supplied the data."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Each payload carries a data source (e.g., 'Service Mapping', a Service Graph Connector, an import). Reconciliation rules reference these sources to decide who's authoritative for which attributes, which is what makes 'don't let source X overwrite source Y' possible.",
     "distractor_notes": {
-      "B": "Install status is an attribute value, not the data's origin.",
-      "C": "Viewing a CI doesn't make someone a data source.",
-      "D": "A data source is a logical origin label, not physical storage."
+      "A": "A data source is a logical origin label, not physical storage.",
+      "B": "Viewing a CI doesn't make someone a data source.",
+      "C": "Install status is an attribute value, not the data's origin."
     },
     "references": [
       {
@@ -1023,7 +1023,7 @@
       },
       {
         "id": "B",
-        "text": "IRE encrypts the CI data"
+        "text": "Direct inserts are technically impossible"
       },
       {
         "id": "C",
@@ -1031,7 +1031,7 @@
       },
       {
         "id": "D",
-        "text": "Direct inserts are technically impossible"
+        "text": "IRE encrypts the CI data"
       }
     ],
     "correct": [
@@ -1040,8 +1040,8 @@
     "rationale": "IRE is the single front door. Routing every source through it means the same identification logic prevents duplicate CIs and the same reconciliation rules stop a weak source from overwriting authoritative data. Bypassing it is the fastest way to corrupt the CMDB.",
     "distractor_notes": {
       "A": "The benefit is integrity and consistency, not raw speed.",
-      "B": "IRE governs identity and reconciliation; it isn't an encryption layer.",
-      "D": "Direct inserts are possible but strongly discouraged because they skip governance."
+      "B": "Direct inserts are possible but strongly discouraged because they skip governance.",
+      "D": "IRE governs identity and reconciliation; it isn't an encryption layer."
     },
     "references": [
       {
@@ -1067,7 +1067,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Application Server is the parent of Application"
+        "text": "Application extends Application Server"
       },
       {
         "id": "B",
@@ -1079,7 +1079,7 @@
       },
       {
         "id": "D",
-        "text": "Application extends Application Server"
+        "text": "Application Server is the parent of Application"
       }
     ],
     "correct": [
@@ -1087,9 +1087,9 @@
     ],
     "rationale": "cmdb_ci_app_server extends cmdb_ci_appl, so an application server is a more specific kind of application CI. Querying the parent Application table therefore returns application servers too, along with other application subtypes.",
     "distractor_notes": {
-      "A": "Inheritance runs the other way — Application is the parent.",
+      "A": "Application doesn't extend Application Server; it's the base.",
       "C": "They're related by inheritance, not unrelated.",
-      "D": "Application doesn't extend Application Server; it's the base."
+      "D": "Inheritance runs the other way — Application is the parent."
     },
     "references": [
       {
@@ -1115,7 +1115,7 @@
     "options": [
       {
         "id": "A",
-        "text": "A Relationship Type."
+        "text": "A CI attribute field"
       },
       {
         "id": "B",
@@ -1123,7 +1123,7 @@
       },
       {
         "id": "C",
-        "text": "A CI attribute field"
+        "text": "A Relationship Type."
       },
       {
         "id": "D",
@@ -1131,12 +1131,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Relationship Types define the nature of a CI-to-CI link and come as paired descriptors (one direction for each end), e.g., Depends on / Used by. Service Mapping builds the service map by connecting CIs with these types, which power dependency and impact analysis.",
     "distractor_notes": {
+      "A": "An attribute is a value on a single CI, not a link between two.",
       "B": "Reconciliation rules govern attribute authority, not relationship semantics.",
-      "C": "An attribute is a value on a single CI, not a link between two.",
       "D": "Certification filters select records to verify, unrelated to relationship definition."
     },
     "references": [
@@ -1167,7 +1167,7 @@
       },
       {
         "id": "B",
-        "text": "All matching CIs are permanently deleted"
+        "text": "The CIs are reclassified to a parent table"
       },
       {
         "id": "C",
@@ -1175,7 +1175,7 @@
       },
       {
         "id": "D",
-        "text": "The CIs are reclassified to a parent table"
+        "text": "All matching CIs are permanently deleted"
       }
     ],
     "correct": [
@@ -1184,8 +1184,8 @@
     "rationale": "De-duplication remediation collapses the confirmed duplicate set into one surviving CI and carries over its relationships, so the CMDB ends with a single accurate record instead of competing copies.",
     "distractor_notes": {
       "A": "Creating more identifiers would worsen the duplication, not fix it.",
-      "B": "The goal is to merge, not destroy legitimate data.",
-      "D": "Reclassification is a different operation; dedup merges duplicates."
+      "B": "Reclassification is a different operation; dedup merges duplicates.",
+      "D": "The goal is to merge, not destroy legitimate data."
     },
     "references": [
       {
@@ -1211,29 +1211,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Disable IRE for that import so it inserts everything"
-      },
-      {
-        "id": "B",
-        "text": "Lower the CMDB Health threshold so duplicates don't show"
-      },
-      {
-        "id": "C",
         "text": "Delete the class so the import can't run"
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "Disable IRE for that import so it inserts everything"
+      },
+      {
+        "id": "C",
         "text": "Ensure the payload supplies the criterion attributes the identifier needs"
+      },
+      {
+        "id": "D",
+        "text": "Lower the CMDB Health threshold so duplicates don't show"
       }
     ],
     "correct": [
-      "D"
+      "C"
     ],
     "rationale": "Duplicates from an import usually mean IRE has nothing reliable to match on. Supply the criterion attributes the identifier expects (or revise the rule to match what the source provides) so IRE can resolve identity instead of inserting new records.",
     "distractor_notes": {
-      "A": "Disabling IRE removes the guardrail and guarantees more duplicates.",
-      "B": "Hiding duplicates on a dashboard doesn't address the identity gap.",
-      "C": "Deleting the class destroys legitimate CIs and doesn't fix matching."
+      "A": "Deleting the class destroys legitimate CIs and doesn't fix matching.",
+      "B": "Disabling IRE removes the guardrail and guarantees more duplicates.",
+      "D": "Hiding duplicates on a dashboard doesn't address the identity gap."
     },
     "references": [
       {
@@ -1255,7 +1255,7 @@
     "subdomain": "CMDB Health remediation",
     "difficulty": "recall",
     "type": "single_select",
-    "stem": "CMDB remediation typically begins from which trigger?",
+    "stem": "After Discovery populates the CMDB, which trigger typically starts a remediation effort?",
     "options": [
       {
         "id": "A",
@@ -1263,11 +1263,11 @@
       },
       {
         "id": "B",
-        "text": "A user changing their password"
+        "text": "Closing an unrelated incident"
       },
       {
         "id": "C",
-        "text": "Closing an unrelated incident"
+        "text": "A user changing their password"
       },
       {
         "id": "D",
@@ -1280,8 +1280,8 @@
     "rationale": "Remediation is the action arm of Insight: Health metrics/rules detect CIs failing completeness, correctness, or compliance, and those findings feed remediation queues where owners fix the data. Detection drives remediation.",
     "distractor_notes": {
       "A": "A login doesn't indicate a data-quality issue.",
-      "B": "Password changes are identity events, unrelated to CMDB quality.",
-      "C": "Closing an unrelated incident doesn't surface a CMDB defect."
+      "B": "Closing an unrelated incident doesn't surface a CMDB defect.",
+      "C": "Password changes are identity events, unrelated to CMDB quality."
     },
     "references": [
       {
@@ -1307,7 +1307,7 @@
     "options": [
       {
         "id": "A",
-        "text": "They automatically delete related incidents"
+        "text": "They consume too much disk space"
       },
       {
         "id": "B",
@@ -1315,11 +1315,11 @@
       },
       {
         "id": "C",
-        "text": "They consume too much disk space"
+        "text": "They prevent users from logging in"
       },
       {
         "id": "D",
-        "text": "They prevent users from logging in"
+        "text": "They automatically delete related incidents"
       }
     ],
     "correct": [
@@ -1327,9 +1327,9 @@
     ],
     "rationale": "The CMDB earns its value through relationships — they power service maps, impact analysis, and dependency views. An orphan CI is data with no context: it can't show what it supports or depends on, so relationship health is a core KPI and orphans get flagged.",
     "distractor_notes": {
-      "A": "Orphan CIs don't delete incidents.",
-      "C": "Storage is trivial; the real cost is lost analytical value.",
-      "D": "CIs have nothing to do with user authentication."
+      "A": "Storage is trivial; the real cost is lost analytical value.",
+      "C": "CIs have nothing to do with user authentication.",
+      "D": "Orphan CIs don't delete incidents."
     },
     "references": [
       {
@@ -1355,29 +1355,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A Discovery schedule"
-      },
-      {
-        "id": "B",
         "text": "A UI policy"
       },
       {
+        "id": "B",
+        "text": "A Discovery schedule"
+      },
+      {
         "id": "C",
-        "text": "CMDB Groups"
+        "text": "A business rule on the incident table"
       },
       {
         "id": "D",
-        "text": "A business rule on the incident table"
+        "text": "CMDB Groups"
       }
     ],
     "correct": [
-      "C"
+      "D"
     ],
     "rationale": "CMDB Groups define a reusable, query-based population of CIs. Once defined, the group can drive remediation, certification, reporting, and lifecycle actions against exactly the CIs you care about, instead of rebuilding the same filter each time.",
     "distractor_notes": {
-      "A": "A schedule controls when scanning runs, not a reusable population.",
-      "B": "UI policies control form behavior, not CI population scoping.",
-      "D": "Incident business rules act on incidents, not CMDB scoping."
+      "A": "UI policies control form behavior, not CI population scoping.",
+      "B": "A schedule controls when scanning runs, not a reusable population.",
+      "C": "Incident business rules act on incidents, not CMDB scoping."
     },
     "references": [
       {
@@ -1403,29 +1403,29 @@
     "options": [
       {
         "id": "A",
-        "text": "An identifier that ignores criterion attributes"
+        "text": "An identifier using only the CI's own attributes."
       },
       {
         "id": "B",
-        "text": "An identifier that requires a parent CI for context"
+        "text": "An identifier that ignores criterion attributes"
       },
       {
         "id": "C",
-        "text": "An identifier that disables reconciliation"
+        "text": "An identifier that requires a parent CI for context"
       },
       {
         "id": "D",
-        "text": "An identifier using only the CI's own attributes."
+        "text": "An identifier that disables reconciliation"
       }
     ],
     "correct": [
-      "D"
+      "A"
     ],
     "rationale": "An independent identifier matches a CI by its own attributes (e.g., a server by serial number) with no need for a related CI. The contrast is a dependent identifier, which only resolves a CI in the context of a qualifying parent (e.g., a database on its host).",
     "distractor_notes": {
-      "A": "Independent identifiers still use criterion attributes.",
-      "B": "Needing a parent describes a dependent identifier.",
-      "C": "Independence concerns identity context, not toggling reconciliation."
+      "B": "Independent identifiers still use criterion attributes.",
+      "C": "Needing a parent describes a dependent identifier.",
+      "D": "Independence concerns identity context, not toggling reconciliation."
     },
     "references": [
       {
@@ -1451,15 +1451,15 @@
     "options": [
       {
         "id": "A",
-        "text": "To add extra columns to a list view"
-      },
-      {
-        "id": "B",
         "text": "To include a user in an assignment group"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "To add a CI to a change request"
+      },
+      {
+        "id": "C",
+        "text": "To add extra columns to a list view"
       },
       {
         "id": "D",
@@ -1471,9 +1471,9 @@
     ],
     "rationale": "Inclusion/exclusion rules let governance decide what IRE acts on — filtering or qualifying which payload items the engine processes versus ignores. They give fine-grained control so unwanted or low-quality records don't flow into the CMDB.",
     "distractor_notes": {
-      "A": "List columns are a UI concern, not IRE processing.",
-      "B": "Group membership is access/assignment, unrelated to IRE.",
-      "C": "Adding CIs to changes is a change-management activity."
+      "A": "Group membership is access/assignment, unrelated to IRE.",
+      "B": "Adding CIs to changes is a change-management activity.",
+      "C": "List columns are a UI concern, not IRE processing."
     },
     "references": [
       {
@@ -1499,11 +1499,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Task [task]"
+        "text": "Server [cmdb_ci_server]"
       },
       {
         "id": "B",
-        "text": "Application [cmdb_ci_appl]"
+        "text": "Task [task]"
       },
       {
         "id": "C",
@@ -1511,7 +1511,7 @@
       },
       {
         "id": "D",
-        "text": "Server [cmdb_ci_server]"
+        "text": "Application [cmdb_ci_appl]"
       }
     ],
     "correct": [
@@ -1519,9 +1519,9 @@
     ],
     "rationale": "cmdb_ci is the root of the CI hierarchy; every CI class (servers, applications, network gear) ultimately extends it and inherits its generic attributes (name, short_description, status). That's why a new custom CI class should extend cmdb_ci.",
     "distractor_notes": {
-      "A": "task is the base for work items, not CIs.",
-      "B": "cmdb_ci_appl is the base for applications specifically, not all CIs.",
-      "D": "cmdb_ci_server is a mid-level class, itself a descendant of cmdb_ci."
+      "A": "cmdb_ci_server is a mid-level class, itself a descendant of cmdb_ci.",
+      "B": "task is the base for work items, not CIs.",
+      "D": "cmdb_ci_appl is the base for applications specifically, not all CIs."
     },
     "references": [
       {
@@ -1547,15 +1547,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Service Mapping Home"
-      },
-      {
-        "id": "B",
         "text": "Pattern Designer"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "CI Class Manager"
+      },
+      {
+        "id": "C",
+        "text": "Service Mapping Home"
       },
       {
         "id": "D",
@@ -1563,12 +1563,12 @@
       }
     ],
     "correct": [
-      "C"
+      "B"
     ],
     "rationale": "CI Class Manager is the single, guided place to model a CI class: define its tables and columns, identification rules and identifier entries, dependencies, and reconciliation rules. It centralizes the CMDB data model so changes stay consistent.",
     "distractor_notes": {
-      "A": "Service Mapping Home manages service maps, not class definitions.",
-      "B": "Pattern Designer builds discovery logic, not the CMDB class model.",
+      "A": "Pattern Designer builds discovery logic, not the CMDB class model.",
+      "C": "Service Mapping Home manages service maps, not class definitions.",
       "D": "The Event Management dashboard handles alerts, not CMDB modeling."
     },
     "references": [
@@ -1595,7 +1595,7 @@
     "options": [
       {
         "id": "A",
-        "text": "To decide which dashboard loads first"
+        "text": "Rank sources so the most authoritative wins."
       },
       {
         "id": "B",
@@ -1603,21 +1603,21 @@
       },
       {
         "id": "C",
-        "text": "To set the MID Server polling interval"
+        "text": "To decide which dashboard loads first"
       },
       {
         "id": "D",
-        "text": "Rank sources so the most authoritative wins."
+        "text": "To set the MID Server polling interval"
       }
     ],
     "correct": [
-      "D"
+      "A"
     ],
     "rationale": "When several sources can write the same attribute, precedence breaks the tie deterministically — the higher-precedence source's value is retained. It's the practical lever that makes reconciliation predictable rather than last-write-wins.",
     "distractor_notes": {
-      "A": "Dashboard load order has nothing to do with reconciliation.",
       "B": "Class ordering is unrelated to source precedence.",
-      "C": "MID Server polling is a discovery/integration setting, not precedence."
+      "C": "Dashboard load order has nothing to do with reconciliation.",
+      "D": "MID Server polling is a discovery/integration setting, not precedence."
     },
     "references": [
       {
@@ -1643,15 +1643,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Service Mapping ignores the CMDB and stores data separately"
-      },
-      {
-        "id": "B",
         "text": "CSDM only applies to incidents, not service maps"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Service Mapping replaces the CMDB entirely"
+      },
+      {
+        "id": "C",
+        "text": "Service Mapping ignores the CMDB and stores data separately"
       },
       {
         "id": "D",
@@ -1663,9 +1663,9 @@
     ],
     "rationale": "Service Mapping writes into and reads from the CMDB, so its maps are only as trustworthy as the underlying CIs, identifiers, and reconciliation. Duplicates, orphans, or misclassified CIs produce broken or misleading service maps — which is why CIS-DF (data foundations) is a prerequisite.",
     "distractor_notes": {
-      "A": "Service Mapping stores its results in the CMDB.",
-      "B": "CSDM is the model for services and their dependencies — central to service maps.",
-      "C": "It populates the CMDB; it doesn't replace it."
+      "A": "CSDM is the model for services and their dependencies — central to service maps.",
+      "B": "It populates the CMDB; it doesn't replace it.",
+      "C": "Service Mapping stores its results in the CMDB."
     },
     "references": [
       {
@@ -1695,7 +1695,7 @@
       },
       {
         "id": "B",
-        "text": "Capacity"
+        "text": "Correctness"
       },
       {
         "id": "C",
@@ -1703,17 +1703,17 @@
       },
       {
         "id": "D",
-        "text": "Correctness"
+        "text": "Capacity"
       }
     ],
     "correct": [
-      "D"
+      "B"
     ],
     "rationale": "Correctness measures whether the data still reflects reality. Stale records that no source confirms are likely inaccurate, so they pull down correctness. Completeness is about missing data, and compliance is about meeting standards.",
     "distractor_notes": {
       "A": "Compliance is about adherence to required standards/policies.",
-      "B": "'Capacity' isn't a CMDB Health dimension.",
-      "C": "Completeness flags missing CIs/attributes, not staleness of present ones."
+      "C": "Completeness flags missing CIs/attributes, not staleness of present ones.",
+      "D": "'Capacity' isn't a CMDB Health dimension."
     },
     "references": [
       {

@@ -11,29 +11,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The ServiceNow Store, a private app repo, and Update Sets."
-      },
-      {
-        "id": "B",
-        "text": "Only ServiceNow Support can install apps."
-      },
-      {
-        "id": "C",
         "text": "By copy-pasting JavaScript into the console."
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "The ServiceNow Store, a private app repo, and Update Sets."
+      },
+      {
+        "id": "C",
         "text": "By emailing the app's sys_app sys_id to ServiceNow."
+      },
+      {
+        "id": "D",
+        "text": "Only ServiceNow Support can install apps."
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Three common install paths: ServiceNow Store (the marketplace), an internal/private repo (App Manager → company's apps), and Update Set transfers for direct between-instance moves. The right choice depends on audience and how you distribute.",
     "distractor_notes": {
-      "B": "Customers install apps themselves.",
-      "C": "Not how apps install.",
-      "D": "Not a real workflow."
+      "A": "Not how apps install.",
+      "C": "Not a real workflow.",
+      "D": "Customers install apps themselves."
     },
     "references": [
       {
@@ -59,29 +59,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The marketplace for certified apps."
+        "text": "A scheduled cleanup job."
       },
       {
         "id": "B",
-        "text": "A shopping mall in Santa Clara."
+        "text": "The marketplace for certified apps."
       },
       {
         "id": "C",
-        "text": "An access control rule."
+        "text": "A shopping mall in Santa Clara."
       },
       {
         "id": "D",
-        "text": "A scheduled cleanup job."
+        "text": "An access control rule."
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "ServiceNow Store is the curated marketplace. Listed apps have passed certification (security, quality, packaging). Customers browse and install through their instance's App Manager.",
     "distractor_notes": {
-      "B": "Not a physical place.",
-      "C": "Not an ACL.",
-      "D": "Not a scheduled job."
+      "A": "Not a scheduled job.",
+      "C": "Not a physical place.",
+      "D": "Not an ACL."
     },
     "references": [
       {
@@ -154,29 +154,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The app installs normally and silently fails at runtime when CSM features are touched."
+        "text": "Skip CSM features for those installs without warning the customer."
       },
       {
         "id": "B",
-        "text": "Declare the dependency on the sys_app record's Dependencies related list."
-      },
-      {
-        "id": "C",
         "text": "Email customers asking if they have CSM."
       },
       {
+        "id": "C",
+        "text": "The app installs normally and silently fails at runtime when CSM features are touched."
+      },
+      {
         "id": "D",
-        "text": "Skip CSM features for those installs without warning the customer."
+        "text": "Declare the dependency on the sys_app record's Dependencies related list."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Declared dependencies = explicit install-time checks. The platform either activates the dependency or refuses to install with a meaningful message. Silent runtime failure is the worst outcome and exactly what dependency metadata prevents.",
     "distractor_notes": {
-      "A": "Silent runtime failure isn't acceptable.",
-      "C": "Email is no substitute for declarative dependency.",
-      "D": "Silently skipping breaks the customer's expectations."
+      "A": "Silently skipping breaks the customer's expectations.",
+      "B": "Email is no substitute for declarative dependency.",
+      "C": "Silent runtime failure isn't acceptable."
     },
     "references": [
       {
@@ -202,29 +202,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Package the current state of the application."
-      },
-      {
-        "id": "B",
         "text": "Print the app's source code."
       },
       {
+        "id": "B",
+        "text": "Delete the application."
+      },
+      {
         "id": "C",
-        "text": "Email the app to ServiceNow Support."
+        "text": "Package the current state of the application."
       },
       {
         "id": "D",
-        "text": "Delete the application."
+        "text": "Email the app to ServiceNow Support."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Publishing captures the app's current state as a versioned release artifact. The artifact is what target instances install. From there, you bump the source app's version for the next release and start the next cycle.",
     "distractor_notes": {
-      "B": "Not printing.",
-      "C": "Not emailing.",
-      "D": "Not deletion."
+      "A": "Not printing.",
+      "B": "Not deletion.",
+      "D": "Not emailing."
     },
     "references": [
       {
@@ -249,29 +249,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Refuse to deliver."
-      },
-      {
-        "id": "B",
-        "text": "Publish the app to an Update Set."
-      },
-      {
-        "id": "C",
         "text": "Hand-build every table on the customer's instance."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Use a USB drive to copy files between instances."
+      },
+      {
+        "id": "C",
+        "text": "Refuse to deliver."
+      },
+      {
+        "id": "D",
+        "text": "Publish the app to an Update Set."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Publish-to-Update-Set + customer Retrieve/Commit is the off-Store distribution path. Works fine for one-to-one delivery or internal distribution where the Store isn't appropriate.",
     "distractor_notes": {
-      "A": "Refusing isn't a workflow.",
-      "C": "Hand-building defeats the point of having an app.",
-      "D": "Not a platform pattern."
+      "A": "Hand-building defeats the point of having an app.",
+      "B": "Not a platform pattern.",
+      "C": "Refusing isn't a workflow."
     },
     "references": [
       {
@@ -297,29 +297,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Uninstall removes the application's artifacts."
+        "text": "Uninstall requires an Anthropic license."
       },
       {
         "id": "B",
-        "text": "Uninstall is reversible — click Reinstall and the data comes back."
-      },
-      {
-        "id": "C",
         "text": "Uninstall has no effect at all."
       },
       {
+        "id": "C",
+        "text": "Uninstall is reversible — click Reinstall and the data comes back."
+      },
+      {
         "id": "D",
-        "text": "Uninstall requires an Anthropic license."
+        "text": "Uninstall removes the application's artifacts."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Uninstall drops the app's artifacts and any tables they own. The records living in those tables go with them. Plan a data export or migration before uninstalling. (Some apps offer 'soft' uninstalls that leave data — read the app's docs first.)",
     "distractor_notes": {
-      "B": "Reinstall doesn't restore dropped data.",
-      "C": "Has plenty of effect.",
-      "D": "Anthropic has nothing to do with ServiceNow licensing."
+      "A": "Anthropic has nothing to do with ServiceNow licensing.",
+      "B": "Has plenty of effect.",
+      "C": "Reinstall doesn't restore dropped data."
     },
     "references": [
       {
@@ -345,29 +345,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A console for managing custom apps."
-      },
-      {
-        "id": "B",
         "text": "An IDE for writing scripts."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "A type of UI Action button."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "A built-in user role."
+      },
+      {
+        "id": "D",
+        "text": "A console for managing custom apps."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "AEMC is the org-level app management view — installed apps, where they're deployed, what versions, lifecycle status. Useful when an organization has many custom apps in flight across many instances.",
     "distractor_notes": {
-      "B": "AEMC isn't the IDE.",
-      "C": "Not a UI Action.",
-      "D": "Not a role."
+      "A": "AEMC isn't the IDE.",
+      "B": "Not a UI Action.",
+      "C": "Not a role."
     },
     "references": [
       {
@@ -392,11 +392,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Nothing — the older version stays, the new install is ignored."
+        "text": "An upgrade applying version differences to existing artifacts."
       },
       {
         "id": "B",
-        "text": "An upgrade applying version differences to existing artifacts."
+        "text": "Both versions install side-by-side."
       },
       {
         "id": "C",
@@ -404,17 +404,17 @@
       },
       {
         "id": "D",
-        "text": "Both versions install side-by-side."
+        "text": "Nothing — the older version stays, the new install is ignored."
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Newer-version installs are upgrades. The platform diffs and applies. Data on existing app tables is preserved. (You can also script upgrade-specific logic if data needs to be migrated between schema versions.)",
     "distractor_notes": {
-      "A": "Newer versions install.",
+      "B": "Apps don't run multiple versions side-by-side.",
       "C": "The platform allows upgrades.",
-      "D": "Apps don't run multiple versions side-by-side."
+      "D": "Newer versions install."
     },
     "references": [
       {
@@ -486,29 +486,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Bump the MAJOR version."
-      },
-      {
-        "id": "B",
         "text": "Bump PATCH for a bug fix."
       },
       {
+        "id": "B",
+        "text": "Bump the MAJOR version."
+      },
+      {
         "id": "C",
-        "text": "Don't bump the version."
+        "text": "Bump MAJOR every release regardless."
       },
       {
         "id": "D",
-        "text": "Bump MAJOR every release regardless."
+        "text": "Don't bump the version."
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "SemVer convention: PATCH for bug fixes, MINOR for backwards-compatible features, MAJOR for breaking. Following the convention makes upgrade decisions easier for downstream consumers.",
     "distractor_notes": {
-      "A": "MAJOR signals breaking changes — overkill for a fix.",
-      "C": "Skipping the bump means installs can't tell new from old.",
-      "D": "Bumping MAJOR every time turns versions into noise."
+      "B": "MAJOR signals breaking changes — overkill for a fix.",
+      "C": "Bumping MAJOR every time turns versions into noise.",
+      "D": "Skipping the bump means installs can't tell new from old."
     },
     "references": [
       {
@@ -533,7 +533,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Hire more people to click."
+        "text": "Develop directly in Prod."
       },
       {
         "id": "B",
@@ -541,11 +541,11 @@
       },
       {
         "id": "C",
-        "text": "Skip the Test stage."
+        "text": "Hire more people to click."
       },
       {
         "id": "D",
-        "text": "Develop directly in Prod."
+        "text": "Skip the Test stage."
       }
     ],
     "correct": [
@@ -553,9 +553,9 @@
     ],
     "rationale": "Mature release pipelines treat the app as an artifact, version it, and move the same artifact through environments. AEMC and platform APIs make this more automatable. Skipping environments or developing in prod is how disasters happen.",
     "distractor_notes": {
-      "A": "More clickers isn't a process improvement.",
-      "C": "Skipping Test creates production incidents.",
-      "D": "Developing in Prod is unsafe."
+      "A": "Developing in Prod is unsafe.",
+      "C": "More clickers isn't a process improvement.",
+      "D": "Skipping Test creates production incidents."
     },
     "references": [
       {
@@ -581,15 +581,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Dev collaboration across instances."
-      },
-      {
-        "id": "B",
         "text": "A built-in user role."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "An access control rule."
+      },
+      {
+        "id": "C",
+        "text": "Dev collaboration across instances."
       },
       {
         "id": "D",
@@ -597,12 +597,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Team Development is the platform's built-in source-control-style collaboration tool. Multiple dev instances coordinate via a parent instance; developers push/pull changes, compare versions, and review.",
     "distractor_notes": {
-      "B": "Not a role.",
-      "C": "Not an ACL.",
+      "A": "Not a role.",
+      "B": "Not an ACL.",
       "D": "Not external chat."
     },
     "references": [
@@ -628,29 +628,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Git as the underlying VCS."
+        "text": "A flat file in the filesystem."
       },
       {
         "id": "B",
-        "text": "ServiceNow's internal version tracking."
-      },
-      {
-        "id": "C",
         "text": "Subversion (SVN) repository."
       },
       {
+        "id": "C",
+        "text": "ServiceNow's internal version tracking."
+      },
+      {
         "id": "D",
-        "text": "A flat file in the filesystem."
+        "text": "Git as the underlying VCS."
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Team Development is platform-native versioning (not Git). The platform separately offers Git integration for source-control-style workflows that DO use Git. Don't confuse the two — they solve related but different problems. (A common CAD exam trick.)",
     "distractor_notes": {
-      "A": "Team Development is NOT Git-backed. Git is a separate, complementary integration.",
-      "C": "Not SVN.",
-      "D": "Not flat files."
+      "A": "Not flat files.",
+      "B": "Not SVN.",
+      "D": "Team Development is NOT Git-backed. Git is a separate, complementary integration."
     },
     "references": [
       {
@@ -684,11 +684,11 @@
       },
       {
         "id": "C",
-        "text": "Developer A asks an admin to copy records by hand."
+        "text": "Both developers stop working until Friday."
       },
       {
         "id": "D",
-        "text": "Both developers stop working until Friday."
+        "text": "Developer A asks an admin to copy records by hand."
       }
     ],
     "correct": [
@@ -697,8 +697,8 @@
     "rationale": "Parent-child push/pull is the Team Development model. The parent is the shared baseline. Devs push their work up, pull peers' work down. Conflicts get resolved via the version-comparison UI.",
     "distractor_notes": {
       "A": "Email isn't the workflow.",
-      "C": "Manual copies are error-prone.",
-      "D": "Stopping work isn't collaboration."
+      "C": "Stopping work isn't collaboration.",
+      "D": "Manual copies are error-prone."
     },
     "references": [
       {
@@ -724,29 +724,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A Production instance."
+        "text": "A Snapshot instance."
       },
       {
         "id": "B",
-        "text": "The Parent instance baseline."
-      },
-      {
-        "id": "C",
         "text": "A Sub instance node."
       },
       {
+        "id": "C",
+        "text": "A Production instance."
+      },
+      {
         "id": "D",
-        "text": "A Snapshot instance."
+        "text": "The Parent instance baseline."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Parent and child are the canonical Team Development terms. The parent is the shared origin; children are developer working instances.",
     "distractor_notes": {
-      "A": "Production isn't typically the Team Development parent.",
-      "C": "Not the term.",
-      "D": "Not the term."
+      "A": "Not the term.",
+      "B": "Not the term.",
+      "C": "Production isn't typically the Team Development parent."
     },
     "references": [
       {
@@ -776,15 +776,15 @@
       },
       {
         "id": "B",
-        "text": "ServiceNow ships a free Git client."
+        "text": "Git is required for all Team Development setups."
       },
       {
         "id": "C",
-        "text": "Git integration replaces ACLs."
+        "text": "ServiceNow ships a free Git client."
       },
       {
         "id": "D",
-        "text": "Git is required for all Team Development setups."
+        "text": "Git integration replaces ACLs."
       }
     ],
     "correct": [
@@ -792,9 +792,9 @@
     ],
     "rationale": "ServiceNow Git integration links an application to a real Git repo (GitHub/GitLab/Bitbucket). Records are serialized to files, you branch/merge/review off-platform, and apply changes back. Useful for engineering teams that want their full SDLC stack.",
     "distractor_notes": {
-      "B": "Not a client product.",
-      "C": "Git doesn't replace ACLs.",
-      "D": "Team Development and Git are independent options."
+      "B": "Team Development and Git are independent options.",
+      "C": "Not a client product.",
+      "D": "Git doesn't replace ACLs."
     },
     "references": [
       {
@@ -819,29 +819,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Always Team Development."
+        "text": "Neither — develop directly in production."
       },
       {
         "id": "B",
-        "text": "Depends on the team's workflow."
+        "text": "Always Team Development."
       },
       {
         "id": "C",
-        "text": "Always use Git integration."
+        "text": "Depends on the team's workflow."
       },
       {
         "id": "D",
-        "text": "Neither — develop directly in production."
+        "text": "Always use Git integration."
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Team Development is the on-platform answer; Git is the bring-your-engineering-SDLC answer. Use whichever fits the team. The trap is doctrinal certainty — there's no universal best.",
     "distractor_notes": {
-      "A": "Doctrinal absolute.",
-      "C": "Doctrinal absolute.",
-      "D": "Developing in production is unsafe."
+      "A": "Developing in production is unsafe.",
+      "B": "Doctrinal absolute.",
+      "D": "Doctrinal absolute."
     },
     "references": [
       {
@@ -872,11 +872,11 @@
       },
       {
         "id": "B",
-        "text": "Tell developers to be careful."
+        "text": "Skip code review entirely."
       },
       {
         "id": "C",
-        "text": "Skip code review entirely."
+        "text": "Tell developers to be careful."
       },
       {
         "id": "D",
@@ -888,8 +888,8 @@
     ],
     "rationale": "Team Development supports record-level diff, comparison, and review workflows. Reviewers see exactly what changed and gate the promotion. That's the platform-native code review story.",
     "distractor_notes": {
-      "B": "Wishful thinking isn't a review process.",
-      "C": "Skipping review invites bugs.",
+      "B": "Skipping review invites bugs.",
+      "C": "Wishful thinking isn't a review process.",
       "D": "Word isn't a review tool for the platform."
     },
     "references": [
@@ -915,29 +915,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Any developer change is captured in an Update Set."
-      },
-      {
-        "id": "B",
         "text": "Update Sets only apply to apps from the ServiceNow Store."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Update Sets are deprecated."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Update Sets only apply to UI Policies."
+      },
+      {
+        "id": "D",
+        "text": "Any developer change is captured in an Update Set."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Update Sets capture customizations everywhere. They're foundational regardless of whether you're using Team Development or Git on top. New developers sometimes try to skip Update Sets and discover, late, that their changes are stuck on Dev.",
     "distractor_notes": {
-      "B": "Update Sets apply to all customizations.",
-      "C": "Not deprecated.",
-      "D": "Not limited to UI Policies."
+      "A": "Update Sets apply to all customizations.",
+      "B": "Not deprecated.",
+      "C": "Not limited to UI Policies."
     },
     "references": [
       {
@@ -962,7 +962,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The second push is silently discarded."
+        "text": "Both versions install side-by-side."
       },
       {
         "id": "B",
@@ -974,7 +974,7 @@
       },
       {
         "id": "D",
-        "text": "Both versions install side-by-side."
+        "text": "The second push is silently discarded."
       }
     ],
     "correct": [
@@ -982,9 +982,9 @@
     ],
     "rationale": "Concurrent changes to the same record = conflict. The platform surfaces it for resolution rather than silently overwriting. That's how any version-control system has to behave — and how to teach teams to coordinate.",
     "distractor_notes": {
-      "A": "Silent loss would be worse than a conflict.",
+      "A": "One Business Rule record can't be two versions.",
       "C": "Crashes aren't the conflict response.",
-      "D": "One Business Rule record can't be two versions."
+      "D": "Silent loss would be worse than a conflict."
     },
     "references": [
       {
@@ -1014,7 +1014,7 @@
       },
       {
         "id": "B",
-        "text": "Branching doesn't exist in ServiceNow."
+        "text": "Branching is automatic and can't be controlled."
       },
       {
         "id": "C",
@@ -1022,7 +1022,7 @@
       },
       {
         "id": "D",
-        "text": "Branching is automatic and can't be controlled."
+        "text": "Branching doesn't exist in ServiceNow."
       }
     ],
     "correct": [
@@ -1030,9 +1030,9 @@
     ],
     "rationale": "Git-style branching belongs to the Git integration path. The team works on branches in the connected repo, and instance state follows whichever branch is chosen. Team Development on its own doesn't model Git branches.",
     "distractor_notes": {
-      "B": "Branching exists (via Git).",
+      "B": "Branches are explicitly managed.",
       "C": "Not instance duplication.",
-      "D": "Branches are explicitly managed."
+      "D": "Branching exists (via Git)."
     },
     "references": [
       {
@@ -1061,15 +1061,15 @@
       },
       {
         "id": "B",
-        "text": "The Slack #servicenow channel."
-      },
-      {
-        "id": "C",
         "text": "The Reports module."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Email logs."
+      },
+      {
+        "id": "D",
+        "text": "The Slack #servicenow channel."
       }
     ],
     "correct": [
@@ -1077,9 +1077,9 @@
     ],
     "rationale": "The Team Development Dashboard is the feature's hub — recent pushes/pulls, pending conflicts, comparison entry points. Bookmark it if you're using Team Development.",
     "distractor_notes": {
-      "B": "Not Slack.",
-      "C": "Not Reports.",
-      "D": "Not email logs."
+      "B": "Not Reports.",
+      "C": "Not email logs.",
+      "D": "Not Slack."
     },
     "references": [
       {
@@ -1108,7 +1108,7 @@
       },
       {
         "id": "B",
-        "text": "Adopt Team Development or Git."
+        "text": "Stop building new features."
       },
       {
         "id": "C",
@@ -1116,17 +1116,17 @@
       },
       {
         "id": "D",
-        "text": "Stop building new features."
+        "text": "Adopt Team Development or Git."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Email-shuffled Update Sets is the failure mode the platform solves with Team Development or Git. Adopt a shared origin and the rest of the chaos calms down. Hiring or stopping work doesn't address the underlying problem.",
     "distractor_notes": {
       "A": "More devs would multiply the chaos.",
-      "C": "Email isn't the right channel for code distribution.",
-      "D": "Stopping is not a process improvement."
+      "B": "Stopping is not a process improvement.",
+      "C": "Email isn't the right channel for code distribution."
     },
     "references": [
       {
@@ -1152,29 +1152,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A record change from a customization."
-      },
-      {
-        "id": "B",
-        "text": "A purchase made by a customer."
-      },
-      {
-        "id": "C",
         "text": "A scheduled cleanup job."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "An access control rule."
+      },
+      {
+        "id": "C",
+        "text": "A record change from a customization."
+      },
+      {
+        "id": "D",
+        "text": "A purchase made by a customer."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Customer updates are tracked customizations — Business Rules, scripts, dictionary changes, etc. — captured as sys_update_xml records. They are the units that Update Sets carry between instances.",
     "distractor_notes": {
-      "B": "Not a purchase.",
-      "C": "Not a scheduled job.",
-      "D": "Not an ACL."
+      "A": "Not a scheduled job.",
+      "B": "Not an ACL.",
+      "D": "Not a purchase."
     },
     "references": [
       {
@@ -1199,29 +1199,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Click Commit and hope."
-      },
-      {
-        "id": "B",
-        "text": "Investigate each skipped record."
-      },
-      {
-        "id": "C",
         "text": "Delete the Update Set."
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "Click Commit and hope."
+      },
+      {
+        "id": "C",
         "text": "Reinstall the entire instance."
+      },
+      {
+        "id": "D",
+        "text": "Investigate each skipped record."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Skipped records are calls for human judgment. The platform won't decide between conflicting versions — you have to. Spend time here rather than rushing the commit.",
     "distractor_notes": {
-      "A": "Hoping isn't a strategy.",
-      "C": "Deleting the set throws away the work.",
-      "D": "Wildly disproportionate."
+      "A": "Deleting the set throws away the work.",
+      "B": "Hoping isn't a strategy.",
+      "C": "Wildly disproportionate."
     },
     "references": [
       {
@@ -1247,7 +1247,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The Default Update Set of the Global scope."
+        "text": "Always in the Global scope."
       },
       {
         "id": "B",
@@ -1255,11 +1255,11 @@
       },
       {
         "id": "C",
-        "text": "Nowhere — scope changes don't transport."
+        "text": "The Default Update Set of the Global scope."
       },
       {
         "id": "D",
-        "text": "Always in the Global scope."
+        "text": "Nowhere — scope changes don't transport."
       }
     ],
     "correct": [
@@ -1267,9 +1267,9 @@
     ],
     "rationale": "Each application scope has its own current Update Set context. New scope-changes land in that scope's Default unless the developer has selected a different Update Set in the scope. This is why 'I switched scope and now my changes are missing' panic happens — they're in the scope's Default.",
     "distractor_notes": {
-      "A": "Different scope, different Default.",
-      "C": "Scope changes absolutely transport via Update Sets.",
-      "D": "Not always Global."
+      "A": "Not always Global.",
+      "C": "Different scope, different Default.",
+      "D": "Scope changes absolutely transport via Update Sets."
     },
     "references": [
       {
@@ -1294,29 +1294,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Scans the instance for issues."
-      },
-      {
-        "id": "B",
         "text": "A type of UI Action."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "An access control rule."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "A Service Portal page."
+      },
+      {
+        "id": "D",
+        "text": "Scans the instance for issues."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Instance Scan is the platform's automated quality auditor. It evaluates code, configuration, and platform usage against built-in (and customer-defined) check rules. Use it before releases to catch known anti-patterns and tech debt.",
     "distractor_notes": {
-      "B": "Not a UI Action.",
-      "C": "Not an ACL.",
-      "D": "Not a portal page."
+      "A": "Not a UI Action.",
+      "B": "Not an ACL.",
+      "C": "Not a portal page."
     },
     "references": [
       {
@@ -1341,7 +1341,7 @@
     "options": [
       {
         "id": "A",
-        "text": "A native automated test framework."
+        "text": "A type of UI Action."
       },
       {
         "id": "B",
@@ -1349,7 +1349,7 @@
       },
       {
         "id": "C",
-        "text": "A type of UI Action."
+        "text": "A native automated test framework."
       },
       {
         "id": "D",
@@ -1357,12 +1357,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "ATF is ServiceNow's built-in test harness. Author tests in the platform, run them on demand, integrate with release workflows. Great for regression testing custom apps — and ServiceNow strongly recommends running ATF suites before upgrading versions.",
     "distractor_notes": {
+      "A": "Not a UI Action.",
       "B": "Not Selenium.",
-      "C": "Not a UI Action.",
       "D": "Not an ACL."
     },
     "references": [
@@ -1392,25 +1392,25 @@
       },
       {
         "id": "B",
-        "text": "Run the existing ATF suite."
+        "text": "Disable all custom apps before upgrade."
       },
       {
         "id": "C",
-        "text": "Email all users to test by hand."
+        "text": "Run the existing ATF suite."
       },
       {
         "id": "D",
-        "text": "Disable all custom apps before upgrade."
+        "text": "Email all users to test by hand."
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "ATF + clone-of-prod is the responsible upgrade gate. Catch regressions on the clone, fix them, then upgrade the real instance with confidence. Disabling apps to skip testing means you didn't actually upgrade safely.",
     "distractor_notes": {
       "A": "Hoping isn't a process.",
-      "C": "User-driven manual testing at scale doesn't work.",
-      "D": "Disabled apps don't get tested."
+      "B": "Disabled apps don't get tested.",
+      "D": "User-driven manual testing at scale doesn't work."
     },
     "references": [
       {
@@ -1436,11 +1436,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Dev → Test → Prod, plus staging."
+        "text": "One instance for everything."
       },
       {
         "id": "B",
-        "text": "One instance for everything."
+        "text": "Each developer's laptop."
       },
       {
         "id": "C",
@@ -1448,17 +1448,17 @@
       },
       {
         "id": "D",
-        "text": "Each developer's laptop."
+        "text": "Dev → Test → Prod, plus staging."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Dev → Test → Prod is the canonical topology, sometimes with extras (UAT, staging, training, sandbox). Each environment has its purpose; promotions flow through them with gates so prod never sees untested code.",
     "distractor_notes": {
-      "B": "Single-instance everything is reckless.",
-      "C": "Prod-only means there's nowhere safe to break things.",
-      "D": "Customers don't run ServiceNow on laptops."
+      "A": "Single-instance everything is reckless.",
+      "B": "Customers don't run ServiceNow on laptops.",
+      "C": "Prod-only means there's nowhere safe to break things."
     },
     "references": [
       {
@@ -1483,29 +1483,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The referenced table existed on Test."
-      },
-      {
-        "id": "B",
         "text": "Prod is broken."
       },
       {
+        "id": "B",
+        "text": "ServiceNow Support deleted the table."
+      },
+      {
         "id": "C",
-        "text": "The Update Set is corrupted."
+        "text": "The referenced table existed on Test."
       },
       {
         "id": "D",
-        "text": "ServiceNow Support deleted the table."
+        "text": "The Update Set is corrupted."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Environment drift is the silent killer of 'works on my machine' — Test had something Prod doesn't. Either include the prerequisite in the set, deploy the prerequisite first, or check the source environment for dependencies you forgot to track.",
     "distractor_notes": {
-      "B": "Don't blame the environment as the first hypothesis.",
-      "C": "Corruption is rare.",
-      "D": "Support isn't deleting customer tables."
+      "A": "Don't blame the environment as the first hypothesis.",
+      "B": "Support isn't deleting customer tables.",
+      "D": "Corruption is rare."
     },
     "references": [
       {
@@ -1532,29 +1532,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Manually delete the sys_app record."
-      },
-      {
-        "id": "B",
         "text": "Use the Delete Application workflow."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Drop the database table."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Just stop using the app."
+      },
+      {
+        "id": "D",
+        "text": "Manually delete the sys_app record."
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Use the supported Delete Application workflow. It handles the dependency-graph correctly. Hand-deleting sys_app leaves orphans (the artifacts, the customer updates) and creates exactly the kind of mess that makes future deploys painful.",
     "distractor_notes": {
-      "A": "Manual deletion leaves debris.",
-      "C": "Customers don't drop the platform database.",
-      "D": "Stopping use doesn't reclaim resources or clean up."
+      "B": "Customers don't drop the platform database.",
+      "C": "Stopping use doesn't reclaim resources or clean up.",
+      "D": "Manual deletion leaves debris."
     },
     "references": [
       {
@@ -1579,29 +1579,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Hire a contractor to test the app once at the end of the year."
-      },
-      {
-        "id": "B",
         "text": "Build ATF tests for critical journeys, run on each promote."
       },
       {
+        "id": "B",
+        "text": "Hire a contractor to test the app once at the end of the year."
+      },
+      {
         "id": "C",
-        "text": "Stop releasing new features."
+        "text": "Tell users to expect bugs."
       },
       {
         "id": "D",
-        "text": "Tell users to expect bugs."
+        "text": "Stop releasing new features."
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Automated tests + promotion gates is THE quality lever. One-shot manual testing doesn't scale. ATF is the platform's built-in test framework — use it.",
     "distractor_notes": {
-      "A": "Annual contractor testing is too sparse.",
-      "C": "Stopping new features doesn't fix the release quality problem.",
-      "D": "Asking users to expect bugs is the wrong response."
+      "B": "Annual contractor testing is too sparse.",
+      "C": "Asking users to expect bugs is the wrong response.",
+      "D": "Stopping new features doesn't fix the release quality problem."
     },
     "references": [
       {
@@ -1627,11 +1627,11 @@
     "options": [
       {
         "id": "A",
-        "text": "There's no benefit — bigger is fine."
+        "text": "Smaller sets take longer to commit."
       },
       {
         "id": "B",
-        "text": "Small sets ease review and revert."
+        "text": "There's no benefit — bigger is fine."
       },
       {
         "id": "C",
@@ -1639,17 +1639,17 @@
       },
       {
         "id": "D",
-        "text": "Smaller sets take longer to commit."
+        "text": "Small sets ease review and revert."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Small, focused sets are an engineering hygiene best practice — easier to review, easier to revert, lower blast radius. Treat each Update Set like a pull request: a clear, scoped, mergeable change.",
     "distractor_notes": {
-      "A": "Bigger isn't fine.",
-      "C": "Bigger doesn't crash the instance.",
-      "D": "Commit time isn't the issue."
+      "A": "Commit time isn't the issue.",
+      "B": "Bigger isn't fine.",
+      "C": "Bigger doesn't crash the instance."
     },
     "references": [
       {
@@ -1675,11 +1675,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Plan → design data model → develop on Dev with Update Sets."
+        "text": "Build directly in Prod, no testing, no version."
       },
       {
         "id": "B",
-        "text": "Build directly in Prod, no testing, no version."
+        "text": "Plan → design data model → develop on Dev with Update Sets."
       },
       {
         "id": "C",
@@ -1691,11 +1691,11 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "That's the responsible lifecycle in compressed form: deliberate design, source control, testing, gated promotion, monitoring. Every shortcut from this list eventually gets paid back — usually with interest, in production.",
     "distractor_notes": {
-      "B": "Prod-only development is the path to disaster.",
+      "A": "Prod-only development is the path to disaster.",
       "C": "USB-drive deployment isn't a ServiceNow workflow.",
       "D": "Data-model afterthoughts cause expensive re-models."
     },
@@ -1723,29 +1723,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Retrieve, preview, then commit in test."
+        "text": "Delete it so test regenerates it."
       },
       {
         "id": "B",
-        "text": "Commit in dev to push it to test."
-      },
-      {
-        "id": "C",
         "text": "Export each record by hand."
       },
       {
+        "id": "C",
+        "text": "Retrieve, preview, then commit in test."
+      },
+      {
         "id": "D",
-        "text": "Delete it so test regenerates it."
+        "text": "Commit in dev to push it to test."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "In the target, retrieve the completed set, Preview to catch collisions, then Commit. Committing in the source applies it there; it doesn't transport.",
     "distractor_notes": {
-      "B": "Committing in dev applies it in dev, not test.",
-      "C": "Manual export defeats the purpose of update sets.",
-      "D": "Deleting a set doesn't regenerate anything elsewhere."
+      "A": "Deleting a set doesn't regenerate anything elsewhere.",
+      "B": "Manual export defeats the purpose of update sets.",
+      "D": "Committing in dev applies it in dev, not test."
     },
     "references": [
       {
@@ -1771,15 +1771,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Automated Test Framework (ATF)."
-      },
-      {
-        "id": "B",
         "text": "An external Selenium installer."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "A UI Action."
+      },
+      {
+        "id": "C",
+        "text": "Automated Test Framework (ATF)."
       },
       {
         "id": "D",
@@ -1787,12 +1787,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "ATF is the platform-native framework for authoring and running automated tests against ServiceNow, ideal for guarding critical journeys at each promotion.",
     "distractor_notes": {
-      "B": "ATF is built in; you don't install external Selenium.",
-      "C": "A UI Action is a button, not a test framework.",
+      "A": "ATF is built in; you don't install external Selenium.",
+      "B": "A UI Action is a button, not a test framework.",
       "D": "ACLs control access, not testing."
     },
     "references": [

@@ -11,15 +11,15 @@
     "options": [
       {
         "id": "A",
-        "text": "To identify the root cause of recurring issues and prevent them from happening again"
+        "text": "To control the lifecycle of all changes so beneficial changes are made with minimum disruption"
       },
       {
         "id": "B",
-        "text": "To restore normal service operation as quickly as possible while minimizing impact to business operations and maintaining quality"
+        "text": "To identify the root cause of recurring issues and prevent them from happening again"
       },
       {
         "id": "C",
-        "text": "To control the lifecycle of all changes so beneficial changes are made with minimum disruption"
+        "text": "To restore normal service operation as quickly as possible while minimizing impact to business operations and maintaining quality"
       },
       {
         "id": "D",
@@ -27,12 +27,12 @@
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Incident Management is about getting service back to normal fast and limiting business impact — not hunting the underlying cause. The docs put it plainly: restore normal service operation while minimizing impact and maintaining quality. Speed and impact-containment are the heartbeat of the process.",
     "distractor_notes": {
-      "A": "That's Problem Management. Incident Management cares about restoring service now; root-cause analysis is Problem's job (often kicked off after the incident is handled).",
-      "C": "That's Change Management — controlling the lifecycle of changes. Related neighbor, different process.",
+      "A": "That's Change Management — controlling the lifecycle of changes. Related neighbor, different process.",
+      "B": "That's Problem Management. Incident Management cares about restoring service now; root-cause analysis is Problem's job (often kicked off after the incident is handled).",
       "D": "That's Request Management / Service Catalog. A request isn't an incident; an incident is an unplanned interruption or degradation of service."
     },
     "references": [
@@ -59,29 +59,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Impact and Urgency"
-      },
-      {
-        "id": "B",
-        "text": "Severity and Risk"
-      },
-      {
-        "id": "C",
         "text": "Category and Subcategory"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Assignment group and Configuration item"
+      },
+      {
+        "id": "C",
+        "text": "Impact and Urgency"
+      },
+      {
+        "id": "D",
+        "text": "Severity and Risk"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Priority falls out of Impact (how big the effect on the business) combined with Urgency (how long resolution can be delayed before it bites). Set those two and the platform derives Priority for you, which then drives SLAs.",
     "distractor_notes": {
-      "B": "Severity and Risk aren't the incident priority inputs. Risk-and-severity language shows up more in Change Management.",
-      "C": "Category and Subcategory classify what the incident is about; they don't drive the priority calculation.",
-      "D": "Assignment group and CI route and contextualize the incident, but they don't compute its priority."
+      "A": "Category and Subcategory classify what the incident is about; they don't drive the priority calculation.",
+      "B": "Assignment group and CI route and contextualize the incident, but they don't compute its priority.",
+      "D": "Severity and Risk aren't the incident priority inputs. Risk-and-severity language shows up more in Change Management."
     },
     "references": [
       {
@@ -107,29 +107,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Priority Lookup Rules"
-      },
-      {
-        "id": "B",
         "text": "Assignment Rules"
       },
       {
+        "id": "B",
+        "text": "Priority Lookup Rules"
+      },
+      {
         "id": "C",
-        "text": "Inactivity Monitors"
+        "text": "Data Policies"
       },
       {
         "id": "D",
-        "text": "Data Policies"
+        "text": "Inactivity Monitors"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Priority Lookup Rules (a Data Lookup definition under System Policy > Rules > Priority Lookup Rules) hold the Impact-plus-Urgency to Priority matrix. Adjust these rules and you reshape how every incident gets prioritized.",
     "distractor_notes": {
-      "B": "Assignment Rules decide who or which group work goes to — not how priority is computed.",
-      "C": "Inactivity Monitors flag records that have gone stale; they don't set priority.",
-      "D": "Data Policies enforce mandatory and read-only data rules; they aren't the impact-urgency-to-priority mapping."
+      "A": "Assignment Rules decide who or which group work goes to — not how priority is computed.",
+      "C": "Data Policies enforce mandatory and read-only data rules; they aren't the impact-urgency-to-priority mapping.",
+      "D": "Inactivity Monitors flag records that have gone stale; they don't set priority."
     },
     "references": [
       {
@@ -155,29 +155,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Awaiting Caller"
-      },
-      {
-        "id": "B",
         "text": "Awaiting Approval"
       },
       {
+        "id": "B",
+        "text": "Awaiting Caller"
+      },
+      {
         "id": "C",
-        "text": "Awaiting Deployment"
+        "text": "Awaiting Knowledge"
       },
       {
         "id": "D",
-        "text": "Awaiting Knowledge"
+        "text": "Awaiting Deployment"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "The baseline On hold reasons are Awaiting Caller, Awaiting Change, Awaiting Problem, and Awaiting Vendor. Awaiting Caller is the classic one — you're parked until the customer gets back to you.",
     "distractor_notes": {
-      "B": "Awaiting Approval isn't a baseline On hold reason. Approvals live in Change and Request flows, not the incident On hold list.",
-      "C": "Awaiting Deployment isn't an out-of-the-box On hold reason.",
-      "D": "Awaiting Knowledge isn't one of the four baseline reasons."
+      "A": "Awaiting Approval isn't a baseline On hold reason. Approvals live in Change and Request flows, not the incident On hold list.",
+      "C": "Awaiting Knowledge isn't one of the four baseline reasons.",
+      "D": "Awaiting Deployment isn't an out-of-the-box On hold reason."
     },
     "references": [
       {
@@ -211,11 +211,11 @@
       },
       {
         "id": "C",
-        "text": "Resolution code field."
+        "text": "Problem field."
       },
       {
         "id": "D",
-        "text": "Problem field."
+        "text": "Resolution code field."
       }
     ],
     "correct": [
@@ -224,8 +224,8 @@
     "rationale": "Choosing Awaiting Caller makes Additional comments mandatory — which makes sense, because those comments are customer-visible and tell the caller exactly what you need from them before work can continue.",
     "distractor_notes": {
       "B": "Work notes are internal and aren't forced mandatory by the Awaiting Caller reason.",
-      "C": "Resolution code is required when you resolve an incident, not when you put it on hold.",
-      "D": "The Problem field links an incident to a problem record; it isn't triggered by Awaiting Caller."
+      "C": "The Problem field links an incident to a problem record; it isn't triggered by Awaiting Caller.",
+      "D": "Resolution code is required when you resolve an incident, not when you put it on hold."
     },
     "references": [
       {
@@ -255,11 +255,11 @@
       },
       {
         "id": "B",
-        "text": "Closes the incident and sends a satisfaction survey"
+        "text": "Promotes the incident to a major incident candidate"
       },
       {
         "id": "C",
-        "text": "Promotes the incident to a major incident candidate"
+        "text": "Closes the incident and sends a satisfaction survey"
       },
       {
         "id": "D",
@@ -271,8 +271,8 @@
     ],
     "rationale": "A caller update is the system's cue that the ball is back in IT's court, so it clears the On hold reason, flips the state to In Progress, and pings the Assigned to user plus the watch list. No manual nudging required.",
     "distractor_notes": {
-      "B": "It doesn't auto-close — resolution and closure are separate, role-gated steps.",
-      "C": "A caller comment doesn't promote anything to a major incident; that's a deliberate, reviewed action.",
+      "B": "A caller comment doesn't promote anything to a major incident; that's a deliberate, reviewed action.",
+      "C": "It doesn't auto-close — resolution and closure are separate, role-gated steps.",
       "D": "The state does change — it returns to In Progress rather than sitting still."
     },
     "references": [
@@ -299,7 +299,7 @@
     "options": [
       {
         "id": "A",
-        "text": "New"
+        "text": "On Hold"
       },
       {
         "id": "B",
@@ -307,7 +307,7 @@
       },
       {
         "id": "C",
-        "text": "On Hold"
+        "text": "New"
       },
       {
         "id": "D",
@@ -315,12 +315,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "New is the starting line: the incident exists in the system but nobody has begun investigating yet. Once someone picks it up and digs in, it moves to In Progress.",
     "distractor_notes": {
+      "A": "On Hold means work has paused while waiting on another party (caller, change, problem, or vendor).",
       "B": "In Progress means the incident is assigned and actively being investigated — past the New stage.",
-      "C": "On Hold means work has paused while waiting on another party (caller, change, problem, or vendor).",
       "D": "Resolved means a fix has been applied and service restored, pending closure."
     },
     "references": [
@@ -351,11 +351,11 @@
       },
       {
         "id": "B",
-        "text": "itil"
+        "text": "sn_incident_read"
       },
       {
         "id": "C",
-        "text": "sn_incident_read"
+        "text": "itil"
       },
       {
         "id": "D",
@@ -367,8 +367,8 @@
     ],
     "rationale": "Resolving an incident needs the itil role (or equivalent write access), but closing it is gated to itil_admin (or admin). Separating the two keeps closure as a more deliberate, privileged step.",
     "distractor_notes": {
-      "B": "The itil role lets an agent resolve an incident, but closure specifically requires itil_admin or admin.",
-      "C": "sn_incident_read grants read access only — nowhere near enough to resolve or close.",
+      "B": "sn_incident_read grants read access only — nowhere near enough to resolve or close.",
+      "C": "The itil role lets an agent resolve an incident, but closure specifically requires itil_admin or admin.",
       "D": "snc_internal is a broad internal-user role; it doesn't grant incident closure rights."
     },
     "references": [
@@ -395,7 +395,7 @@
     "options": [
       {
         "id": "A",
-        "text": "A major incident."
+        "text": "A known error article."
       },
       {
         "id": "B",
@@ -403,21 +403,21 @@
       },
       {
         "id": "C",
-        "text": "A service request record."
+        "text": "A major incident."
       },
       {
         "id": "D",
-        "text": "A known error article."
+        "text": "A service request record."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Highest impact plus highest urgency, a large affected population, and a crucial service knocked out is the textbook definition of a major incident — which kicks off the coordinated major incident response process.",
     "distractor_notes": {
+      "A": "A known error is a Problem Management artifact (a documented root cause with a workaround), not the live outage itself.",
       "B": "A standard change is a pre-approved, low-risk change — the opposite of an unplanned outage.",
-      "C": "A service request is a routine ask (access, information, an item) via the catalog, not an outage.",
-      "D": "A known error is a Problem Management artifact (a documented root cause with a workaround), not the live outage itself."
+      "D": "A service request is a routine ask (access, information, an item) via the catalog, not an outage."
     },
     "references": [
       {
@@ -443,34 +443,34 @@
     "options": [
       {
         "id": "A",
-        "text": "Identification"
-      },
-      {
-        "id": "B",
         "text": "Communication and Collaboration"
       },
       {
-        "id": "C",
-        "text": "Resolution"
-      },
-      {
-        "id": "D",
+        "id": "B",
         "text": "Standard Change Approval"
       },
       {
-        "id": "E",
+        "id": "C",
         "text": "Catalog Item Publishing"
+      },
+      {
+        "id": "D",
+        "text": "Resolution"
+      },
+      {
+        "id": "E",
+        "text": "Identification"
       }
     ],
     "correct": [
       "A",
-      "B",
-      "C"
+      "D",
+      "E"
     ],
     "rationale": "The major incident process is broadly split into Identification (spotting or proposing the candidate), Communication and Collaboration (keeping stakeholders informed via communication plans), and Resolution (the coordinated fix). The other two belong to Change and Request flows.",
     "distractor_notes": {
-      "D": "Standard Change Approval is a Change Management concept, not a major incident phase.",
-      "E": "Catalog Item Publishing belongs to Service Catalog / Request Management."
+      "B": "Standard Change Approval is a Change Management concept, not a major incident phase.",
+      "C": "Catalog Item Publishing belongs to Service Catalog / Request Management."
     },
     "references": [
       {
@@ -496,7 +496,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Create a problem for root cause analysis and conduct a major incident review"
+        "text": "Reassign the incident back to the caller for verification"
       },
       {
         "id": "B",
@@ -508,17 +508,17 @@
       },
       {
         "id": "D",
-        "text": "Reassign the incident back to the caller for verification"
+        "text": "Create a problem for root cause analysis and conduct a major incident review"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Restoring service ends the firefight, not the story. The process calls for a major incident review plus creating a Problem so root cause analysis can stop it recurring. Fix now, learn after.",
     "distractor_notes": {
+      "A": "Callers don't own root cause analysis; that's a Problem Management activity.",
       "B": "Deleting records destroys the audit trail and the learning opportunity — never the recommended move.",
-      "C": "There's no conversion to a standard change; remediation may lead to changes, but that's a separate, risk-assessed process.",
-      "D": "Callers don't own root cause analysis; that's a Problem Management activity."
+      "C": "There's no conversion to a standard change; remediation may lead to changes, but that's a separate, risk-assessed process."
     },
     "references": [
       {
@@ -544,15 +544,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Communication plans by type, priority, audience."
+        "text": "The priority lookup rules"
       },
       {
         "id": "B",
-        "text": "Inactivity monitors on the incident table"
+        "text": "Communication plans by type, priority, audience."
       },
       {
         "id": "C",
-        "text": "The priority lookup rules"
+        "text": "Inactivity monitors on the incident table"
       },
       {
         "id": "D",
@@ -560,12 +560,12 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Communication plans are built for exactly this: you can define one or more based on incident type, priority, or audience, so a P1 plan pushes more frequent updates than a P2 plan and everyone stays appropriately informed.",
     "distractor_notes": {
-      "B": "Inactivity monitors detect stale records; they don't orchestrate stakeholder communication cadence.",
-      "C": "Priority lookup rules compute Priority from impact and urgency — they don't control update frequency.",
+      "A": "Priority lookup rules compute Priority from impact and urgency — they don't control update frequency.",
+      "C": "Inactivity monitors detect stale records; they don't orchestrate stakeholder communication cadence.",
       "D": "Assignment rules route work to groups or users; they're unrelated to communication cadence."
     },
     "references": [
@@ -593,29 +593,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A deviation from an expected standard of operation"
-      },
-      {
-        "id": "B",
         "text": "A planned, pre-approved piece of work"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "A request for a new catalog item"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "A configuration item and its relationships"
+      },
+      {
+        "id": "D",
+        "text": "A deviation from an expected standard of operation"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "An incident captures an unplanned interruption or reduction in quality of a service — in the docs' words, a deviation from an expected standard of operation. If service is behaving normally, you don't have an incident.",
     "distractor_notes": {
-      "B": "Planned, pre-approved work is a change (often a standard change), not an incident.",
-      "C": "Asking for a new item is a service request handled through the catalog.",
-      "D": "A CI and its relationships live in the CMDB; the incident may reference a CI but isn't itself a CI record."
+      "A": "Planned, pre-approved work is a change (often a standard change), not an incident.",
+      "B": "Asking for a new item is a service request handled through the catalog.",
+      "C": "A CI and its relationships live in the CMDB; the incident may reference a CI but isn't itself a CI record."
     },
     "references": [
       {
@@ -641,11 +641,11 @@
     "options": [
       {
         "id": "A",
-        "text": "To classify and route the incident, with reporting."
+        "text": "To calculate the incident's priority automatically"
       },
       {
         "id": "B",
-        "text": "To calculate the incident's priority automatically"
+        "text": "To classify and route the incident, with reporting."
       },
       {
         "id": "C",
@@ -657,11 +657,11 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Category and subcategory classify what the incident is about, which helps route it to the right team for faster resolution and gives you something meaningful to report on later.",
     "distractor_notes": {
-      "B": "Priority comes from impact and urgency, not from category.",
+      "A": "Priority comes from impact and urgency, not from category.",
       "C": "Categorization doesn't bypass the resolution code required at closure.",
       "D": "Categorization has nothing to do with granting roles."
     },
@@ -689,29 +689,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Assignment rules"
-      },
-      {
-        "id": "B",
-        "text": "Priority lookup rules"
-      },
-      {
-        "id": "C",
         "text": "Inactivity monitors"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Data policies"
+      },
+      {
+        "id": "C",
+        "text": "Priority lookup rules"
+      },
+      {
+        "id": "D",
+        "text": "Assignment rules"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Assignment rules evaluate the incident and route it to the group or user best suited to handle it — so work lands with the right team without manual triage every time.",
     "distractor_notes": {
-      "B": "Priority lookup rules compute Priority from impact and urgency; they don't assign work.",
-      "C": "Inactivity monitors flag stalled records; they don't perform assignment.",
-      "D": "Data policies enforce mandatory and read-only rules on data, not routing."
+      "A": "Inactivity monitors flag stalled records; they don't perform assignment.",
+      "B": "Data policies enforce mandatory and read-only rules on data, not routing.",
+      "C": "Priority lookup rules compute Priority from impact and urgency; they don't assign work."
     },
     "references": [
       {
@@ -737,7 +737,7 @@
     "options": [
       {
         "id": "A",
-        "text": "To request work from another assignment group."
+        "text": "To convert the incident into a change request"
       },
       {
         "id": "B",
@@ -745,21 +745,21 @@
       },
       {
         "id": "C",
-        "text": "To change the incident's number"
+        "text": "To request work from another assignment group."
       },
       {
         "id": "D",
-        "text": "To convert the incident into a change request"
+        "text": "To change the incident's number"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Incident tasks let you parcel out work to other assignment groups while keeping everything tied to the one parent incident — handy when resolution needs hands from more than one team.",
     "distractor_notes": {
+      "A": "Converting to a change is a separate promote action, not what an incident task does.",
       "B": "Tasks don't delete the parent; they hang off it.",
-      "C": "Incident numbers are system-generated and aren't changed by creating a task.",
-      "D": "Converting to a change is a separate promote action, not what an incident task does."
+      "D": "Incident numbers are system-generated and aren't changed by creating a task."
     },
     "references": [
       {
@@ -785,29 +785,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Closed Incomplete"
-      },
-      {
-        "id": "B",
-        "text": "Closed Skipped"
-      },
-      {
-        "id": "C",
         "text": "Resolved"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "On Hold"
+      },
+      {
+        "id": "C",
+        "text": "Closed Skipped"
+      },
+      {
+        "id": "D",
+        "text": "Closed Incomplete"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Closing the parent incident sweeps any open incident tasks into Closed Incomplete — they never finished, but they shouldn't be left hanging once the incident itself is done.",
     "distractor_notes": {
-      "B": "Closed Skipped is what open tasks become when the incident is canceled, not closed.",
-      "C": "Resolved is an incident state, not the auto-state applied to open tasks at closure.",
-      "D": "On Hold is a pause state and isn't applied automatically at incident closure."
+      "A": "Resolved is an incident state, not the auto-state applied to open tasks at closure.",
+      "B": "On Hold is a pause state and isn't applied automatically at incident closure.",
+      "C": "Closed Skipped is what open tasks become when the incident is canceled, not closed."
     },
     "references": [
       {
@@ -841,11 +841,11 @@
       },
       {
         "id": "C",
-        "text": "Cancelled Pending"
+        "text": "In Progress"
       },
       {
         "id": "D",
-        "text": "In Progress"
+        "text": "Cancelled Pending"
       }
     ],
     "correct": [
@@ -854,8 +854,8 @@
     "rationale": "Canceling the parent incident pushes any open incident tasks to Closed Skipped — the work was never needed, so the tasks are skipped rather than marked incomplete.",
     "distractor_notes": {
       "B": "Closed Incomplete is the result when the incident is closed, not canceled.",
-      "C": "Cancelled Pending isn't a baseline incident task state.",
-      "D": "In Progress would mean active work — the opposite of what happens when the parent is canceled."
+      "C": "In Progress would mean active work — the opposite of what happens when the parent is canceled.",
+      "D": "Cancelled Pending isn't a baseline incident task state."
     },
     "references": [
       {
@@ -881,15 +881,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Copies the parent's details into a new linked incident."
+        "text": "Promotes the incident to a major incident automatically"
       },
       {
         "id": "B",
-        "text": "Deletes the parent incident after copying it"
+        "text": "Copies the parent's details into a new linked incident."
       },
       {
         "id": "C",
-        "text": "Promotes the incident to a major incident automatically"
+        "text": "Deletes the parent incident after copying it"
       },
       {
         "id": "D",
@@ -897,12 +897,12 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Create Child Incident clones the parent's details into a fresh incident and links the two together, so related incidents stay connected for coordinated handling.",
     "distractor_notes": {
-      "B": "The parent is preserved — the child is linked to it, not a replacement.",
-      "C": "Creating a child doesn't auto-promote anything to a major incident.",
+      "A": "Creating a child doesn't auto-promote anything to a major incident.",
+      "C": "The parent is preserved — the child is linked to it, not a replacement.",
       "D": "Merging problems is unrelated to child incidents."
     },
     "references": [
@@ -929,29 +929,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Its Work notes get a note referencing the original."
+        "text": "The new incident is set to the Closed Incomplete state"
       },
       {
         "id": "B",
-        "text": "The original incident is automatically closed"
-      },
-      {
-        "id": "C",
         "text": "The caller field is cleared"
       },
       {
+        "id": "C",
+        "text": "Its Work notes get a note referencing the original."
+      },
+      {
         "id": "D",
-        "text": "The new incident is set to the Closed Incomplete state"
+        "text": "The original incident is automatically closed"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Copying an incident stamps the new record's Work notes with a note that it was created from a similar incident, including the source incident number — leaving a clear trail back to the original.",
     "distractor_notes": {
-      "B": "Copying doesn't touch the state of the original incident.",
-      "C": "Field values are copied over, including caller — not cleared.",
-      "D": "A freshly copied incident starts new, not in a closed state."
+      "A": "A freshly copied incident starts new, not in a closed state.",
+      "B": "Field values are copied over, including caller — not cleared.",
+      "D": "Copying doesn't touch the state of the original incident."
     },
     "references": [
       {
@@ -1025,11 +1025,11 @@
     "options": [
       {
         "id": "A",
-        "text": "A new incident is opened with selected fields copied from the closed incident"
+        "text": "The closed incident is deleted and recreated with the same number"
       },
       {
         "id": "B",
-        "text": "The closed incident is reopened and set back to In Progress"
+        "text": "A new incident is opened with selected fields copied from the closed incident"
       },
       {
         "id": "C",
@@ -1037,17 +1037,17 @@
       },
       {
         "id": "D",
-        "text": "The closed incident is deleted and recreated with the same number"
+        "text": "The closed incident is reopened and set back to In Progress"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Closed incidents are sealed — you can't reopen them. Replying with 'Please reopen' to the resolution email instead spins up a brand-new incident, copying selected fields from the closed one (controlled by an incident property).",
     "distractor_notes": {
-      "B": "Reopening to In Progress works for Resolved incidents, not Closed ones.",
+      "A": "Nothing is deleted; the closed record stays intact and a separate new incident is created.",
       "C": "There is a path — it just creates a new incident rather than reopening the old one.",
-      "D": "Nothing is deleted; the closed record stays intact and a separate new incident is created."
+      "D": "Reopening to In Progress works for Resolved incidents, not Closed ones."
     },
     "references": [
       {
@@ -1073,7 +1073,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Last reopened by and Last reopened at"
+        "text": "Closed by and Closed at"
       },
       {
         "id": "B",
@@ -1085,17 +1085,17 @@
       },
       {
         "id": "D",
-        "text": "Closed by and Closed at"
+        "text": "Last reopened by and Last reopened at"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Reopening stamps Last reopened by and Last reopened at (and bumps the Reopen count) so there's a clean audit trail of who reopened the incident and when.",
     "distractor_notes": {
+      "A": "Closed by and Closed at relate to closure; reopening a closed incident isn't even possible.",
       "B": "Opened by and Opened at record the original creation, not the reopen event.",
-      "C": "Resolved by and Resolved at capture resolution, not reopening.",
-      "D": "Closed by and Closed at relate to closure; reopening a closed incident isn't even possible."
+      "C": "Resolved by and Resolved at capture resolution, not reopening."
     },
     "references": [
       {
@@ -1121,29 +1121,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Disables the auto-close feature"
-      },
-      {
-        "id": "B",
-        "text": "Closes resolved incidents immediately"
-      },
-      {
-        "id": "C",
         "text": "Closes all incidents regardless of state"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Reopens closed incidents after zero days"
+      },
+      {
+        "id": "C",
+        "text": "Disables the auto-close feature"
+      },
+      {
+        "id": "D",
+        "text": "Closes resolved incidents immediately"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "A value of 0 in the auto-close days property switches the feature off entirely — no resolved incident gets auto-closed until you set a positive number of days.",
     "distractor_notes": {
-      "B": "Zero doesn't mean 'instantly' — it means 'never auto-close'.",
-      "C": "Auto-close only acts on resolved incidents, and 0 turns it off anyway.",
-      "D": "The property governs auto-closing resolved incidents, not reopening closed ones."
+      "A": "Auto-close only acts on resolved incidents, and 0 turns it off anyway.",
+      "B": "The property governs auto-closing resolved incidents, not reopening closed ones.",
+      "D": "Zero doesn't mean 'instantly' — it means 'never auto-close'."
     },
     "references": [
       {
@@ -1169,7 +1169,7 @@
     "options": [
       {
         "id": "A",
-        "text": "No — a major incident must be closed manually."
+        "text": "No — major incidents can never be closed"
       },
       {
         "id": "B",
@@ -1177,21 +1177,21 @@
       },
       {
         "id": "C",
-        "text": "Yes, but only if the Reopen count is zero"
+        "text": "No — a major incident must be closed manually."
       },
       {
         "id": "D",
-        "text": "No — major incidents can never be closed"
+        "text": "Yes, but only if the Reopen count is zero"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Major incidents are too consequential to close on a timer. The auto-close property explicitly excludes them — a major incident is closed manually once it's Resolved and the fix has been validated.",
     "distractor_notes": {
+      "A": "They can absolutely be closed — just manually, not by the auto-close job.",
       "B": "Major incidents are specifically excluded from the auto-close behavior.",
-      "C": "Reopen count doesn't gate major incident closure; the exclusion is unconditional.",
-      "D": "They can absolutely be closed — just manually, not by the auto-close job."
+      "D": "Reopen count doesn't gate major incident closure; the exclusion is unconditional."
     },
     "references": [
       {
@@ -1217,15 +1217,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Set a Reset Condition so it doesn't reset when Resolved."
+        "text": "Set glide.ui.autoclose.time to 0"
       },
       {
         "id": "B",
-        "text": "Delete the Autoclose Incidents scheduled job"
+        "text": "Set a Reset Condition so it doesn't reset when Resolved."
       },
       {
         "id": "C",
-        "text": "Set glide.ui.autoclose.time to 0"
+        "text": "Delete the Autoclose Incidents scheduled job"
       },
       {
         "id": "D",
@@ -1233,12 +1233,12 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Each time the inactivity monitor triggers it resets the auto-close timer. Giving the monitor a Reset Condition of incident state is not Resolved stops it from interfering once the incident is resolved, so the auto-close clock can run.",
     "distractor_notes": {
-      "B": "Deleting the scheduled job removes auto-close entirely rather than fixing the reset problem.",
-      "C": "Setting the value to 0 disables auto-close — the opposite of what you want.",
+      "A": "Setting the value to 0 disables auto-close — the opposite of what you want.",
+      "C": "Deleting the scheduled job removes auto-close entirely rather than fixing the reset problem.",
       "D": "Roles have nothing to do with the inactivity monitor resetting the timer."
     },
     "references": [
@@ -1266,7 +1266,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Resolved"
+        "text": "Canceled"
       },
       {
         "id": "B",
@@ -1274,21 +1274,21 @@
       },
       {
         "id": "C",
-        "text": "On Hold"
+        "text": "Resolved"
       },
       {
         "id": "D",
-        "text": "Canceled"
+        "text": "On Hold"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Create Knowledge surfaces once an incident is Resolved (and no article exists yet for it) — that's the natural moment to capture the fix as reusable knowledge before closing.",
     "distractor_notes": {
+      "A": "A canceled incident has no resolution to turn into a knowledge article.",
       "B": "At New, nothing has been investigated or resolved, so there's no resolution to document.",
-      "C": "On Hold means work is paused; the resolution isn't ready to capture.",
-      "D": "A canceled incident has no resolution to turn into a knowledge article."
+      "D": "On Hold means work is paused; the resolution isn't ready to capture."
     },
     "references": [
       {
@@ -1314,11 +1314,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Incident Management integrated with Advanced Knowledge."
+        "text": "Automatic priority recalculation for all incidents"
       },
       {
         "id": "B",
-        "text": "Automatic priority recalculation for all incidents"
+        "text": "Incident Management integrated with Advanced Knowledge."
       },
       {
         "id": "C",
@@ -1330,11 +1330,11 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "The KCS Integration for Incident Management plugin wires incidents into the Advanced Knowledge Management capabilities so agents can capture and reuse knowledge as part of the incident workflow.",
     "distractor_notes": {
-      "B": "Priority recalculation is driven by priority lookup rules, not this plugin.",
+      "A": "Priority recalculation is driven by priority lookup rules, not this plugin.",
       "C": "The major incident workbench comes with Major Incident Management, a separate plugin.",
       "D": "Domain separation is a platform capability, not something this knowledge plugin enables."
     },
@@ -1362,29 +1362,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A problem, a change, or a request"
-      },
-      {
-        "id": "B",
-        "text": "A CMDB class and an identification rule"
-      },
-      {
-        "id": "C",
         "text": "A MID Server and a Service Graph Connector"
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "A problem, a change, or a request"
+      },
+      {
+        "id": "C",
         "text": "A theme and a landing page"
+      },
+      {
+        "id": "D",
+        "text": "A CMDB class and an identification rule"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "When an incident points to something bigger, you can create a problem (for root cause), a change (to fix it safely), or a request (for needed items) straight from the incident — keeping everything linked.",
     "distractor_notes": {
-      "B": "CMDB classes and identification rules are Data Foundations / CMDB configuration, not records created from an incident.",
-      "C": "MID Servers and Service Graph Connectors are discovery/ingestion infrastructure.",
-      "D": "Themes and landing pages are UI configuration, unrelated to incident promotion."
+      "A": "MID Servers and Service Graph Connectors are discovery/ingestion infrastructure.",
+      "C": "Themes and landing pages are UI configuration, unrelated to incident promotion.",
+      "D": "CMDB classes and identification rules are Data Foundations / CMDB configuration, not records created from an incident."
     },
     "references": [
       {
@@ -1410,29 +1410,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Create a request from the incident, kept linked."
-      },
-      {
-        "id": "B",
         "text": "Close the incident immediately and tell the user to start over"
       },
       {
+        "id": "B",
+        "text": "Convert the incident into a knowledge article"
+      },
+      {
         "id": "C",
-        "text": "Promote the incident to a major incident"
+        "text": "Create a request from the incident, kept linked."
       },
       {
         "id": "D",
-        "text": "Convert the incident into a knowledge article"
+        "text": "Promote the incident to a major incident"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "When an incident surfaces a need for a catalog item, you create a request from the incident. That keeps the request and the incident cross-linked so neither falls through the cracks.",
     "distractor_notes": {
-      "B": "Dumping the work back on the user breaks the trail and the service experience.",
-      "C": "A single user needing a laptop isn't a highest-impact, highest-urgency major incident.",
-      "D": "A knowledge article documents a resolution; it doesn't order hardware."
+      "A": "Dumping the work back on the user breaks the trail and the service experience.",
+      "B": "A knowledge article documents a resolution; it doesn't order hardware.",
+      "D": "A single user needing a laptop isn't a highest-impact, highest-urgency major incident."
     },
     "references": [
       {
@@ -1458,15 +1458,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Create an associated ticket from the incident"
-      },
-      {
-        "id": "B",
         "text": "Delete the incident and ask the other department to recreate it"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Change the incident's Number to the other department's prefix"
+      },
+      {
+        "id": "C",
+        "text": "Create an associated ticket from the incident"
       },
       {
         "id": "D",
@@ -1474,12 +1474,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Creating an associated ticket spins up a record for the relevant department while keeping it tied to the original incident, so both teams can track the shared work.",
     "distractor_notes": {
-      "B": "Deleting and recreating loses history and the link between the records.",
-      "C": "Incident numbers are system-generated and aren't repurposed as a routing trick.",
+      "A": "Deleting and recreating loses history and the link between the records.",
+      "B": "Incident numbers are system-generated and aren't repurposed as a routing trick.",
       "D": "Awaiting Vendor is for waiting on a third-party vendor, not handing off to an internal department."
     },
     "references": [
@@ -1506,7 +1506,7 @@
     "options": [
       {
         "id": "A",
-        "text": "To see how the incident affects dependent CIs."
+        "text": "To grant the caller write access to the CMDB"
       },
       {
         "id": "B",
@@ -1514,7 +1514,7 @@
       },
       {
         "id": "C",
-        "text": "To grant the caller write access to the CMDB"
+        "text": "To see how the incident affects dependent CIs."
       },
       {
         "id": "D",
@@ -1522,12 +1522,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Linking affected and impacted CIs lets you see the blast radius — how the incident ripples out to other CIs through their dependency relationships, which is gold for impact analysis.",
     "distractor_notes": {
+      "A": "Associating CIs doesn't change anyone's CMDB permissions.",
       "B": "Priority is driven by impact and urgency, not by how many CIs are attached.",
-      "C": "Associating CIs doesn't change anyone's CMDB permissions.",
       "D": "Linking CIs is about visibility, not closing the incident."
     },
     "references": [
@@ -1554,7 +1554,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Configuration items that were updated, repaired, swapped"
+        "text": "The SLA pause history"
       },
       {
         "id": "B",
@@ -1562,7 +1562,7 @@
       },
       {
         "id": "C",
-        "text": "The SLA pause history"
+        "text": "Configuration items that were updated, repaired, swapped"
       },
       {
         "id": "D",
@@ -1570,12 +1570,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Recording affected CIs of type asset gives you a durable record of which configuration items were updated, repaired, swapped, or retired while resolving the incident — useful for asset and audit history.",
     "distractor_notes": {
+      "A": "SLA pause history lives with the SLA records, not the affected CI capture.",
       "B": "Viewers are tracked through other auditing mechanisms, not the affected CI list.",
-      "C": "SLA pause history lives with the SLA records, not the affected CI capture.",
       "D": "Attached knowledge articles are a separate relationship from affected CIs."
     },
     "references": [
@@ -1602,29 +1602,29 @@
     "options": [
       {
         "id": "A",
-        "text": "An incident proposed for review"
-      },
-      {
-        "id": "B",
         "text": "A change request awaiting CAB approval"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "A knowledge article pending publication"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "A problem record with a confirmed root cause"
+      },
+      {
+        "id": "D",
+        "text": "An incident proposed for review"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "A candidate is an incident flagged as a possible major incident. A major incident manager reviews it and decides whether to promote it — candidates are the on-ramp to the major incident process.",
     "distractor_notes": {
-      "B": "CAB approval belongs to Change Management, not the major incident candidate flow.",
-      "C": "Article publication is a Knowledge Management step.",
-      "D": "A problem with a root cause is a Problem Management artifact, not a major incident candidate."
+      "A": "CAB approval belongs to Change Management, not the major incident candidate flow.",
+      "B": "Article publication is a Knowledge Management step.",
+      "C": "A problem with a root cause is a Problem Management artifact, not a major incident candidate."
     },
     "references": [
       {
@@ -1650,15 +1650,15 @@
     "options": [
       {
         "id": "A",
-        "text": "A major incident manager"
+        "text": "The change advisory board"
       },
       {
         "id": "B",
-        "text": "The caller who logged the incident"
+        "text": "A major incident manager"
       },
       {
         "id": "C",
-        "text": "The change advisory board"
+        "text": "The caller who logged the incident"
       },
       {
         "id": "D",
@@ -1666,12 +1666,12 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "The major incident manager is the gatekeeper: they accept a candidate when it genuinely needs accelerated, coordinated resolution, or reject it otherwise.",
     "distractor_notes": {
-      "B": "Callers report incidents; they don't adjudicate major incident promotion.",
-      "C": "The CAB governs changes, not major incident candidates.",
+      "A": "The CAB governs changes, not major incident candidates.",
+      "C": "Callers report incidents; they don't adjudicate major incident promotion.",
       "D": "A broad internal role doesn't confer major incident manager authority."
     },
     "references": [
@@ -1702,7 +1702,7 @@
       },
       {
         "id": "B",
-        "text": "Cancel the incident"
+        "text": "Set it to On Hold with reason Awaiting Problem"
       },
       {
         "id": "C",
@@ -1710,7 +1710,7 @@
       },
       {
         "id": "D",
-        "text": "Set it to On Hold with reason Awaiting Problem"
+        "text": "Cancel the incident"
       }
     ],
     "correct": [
@@ -1718,9 +1718,9 @@
     ],
     "rationale": "Demoting a major incident — even after it was accepted — drops it back to a regular incident, so it can be worked through the normal process without the major incident machinery.",
     "distractor_notes": {
-      "B": "Canceling ends the incident entirely; demotion keeps it active as a normal incident.",
+      "B": "On Hold pauses work; it doesn't change the major incident classification.",
       "C": "Deleting and recreating throws away history; demotion is the clean path.",
-      "D": "On Hold pauses work; it doesn't change the major incident classification."
+      "D": "Canceling ends the incident entirely; demotion keeps it active as a normal incident."
     },
     "references": [
       {
@@ -1746,29 +1746,29 @@
     "options": [
       {
         "id": "A",
-        "text": "When an incident becomes a major candidate."
-      },
-      {
-        "id": "B",
         "text": "To assign incidents to the on-call engineer"
       },
       {
+        "id": "B",
+        "text": "When an incident becomes a major candidate."
+      },
+      {
         "id": "C",
-        "text": "To calculate the SLA breach time"
+        "text": "To publish knowledge articles automatically"
       },
       {
         "id": "D",
-        "text": "To publish knowledge articles automatically"
+        "text": "To calculate the SLA breach time"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Trigger rules let you codify what 'this looks major' means — when an incident matches the conditions, it's automatically proposed as a major incident candidate for a manager to review.",
     "distractor_notes": {
-      "B": "On-call assignment is handled by on-call scheduling, not trigger rules.",
-      "C": "SLA timing is governed by SLA definitions, not major incident trigger rules.",
-      "D": "Knowledge publication is a separate Knowledge Management workflow."
+      "A": "On-call assignment is handled by on-call scheduling, not trigger rules.",
+      "C": "Knowledge publication is a separate Knowledge Management workflow.",
+      "D": "SLA timing is governed by SLA definitions, not major incident trigger rules."
     },
     "references": [
       {
@@ -1794,29 +1794,29 @@
     "options": [
       {
         "id": "A",
-        "text": "When the major incident is Resolved."
+        "text": "Only by the original caller"
       },
       {
         "id": "B",
-        "text": "At any time, regardless of state"
+        "text": "When the major incident is Resolved."
       },
       {
         "id": "C",
-        "text": "Only while it is still In Progress"
+        "text": "At any time, regardless of state"
       },
       {
         "id": "D",
-        "text": "Only by the original caller"
+        "text": "Only while it is still In Progress"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "You close a major incident manually once it's Resolved and you've validated the fix actually held — a deliberate final check given how much a major incident affects.",
     "distractor_notes": {
-      "B": "Closing isn't allowed from just any state; it must be Resolved first.",
-      "C": "In Progress means work is ongoing — not the point at which you close.",
-      "D": "Closure is role-gated to appropriate staff; it isn't reserved to the caller (an ESS caller can't even close a major incident)."
+      "A": "Closure is role-gated to appropriate staff; it isn't reserved to the caller (an ESS caller can't even close a major incident).",
+      "C": "Closing isn't allowed from just any state; it must be Resolved first.",
+      "D": "In Progress means work is ongoing — not the point at which you close."
     },
     "references": [
       {
@@ -1850,11 +1850,11 @@
       },
       {
         "id": "C",
-        "text": "Only by closing a problem record"
+        "text": "Only by merging two changes"
       },
       {
         "id": "D",
-        "text": "Only by merging two changes"
+        "text": "Only by closing a problem record"
       }
     ],
     "correct": [
@@ -1863,8 +1863,8 @@
     "rationale": "You can create a major incident outright, or you can review the queue of candidates and promote one. Both roads lead into the coordinated major incident response.",
     "distractor_notes": {
       "B": "External import isn't the defined method for creating major incidents.",
-      "C": "Closing a problem doesn't create a major incident.",
-      "D": "Merging changes is unrelated to major incident creation."
+      "C": "Merging changes is unrelated to major incident creation.",
+      "D": "Closing a problem doesn't create a major incident."
     },
     "references": [
       {
@@ -1890,29 +1890,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Create a communication plan or add a task."
-      },
-      {
-        "id": "B",
-        "text": "Recalculate the priority lookup rules"
-      },
-      {
-        "id": "C",
         "text": "Edit the CMDB identification rules"
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "Create a communication plan or add a task."
+      },
+      {
+        "id": "C",
         "text": "Reassign the CSA certification"
+      },
+      {
+        "id": "D",
+        "text": "Recalculate the priority lookup rules"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "The workbench lets you stand up a communication plan on the fly — or bolt a communication task onto an existing one — which is handy when a major incident hits and you don't already have a polished plan ready.",
     "distractor_notes": {
-      "B": "Priority lookup rules are configured under System Policy, not the MIM workbench.",
-      "C": "CMDB identification rules are Data Foundations configuration, unrelated to the workbench.",
-      "D": "Certifications aren't a ServiceNow record action at all."
+      "A": "CMDB identification rules are Data Foundations configuration, unrelated to the workbench.",
+      "C": "Certifications aren't a ServiceNow record action at all.",
+      "D": "Priority lookup rules are configured under System Policy, not the MIM workbench."
     },
     "references": [
       {
@@ -1938,11 +1938,11 @@
     "options": [
       {
         "id": "A",
-        "text": "The on-call roster and escalation details."
+        "text": "A list of all closed incidents from last year"
       },
       {
         "id": "B",
-        "text": "A list of all closed incidents from last year"
+        "text": "The service catalog item designer"
       },
       {
         "id": "C",
@@ -1950,17 +1950,17 @@
       },
       {
         "id": "D",
-        "text": "The service catalog item designer"
+        "text": "The on-call roster and escalation details."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "The workbench surfaces the on-call roster and escalation path right where you're managing the major incident, so you can reach the correct support group fast instead of hunting through schedules.",
     "distractor_notes": {
-      "B": "Historical closed incidents aren't what you need to escalate a live major incident.",
-      "C": "CMDB health is a Data Foundations view, not the MIM escalation tool.",
-      "D": "Catalog item design is unrelated to escalation during an incident."
+      "A": "Historical closed incidents aren't what you need to escalate a live major incident.",
+      "B": "Catalog item design is unrelated to escalation during an incident.",
+      "C": "CMDB health is a Data Foundations view, not the MIM escalation tool."
     },
     "references": [
       {
@@ -1987,29 +1987,29 @@
     "options": [
       {
         "id": "A",
-        "text": "They can share the same resolution code"
+        "text": "They must all be unassigned"
       },
       {
         "id": "B",
-        "text": "They must all have the same incident number"
+        "text": "They can share the same resolution code"
       },
       {
         "id": "C",
-        "text": "They must all be major incidents"
+        "text": "They must all have the same incident number"
       },
       {
         "id": "D",
-        "text": "They must all be unassigned"
+        "text": "They must all be major incidents"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Bulk closing from the list works when the incidents can take the same resolution code — you apply one closing reason across the selected set rather than touching each record individually.",
     "distractor_notes": {
-      "B": "Incident numbers are unique, so 'same number' is impossible by design.",
-      "C": "Bulk close isn't restricted to major incidents — and major incidents are closed deliberately.",
-      "D": "Assignment status isn't the gate; the shared resolution code is."
+      "A": "Assignment status isn't the gate; the shared resolution code is.",
+      "C": "Incident numbers are unique, so 'same number' is impossible by design.",
+      "D": "Bulk close isn't restricted to major incidents — and major incidents are closed deliberately."
     },
     "references": [
       {
@@ -2083,15 +2083,15 @@
     "options": [
       {
         "id": "A",
-        "text": "The incident ties to the universal request; fields copy."
-      },
-      {
-        "id": "B",
         "text": "The universal request is deleted once the incident is created"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "The incident is automatically promoted to a major incident"
+      },
+      {
+        "id": "C",
+        "text": "The incident ties to the universal request; fields copy."
       },
       {
         "id": "D",
@@ -2099,12 +2099,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Creating an incident from a Universal Request keeps the two connected and can auto-copy selected fields from the UR to the incident, saving you from re-keying the same details.",
     "distractor_notes": {
-      "B": "The universal request stays — it's the parent that ties related work together.",
-      "C": "Origin from a UR doesn't make an incident major.",
+      "A": "The universal request stays — it's the parent that ties related work together.",
+      "B": "Origin from a UR doesn't make an incident major.",
       "D": "Caller access isn't stripped by creating the incident from a UR."
     },
     "references": [
@@ -2131,11 +2131,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Create incidents and chat with VA in Outlook."
+        "text": "Run CMDB discovery from Outlook"
       },
       {
         "id": "B",
-        "text": "Run CMDB discovery from Outlook"
+        "text": "Create incidents and chat with VA in Outlook."
       },
       {
         "id": "C",
@@ -2147,11 +2147,11 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "The Outlook add-in brings ServiceNow into the inbox: users can create incidents and VTB tasks and chat with a virtual agent without leaving Outlook.",
     "distractor_notes": {
-      "B": "Discovery runs via MID Servers and Discovery schedules, not an email add-in.",
+      "A": "Discovery runs via MID Servers and Discovery schedules, not an email add-in.",
       "C": "Knowledge publishing happens in the platform, not through the Outlook add-in.",
       "D": "SLA definitions are configured by admins in the platform, not from Outlook."
     },
@@ -2179,7 +2179,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Users are taken to the incident record in Service Operations Workspace"
+        "text": "Incidents are auto-closed when a notification is sent"
       },
       {
         "id": "B",
@@ -2187,21 +2187,21 @@
       },
       {
         "id": "C",
-        "text": "Notifications are sent only to the CMDB owner"
+        "text": "Users are taken to the incident record in Service Operations Workspace"
       },
       {
         "id": "D",
-        "text": "Incidents are auto-closed when a notification is sent"
+        "text": "Notifications are sent only to the CMDB owner"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "With redirection enabled, the links in incident notifications drop users into the record in Service Operations Workspace rather than the classic UI16 form — keeping people in the modern workspace experience.",
     "distractor_notes": {
+      "A": "Sending a notification doesn't close an incident.",
       "B": "Redirection changes where links point, not whether notifications are sent.",
-      "C": "Recipients are determined by notification configuration, not redirected to the CMDB owner.",
-      "D": "Sending a notification doesn't close an incident."
+      "D": "Recipients are determined by notification configuration, not redirected to the CMDB owner."
     },
     "references": [
       {
@@ -2227,29 +2227,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Show informative notes on matching records."
+        "text": "To schedule the auto-close job"
       },
       {
         "id": "B",
-        "text": "To store the caller's password securely"
-      },
-      {
-        "id": "C",
         "text": "To define the priority matrix"
       },
       {
+        "id": "C",
+        "text": "To store the caller's password securely"
+      },
+      {
         "id": "D",
-        "text": "To schedule the auto-close job"
+        "text": "Show informative notes on matching records."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Special handling notes surface helpful, conditional guidance on a record — for example reminding agents of a VIP caller or a special procedure — so the right action or next step is clear.",
     "distractor_notes": {
-      "B": "Passwords are never stored or displayed in notes.",
-      "C": "The priority matrix is defined by priority lookup rules.",
-      "D": "The auto-close job is a scheduled job, unrelated to special handling notes."
+      "A": "The auto-close job is a scheduled job, unrelated to special handling notes.",
+      "B": "The priority matrix is defined by priority lookup rules.",
+      "C": "Passwords are never stored or displayed in notes."
     },
     "references": [
       {
@@ -2279,15 +2279,15 @@
       },
       {
         "id": "B",
-        "text": "Splitting an incident into multiple knowledge articles"
+        "text": "Merging all customers' incidents into one shared queue"
       },
       {
         "id": "C",
-        "text": "Automatically translating incident text into all languages"
+        "text": "Splitting an incident into multiple knowledge articles"
       },
       {
         "id": "D",
-        "text": "Merging all customers' incidents into one shared queue"
+        "text": "Automatically translating incident text into all languages"
       }
     ],
     "correct": [
@@ -2295,9 +2295,9 @@
     ],
     "rationale": "Domain separation carves data, processes, and admin into domains so different tenants or business units only see and manage their own incidents — useful for managed service providers and multi-tenant setups.",
     "distractor_notes": {
-      "B": "Splitting into articles is a knowledge action, not domain separation.",
-      "C": "Translation is handled by localization features, not domain separation.",
-      "D": "Domain separation isolates data rather than merging everyone into one queue."
+      "B": "Domain separation isolates data rather than merging everyone into one queue.",
+      "C": "Splitting into articles is a knowledge action, not domain separation.",
+      "D": "Translation is handled by localization features, not domain separation."
     },
     "references": [
       {
@@ -2323,29 +2323,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Deny-unless-authenticated ACLs"
-      },
-      {
-        "id": "B",
-        "text": "Priority lookup rules"
-      },
-      {
-        "id": "C",
         "text": "Inactivity monitors"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Visual Task Boards"
+      },
+      {
+        "id": "C",
+        "text": "Deny-unless-authenticated ACLs"
+      },
+      {
+        "id": "D",
+        "text": "Priority lookup rules"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "The enhanced security plugin layers deny-unless ACLs over incident tables, so access is blocked for non-authenticated users unless a rule explicitly allows it — a tighter default than relying on permissive ACLs.",
     "distractor_notes": {
-      "B": "Priority lookup rules compute priority; they don't secure tables.",
-      "C": "Inactivity monitors detect stalled records, not unauthorized access.",
-      "D": "Visual Task Boards are a work-management UI, not a security control."
+      "A": "Inactivity monitors detect stalled records, not unauthorized access.",
+      "B": "Visual Task Boards are a work-management UI, not a security control.",
+      "D": "Priority lookup rules compute priority; they don't secure tables."
     },
     "references": [
       {
@@ -2371,11 +2371,11 @@
     "options": [
       {
         "id": "A",
-        "text": "ITSM Roles — Incident Management"
+        "text": "Predictive Intelligence for Incident"
       },
       {
         "id": "B",
-        "text": "Major Incident Management"
+        "text": "ITSM Roles — Incident Management"
       },
       {
         "id": "C",
@@ -2383,17 +2383,17 @@
       },
       {
         "id": "D",
-        "text": "Predictive Intelligence for Incident"
+        "text": "Major Incident Management"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "The ITSM Roles — Incident Management plugin is the one that delivers the incident-specific user roles, keeping role definitions packaged with the capability they govern.",
     "distractor_notes": {
-      "B": "Major Incident Management adds the MIM capability, not the base incident role set.",
+      "A": "Predictive Intelligence adds ML solutions, not user roles.",
       "C": "The KCS plugin adds knowledge integration, not the incident roles.",
-      "D": "Predictive Intelligence adds ML solutions, not user roles."
+      "D": "Major Incident Management adds the MIM capability, not the base incident role set."
     },
     "references": [
       {
@@ -2419,29 +2419,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Incident data syncs both ways with a third-party."
-      },
-      {
-        "id": "B",
         "text": "Data flows only from ServiceNow out to the third-party system"
       },
       {
+        "id": "B",
+        "text": "Incident data syncs both ways with a third-party."
+      },
+      {
         "id": "C",
-        "text": "It only works inside a single instance"
+        "text": "It replaces the CMDB with the third-party data model"
       },
       {
         "id": "D",
-        "text": "It replaces the CMDB with the third-party data model"
+        "text": "It only works inside a single instance"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Bi-directional means two-way: updates made in either ServiceNow or the connected third-party system flow to the other, keeping incident records in sync across both.",
     "distractor_notes": {
-      "B": "One-way outbound only is a uni-directional integration, not bi-directional.",
-      "C": "Integrations span systems by definition; a single-instance-only behavior isn't an integration.",
-      "D": "Integrations exchange data; they don't swap out the CMDB model."
+      "A": "One-way outbound only is a uni-directional integration, not bi-directional.",
+      "C": "Integrations exchange data; they don't swap out the CMDB model.",
+      "D": "Integrations span systems by definition; a single-instance-only behavior isn't an integration."
     },
     "references": [
       {
@@ -2467,7 +2467,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Configure incident features like auto-close."
+        "text": "Grant the CSA certification to users"
       },
       {
         "id": "B",
@@ -2475,7 +2475,7 @@
       },
       {
         "id": "C",
-        "text": "Grant the CSA certification to users"
+        "text": "Configure incident features like auto-close."
       },
       {
         "id": "D",
@@ -2483,12 +2483,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Incident properties are the admin switchboard for incident behavior — toggling features like auto-close, copy and child incident, and how tasks close when the incident does.",
     "distractor_notes": {
+      "A": "Certifications aren't granted via properties.",
       "B": "A chart of accounts is a finance concept, not an incident property.",
-      "C": "Certifications aren't granted via properties.",
       "D": "The catalog UI is built with catalog tools, not incident properties."
     },
     "references": [
@@ -2515,7 +2515,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Log an incident from the catalog."
+        "text": "Run a discovery schedule"
       },
       {
         "id": "B",
@@ -2523,21 +2523,21 @@
       },
       {
         "id": "C",
-        "text": "Edit the CMDB schema"
+        "text": "Log an incident from the catalog."
       },
       {
         "id": "D",
-        "text": "Run a discovery schedule"
+        "text": "Edit the CMDB schema"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "A record producer is a catalog-friendly front door: it lets users log an incident through the Service Catalog using a simple form, which then creates the incident record behind the scenes.",
     "distractor_notes": {
+      "A": "Discovery schedules are run by Discovery, not a catalog record producer.",
       "B": "Approving changes is a Change Management activity, not a record producer for incidents.",
-      "C": "Editing the CMDB schema is Data Foundations work, unrelated to a record producer.",
-      "D": "Discovery schedules are run by Discovery, not a catalog record producer."
+      "D": "Editing the CMDB schema is Data Foundations work, unrelated to a record producer."
     },
     "references": [
       {
@@ -2563,11 +2563,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Diagnosing, investigating, and escalating or promoting the incident"
+        "text": "Writing Service Graph Connector mappings"
       },
       {
         "id": "B",
-        "text": "Designing CI classes and identification rules"
+        "text": "Diagnosing, investigating, and escalating or promoting the incident"
       },
       {
         "id": "C",
@@ -2575,17 +2575,17 @@
       },
       {
         "id": "D",
-        "text": "Writing Service Graph Connector mappings"
+        "text": "Designing CI classes and identification rules"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Working an incident is hands-on: you diagnose the issue, investigate it, and escalate or promote it when it needs more muscle — all aimed at restoring service.",
     "distractor_notes": {
-      "B": "Designing CI classes and identification rules is Data Foundations work.",
+      "A": "Service Graph Connector mappings are an ingestion/Discovery task.",
       "C": "CMDB Workspace dashboards are a Data Foundations / CMDB activity.",
-      "D": "Service Graph Connector mappings are an ingestion/Discovery task."
+      "D": "Designing CI classes and identification rules is Data Foundations work."
     },
     "references": [
       {
@@ -2611,7 +2611,7 @@
     "options": [
       {
         "id": "A",
-        "text": "An agent with incident write access"
+        "text": "An ESS user attempting to reopen a major incident"
       },
       {
         "id": "B",
@@ -2623,17 +2623,17 @@
       },
       {
         "id": "D",
-        "text": "An ESS user attempting to reopen a major incident"
+        "text": "An agent with incident write access"
       }
     ],
     "correct": [
-      "A",
       "B",
-      "C"
+      "C",
+      "D"
     ],
     "rationale": "A resolved regular incident can be reopened by an agent with sn_incident_write, by the caller, or by the Opened by requester. The exception is a major incident — an ESS (no-role) user cannot resolve, reopen, or close one even if they are the caller.",
     "distractor_notes": {
-      "D": "An ESS user explicitly cannot reopen a major incident, even as the caller — that's the documented exception."
+      "A": "An ESS user explicitly cannot reopen a major incident, even as the caller — that's the documented exception."
     },
     "references": [
       {
@@ -2659,11 +2659,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Create an incident task assigned to the other group"
+        "text": "Open a separate, unrelated incident"
       },
       {
         "id": "B",
-        "text": "Reassign the whole incident permanently to the other group"
+        "text": "Create an incident task assigned to the other group"
       },
       {
         "id": "C",
@@ -2671,17 +2671,17 @@
       },
       {
         "id": "D",
-        "text": "Open a separate, unrelated incident"
+        "text": "Reassign the whole incident permanently to the other group"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "An incident task lets you delegate a slice of work to another assignment group while the parent incident stays the single coordination point — exactly the pattern for multi-team resolution.",
     "distractor_notes": {
-      "B": "Reassigning the whole incident hands off ownership rather than just the slice of work.",
+      "A": "A separate unrelated incident loses the link and the shared context.",
       "C": "Closing the parent breaks the coordination you're trying to keep.",
-      "D": "A separate unrelated incident loses the link and the shared context."
+      "D": "Reassigning the whole incident hands off ownership rather than just the slice of work."
     },
     "references": [
       {
@@ -2707,7 +2707,7 @@
     "options": [
       {
         "id": "A",
-        "text": "A category and one subcategory."
+        "text": "A configuration item only"
       },
       {
         "id": "B",
@@ -2715,21 +2715,21 @@
       },
       {
         "id": "C",
-        "text": "A configuration item only"
+        "text": "An SLA definition only"
       },
       {
         "id": "D",
-        "text": "An SLA definition only"
+        "text": "A category and one subcategory."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Categorization assigns a category plus at least one subcategory, giving enough classification to route the incident correctly and report on it meaningfully.",
     "distractor_notes": {
+      "A": "A CI may be attached but isn't the categorization itself.",
       "B": "A resolution code is set at resolution, not during initial categorization.",
-      "C": "A CI may be attached but isn't the categorization itself.",
-      "D": "SLA definitions apply based on conditions; they aren't the categorization step."
+      "C": "SLA definitions apply based on conditions; they aren't the categorization step."
     },
     "references": [
       {
@@ -2759,7 +2759,7 @@
       },
       {
         "id": "B",
-        "text": "The incident is immediately closed"
+        "text": "All other open incidents are reassigned"
       },
       {
         "id": "C",
@@ -2767,7 +2767,7 @@
       },
       {
         "id": "D",
-        "text": "All other open incidents are reassigned"
+        "text": "The incident is immediately closed"
       }
     ],
     "correct": [
@@ -2775,9 +2775,9 @@
     ],
     "rationale": "Applying a template stamps its predefined values onto the new incident, so you don't re-enter the same fields by hand for recurring incident types.",
     "distractor_notes": {
-      "B": "Applying a template fills fields; it doesn't close the incident.",
+      "B": "Templates affect the current record, not other incidents.",
       "C": "Conversion to a problem is a separate promote action.",
-      "D": "Templates affect the current record, not other incidents."
+      "D": "Applying a template fills fields; it doesn't close the incident."
     },
     "references": [
       {
@@ -2807,7 +2807,7 @@
       },
       {
         "id": "B",
-        "text": "Merge them into a knowledge article"
+        "text": "Delete the duplicates"
       },
       {
         "id": "C",
@@ -2815,7 +2815,7 @@
       },
       {
         "id": "D",
-        "text": "Delete the duplicates"
+        "text": "Merge them into a knowledge article"
       }
     ],
     "correct": [
@@ -2823,9 +2823,9 @@
     ],
     "rationale": "Create Child Incident links the related records to a parent, so a group of connected incidents can be coordinated through the parent rather than worked in isolation.",
     "distractor_notes": {
-      "B": "A knowledge article documents a fix; it doesn't link active incidents for coordination.",
+      "B": "Deleting destroys records and history; the incidents are real and need handling.",
       "C": "Awaiting Problem pauses each incident separately and doesn't link them under a parent.",
-      "D": "Deleting destroys records and history; the incidents are real and need handling."
+      "D": "A knowledge article documents a fix; it doesn't link active incidents for coordination."
     },
     "references": [
       {
@@ -2899,29 +2899,29 @@
     "options": [
       {
         "id": "A",
-        "text": "As a major incident."
-      },
-      {
-        "id": "B",
         "text": "As a standard change."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "As a service request."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "As a known error."
+      },
+      {
+        "id": "D",
+        "text": "As a major incident."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "A high-impact, high-urgency outage is a major incident, which triggers heightened communication and coordination. Changes, requests, and known errors are different record types.",
     "distractor_notes": {
-      "B": "A standard change is a pre-approved change, not an outage response.",
-      "C": "A service request is for routine catalog requests.",
-      "D": "A known error documents a root cause, not the live outage."
+      "A": "A standard change is a pre-approved change, not an outage response.",
+      "B": "A service request is for routine catalog requests.",
+      "C": "A known error documents a root cause, not the live outage."
     },
     "references": [
       {
@@ -2955,11 +2955,11 @@
       },
       {
         "id": "C",
-        "text": "Promote it to a major incident."
+        "text": "Leave the state unchanged."
       },
       {
         "id": "D",
-        "text": "Leave the state unchanged."
+        "text": "Promote it to a major incident."
       }
     ],
     "correct": [
@@ -2968,8 +2968,8 @@
     "rationale": "With the awaited information received, the On hold reason is cleared and the incident returns to In Progress so work resumes. Closing or promoting it isn't warranted by a caller reply.",
     "distractor_notes": {
       "B": "Closing skips the remaining resolution work.",
-      "C": "A caller reply doesn't make it a major incident.",
-      "D": "Leaving it On Hold stalls a now-actionable incident."
+      "C": "Leaving it On Hold stalls a now-actionable incident.",
+      "D": "A caller reply doesn't make it a major incident."
     },
     "references": [
       {
@@ -2995,29 +2995,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Raise a problem and link the incidents."
-      },
-      {
-        "id": "B",
         "text": "Open more incidents each time."
       },
       {
+        "id": "B",
+        "text": "Raise a problem and link the incidents."
+      },
+      {
         "id": "C",
-        "text": "Convert them to changes."
+        "text": "Delete the duplicate incidents."
       },
       {
         "id": "D",
-        "text": "Delete the duplicate incidents."
+        "text": "Convert them to changes."
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Incidents restore service; a problem investigates and eliminates the recurring root cause, with the incidents linked to it. Opening more incidents only treats symptoms.",
     "distractor_notes": {
-      "B": "More incidents address symptoms, not the cause.",
-      "C": "A change implements a fix but isn't the investigation record.",
-      "D": "Deleting incidents loses history and doesn't fix the cause."
+      "A": "More incidents address symptoms, not the cause.",
+      "C": "Deleting incidents loses history and doesn't fix the cause.",
+      "D": "A change implements a fix but isn't the investigation record."
     },
     "references": [
       {

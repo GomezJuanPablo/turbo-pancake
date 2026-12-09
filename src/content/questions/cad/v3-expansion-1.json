@@ -10,7 +10,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The application scope identifier, such as x_acme_myapp"
+        "text": "The name of the parent table in full"
       },
       {
         "id": "B",
@@ -18,20 +18,20 @@
       },
       {
         "id": "C",
-        "text": "The creating user's ID and a timestamp"
+        "text": "The application scope identifier, such as x_acme_myapp"
       },
       {
         "id": "D",
-        "text": "The name of the parent table in full"
+        "text": "The creating user's ID and a timestamp"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "distractor_notes": {
+      "A": "Extending a table does not rename the child table after its parent.",
       "B": "u_ is the prefix convention for custom tables and fields created in the global scope, not scoped apps.",
-      "C": "ServiceNow never names tables after the user or the time of creation.",
-      "D": "Extending a table does not rename the child table after its parent."
+      "D": "ServiceNow never names tables after the user or the time of creation."
     },
     "rationale": "Tables and fields created inside a scoped application automatically receive that scope's prefix (x_<company>_<app>), which keeps scoped artifacts namespaced and protected.",
     "references": [
@@ -52,28 +52,28 @@
     "options": [
       {
         "id": "A",
-        "text": "Extend the Task table when defining the new table"
+        "text": "Create a reference field that points to Task"
       },
       {
         "id": "B",
-        "text": "Recreate every Task field manually on a new base table"
-      },
-      {
-        "id": "C",
         "text": "Add Task as a related list on your new table"
       },
       {
+        "id": "C",
+        "text": "Recreate every Task field manually on a new base table"
+      },
+      {
         "id": "D",
-        "text": "Create a reference field that points to Task"
+        "text": "Extend the Task table when defining the new table"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "distractor_notes": {
-      "B": "Recreating fields by hand loses inheritance and the shared Task behavior and workflow.",
-      "C": "A related list links records but does not inherit fields or behavior.",
-      "D": "A reference field associates two records; it does not inherit the parent's fields."
+      "A": "A reference field associates two records; it does not inherit the parent's fields.",
+      "B": "A related list links records but does not inherit fields or behavior.",
+      "C": "Recreating fields by hand loses inheritance and the shared Task behavior and workflow."
     },
     "rationale": "Extending Task makes the new table a child in the Task hierarchy, inheriting its fields, business logic, and platform features such as SLAs and assignment.",
     "references": [
@@ -94,7 +94,7 @@
     "options": [
       {
         "id": "A",
-        "text": "A record that belongs to and is tracked by an application"
+        "text": "The XML produced when an app is published"
       },
       {
         "id": "B",
@@ -102,20 +102,20 @@
       },
       {
         "id": "C",
-        "text": "The XML produced when an app is published"
+        "text": "A file written to the instance operating system"
       },
       {
         "id": "D",
-        "text": "A file written to the instance operating system"
+        "text": "A record that belongs to and is tracked by an application"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "distractor_notes": {
+      "A": "Published XML is an export artifact, not the definition of an application file.",
       "B": "Application files are configuration records, not binary attachments.",
-      "C": "Published XML is an export artifact, not the definition of an application file.",
-      "D": "Application files live in the database, not on the host file system."
+      "C": "Application files live in the database, not on the host file system."
     },
     "rationale": "An application file is any configuration record (table, business rule, UI policy, and so on) that is associated with and version-tracked by its application.",
     "references": [
@@ -140,24 +140,24 @@
       },
       {
         "id": "B",
-        "text": "The developer's missing admin role"
-      },
-      {
-        "id": "C",
         "text": "A read-only field on the script include form"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "An active update set in the wrong state"
+      },
+      {
+        "id": "D",
+        "text": "The developer's missing admin role"
       }
     ],
     "correct": [
       "A"
     ],
     "distractor_notes": {
-      "B": "Admin rights do not override scope protection; cross-scope rules still apply.",
-      "C": "A read-only field would limit one field, not block editing a scoped artifact.",
-      "D": "Update set state controls capture, not cross-scope edit protection."
+      "B": "A read-only field would limit one field, not block editing a scoped artifact.",
+      "C": "Update set state controls capture, not cross-scope edit protection.",
+      "D": "Admin rights do not override scope protection; cross-scope rules still apply."
     },
     "rationale": "Scope protection and cross-scope privileges govern whether code in one scope can modify artifacts in another; the scoped app must grant access for outside edits.",
     "references": [
@@ -178,7 +178,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The Number Maintenance record for the table"
+        "text": "A UI policy on the number field"
       },
       {
         "id": "B",
@@ -186,20 +186,20 @@
       },
       {
         "id": "C",
-        "text": "The table's dictionary label entry"
+        "text": "The Number Maintenance record for the table"
       },
       {
         "id": "D",
-        "text": "A UI policy on the number field"
+        "text": "The table's dictionary label entry"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "distractor_notes": {
+      "A": "UI policies change field state, not number generation.",
       "B": "A field default sets a value but not the auto-incrementing number sequence.",
-      "C": "The dictionary label controls display text, not numbering.",
-      "D": "UI policies change field state, not number generation."
+      "D": "The dictionary label controls display text, not numbering."
     },
     "rationale": "Number Maintenance (sys_number) defines the prefix, number of digits, and next number for a table's auto-generated record numbers.",
     "references": [
@@ -220,7 +220,7 @@
     "options": [
       {
         "id": "A",
-        "text": "UI Policy"
+        "text": "An ACL write rule"
       },
       {
         "id": "B",
@@ -228,20 +228,20 @@
       },
       {
         "id": "C",
-        "text": "A Business Rule on the table"
+        "text": "UI Policy"
       },
       {
         "id": "D",
-        "text": "An ACL write rule"
+        "text": "A Business Rule on the table"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "distractor_notes": {
+      "A": "ACLs restrict access; they don't set mandatory or read-only behavior.",
       "B": "A Client Script can do this but requires scripting g_form methods.",
-      "C": "Business Rules run server-side and don't directly control form field state.",
-      "D": "ACLs restrict access; they don't set mandatory or read-only behavior."
+      "D": "Business Rules run server-side and don't directly control form field state."
     },
     "rationale": "UI Policies declaratively set fields mandatory, read-only, or visible based on conditions, with no scripting required.",
     "references": [
@@ -262,15 +262,15 @@
     "options": [
       {
         "id": "A",
-        "text": "onLoad"
+        "text": "onChange"
       },
       {
         "id": "B",
-        "text": "onSubmit"
+        "text": "onLoad"
       },
       {
         "id": "C",
-        "text": "onChange"
+        "text": "onSubmit"
       },
       {
         "id": "D",
@@ -278,11 +278,11 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "distractor_notes": {
-      "B": "onSubmit runs when the form is submitted, not at load.",
-      "C": "onChange runs when a specific field value changes.",
+      "A": "onChange runs when a specific field value changes.",
+      "C": "onSubmit runs when the form is submitted, not at load.",
       "D": "onCellEdit runs when a list cell is edited inline."
     },
     "rationale": "An onLoad client script executes when the form renders, making it the place to set initial field state in the browser.",
@@ -304,28 +304,28 @@
     "options": [
       {
         "id": "A",
-        "text": "A UI Policy with a condition and a Hide action"
+        "text": "A data policy on the table"
       },
       {
         "id": "B",
-        "text": "A before Business Rule that clears the field"
-      },
-      {
-        "id": "C",
         "text": "An ACL that denies read on the field"
       },
       {
+        "id": "C",
+        "text": "A before Business Rule that clears the field"
+      },
+      {
         "id": "D",
-        "text": "A data policy on the table"
+        "text": "A UI Policy with a condition and a Hide action"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "distractor_notes": {
-      "B": "A Business Rule changes data server-side; it can't show or hide a form field.",
-      "C": "An ACL denies access broadly and isn't condition-driven on the form.",
-      "D": "Data policies enforce data rules and mirror to UI policies, but the direct UI control here is a UI Policy."
+      "A": "Data policies enforce data rules and mirror to UI policies, but the direct UI control here is a UI Policy.",
+      "B": "An ACL denies access broadly and isn't condition-driven on the form.",
+      "C": "A Business Rule changes data server-side; it can't show or hide a form field."
     },
     "rationale": "A UI Policy evaluates a condition on the form and applies field actions such as Visible = false, giving codeless show/hide behavior.",
     "references": [
@@ -346,28 +346,28 @@
     "options": [
       {
         "id": "A",
-        "text": "A button, link, or context-menu item that runs logic"
-      },
-      {
-        "id": "B",
         "text": "A new column on the underlying table"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "A scheduled background job"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "A read restriction on a field"
+      },
+      {
+        "id": "D",
+        "text": "A button, link, or context-menu item that runs logic"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "distractor_notes": {
-      "B": "Adding a column is a dictionary change, not a UI Action.",
-      "C": "Scheduled jobs run on a timer, unrelated to UI Actions.",
-      "D": "Field read restrictions are ACLs, not UI Actions."
+      "A": "Adding a column is a dictionary change, not a UI Action.",
+      "B": "Scheduled jobs run on a timer, unrelated to UI Actions.",
+      "C": "Field read restrictions are ACLs, not UI Actions."
     },
     "rationale": "UI Actions add interactive controls (buttons, links, context-menu items) to forms and lists and run client or server logic when clicked.",
     "references": [
@@ -388,7 +388,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Set the field's default value to javascript:gs.getUserID()"
+        "text": "Add a business rule that updates it after insert"
       },
       {
         "id": "B",
@@ -396,7 +396,7 @@
       },
       {
         "id": "C",
-        "text": "Add a business rule that updates it after insert"
+        "text": "Set the field's default value to javascript:gs.getUserID()"
       },
       {
         "id": "D",
@@ -404,11 +404,11 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "distractor_notes": {
+      "A": "An after-insert rule sets it later and adds overhead versus a default.",
       "B": "An onSubmit script works but is more effort than a dictionary default.",
-      "C": "An after-insert rule sets it later and adds overhead versus a default.",
       "D": "UI Policies change field state, not default values."
     },
     "rationale": "A dictionary default value with a javascript: expression (gs.getUserID()) populates the field automatically on new records without extra scripts.",
@@ -430,7 +430,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Form layout (Form Designer)"
+        "text": "A scheduled data import"
       },
       {
         "id": "B",
@@ -442,16 +442,16 @@
       },
       {
         "id": "D",
-        "text": "A scheduled data import"
+        "text": "Form layout (Form Designer)"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "distractor_notes": {
+      "A": "Imports load data; they don't arrange form fields.",
       "B": "ACLs control access to data, not which fields a form displays.",
-      "C": "Number Maintenance defines record numbering, not form layout.",
-      "D": "Imports load data; they don't arrange form fields."
+      "C": "Number Maintenance defines record numbering, not form layout."
     },
     "rationale": "Form layout, configured in the Form Designer, determines which fields are placed on a form and their arrangement.",
     "references": [
@@ -472,11 +472,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Create form views and assign them per group or context"
+        "text": "Build a separate table for each group"
       },
       {
         "id": "B",
-        "text": "Build a separate table for each group"
+        "text": "Add a client script that reloads the page"
       },
       {
         "id": "C",
@@ -484,16 +484,16 @@
       },
       {
         "id": "D",
-        "text": "Add a client script that reloads the page"
+        "text": "Create form views and assign them per group or context"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "distractor_notes": {
-      "B": "A separate table per group fragments data and is unnecessary.",
-      "C": "Deleting fields removes them for everyone, not per group.",
-      "D": "Reloading the page does not change which fields display."
+      "A": "A separate table per group fragments data and is unnecessary.",
+      "B": "Reloading the page does not change which fields display.",
+      "C": "Deleting fields removes them for everyone, not per group."
     },
     "rationale": "Form views let you present different field layouts of the same record to different audiences without duplicating data.",
     "references": [
@@ -514,7 +514,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Most specific (field) to most general (table)"
+        "text": "Random order until one passes"
       },
       {
         "id": "B",
@@ -522,20 +522,20 @@
       },
       {
         "id": "C",
-        "text": "Random order until one passes"
+        "text": "Newest ACL first by creation date"
       },
       {
         "id": "D",
-        "text": "Newest ACL first by creation date"
+        "text": "Most specific (field) to most general (table)"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "distractor_notes": {
+      "A": "ACL evaluation is deterministic, not random.",
       "B": "Field-level matches are evaluated before broader table-level rules, not after.",
-      "C": "ACL evaluation is deterministic, not random.",
-      "D": "Creation date does not determine ACL evaluation order."
+      "C": "Creation date does not determine ACL evaluation order."
     },
     "rationale": "ACL processing checks the most specific matching rule first (field-level), then the table level; the user must pass the matching rule that applies.",
     "references": [
@@ -556,28 +556,28 @@
     "options": [
       {
         "id": "A",
-        "text": "The required roles and the rule's condition/script"
-      },
-      {
-        "id": "B",
         "text": "Only an admin role on their account"
       },
       {
+        "id": "B",
+        "text": "A matching UI Policy on the form"
+      },
+      {
         "id": "C",
-        "text": "Membership in any group on the instance"
+        "text": "The required roles and the rule's condition/script"
       },
       {
         "id": "D",
-        "text": "A matching UI Policy on the form"
+        "text": "Membership in any group on the instance"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "distractor_notes": {
-      "B": "Admin bypasses many ACLs but is not the general requirement an ACL defines.",
-      "C": "Group membership alone does not satisfy an ACL's role and condition checks.",
-      "D": "UI Policies affect form fields, not ACL evaluation."
+      "A": "Admin bypasses many ACLs but is not the general requirement an ACL defines.",
+      "B": "UI Policies affect form fields, not ACL evaluation.",
+      "D": "Group membership alone does not satisfy an ACL's role and condition checks."
     },
     "rationale": "An ACL grants access only when the user holds the required roles and the rule's condition and script both evaluate to true.",
     "references": [
@@ -606,11 +606,11 @@
       },
       {
         "id": "C",
-        "text": "The table's number maintenance record"
+        "text": "A UI Policy on the form"
       },
       {
         "id": "D",
-        "text": "A UI Policy on the form"
+        "text": "The table's number maintenance record"
       }
     ],
     "correct": [
@@ -618,8 +618,8 @@
     ],
     "distractor_notes": {
       "B": "Form layout changes display, not who can read the data.",
-      "C": "Number Maintenance controls numbering, not access.",
-      "D": "UI Policies affect field state on the form, not data access."
+      "C": "UI Policies affect field state on the form, not data access.",
+      "D": "Number Maintenance controls numbering, not access."
     },
     "rationale": "Read access is governed by record and field-level read ACLs; tightening those rules controls who can see the rows and fields.",
     "references": [
@@ -640,28 +640,28 @@
     "options": [
       {
         "id": "A",
-        "text": "It can bypass most ACL checks across the platform"
+        "text": "It applies only inside a single application scope"
       },
       {
         "id": "B",
-        "text": "It only grants access to the System Logs"
+        "text": "It can bypass most ACL checks across the platform"
       },
       {
         "id": "C",
-        "text": "It restricts the user to read-only access"
+        "text": "It only grants access to the System Logs"
       },
       {
         "id": "D",
-        "text": "It applies only inside a single application scope"
+        "text": "It restricts the user to read-only access"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "distractor_notes": {
-      "B": "Admin is far broader than log access.",
-      "C": "Admin grants broad write access, not read-only.",
-      "D": "Admin is platform-wide, not limited to one scope."
+      "A": "Admin is platform-wide, not limited to one scope.",
+      "C": "Admin is far broader than log access.",
+      "D": "Admin grants broad write access, not read-only."
     },
     "rationale": "The admin role can bypass most access controls, which is why it is granted sparingly and elevated privileges are used carefully.",
     "references": [
@@ -682,11 +682,11 @@
     "options": [
       {
         "id": "A",
-        "text": "A field-level write ACL that requires a specific role"
+        "text": "A table-level read ACL set to none"
       },
       {
         "id": "B",
-        "text": "A table-level read ACL set to none"
+        "text": "A field-level write ACL that requires a specific role"
       },
       {
         "id": "C",
@@ -698,10 +698,10 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "distractor_notes": {
-      "B": "Denying table read blocks viewing the record entirely, not just writing the field.",
+      "A": "Denying table read blocks viewing the record entirely, not just writing the field.",
       "C": "A UI Policy is a client-side convenience and not true security.",
       "D": "Aborting in a business rule is heavy-handed and not field-scoped access control."
     },
@@ -724,28 +724,28 @@
     "options": [
       {
         "id": "A",
-        "text": "The security/ACL debug (Debug Security Rules)"
+        "text": "Number maintenance"
       },
       {
         "id": "B",
-        "text": "The system dictionary"
+        "text": "The security/ACL debug (Debug Security Rules)"
       },
       {
         "id": "C",
-        "text": "The form designer"
+        "text": "The system dictionary"
       },
       {
         "id": "D",
-        "text": "Number maintenance"
+        "text": "The form designer"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "distractor_notes": {
-      "B": "The dictionary defines fields, not ACL outcomes.",
-      "C": "The form designer arranges fields and shows no ACL traces.",
-      "D": "Number Maintenance is unrelated to security debugging."
+      "A": "Number Maintenance is unrelated to security debugging.",
+      "C": "The dictionary defines fields, not ACL outcomes.",
+      "D": "The form designer arranges fields and shows no ACL traces."
     },
     "rationale": "Debug Security Rules outputs which ACLs were evaluated and their results, making it the go-to tool for diagnosing access issues.",
     "references": [
@@ -812,24 +812,24 @@
       },
       {
         "id": "B",
-        "text": "A subflow"
-      },
-      {
-        "id": "C",
         "text": "An action step"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "A data pill"
+      },
+      {
+        "id": "D",
+        "text": "A subflow"
       }
     ],
     "correct": [
       "A"
     ],
     "distractor_notes": {
-      "B": "A subflow is reusable logic that a flow calls; it doesn't start the flow.",
-      "C": "Actions are the steps a flow runs after it starts.",
-      "D": "Data pills carry values between steps; they don't start flows."
+      "B": "Actions are the steps a flow runs after it starts.",
+      "C": "Data pills carry values between steps; they don't start flows.",
+      "D": "A subflow is reusable logic that a flow calls; it doesn't start the flow."
     },
     "rationale": "A trigger defines the event or schedule that starts a flow, such as a record created or updated, or a timer.",
     "references": [
@@ -850,28 +850,28 @@
     "options": [
       {
         "id": "A",
-        "text": "A Scheduled Job (scheduled script execution)"
+        "text": "A UI Action button on the form"
       },
       {
         "id": "B",
-        "text": "A Business Rule triggered on update"
-      },
-      {
-        "id": "C",
         "text": "An onChange Client Script"
       },
       {
+        "id": "C",
+        "text": "A Scheduled Job (scheduled script execution)"
+      },
+      {
         "id": "D",
-        "text": "A UI Action button on the form"
+        "text": "A Business Rule triggered on update"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "distractor_notes": {
-      "B": "Business Rules run in response to database operations, not on a timer.",
-      "C": "Client Scripts run in the browser when fields change, not on a schedule.",
-      "D": "UI Actions run when a user clicks them, not on a recurring schedule."
+      "A": "UI Actions run when a user clicks them, not on a recurring schedule.",
+      "B": "Client Scripts run in the browser when fields change, not on a schedule.",
+      "D": "Business Rules run in response to database operations, not on a timer."
     },
     "rationale": "A Scheduled Job (scheduled script execution) runs on a defined recurring schedule, making it the right tool for periodic background automation.",
     "references": [
@@ -896,24 +896,24 @@
       },
       {
         "id": "B",
-        "text": "A Created trigger with no condition"
+        "text": "A REST trigger from an external system"
       },
       {
         "id": "C",
-        "text": "A scheduled trigger that runs hourly"
+        "text": "A Created trigger with no condition"
       },
       {
         "id": "D",
-        "text": "A REST trigger from an external system"
+        "text": "A scheduled trigger that runs hourly"
       }
     ],
     "correct": [
       "A"
     ],
     "distractor_notes": {
-      "B": "A Created trigger fires on new records, not on a priority change.",
-      "C": "A schedule runs on time, not in response to the field change.",
-      "D": "A REST trigger responds to inbound calls, not internal updates."
+      "B": "A REST trigger responds to inbound calls, not internal updates.",
+      "C": "A Created trigger fires on new records, not on a priority change.",
+      "D": "A schedule runs on time, not in response to the field change."
     },
     "rationale": "An Updated record trigger with a condition (Priority changes to 1) runs the flow precisely when that change occurs.",
     "references": [
@@ -934,11 +934,11 @@
     "options": [
       {
         "id": "A",
-        "text": "When the logic should be reusable across flows"
+        "text": "When the logic runs only once in one flow"
       },
       {
         "id": "B",
-        "text": "When the logic runs only once in one flow"
+        "text": "When you need to change a form layout"
       },
       {
         "id": "C",
@@ -946,16 +946,16 @@
       },
       {
         "id": "D",
-        "text": "When you need to change a form layout"
+        "text": "When the logic should be reusable across flows"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "distractor_notes": {
-      "B": "One-off logic doesn't need to be packaged as a reusable action.",
-      "C": "Custom actions are part of Flow Designer, not an alternative to it.",
-      "D": "Form layout is a UI concern, unrelated to actions."
+      "A": "One-off logic doesn't need to be packaged as a reusable action.",
+      "B": "Form layout is a UI concern, unrelated to actions.",
+      "C": "Custom actions are part of Flow Designer, not an alternative to it."
     },
     "rationale": "Custom Actions encapsulate steps with defined inputs and outputs so they can be reused across many flows, unlike one-off inline steps.",
     "references": [
@@ -976,28 +976,28 @@
     "options": [
       {
         "id": "A",
-        "text": "Use an IntegrationHub spoke or REST action"
-      },
-      {
-        "id": "B",
         "text": "Write the call in a UI Policy"
       },
       {
+        "id": "B",
+        "text": "Create a number maintenance record"
+      },
+      {
         "id": "C",
-        "text": "Add the URL to the form layout"
+        "text": "Use an IntegrationHub spoke or REST action"
       },
       {
         "id": "D",
-        "text": "Create a number maintenance record"
+        "text": "Add the URL to the form layout"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "distractor_notes": {
-      "B": "UI Policies run in the browser and don't make server integrations.",
-      "C": "Form layout has nothing to do with outbound calls.",
-      "D": "Number Maintenance defines record numbering only."
+      "A": "UI Policies run in the browser and don't make server integrations.",
+      "B": "Number Maintenance defines record numbering only.",
+      "D": "Form layout has nothing to do with outbound calls."
     },
     "rationale": "IntegrationHub provides spokes and REST steps so flows can call external services without custom integration code.",
     "references": [
@@ -1018,28 +1018,28 @@
     "options": [
       {
         "id": "A",
-        "text": "A Business Rule"
-      },
-      {
-        "id": "B",
-        "text": "A Client Script"
-      },
-      {
-        "id": "C",
         "text": "A UI Policy"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "A form view"
+      },
+      {
+        "id": "C",
+        "text": "A Business Rule"
+      },
+      {
+        "id": "D",
+        "text": "A Client Script"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "distractor_notes": {
-      "B": "Client Scripts run in the browser on the form, not on database operations.",
-      "C": "UI Policies act on form fields client-side.",
-      "D": "A form view is a layout, not automation."
+      "A": "UI Policies act on form fields client-side.",
+      "B": "A form view is a layout, not automation.",
+      "D": "Client Scripts run in the browser on the form, not on database operations."
     },
     "rationale": "Business Rules execute server-side on database operations (insert, update, delete, query), making them core to record automation.",
     "references": [
@@ -1060,28 +1060,28 @@
     "options": [
       {
         "id": "A",
-        "text": "A Script Include"
-      },
-      {
-        "id": "B",
-        "text": "An onLoad Client Script"
-      },
-      {
-        "id": "C",
         "text": "A UI Action button"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "A form section"
+      },
+      {
+        "id": "C",
+        "text": "A Script Include"
+      },
+      {
+        "id": "D",
+        "text": "An onLoad Client Script"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "distractor_notes": {
-      "B": "Client Scripts run in the browser and are not reusable server libraries.",
-      "C": "UI Actions add controls to forms, not reusable server functions.",
-      "D": "A form section is a layout element."
+      "A": "UI Actions add controls to forms, not reusable server functions.",
+      "B": "A form section is a layout element.",
+      "D": "Client Scripts run in the browser and are not reusable server libraries."
     },
     "rationale": "Script Includes hold reusable server-side functions and classes that business rules, flows, and other scripts can call.",
     "references": [
@@ -1106,7 +1106,7 @@
       },
       {
         "id": "B",
-        "text": "It is the final destination for the data"
+        "text": "It validates user roles for the import"
       },
       {
         "id": "C",
@@ -1114,16 +1114,16 @@
       },
       {
         "id": "D",
-        "text": "It validates user roles for the import"
+        "text": "It is the final destination for the data"
       }
     ],
     "correct": [
       "A"
     ],
     "distractor_notes": {
-      "B": "The target table is the final destination; the import set table is staging.",
+      "B": "Role validation is handled by ACLs, not the staging table.",
       "C": "Transform maps are separate configuration records.",
-      "D": "Role validation is handled by ACLs, not the staging table."
+      "D": "The target table is the final destination; the import set table is staging."
     },
     "rationale": "Import set tables stage raw incoming rows so a transform map can map and load them into the target table.",
     "references": [
@@ -1144,28 +1144,28 @@
     "options": [
       {
         "id": "A",
-        "text": "It matches incoming rows to existing records to update them"
-      },
-      {
-        "id": "B",
-        "text": "It deletes duplicate target records"
-      },
-      {
-        "id": "C",
         "text": "It encrypts the imported values"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "It schedules the import to run nightly"
+      },
+      {
+        "id": "C",
+        "text": "It matches incoming rows to existing records to update them"
+      },
+      {
+        "id": "D",
+        "text": "It deletes duplicate target records"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "distractor_notes": {
-      "B": "Coalescing updates or inserts; it does not delete duplicates.",
-      "C": "Coalesce has nothing to do with encryption.",
-      "D": "Scheduling is configured on the data source or import job."
+      "A": "Coalesce has nothing to do with encryption.",
+      "B": "Scheduling is configured on the data source or import job.",
+      "D": "Coalescing updates or inserts; it does not delete duplicates."
     },
     "rationale": "A coalesce field is the key used to find a matching target record: a match updates the existing record, no match inserts a new one.",
     "references": [
@@ -1186,11 +1186,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Set an appropriate coalesce field in the transform map"
+        "text": "Add more fields to the form layout"
       },
       {
         "id": "B",
-        "text": "Add more fields to the form layout"
+        "text": "Increase the data source row limit"
       },
       {
         "id": "C",
@@ -1198,16 +1198,16 @@
       },
       {
         "id": "D",
-        "text": "Increase the data source row limit"
+        "text": "Set an appropriate coalesce field in the transform map"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "distractor_notes": {
-      "B": "Form layout doesn't affect insert-versus-update behavior.",
-      "C": "Admin rights don't change coalesce matching.",
-      "D": "Row limits change volume, not duplicate handling."
+      "A": "Form layout doesn't affect insert-versus-update behavior.",
+      "B": "Row limits change volume, not duplicate handling.",
+      "C": "Admin rights don't change coalesce matching."
     },
     "rationale": "Without a coalesce field, every row inserts a new record; defining a coalesce key makes the transform update matching records instead.",
     "references": [
@@ -1228,7 +1228,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Where the data comes from and its format"
+        "text": "The form layout of the target table"
       },
       {
         "id": "B",
@@ -1236,20 +1236,20 @@
       },
       {
         "id": "C",
-        "text": "The form layout of the target table"
+        "text": "The number format for new records"
       },
       {
         "id": "D",
-        "text": "The number format for new records"
+        "text": "Where the data comes from and its format"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "distractor_notes": {
+      "A": "Form layout is unrelated to the data source.",
       "B": "Access to imported records is governed by ACLs.",
-      "C": "Form layout is unrelated to the data source.",
-      "D": "Numbering is set in Number Maintenance."
+      "C": "Numbering is set in Number Maintenance."
     },
     "rationale": "A data source specifies the origin (file, JDBC, REST) and format of the data to be loaded into an import set.",
     "references": [
@@ -1270,28 +1270,28 @@
     "options": [
       {
         "id": "A",
-        "text": "A field map configured to use a referenced value/source script"
+        "text": "An ACL on the reference field"
       },
       {
         "id": "B",
-        "text": "A UI Policy on the target form"
+        "text": "A field map configured to use a referenced value/source script"
       },
       {
         "id": "C",
-        "text": "A coalesce on the staging table only"
+        "text": "A UI Policy on the target form"
       },
       {
         "id": "D",
-        "text": "An ACL on the reference field"
+        "text": "A coalesce on the staging table only"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "distractor_notes": {
-      "B": "UI Policies don't map import data to references.",
-      "C": "Coalesce identifies matching target records; it doesn't resolve display-to-reference mapping.",
-      "D": "ACLs control access, not field mapping logic."
+      "A": "ACLs control access, not field mapping logic.",
+      "C": "UI Policies don't map import data to references.",
+      "D": "Coalesce identifies matching target records; it doesn't resolve display-to-reference mapping."
     },
     "rationale": "Field maps in the transform map control how each source column maps to a target field, including referenced-value handling or source scripts to resolve references.",
     "references": [
@@ -1312,28 +1312,28 @@
     "options": [
       {
         "id": "A",
-        "text": "Publish the app to an update set and import it"
+        "text": "Email the XML of each record"
       },
       {
         "id": "B",
-        "text": "Manually rebuild each record by hand"
+        "text": "Publish the app to an update set and import it"
       },
       {
         "id": "C",
-        "text": "Copy the database directly"
+        "text": "Manually rebuild each record by hand"
       },
       {
         "id": "D",
-        "text": "Email the XML of each record"
+        "text": "Copy the database directly"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "distractor_notes": {
-      "B": "Manual rebuilding is error-prone and loses tracking.",
-      "C": "Direct database copies are not a supported app-transport method.",
-      "D": "Per-record XML email is unmanageable and not the standard process."
+      "A": "Per-record XML email is unmanageable and not the standard process.",
+      "C": "Manual rebuilding is error-prone and loses tracking.",
+      "D": "Direct database copies are not a supported app-transport method."
     },
     "rationale": "Publishing an application to an update set packages its files so they can be retrieved and committed on another instance.",
     "references": [
@@ -1354,28 +1354,28 @@
     "options": [
       {
         "id": "A",
-        "text": "Applies the captured changes to that instance"
-      },
-      {
-        "id": "B",
-        "text": "Deletes the update set permanently"
-      },
-      {
-        "id": "C",
         "text": "Locks the source instance from edits"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Publishes the app to the ServiceNow Store"
+      },
+      {
+        "id": "C",
+        "text": "Deletes the update set permanently"
+      },
+      {
+        "id": "D",
+        "text": "Applies the captured changes to that instance"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "distractor_notes": {
-      "B": "Committing applies changes; it does not delete the set.",
-      "C": "Committing does not lock the source instance.",
-      "D": "Store publishing is a separate process from committing an update set."
+      "A": "Committing does not lock the source instance.",
+      "B": "Store publishing is a separate process from committing an update set.",
+      "C": "Committing applies changes; it does not delete the set."
     },
     "rationale": "Committing a retrieved update set applies its captured configuration changes to the target instance.",
     "references": [
@@ -1396,28 +1396,28 @@
     "options": [
       {
         "id": "A",
-        "text": "The change is a data record not captured by update sets"
-      },
-      {
-        "id": "B",
-        "text": "The update set was never named"
-      },
-      {
-        "id": "C",
         "text": "The target instance is offline"
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "The change is a data record not captured by update sets"
+      },
+      {
+        "id": "C",
         "text": "The change needs an admin to view it"
+      },
+      {
+        "id": "D",
+        "text": "The update set was never named"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "distractor_notes": {
-      "B": "A missing name doesn't prevent capture of tracked changes.",
-      "C": "Instance availability isn't why a specific change is excluded.",
-      "D": "Visibility roles don't determine update set capture."
+      "A": "Instance availability isn't why a specific change is excluded.",
+      "C": "Visibility roles don't determine update set capture.",
+      "D": "A missing name doesn't prevent capture of tracked changes."
     },
     "rationale": "Update sets capture configuration changes, not most data records; data typically must be moved separately or via specified mechanisms.",
     "references": [
@@ -1442,11 +1442,11 @@
       },
       {
         "id": "B",
-        "text": "The form designer"
+        "text": "Number maintenance"
       },
       {
         "id": "C",
-        "text": "Number maintenance"
+        "text": "The form designer"
       },
       {
         "id": "D",
@@ -1457,8 +1457,8 @@
       "A"
     ],
     "distractor_notes": {
-      "B": "The form designer arranges fields, not applications.",
-      "C": "Number Maintenance controls record numbering.",
+      "B": "Number Maintenance controls record numbering.",
+      "C": "The form designer arranges fields, not applications.",
       "D": "The dictionary defines fields and tables."
     },
     "rationale": "Application Manager (All Apps) is where administrators install, upgrade, and manage applications and plugins.",
@@ -1480,28 +1480,28 @@
     "options": [
       {
         "id": "A",
-        "text": "Automated Test Framework (ATF)"
-      },
-      {
-        "id": "B",
-        "text": "The form designer"
-      },
-      {
-        "id": "C",
         "text": "Number maintenance"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "A UI Policy"
+      },
+      {
+        "id": "C",
+        "text": "Automated Test Framework (ATF)"
+      },
+      {
+        "id": "D",
+        "text": "The form designer"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "distractor_notes": {
-      "B": "The form designer builds layouts, not tests.",
-      "C": "Number Maintenance is unrelated to testing.",
-      "D": "UI Policies control form fields, not regression testing."
+      "A": "Number Maintenance is unrelated to testing.",
+      "B": "UI Policies control form fields, not regression testing.",
+      "D": "The form designer builds layouts, not tests."
     },
     "rationale": "The Automated Test Framework lets you build and run repeatable tests so you can validate application behavior before promoting changes.",
     "references": [

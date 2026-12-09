@@ -10,11 +10,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Identifies the current CI and its attributes"
+        "text": "Finds the CIs the current one connects to"
       },
       {
         "id": "B",
-        "text": "Finds the CIs the current one connects to"
+        "text": "Identifies the current CI and its attributes"
       },
       {
         "id": "C",
@@ -26,10 +26,10 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "distractor_notes": {
-      "B": "Finding connected CIs is the job of a connection section.",
+      "A": "Finding connected CIs is the job of a connection section.",
       "C": "Credentials are configured separately, not in identification sections.",
       "D": "Scheduling is a discovery schedule setting, not a pattern section."
     },
@@ -52,7 +52,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Discovers the next CIs the current CI connects to"
+        "text": "Sets the application theme"
       },
       {
         "id": "B",
@@ -60,20 +60,20 @@
       },
       {
         "id": "C",
-        "text": "Defines SSH credentials"
+        "text": "Discovers the next CIs the current CI connects to"
       },
       {
         "id": "D",
-        "text": "Sets the application theme"
+        "text": "Defines SSH credentials"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "distractor_notes": {
+      "A": "Themes are cosmetic and unrelated.",
       "B": "Identifying the current CI is the identification section's role.",
-      "C": "Credentials are managed outside pattern sections.",
-      "D": "Themes are cosmetic and unrelated."
+      "D": "Credentials are managed outside pattern sections."
     },
     "rationale": "A connection section follows the current CI's configuration or traffic to discover the next CIs in the service, extending the map.",
     "references": [
@@ -94,28 +94,28 @@
     "options": [
       {
         "id": "A",
-        "text": "The starting point, such as a URL or host and port, where mapping begins"
+        "text": "A type of discovery credential"
       },
       {
         "id": "B",
-        "text": "A cluster of MID Servers used for load"
+        "text": "The starting point, such as a URL or host and port, where mapping begins"
       },
       {
         "id": "C",
-        "text": "A CMDB health indicator"
+        "text": "A cluster of MID Servers used for load"
       },
       {
         "id": "D",
-        "text": "A type of discovery credential"
+        "text": "A CMDB health indicator"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "distractor_notes": {
-      "B": "A MID Server cluster handles workload, not the map's starting point.",
-      "C": "Health indicators are governance metrics.",
-      "D": "Credentials authenticate to targets; they are not entry points."
+      "A": "Credentials authenticate to targets; they are not entry points.",
+      "C": "A MID Server cluster handles workload, not the map's starting point.",
+      "D": "Health indicators are governance metrics."
     },
     "rationale": "An entry point is where Service Mapping begins discovering a service, typically a URL or host:port that represents the service's front door.",
     "references": [
@@ -140,7 +140,7 @@
       },
       {
         "id": "B",
-        "text": "Form Designer"
+        "text": "Update Set editor"
       },
       {
         "id": "C",
@@ -148,16 +148,16 @@
       },
       {
         "id": "D",
-        "text": "Update Set editor"
+        "text": "Form Designer"
       }
     ],
     "correct": [
       "A"
     ],
     "distractor_notes": {
-      "B": "Form Designer arranges form fields.",
+      "B": "Update Sets move configuration between instances.",
       "C": "Flow Designer builds flows, not discovery patterns.",
-      "D": "Update Sets move configuration between instances."
+      "D": "Form Designer arranges form fields."
     },
     "rationale": "Pattern Designer is the tool for building and editing the identification and connection logic in discovery patterns.",
     "references": [
@@ -178,11 +178,11 @@
     "options": [
       {
         "id": "A",
-        "text": "The connection section"
+        "text": "The identification section"
       },
       {
         "id": "B",
-        "text": "The identification section"
+        "text": "The connection section"
       },
       {
         "id": "C",
@@ -194,10 +194,10 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "distractor_notes": {
-      "B": "Identification handles the current CI, not finding the next one.",
+      "A": "Identification handles the current CI, not finding the next one.",
       "C": "Number Maintenance defines record numbering.",
       "D": "Themes are cosmetic."
     },
@@ -220,28 +220,28 @@
     "options": [
       {
         "id": "A",
-        "text": "Top-down, starting from an entry point"
+        "text": "Random host sampling"
       },
       {
         "id": "B",
-        "text": "Horizontal scanning of IP ranges only"
-      },
-      {
-        "id": "C",
         "text": "Manual CMDB entry only"
       },
       {
+        "id": "C",
+        "text": "Top-down, starting from an entry point"
+      },
+      {
         "id": "D",
-        "text": "Random host sampling"
+        "text": "Horizontal scanning of IP ranges only"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "distractor_notes": {
-      "B": "Horizontal discovery sweeps IP ranges; Service Mapping is top-down from an entry point.",
-      "C": "Manual entry is a fallback, not the core approach.",
-      "D": "Discovery is deterministic, not random."
+      "A": "Discovery is deterministic, not random.",
+      "B": "Manual entry is a fallback, not the core approach.",
+      "D": "Horizontal discovery sweeps IP ranges; Service Mapping is top-down from an entry point."
     },
     "rationale": "Service Mapping uses top-down discovery: it starts at an entry point and follows connections to build the service map.",
     "references": [
@@ -262,28 +262,28 @@
     "options": [
       {
         "id": "A",
-        "text": "The identification section"
-      },
-      {
-        "id": "B",
         "text": "The connection section"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "The credential record"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "The dashboard"
+      },
+      {
+        "id": "D",
+        "text": "The identification section"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "distractor_notes": {
-      "B": "Connection sections find the next CIs, not the current CI's attributes.",
-      "C": "Credentials authenticate; they do not parse attributes.",
-      "D": "Dashboards display data, not parse it."
+      "A": "Connection sections find the next CIs, not the current CI's attributes.",
+      "B": "Credentials authenticate; they do not parse attributes.",
+      "C": "Dashboards display data, not parse it."
     },
     "rationale": "Attribute values for the current CI come from the identification section, so that is where you correct wrong attributes.",
     "references": [
@@ -304,28 +304,28 @@
     "options": [
       {
         "id": "A",
-        "text": "Performs a step such as parsing output or running a command"
+        "text": "Sets the record number prefix"
       },
       {
         "id": "B",
-        "text": "Stores a credential securely"
-      },
-      {
-        "id": "C",
         "text": "Defines a user role"
       },
       {
+        "id": "C",
+        "text": "Performs a step such as parsing output or running a command"
+      },
+      {
         "id": "D",
-        "text": "Sets the record number prefix"
+        "text": "Stores a credential securely"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "distractor_notes": {
-      "B": "Credential storage is handled by the credentials store.",
-      "C": "Roles are user administration.",
-      "D": "Number prefixes are set in Number Maintenance."
+      "A": "Number prefixes are set in Number Maintenance.",
+      "B": "Roles are user administration.",
+      "D": "Credential storage is handled by the credentials store."
     },
     "rationale": "Operations are the ordered steps inside a section that execute commands and parse their output to extract CI data.",
     "references": [
@@ -346,28 +346,28 @@
     "options": [
       {
         "id": "A",
-        "text": "Reusing patterns and sections across entry points"
+        "text": "Adding more roles"
       },
       {
         "id": "B",
-        "text": "Copying CI records by hand"
-      },
-      {
-        "id": "C",
         "text": "Switching the theme"
       },
       {
+        "id": "C",
+        "text": "Copying CI records by hand"
+      },
+      {
         "id": "D",
-        "text": "Adding more roles"
+        "text": "Reusing patterns and sections across entry points"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "distractor_notes": {
-      "B": "Manual copying is error-prone and not reuse of logic.",
-      "C": "Themes are cosmetic.",
-      "D": "Roles do not affect discovery logic."
+      "A": "Roles do not affect discovery logic.",
+      "B": "Themes are cosmetic.",
+      "C": "Manual copying is error-prone and not reuse of logic."
     },
     "rationale": "Patterns and their sections are reusable, so the same logic can drive discovery for multiple similar services and entry points.",
     "references": [
@@ -396,11 +396,11 @@
       },
       {
         "id": "C",
-        "text": "Manual mapping"
+        "text": "Tag-based grouping"
       },
       {
         "id": "D",
-        "text": "Tag-based grouping"
+        "text": "Manual mapping"
       }
     ],
     "correct": [
@@ -408,8 +408,8 @@
     ],
     "distractor_notes": {
       "B": "Horizontal discovery scans ranges rather than following a service.",
-      "C": "Manual mapping is hand-built, not traffic-followed.",
-      "D": "Tag-based grouping uses tags, not traffic traversal."
+      "C": "Tag-based grouping uses tags, not traffic traversal.",
+      "D": "Manual mapping is hand-built, not traffic-followed."
     },
     "rationale": "Top-down discovery follows connections from the entry point through each tier of the application to build the map.",
     "references": [
@@ -430,28 +430,28 @@
     "options": [
       {
         "id": "A",
-        "text": "A discovery pattern with the right identification and connection sections"
-      },
-      {
-        "id": "B",
         "text": "A UI Policy on the form"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "A Number Maintenance record"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "A new theme"
+      },
+      {
+        "id": "D",
+        "text": "A discovery pattern with the right identification and connection sections"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "distractor_notes": {
-      "B": "UI Policies affect forms, not discovery.",
-      "C": "Number Maintenance is about numbering.",
-      "D": "Themes are cosmetic."
+      "A": "UI Policies affect forms, not discovery.",
+      "B": "Number Maintenance is about numbering.",
+      "C": "Themes are cosmetic."
     },
     "rationale": "Custom or unsupported components are handled by authoring or editing a discovery pattern with appropriate sections.",
     "references": [
@@ -472,28 +472,28 @@
     "options": [
       {
         "id": "A",
-        "text": "The MID Server"
+        "text": "The service catalog"
       },
       {
         "id": "B",
-        "text": "The web browser"
-      },
-      {
-        "id": "C",
         "text": "A UI Policy"
       },
       {
+        "id": "C",
+        "text": "The MID Server"
+      },
+      {
         "id": "D",
-        "text": "The service catalog"
+        "text": "The web browser"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "distractor_notes": {
-      "B": "The browser renders the UI; it does not run discovery.",
-      "C": "UI Policies control form fields.",
-      "D": "The catalog requests services."
+      "A": "The catalog requests services.",
+      "B": "UI Policies control form fields.",
+      "D": "The browser renders the UI; it does not run discovery."
     },
     "rationale": "The MID Server runs on the customer network and executes discovery and pattern operations for the instance.",
     "references": [
@@ -514,7 +514,7 @@
     "options": [
       {
         "id": "A",
-        "text": "It initiates outbound connections to the instance"
+        "text": "Through email relays"
       },
       {
         "id": "B",
@@ -522,20 +522,20 @@
       },
       {
         "id": "C",
-        "text": "Through email relays"
+        "text": "Via the Form Designer"
       },
       {
         "id": "D",
-        "text": "Via the Form Designer"
+        "text": "It initiates outbound connections to the instance"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "distractor_notes": {
+      "A": "Email is not the MID Server transport.",
       "B": "The instance does not connect inbound to the MID Server.",
-      "C": "Email is not the MID Server transport.",
-      "D": "Form Designer is unrelated to communication."
+      "C": "Form Designer is unrelated to communication."
     },
     "rationale": "The MID Server initiates outbound connections to the instance and pulls work, so no inbound firewall openings to it are needed.",
     "references": [
@@ -556,7 +556,7 @@
     "options": [
       {
         "id": "A",
-        "text": "MID Server configuration parameters"
+        "text": "Access control rules"
       },
       {
         "id": "B",
@@ -564,20 +564,20 @@
       },
       {
         "id": "C",
-        "text": "The active theme"
+        "text": "MID Server configuration parameters"
       },
       {
         "id": "D",
-        "text": "Access control rules"
+        "text": "The active theme"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "distractor_notes": {
+      "A": "ACLs are platform security records.",
       "B": "Relationships are stored in cmdb_rel_ci, not config.xml.",
-      "C": "Themes are cosmetic.",
-      "D": "ACLs are platform security records."
+      "D": "Themes are cosmetic."
     },
     "rationale": "config.xml holds the MID Server's configuration parameters, such as instance URL and credentials reference.",
     "references": [
@@ -598,28 +598,28 @@
     "options": [
       {
         "id": "A",
-        "text": "The required outbound ports and connectivity"
-      },
-      {
-        "id": "B",
         "text": "The current theme"
       },
       {
+        "id": "B",
+        "text": "The form layout"
+      },
+      {
         "id": "C",
-        "text": "Number Maintenance"
+        "text": "The required outbound ports and connectivity"
       },
       {
         "id": "D",
-        "text": "The form layout"
+        "text": "Number Maintenance"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "distractor_notes": {
-      "B": "Themes are cosmetic.",
-      "C": "Numbering is unrelated to connectivity.",
-      "D": "Form layout does not affect network reachability."
+      "A": "Themes are cosmetic.",
+      "B": "Form layout does not affect network reachability.",
+      "D": "Numbering is unrelated to connectivity."
     },
     "rationale": "Firewall reachability depends on the MID Server having the required outbound ports and network connectivity to targets.",
     "references": [
@@ -640,28 +640,28 @@
     "options": [
       {
         "id": "A",
-        "text": "Auto-upgrade keeps them compatible with the instance"
-      },
-      {
-        "id": "B",
-        "text": "To change the theme"
-      },
-      {
-        "id": "C",
         "text": "To add user roles"
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "Auto-upgrade keeps them compatible with the instance"
+      },
+      {
+        "id": "C",
         "text": "To rename CI classes"
+      },
+      {
+        "id": "D",
+        "text": "To change the theme"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "distractor_notes": {
-      "B": "Themes are cosmetic.",
-      "C": "Roles are unrelated to MID Server versioning.",
-      "D": "Class names are unrelated to MID upgrades."
+      "A": "Roles are unrelated to MID Server versioning.",
+      "C": "Class names are unrelated to MID upgrades.",
+      "D": "Themes are cosmetic."
     },
     "rationale": "MID Servers auto-upgrade to stay compatible with the instance version, which is required for reliable discovery.",
     "references": [
@@ -682,28 +682,28 @@
     "options": [
       {
         "id": "A",
-        "text": "A MID Server with connectivity and valid credentials"
-      },
-      {
-        "id": "B",
-        "text": "A UI Policy"
-      },
-      {
-        "id": "C",
         "text": "A new theme"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "A report"
+      },
+      {
+        "id": "C",
+        "text": "A UI Policy"
+      },
+      {
+        "id": "D",
+        "text": "A MID Server with connectivity and valid credentials"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "distractor_notes": {
-      "B": "UI Policies affect forms.",
-      "C": "Themes are cosmetic.",
-      "D": "Reports display data, they do not discover."
+      "A": "Themes are cosmetic.",
+      "B": "Reports display data, they do not discover.",
+      "C": "UI Policies affect forms."
     },
     "rationale": "Discovering a segment requires a MID Server that can reach it on the network and holds credentials for its targets.",
     "references": [
@@ -724,28 +724,28 @@
     "options": [
       {
         "id": "A",
-        "text": "SSH credentials"
-      },
-      {
-        "id": "B",
         "text": "A theme"
       },
       {
+        "id": "B",
+        "text": "SSH credentials"
+      },
+      {
         "id": "C",
-        "text": "A UI Policy"
+        "text": "Number Maintenance"
       },
       {
         "id": "D",
-        "text": "Number Maintenance"
+        "text": "A UI Policy"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "distractor_notes": {
-      "B": "Themes are cosmetic.",
-      "C": "UI Policies affect forms.",
-      "D": "Number Maintenance defines numbering."
+      "A": "Themes are cosmetic.",
+      "C": "Number Maintenance defines numbering.",
+      "D": "UI Policies affect forms."
     },
     "rationale": "SSH credentials let the MID Server log in to Linux and Unix hosts to run discovery commands.",
     "references": [
@@ -766,28 +766,28 @@
     "options": [
       {
         "id": "A",
-        "text": "SNMP credentials"
-      },
-      {
-        "id": "B",
         "text": "SSH credentials only"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "A UI Policy"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "A theme"
+      },
+      {
+        "id": "D",
+        "text": "SNMP credentials"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "distractor_notes": {
-      "B": "SSH targets servers, not typical SNMP network gear.",
-      "C": "UI Policies affect forms.",
-      "D": "Themes are cosmetic."
+      "A": "SSH targets servers, not typical SNMP network gear.",
+      "B": "UI Policies affect forms.",
+      "C": "Themes are cosmetic."
     },
     "rationale": "Network devices are typically queried via SNMP, so SNMP credentials are required to discover them.",
     "references": [
@@ -812,24 +812,24 @@
       },
       {
         "id": "B",
-        "text": "Only manual entry"
-      },
-      {
-        "id": "C",
         "text": "Only spreadsheet import"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Only by email"
+      },
+      {
+        "id": "D",
+        "text": "Only manual entry"
       }
     ],
     "correct": [
       "A"
     ],
     "distractor_notes": {
-      "B": "Manual is one option, not the only one.",
-      "C": "Spreadsheet import is not a Service Mapping method.",
-      "D": "Email is not a mapping method."
+      "B": "Spreadsheet import is not a Service Mapping method.",
+      "C": "Email is not a mapping method.",
+      "D": "Manual is one option, not the only one."
     },
     "rationale": "Services can be mapped top-down with patterns, grouped by tags, or built manually, depending on the use case.",
     "references": [
@@ -854,11 +854,11 @@
       },
       {
         "id": "B",
-        "text": "The theme"
+        "text": "The form layout"
       },
       {
         "id": "C",
-        "text": "The form layout"
+        "text": "The theme"
       },
       {
         "id": "D",
@@ -869,8 +869,8 @@
       "A"
     ],
     "distractor_notes": {
-      "B": "Themes are cosmetic.",
-      "C": "Form layout does not affect authentication.",
+      "B": "Form layout does not affect authentication.",
+      "C": "Themes are cosmetic.",
       "D": "Numbering is unrelated to credentials."
     },
     "rationale": "Each target type needs appropriate credentials; a database failing while the host succeeds points to missing or wrong database credentials.",
@@ -892,7 +892,7 @@
     "options": [
       {
         "id": "A",
-        "text": "A MID Server, credentials, and connectivity to targets"
+        "text": "A leaderboard entry"
       },
       {
         "id": "B",
@@ -900,7 +900,7 @@
       },
       {
         "id": "C",
-        "text": "A leaderboard entry"
+        "text": "A MID Server, credentials, and connectivity to targets"
       },
       {
         "id": "D",
@@ -908,11 +908,11 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "distractor_notes": {
+      "A": "Leaderboards are unrelated.",
       "B": "Themes are cosmetic.",
-      "C": "Leaderboards are unrelated.",
       "D": "Update sets move configuration, not a discovery prerequisite."
     },
     "rationale": "Service Mapping requires a reachable MID Server, valid credentials, and network connectivity to the targets it must discover.",
@@ -934,11 +934,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Network device discovery using SNMP credentials"
+        "text": "A theme change"
       },
       {
         "id": "B",
-        "text": "A theme change"
+        "text": "A UI Policy"
       },
       {
         "id": "C",
@@ -946,16 +946,16 @@
       },
       {
         "id": "D",
-        "text": "A UI Policy"
+        "text": "Network device discovery using SNMP credentials"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "distractor_notes": {
-      "B": "Themes are cosmetic.",
-      "C": "Roles do not affect discovery.",
-      "D": "UI Policies affect forms."
+      "A": "Themes are cosmetic.",
+      "B": "UI Policies affect forms.",
+      "C": "Roles do not affect discovery."
     },
     "rationale": "Load balancers are network devices discovered over SNMP, so SNMP credentials and network discovery are needed to map them.",
     "references": [
@@ -976,7 +976,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The CMDB"
+        "text": "The theme store"
       },
       {
         "id": "B",
@@ -984,20 +984,20 @@
       },
       {
         "id": "C",
-        "text": "The theme store"
+        "text": "An update set"
       },
       {
         "id": "D",
-        "text": "An update set"
+        "text": "The CMDB"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "distractor_notes": {
+      "A": "There is no theme store for CIs.",
       "B": "Logs record events, not CIs.",
-      "C": "There is no theme store for CIs.",
-      "D": "Update sets move configuration."
+      "C": "Update sets move configuration."
     },
     "rationale": "Discovered application services and their supporting CIs are stored in the CMDB.",
     "references": [
@@ -1018,15 +1018,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Identification and Reconciliation (IRE)"
+        "text": "A theme"
       },
       {
         "id": "B",
-        "text": "A UI Policy"
+        "text": "Identification and Reconciliation (IRE)"
       },
       {
         "id": "C",
-        "text": "A theme"
+        "text": "A UI Policy"
       },
       {
         "id": "D",
@@ -1034,11 +1034,11 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "distractor_notes": {
-      "B": "UI Policies affect forms.",
-      "C": "Themes are cosmetic.",
+      "A": "Themes are cosmetic.",
+      "C": "UI Policies affect forms.",
       "D": "Numbering is unrelated to matching."
     },
     "rationale": "IRE matches incoming CIs to existing records using identification rules, updating rather than duplicating them.",
@@ -1060,28 +1060,28 @@
     "options": [
       {
         "id": "A",
-        "text": "Reclassification"
-      },
-      {
-        "id": "B",
-        "text": "Coalescing"
-      },
-      {
-        "id": "C",
         "text": "Theming"
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "Reclassification"
+      },
+      {
+        "id": "C",
         "text": "Certification"
+      },
+      {
+        "id": "D",
+        "text": "Coalescing"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "distractor_notes": {
-      "B": "Coalescing matches import rows.",
-      "C": "Theming is cosmetic.",
-      "D": "Certification attests accuracy."
+      "A": "Theming is cosmetic.",
+      "C": "Certification attests accuracy.",
+      "D": "Coalescing matches import rows."
     },
     "rationale": "Changing a CI's class, such as making a generic Computer a Linux Server, is reclassification.",
     "references": [
@@ -1102,28 +1102,28 @@
     "options": [
       {
         "id": "A",
-        "text": "Data source precedence"
-      },
-      {
-        "id": "B",
         "text": "Alphabetical order of sources"
       },
       {
+        "id": "B",
+        "text": "The form layout"
+      },
+      {
         "id": "C",
-        "text": "The current theme"
+        "text": "Data source precedence"
       },
       {
         "id": "D",
-        "text": "The form layout"
+        "text": "The current theme"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "distractor_notes": {
-      "B": "Sources are not ranked alphabetically.",
-      "C": "Themes are cosmetic.",
-      "D": "Form layout does not set precedence."
+      "A": "Sources are not ranked alphabetically.",
+      "B": "Form layout does not set precedence.",
+      "D": "Themes are cosmetic."
     },
     "rationale": "Data source precedence (with reconciliation rules) determines which source's value is authoritative when sources conflict.",
     "references": [
@@ -1144,7 +1144,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Application service CIs"
+        "text": "Incident records"
       },
       {
         "id": "B",
@@ -1152,20 +1152,20 @@
       },
       {
         "id": "C",
-        "text": "Incident records"
+        "text": "Theme records"
       },
       {
         "id": "D",
-        "text": "Theme records"
+        "text": "Application service CIs"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "distractor_notes": {
+      "A": "Incidents are tasks.",
       "B": "Users are people, not services.",
-      "C": "Incidents are tasks.",
-      "D": "There is no theme record type for services."
+      "C": "There is no theme record type for services."
     },
     "rationale": "Service Mapping creates application service CIs representing the running service and its supporting components.",
     "references": [
@@ -1186,28 +1186,28 @@
     "options": [
       {
         "id": "A",
-        "text": "The identification phase via IRE"
-      },
-      {
-        "id": "B",
-        "text": "The active theme"
-      },
-      {
-        "id": "C",
         "text": "A UI Policy"
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "The identification phase via IRE"
+      },
+      {
+        "id": "C",
         "text": "Number Maintenance"
+      },
+      {
+        "id": "D",
+        "text": "The active theme"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "distractor_notes": {
-      "B": "Themes are cosmetic.",
-      "C": "UI Policies affect forms.",
-      "D": "Numbering does not match CIs."
+      "A": "UI Policies affect forms.",
+      "C": "Numbering does not match CIs.",
+      "D": "Themes are cosmetic."
     },
     "rationale": "The identification phase uses IRE rules to match incoming data to existing CIs; a duplicate suggests an identification gap.",
     "references": [
@@ -1228,28 +1228,28 @@
     "options": [
       {
         "id": "A",
-        "text": "Service maps show impacted CIs and their dependencies"
-      },
-      {
-        "id": "B",
         "text": "It changes the application theme"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "It assigns user roles"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "It renames CMDB tables"
+      },
+      {
+        "id": "D",
+        "text": "Service maps show impacted CIs and their dependencies"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "distractor_notes": {
-      "B": "Themes are cosmetic.",
-      "C": "Role assignment is user administration.",
-      "D": "Table renaming is unrelated."
+      "A": "Themes are cosmetic.",
+      "B": "Role assignment is user administration.",
+      "C": "Table renaming is unrelated."
     },
     "rationale": "Service maps reveal which CIs support a service and how they depend on each other, speeding impact analysis during incidents.",
     "references": [
@@ -1312,7 +1312,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The service map or dependency view"
+        "text": "Number Maintenance"
       },
       {
         "id": "B",
@@ -1320,20 +1320,20 @@
       },
       {
         "id": "C",
-        "text": "Number Maintenance"
+        "text": "The Form Designer"
       },
       {
         "id": "D",
-        "text": "The Form Designer"
+        "text": "The service map or dependency view"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "distractor_notes": {
+      "A": "Numbering is unrelated.",
       "B": "The theme picker is cosmetic.",
-      "C": "Numbering is unrelated.",
-      "D": "Form Designer arranges fields."
+      "C": "Form Designer arranges fields."
     },
     "rationale": "A service map (dependency view) shows the CIs a service depends on, making outage impact clear.",
     "references": [
@@ -1354,28 +1354,28 @@
     "options": [
       {
         "id": "A",
-        "text": "Engagement readiness and planning"
-      },
-      {
-        "id": "B",
-        "text": "Operate"
-      },
-      {
-        "id": "C",
         "text": "Theming"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Certification"
+      },
+      {
+        "id": "C",
+        "text": "Engagement readiness and planning"
+      },
+      {
+        "id": "D",
+        "text": "Operate"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "distractor_notes": {
-      "B": "Operate is ongoing use after mapping.",
-      "C": "Theming is cosmetic.",
-      "D": "Certification attests data accuracy later."
+      "A": "Theming is cosmetic.",
+      "B": "Certification attests data accuracy later.",
+      "D": "Operate is ongoing use after mapping."
     },
     "rationale": "Listing scope, target applications, and entry points is part of engagement readiness and planning before discovery begins.",
     "references": [
@@ -1404,11 +1404,11 @@
       },
       {
         "id": "C",
-        "text": "Through ACLs"
+        "text": "With Number Maintenance"
       },
       {
         "id": "D",
-        "text": "With Number Maintenance"
+        "text": "Through ACLs"
       }
     ],
     "correct": [
@@ -1416,8 +1416,8 @@
     ],
     "distractor_notes": {
       "B": "Themes are cosmetic.",
-      "C": "ACLs control access.",
-      "D": "Numbering is unrelated."
+      "C": "Numbering is unrelated.",
+      "D": "ACLs control access."
     },
     "rationale": "Tag-based services group CIs into a service using tags (for example, cloud resource tags) instead of top-down patterns.",
     "references": [
@@ -1438,28 +1438,28 @@
     "options": [
       {
         "id": "A",
-        "text": "Defining service membership by query or criteria"
-      },
-      {
-        "id": "B",
         "text": "Changing the application theme"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Assigning user roles"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Numbering records"
+      },
+      {
+        "id": "D",
+        "text": "Defining service membership by query or criteria"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "distractor_notes": {
-      "B": "Themes are cosmetic.",
-      "C": "Roles are user administration.",
-      "D": "Numbering is unrelated."
+      "A": "Themes are cosmetic.",
+      "B": "Roles are user administration.",
+      "C": "Numbering is unrelated."
     },
     "rationale": "Dynamic CI groups define membership from a query, so a service's members update automatically as CIs change.",
     "references": [
@@ -1480,28 +1480,28 @@
     "options": [
       {
         "id": "A",
-        "text": "Tag-based services"
-      },
-      {
-        "id": "B",
-        "text": "A UI Policy"
-      },
-      {
-        "id": "C",
         "text": "A theme"
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "Tag-based services"
+      },
+      {
+        "id": "C",
         "text": "An update set"
+      },
+      {
+        "id": "D",
+        "text": "A UI Policy"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "distractor_notes": {
-      "B": "UI Policies affect forms.",
-      "C": "Themes are cosmetic.",
-      "D": "Update sets move configuration."
+      "A": "Themes are cosmetic.",
+      "C": "Update sets move configuration.",
+      "D": "UI Policies affect forms."
     },
     "rationale": "Tag-based services build service membership from resource tags, which suits cloud workloads without authored patterns.",
     "references": [

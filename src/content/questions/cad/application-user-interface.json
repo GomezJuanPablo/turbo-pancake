@@ -11,29 +11,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A scripting console used to edit Business Rules."
-      },
-      {
-        "id": "B",
         "text": "A drag-and-drop interface for arranging fields, sections."
       },
       {
+        "id": "B",
+        "text": "A scripting console used to edit Business Rules."
+      },
+      {
         "id": "C",
-        "text": "An external program developers install on their laptop to design forms offline."
+        "text": "A reporting tool for visualizing form submission rates."
       },
       {
         "id": "D",
-        "text": "A reporting tool for visualizing form submission rates."
+        "text": "An external program developers install on their laptop to design forms offline."
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Form Designer is the visual, drag-and-drop tool inside the platform for laying out a table's form — adding/removing fields, creating sections, and arranging columns. It edits the same Form record under the hood, just with a friendlier UI than the legacy Form Layout view.",
     "distractor_notes": {
-      "A": "Business Rules are server-side scripts edited in their own record form — not in Form Designer.",
-      "C": "Form Designer is a browser-based tool inside the instance. No local install required.",
-      "D": "Form Designer doesn't report on submissions — that's Reports / Performance Analytics."
+      "B": "Business Rules are server-side scripts edited in their own record form — not in Form Designer.",
+      "C": "Form Designer doesn't report on submissions — that's Reports / Performance Analytics.",
+      "D": "Form Designer is a browser-based tool inside the instance. No local install required."
     },
     "references": [
       {
@@ -59,7 +59,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The field is permanently deleted from the table and any stored data is lost."
+        "text": "The field is moved into a hidden 'archive' section accessible only to admins."
       },
       {
         "id": "B",
@@ -67,7 +67,7 @@
       },
       {
         "id": "C",
-        "text": "The field is moved into a hidden 'archive' section accessible only to admins."
+        "text": "The field is permanently deleted from the table and any stored data is lost."
       },
       {
         "id": "D",
@@ -79,8 +79,8 @@
     ],
     "rationale": "Removing a field from a form view changes only the form layout. The underlying dictionary entry and stored data are untouched. To actually delete the field from the table, you delete the Dictionary record itself — a separate, destructive action.",
     "distractor_notes": {
-      "A": "Form layout edits don't drop database columns. Conflating the two is a common — and dangerous — beginner mistake.",
-      "C": "There is no 'archive' section. Fields are either on the form's layout or off it.",
+      "A": "There is no 'archive' section. Fields are either on the form's layout or off it.",
+      "C": "Form layout edits don't drop database columns. Conflating the two is a common — and dangerous — beginner mistake.",
       "D": "Removing a field doesn't change its type. Related lists are configured separately."
     },
     "references": [
@@ -111,25 +111,25 @@
       },
       {
         "id": "B",
-        "text": "Group related fields into tabs or collapsible groups."
+        "text": "Sections automatically translate field labels into other languages."
       },
       {
         "id": "C",
-        "text": "Sections store the form's HTML source code."
+        "text": "Group related fields into tabs or collapsible groups."
       },
       {
         "id": "D",
-        "text": "Sections automatically translate field labels into other languages."
+        "text": "Sections store the form's HTML source code."
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Sections are a layout primitive for grouping fields. They render as tabs (or stacked groups) so users aren't faced with a wall of fields. Good sectioning is one of the most impactful usability moves on long forms.",
     "distractor_notes": {
       "A": "Visibility is controlled by ACLs and UI Policies, not by sections.",
-      "C": "Sections aren't HTML containers — they're records that reference a list of fields.",
-      "D": "Translation lives in the language record/field label system, not in sections."
+      "B": "Translation lives in the language record/field label system, not in sections.",
+      "D": "Sections aren't HTML containers — they're records that reference a list of fields."
     },
     "references": [
       {
@@ -155,29 +155,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Open the table in Studio, write SQL to ALTER the table, then refresh the form."
-      },
-      {
-        "id": "B",
         "text": "Drag a field type from the Form Designer field palette onto the form."
       },
       {
+        "id": "B",
+        "text": "Open the table in Studio, write SQL to ALTER the table, then refresh the form."
+      },
+      {
         "id": "C",
-        "text": "Edit the form's source XML to inject a new <field> tag."
+        "text": "Form Designer cannot create new fields — only rearrange existing ones."
       },
       {
         "id": "D",
-        "text": "Form Designer cannot create new fields — only rearrange existing ones."
+        "text": "Edit the form's source XML to inject a new <field> tag."
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Form Designer's field palette doubles as a creation tool: dragging a type (String, Choice, Reference, etc.) onto the form creates the dictionary record AND places the field on the form. No SQL, no XML editing.",
     "distractor_notes": {
-      "A": "Developers don't write SQL directly against the platform's database. Schema changes go through the platform.",
-      "C": "Forms aren't authored as raw XML files.",
-      "D": "Form Designer can create new fields — that's a key feature."
+      "B": "Developers don't write SQL directly against the platform's database. Schema changes go through the platform.",
+      "C": "Form Designer can create new fields — that's a key feature.",
+      "D": "Forms aren't authored as raw XML files."
     },
     "references": [
       {
@@ -207,11 +207,11 @@
       },
       {
         "id": "B",
-        "text": "Dictionary deletes are reversible from the trash — open System Definition → Trash and click Restore."
+        "text": "The data is automatically migrated into a backup field with the same name and an _old suffix."
       },
       {
         "id": "C",
-        "text": "The data is automatically migrated into a backup field with the same name and an _old suffix."
+        "text": "Dictionary deletes are reversible from the trash — open System Definition → Trash and click Restore."
       },
       {
         "id": "D",
@@ -223,8 +223,8 @@
     ],
     "rationale": "Deleting a Dictionary record drops the underlying column and the data with it. There's no trash, no shadow backup — the recovery path is a backup restore or recreate + reimport. This is why distinguishing form-layout removal from Dictionary deletion matters so much.",
     "distractor_notes": {
-      "B": "There's no Trash with a Restore button for Dictionary deletes.",
-      "C": "No auto-shadow-field behavior exists.",
+      "B": "No auto-shadow-field behavior exists.",
+      "C": "There's no Trash with a Restore button for Dictionary deletes.",
       "D": "Form Layout edits are non-destructive; Dictionary deletes are destructive. Treating them the same is the bug at the heart of this scenario."
     },
     "references": [
@@ -256,29 +256,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A separate desktop application for editing CSV files."
-      },
-      {
-        "id": "B",
         "text": "Edit field values directly in list cells."
       },
       {
+        "id": "B",
+        "text": "A view that hides all fields except the first column."
+      },
+      {
         "id": "C",
-        "text": "A tool for deleting fields from a table."
+        "text": "A separate desktop application for editing CSV files."
       },
       {
         "id": "D",
-        "text": "A view that hides all fields except the first column."
+        "text": "A tool for deleting fields from a table."
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "List Editor enables inline editing — double-click a cell to change its value without navigating into the record form. Great for quick bulk updates. ACLs and write-protection still apply per field.",
     "distractor_notes": {
-      "A": "List Editor is a browser-based feature, not a separate application.",
-      "C": "Field deletion happens in the Dictionary, not in the list.",
-      "D": "Hiding columns is a separate list personalization feature."
+      "B": "Hiding columns is a separate list personalization feature.",
+      "C": "List Editor is a browser-based feature, not a separate application.",
+      "D": "Field deletion happens in the Dictionary, not in the list."
     },
     "references": [
       {
@@ -304,7 +304,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Edit the table's default list layout — every user inherits the change."
+        "text": "Submit a request to ServiceNow Support."
       },
       {
         "id": "B",
@@ -312,11 +312,11 @@
       },
       {
         "id": "C",
-        "text": "Submit a request to ServiceNow Support."
+        "text": "Personal list views are not supported in Zurich."
       },
       {
         "id": "D",
-        "text": "Personal list views are not supported in Zurich."
+        "text": "Edit the table's default list layout — every user inherits the change."
       }
     ],
     "correct": [
@@ -324,9 +324,9 @@
     ],
     "rationale": "Personalize List (or Configure List for admins) lets a user save their own column choice as a personal list — visible only to them. The shared default isn't affected. That's how power users tailor the platform without imposing on teammates.",
     "distractor_notes": {
-      "A": "Editing the default list layout changes it for everyone — wrong scope for a personal preference.",
-      "C": "Self-service personalization doesn't need a Support ticket.",
-      "D": "Personal lists are absolutely supported."
+      "A": "Self-service personalization doesn't need a Support ticket.",
+      "C": "Personal lists are absolutely supported.",
+      "D": "Editing the default list layout changes it for everyone — wrong scope for a personal preference."
     },
     "references": [
       {
@@ -356,11 +356,11 @@
     "options": [
       {
         "id": "A",
-        "text": "The first 10 fields in alphabetical order."
+        "text": "The List Layout for the table."
       },
       {
         "id": "B",
-        "text": "The List Layout for the table."
+        "text": "The first 10 fields in alphabetical order."
       },
       {
         "id": "C",
@@ -372,11 +372,11 @@
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "List Layout is the shared default — admins (or anyone with the right) edit it via Configure → List Layout, and that becomes the baseline for everyone. Per-user Personalize List overrides apply on top of it.",
     "distractor_notes": {
-      "A": "Alphabetical default would be useless — defaults are configured deliberately.",
+      "B": "Alphabetical default would be useless — defaults are configured deliberately.",
       "C": "Personal lists don't influence the shared default.",
       "D": "List views are scoped to a chosen set of columns, not 'all fields'."
     },
@@ -404,29 +404,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Create three separate forms and choose one at runtime via a UI Policy."
+        "text": "Split the table into three child tables."
       },
       {
         "id": "B",
-        "text": "Add three Sections to the form."
+        "text": "Create three separate forms and choose one at runtime via a UI Policy."
       },
       {
         "id": "C",
-        "text": "Embed three iframes into the form HTML."
+        "text": "Add three Sections to the form."
       },
       {
         "id": "D",
-        "text": "Split the table into three child tables."
+        "text": "Embed three iframes into the form HTML."
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Sections ARE the tabbing mechanism for forms. Define them in Form Designer, drop fields into each, and the form renders them as user-friendly tabs without any scripting.",
     "distractor_notes": {
-      "A": "Multiple forms via UI Policy is overkill and creates a maintenance burden.",
-      "C": "Forms aren't authored as freeform HTML with iframes.",
-      "D": "Splitting tables to solve a form layout problem is a wildly disproportionate response."
+      "A": "Splitting tables to solve a form layout problem is a wildly disproportionate response.",
+      "B": "Multiple forms via UI Policy is overkill and creates a maintenance burden.",
+      "D": "Forms aren't authored as freeform HTML with iframes."
     },
     "references": [
       {
@@ -452,29 +452,29 @@
     "options": [
       {
         "id": "A",
-        "text": "An inline list of related records from another table."
-      },
-      {
-        "id": "B",
-        "text": "A printout of every list the user has ever opened."
-      },
-      {
-        "id": "C",
         "text": "A backup of the current record from the previous day."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "A list that only displays for users with the 'related' role."
+      },
+      {
+        "id": "C",
+        "text": "An inline list of related records from another table."
+      },
+      {
+        "id": "D",
+        "text": "A printout of every list the user has ever opened."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Related Lists surface child or referenced records inline at the bottom of a form. For a Loaner Request, you'd typically see Approvals, Tasks, Comments, and Attachments — each driven by a relationship back to the parent record.",
     "distractor_notes": {
-      "B": "There's no 'history of opened lists' embed.",
-      "C": "Related lists aren't backups — they're live child records.",
-      "D": "There's no special 'related' role gating related lists generally."
+      "A": "Related lists aren't backups — they're live child records.",
+      "B": "There's no special 'related' role gating related lists generally.",
+      "D": "There's no 'history of opened lists' embed."
     },
     "references": [
       {
@@ -499,29 +499,29 @@
     "options": [
       {
         "id": "A",
-        "text": "They are unrelated — Form Layout edits lists, Form Designer edits forms."
-      },
-      {
-        "id": "B",
         "text": "Both edit the same form definition."
       },
       {
+        "id": "B",
+        "text": "Form Designer requires a separate plugin to be activated."
+      },
+      {
         "id": "C",
-        "text": "Form Layout is for mobile and Form Designer is for desktop."
+        "text": "They are unrelated — Form Layout edits lists, Form Designer edits forms."
       },
       {
         "id": "D",
-        "text": "Form Designer requires a separate plugin to be activated."
+        "text": "Form Layout is for mobile and Form Designer is for desktop."
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Both write to the same Form record. Form Layout is the original Available/Selected/Up/Down UI; Form Designer is the modern WYSIWYG with drag-and-drop, sections you can rearrange visually, and a palette for creating new fields. Pick whichever is more comfortable.",
     "distractor_notes": {
-      "A": "They both edit forms.",
-      "C": "Both are desktop browser tools. Mobile layouts are configured separately.",
-      "D": "Form Designer is part of the baseline platform."
+      "B": "Form Designer is part of the baseline platform.",
+      "C": "They both edit forms.",
+      "D": "Both are desktop browser tools. Mobile layouts are configured separately."
     },
     "references": [
       {
@@ -551,7 +551,7 @@
     "options": [
       {
         "id": "A",
-        "text": "List Editor randomly drops every fifth keystroke."
+        "text": "The instance is in read-only mode for non-admins."
       },
       {
         "id": "B",
@@ -559,11 +559,11 @@
       },
       {
         "id": "C",
-        "text": "List Editor doesn't work on choice fields."
+        "text": "List Editor randomly drops every fifth keystroke."
       },
       {
         "id": "D",
-        "text": "The instance is in read-only mode for non-admins."
+        "text": "List Editor doesn't work on choice fields."
       }
     ],
     "correct": [
@@ -571,9 +571,9 @@
     ],
     "rationale": "List Editor isn't a security backdoor — it runs through the same ACLs, Business Rules, and Data Policies that the form does. If a user can't write a value via the form, they can't via the list either. Check the field's write ACLs first.",
     "distractor_notes": {
-      "A": "List Editor doesn't drop keystrokes. It's not an input lag problem.",
-      "C": "List Editor works on choice fields just fine.",
-      "D": "Read-only mode for non-admins isn't a standard platform state."
+      "A": "Read-only mode for non-admins isn't a standard platform state.",
+      "C": "List Editor doesn't drop keystrokes. It's not an input lag problem.",
+      "D": "List Editor works on choice fields just fine."
     },
     "references": [
       {
@@ -604,7 +604,7 @@
       },
       {
         "id": "B",
-        "text": "onChange"
+        "text": "onRender"
       },
       {
         "id": "C",
@@ -612,17 +612,17 @@
       },
       {
         "id": "D",
-        "text": "onRender"
+        "text": "onChange"
       }
     ],
     "correct": [
-      "D"
+      "B"
     ],
     "rationale": "The four supported Client Script types are onLoad, onChange, onSubmit, and onCellEdit. There is no onRender type. Knowing the four is a recall must — it determines when your code runs.",
     "distractor_notes": {
       "A": "onLoad runs when the form is drawn — a real script type.",
-      "B": "onChange runs when a specified field's value changes — a real script type.",
-      "C": "onSubmit runs when the form is submitted — a real script type."
+      "C": "onSubmit runs when the form is submitted — a real script type.",
+      "D": "onChange runs when a specified field's value changes — a real script type."
     },
     "references": [
       {
@@ -648,29 +648,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Just before the form is submitted to the server."
-      },
-      {
-        "id": "B",
-        "text": "After the form is rendered, before the user can interact with any fields."
-      },
-      {
-        "id": "C",
         "text": "Every time the user clicks Save."
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "Just before the form is submitted to the server."
+      },
+      {
+        "id": "C",
         "text": "Only when the record is first inserted into the database."
+      },
+      {
+        "id": "D",
+        "text": "After the form is rendered, before the user can interact with any fields."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "onLoad runs after the form is drawn but before the user touches it. That makes it the right place to set defaults, hide/show fields based on initial state, and any other one-time prep — but a bad place to do anything that depends on a value the user is about to type.",
     "distractor_notes": {
-      "A": "That's onSubmit, not onLoad.",
-      "C": "onLoad doesn't run on Save. Save fires onSubmit (and server-side rules).",
-      "D": "Database inserts are server-side; client scripts don't run in that path."
+      "A": "onLoad doesn't run on Save. Save fires onSubmit (and server-side rules).",
+      "B": "That's onSubmit, not onLoad.",
+      "C": "Database inserts are server-side; client scripts don't run in that path."
     },
     "references": [
       {
@@ -696,29 +696,29 @@
     "options": [
       {
         "id": "A",
-        "text": "onLoad — set defaults during the validation."
-      },
-      {
-        "id": "B",
-        "text": "onChange on Return Date — react to each keystroke."
-      },
-      {
-        "id": "C",
         "text": "onSubmit — validate on save and block if invalid."
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "onLoad — set defaults during the validation."
+      },
+      {
+        "id": "C",
         "text": "onCellEdit — block inline list edits only."
+      },
+      {
+        "id": "D",
+        "text": "onChange on Return Date — react to each keystroke."
       }
     ],
     "correct": [
-      "C"
+      "A"
     ],
     "rationale": "onSubmit is the form-save hook. Validate, return false to abort the save, and use getMessage / addErrorMessage to tell the user what went wrong. Returning true (or nothing) lets the save proceed.",
     "distractor_notes": {
-      "A": "onLoad has no way to block a save that hasn't happened yet.",
-      "B": "onChange runs on each value change but can't actually block the submit step. It's the wrong gate.",
-      "D": "onCellEdit fires only for List Editor cell edits — not the regular form save path."
+      "B": "onLoad has no way to block a save that hasn't happened yet.",
+      "C": "onCellEdit fires only for List Editor cell edits — not the regular form save path.",
+      "D": "onChange runs on each value change but can't actually block the submit step. It's the wrong gate."
     },
     "references": [
       {
@@ -744,29 +744,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A scheduled job that runs every five minutes to clean up form data."
+        "text": "A formatting tool for tabular reports."
       },
       {
         "id": "B",
-        "text": "A declarative, no-code mechanism for making fields mandatory, read-only."
-      },
-      {
-        "id": "C",
         "text": "A server-side rule that runs only when records are deleted."
       },
       {
+        "id": "C",
+        "text": "A scheduled job that runs every five minutes to clean up form data."
+      },
+      {
         "id": "D",
-        "text": "A formatting tool for tabular reports."
+        "text": "A declarative, no-code mechanism for making fields mandatory, read-only."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "UI Policies are the declarative way to control field state on a form — mandatory, read-only, visible — based on simple conditions. They run client-side, no scripting required for the common cases, and they're the right first tool to reach for over a Client Script.",
     "distractor_notes": {
-      "A": "UI Policies aren't jobs — they react to user interaction, not a clock.",
-      "C": "Server-side delete logic is handled by Business Rules, not UI Policies.",
-      "D": "UI Policies don't format reports."
+      "A": "UI Policies don't format reports.",
+      "B": "Server-side delete logic is handled by Business Rules, not UI Policies.",
+      "C": "UI Policies aren't jobs — they react to user interaction, not a clock."
     },
     "references": [
       {
@@ -792,11 +792,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Client Script — always prefer code over declarative tools for maintainability."
+        "text": "Both — implement the rule twice for redundancy."
       },
       {
         "id": "B",
-        "text": "UI Policy — the declarative, no-code fit for this."
+        "text": "Client Script — always prefer code over declarative tools for maintainability."
       },
       {
         "id": "C",
@@ -804,17 +804,17 @@
       },
       {
         "id": "D",
-        "text": "Both — implement the rule twice for redundancy."
+        "text": "UI Policy — the declarative, no-code fit for this."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "When a UI Policy can express the rule, use it. Declarative beats code for findability, upgradeability, and clarity to anyone who comes along later. Scripts are for behavior that genuinely can't be expressed in a UI Policy's condition + action vocabulary.",
     "distractor_notes": {
-      "A": "Defaulting to code is an anti-pattern in ServiceNow. The platform rewards declarative configuration.",
-      "C": "Business Rules are server-side. Mandatory-on-form is a client-side concern — UI Policy fits.",
-      "D": "Duplicating logic across two mechanisms guarantees drift and confusion."
+      "A": "Duplicating logic across two mechanisms guarantees drift and confusion.",
+      "B": "Defaulting to code is an anti-pattern in ServiceNow. The platform rewards declarative configuration.",
+      "C": "Business Rules are server-side. Mandatory-on-form is a client-side concern — UI Policy fits."
     },
     "references": [
       {
@@ -853,11 +853,11 @@
       },
       {
         "id": "C",
-        "text": "An access control rule that hides records from non-admins."
+        "text": "A dashboard reporting widget."
       },
       {
         "id": "D",
-        "text": "A dashboard reporting widget."
+        "text": "An access control rule that hides records from non-admins."
       }
     ],
     "correct": [
@@ -866,8 +866,8 @@
     "rationale": "UI Actions are how you put buttons (form header, related-list, list, context-menu) into the UI that run code on activation. By default they run server-side; the Client checkbox flips them to run client-side code instead.",
     "distractor_notes": {
       "A": "Schedules belong to Scheduled Jobs, not UI Actions.",
-      "C": "Record visibility is governed by ACLs.",
-      "D": "Dashboards use widgets and Performance Analytics, not UI Actions."
+      "C": "Dashboards use widgets and Performance Analytics, not UI Actions.",
+      "D": "Record visibility is governed by ACLs."
     },
     "references": [
       {
@@ -893,15 +893,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Form button, server-side script that sets current.state and calls current.update()."
+        "text": "Related-list button, client-side script that deletes the record."
       },
       {
         "id": "B",
-        "text": "List banner button, client-side script that opens a new browser tab."
+        "text": "Form button, server-side script that sets current.state and calls current.update()."
       },
       {
         "id": "C",
-        "text": "Related-list button, client-side script that deletes the record."
+        "text": "List banner button, client-side script that opens a new browser tab."
       },
       {
         "id": "D",
@@ -909,12 +909,12 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "For a form button that updates the record being viewed: Form button = true, server-side, script sets current.state and calls current.update(). The platform handles the redirect and refresh.",
     "distractor_notes": {
-      "B": "Wrong placement (list vs form), wrong behavior (opens a tab vs updates a record).",
-      "C": "Wrong placement (related list) and wrong action (delete is not mark-returned).",
+      "A": "Wrong placement (related list) and wrong action (delete is not mark-returned).",
+      "C": "Wrong placement (list vs form), wrong behavior (opens a tab vs updates a record).",
       "D": "UI Actions absolutely can update the current record — that's a primary use case."
     },
     "references": [
@@ -941,15 +941,15 @@
     "options": [
       {
         "id": "A",
-        "text": "onLoad with g_form.getValue('state')."
-      },
-      {
-        "id": "B",
         "text": "onChange on the 'State' field."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "onSubmit, using gs.getProperty()."
+      },
+      {
+        "id": "C",
+        "text": "onLoad with g_form.getValue('state')."
       },
       {
         "id": "D",
@@ -957,12 +957,12 @@
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "onChange is the right type — it fires when the watched field changes. g_form.setValue is the client-side API to modify another field's value. The script gets oldValue and newValue parameters to detect the specific transition.",
     "distractor_notes": {
-      "A": "onLoad doesn't react to state changes; it only fires once at draw time.",
-      "C": "gs.* is the server-side GlideSystem API — not available in client scripts.",
+      "B": "gs.* is the server-side GlideSystem API — not available in client scripts.",
+      "C": "onLoad doesn't react to state changes; it only fires once at draw time.",
       "D": "onCellEdit is for list-cell edits, not form changes; current.update is server-side."
     },
     "references": [
@@ -989,29 +989,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Make a field mandatory based on a condition."
-      },
-      {
-        "id": "B",
         "text": "Make a field read-only based on a condition."
       },
       {
+        "id": "B",
+        "text": "Make a field mandatory based on a condition."
+      },
+      {
         "id": "C",
-        "text": "Make a field visible or hidden based on a condition."
+        "text": "Send an email when a condition is met."
       },
       {
         "id": "D",
-        "text": "Send an email when a condition is met."
+        "text": "Make a field visible or hidden based on a condition."
       }
     ],
     "correct": [
-      "D"
+      "C"
     ],
     "rationale": "UI Policies handle field state on the form: mandatory, read-only, visible. Sending email is a server-side concern handled by Notifications (or Flow Designer). UI Policies don't reach the server in their declarative form.",
     "distractor_notes": {
-      "A": "Mandatory toggling is a core UI Policy action.",
-      "B": "Read-only toggling is a core UI Policy action.",
-      "C": "Visibility toggling is a core UI Policy action."
+      "A": "Read-only toggling is a core UI Policy action.",
+      "B": "Mandatory toggling is a core UI Policy action.",
+      "D": "Visibility toggling is a core UI Policy action."
     },
     "references": [
       {
@@ -1036,29 +1036,29 @@
     "options": [
       {
         "id": "A",
-        "text": "GlideRecord (gr = new GlideRecord(...))"
+        "text": "gs.eventQueue()"
       },
       {
         "id": "B",
-        "text": "g_form (g_form.setValue, g_form.getValue, etc.)"
-      },
-      {
-        "id": "C",
         "text": "current.update()"
       },
       {
+        "id": "C",
+        "text": "g_form (g_form.setValue, g_form.getValue, etc.)"
+      },
+      {
         "id": "D",
-        "text": "gs.eventQueue()"
+        "text": "GlideRecord (gr = new GlideRecord(...))"
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "g_form is the canonical client-side form API. GlideRecord, gs.*, and current.* are server-side. (You can call the server from a client script via GlideAjax or callable Script Includes, but those APIs themselves are not directly available client-side.)",
     "distractor_notes": {
-      "A": "GlideRecord is a server-side API. The closest client equivalent for asynchronous queries is GlideAjax.",
-      "C": "'current' refers to the server-side record context in Business Rules and Script Includes, not the client form.",
-      "D": "gs.* is the server-side GlideSystem API."
+      "A": "gs.* is the server-side GlideSystem API.",
+      "B": "'current' refers to the server-side record context in Business Rules and Script Includes, not the client form.",
+      "D": "GlideRecord is a server-side API. The closest client equivalent for asynchronous queries is GlideAjax."
     },
     "references": [
       {
@@ -1084,11 +1084,11 @@
     "options": [
       {
         "id": "A",
-        "text": "The button is broken — rebuild it."
+        "text": "Restart the instance to refresh role caches."
       },
       {
         "id": "B",
-        "text": "The UI Action lacks a role restriction."
+        "text": "The button is broken — rebuild it."
       },
       {
         "id": "C",
@@ -1096,17 +1096,17 @@
       },
       {
         "id": "D",
-        "text": "Restart the instance to refresh role caches."
+        "text": "The UI Action lacks a role restriction."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "UI Actions have a 'Requires role' field that gates which users can see and run them. A button works for the developer because they have admin or a privileged role; non-admins fall through. Set the right role and verify the action's downstream calls (outbound REST, ACLs on touched tables) succeed for that user context.",
     "distractor_notes": {
-      "A": "Rebuilding doesn't fix a permissions issue.",
-      "C": "End users routinely run UI Actions — the platform is full of them.",
-      "D": "Restarting an instance isn't a developer-controllable action and doesn't fix role gating."
+      "A": "Restarting an instance isn't a developer-controllable action and doesn't fix role gating.",
+      "B": "Rebuilding doesn't fix a permissions issue.",
+      "C": "End users routinely run UI Actions — the platform is full of them."
     },
     "references": [
       {
@@ -1133,7 +1133,7 @@
     "options": [
       {
         "id": "A",
-        "text": "A client-side script that runs in the browser when a form is loaded."
+        "text": "A scheduled job that runs nightly."
       },
       {
         "id": "B",
@@ -1145,7 +1145,7 @@
       },
       {
         "id": "D",
-        "text": "A scheduled job that runs nightly."
+        "text": "A client-side script that runs in the browser when a form is loaded."
       }
     ],
     "correct": [
@@ -1153,9 +1153,9 @@
     ],
     "rationale": "Business Rules are server-side. They run on database operations (query, insert, update, delete) and at one of four orders (before, after, async, display). That's where you put logic that absolutely must run regardless of which UI a record came through.",
     "distractor_notes": {
-      "A": "That's a Client Script.",
+      "A": "Schedules are Scheduled Jobs / Scheduled Script Executions, not Business Rules.",
       "C": "ACLs control access, not business logic.",
-      "D": "Schedules are Scheduled Jobs / Scheduled Script Executions, not Business Rules."
+      "D": "That's a Client Script."
     },
     "references": [
       {
@@ -1181,7 +1181,7 @@
     "options": [
       {
         "id": "A",
-        "text": "before, after, async, display"
+        "text": "create, read, write, delete"
       },
       {
         "id": "B",
@@ -1189,21 +1189,21 @@
       },
       {
         "id": "C",
-        "text": "create, read, write, delete"
+        "text": "immediate, deferred, batched, scheduled"
       },
       {
         "id": "D",
-        "text": "immediate, deferred, batched, scheduled"
+        "text": "before, after, async, display"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "before (modify the record before it's saved), after (react after save, blocking), async (react after save, non-blocking), and display (fire when the form is loaded for read/display). Choosing the right 'when' is the most important design decision in a Business Rule.",
     "distractor_notes": {
+      "A": "Those are operations (the Action checkboxes on the BR), not 'When' values.",
       "B": "Those are Client Script types, not Business Rule timings.",
-      "C": "Those are operations (the Action checkboxes on the BR), not 'When' values.",
-      "D": "Made up — none of these are platform vocabulary."
+      "C": "Made up — none of these are platform vocabulary."
     },
     "references": [
       {
@@ -1229,29 +1229,29 @@
     "options": [
       {
         "id": "A",
-        "text": "When = display, on Query, script writes current.loaner_type."
-      },
-      {
-        "id": "B",
-        "text": "When=before/Insert, default loaner_type if empty."
-      },
-      {
-        "id": "C",
         "text": "When = async, on Delete, script sets current.loaner_type = 'standard'."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "When = after, on Query, script sets current.loaner_type."
+      },
+      {
+        "id": "C",
+        "text": "When=before/Insert, default loaner_type if empty."
+      },
+      {
+        "id": "D",
+        "text": "When = display, on Query, script writes current.loaner_type."
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Defaulting a value on new records is a classic before/Insert use case. Set the field on current before the save commits and the value persists with the original write.",
     "distractor_notes": {
-      "A": "display fires when records are read for the form. Writing there doesn't affect saved data.",
-      "C": "Delete and async are completely wrong for setting a default on insert.",
-      "D": "Query/after doesn't write the record back to the database in any useful way."
+      "A": "Delete and async are completely wrong for setting a default on insert.",
+      "B": "Query/after doesn't write the record back to the database in any useful way.",
+      "D": "display fires when records are read for the form. Writing there doesn't affect saved data."
     },
     "references": [
       {
@@ -1277,7 +1277,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Move it to async — it doesn't belong in the save."
+        "text": "Disable the rule and recreate it as a UI Policy."
       },
       {
         "id": "B",
@@ -1285,21 +1285,21 @@
       },
       {
         "id": "C",
-        "text": "Convert it to a Client Script."
+        "text": "Move it to async — it doesn't belong in the save."
       },
       {
         "id": "D",
-        "text": "Disable the rule and recreate it as a UI Policy."
+        "text": "Convert it to a Client Script."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "async rules run in a separate transaction after the save commits. They don't block the user. Anything that doesn't need to be inside the save transaction — emails, related-record creation, integrations — belongs in async.",
     "distractor_notes": {
+      "A": "UI Policies are declarative field-state rules — they can't send email or create tasks.",
       "B": "Running earlier (before) makes it block sooner, not less.",
-      "C": "Email send and record creation can't be done from a client script directly.",
-      "D": "UI Policies are declarative field-state rules — they can't send email or create tasks."
+      "D": "Email send and record creation can't be done from a client script directly."
     },
     "references": [
       {
@@ -1326,11 +1326,11 @@
     "options": [
       {
         "id": "A",
-        "text": "A reusable, server-side JavaScript library."
+        "text": "A snippet of CSS injected into every form."
       },
       {
         "id": "B",
-        "text": "A snippet of CSS injected into every form."
+        "text": "A reusable, server-side JavaScript library."
       },
       {
         "id": "C",
@@ -1342,11 +1342,11 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Script Includes are the platform's mechanism for reusable server-side code. Put shared logic (e.g., LaptopUtils) here once, then call it from any Business Rule, UI Action server-side, or — if marked Client callable — from a client script via GlideAjax.",
     "distractor_notes": {
-      "B": "CSS comes from theme/UI properties, not Script Includes.",
+      "A": "CSS comes from theme/UI properties, not Script Includes.",
       "C": "Scheduling lives on Scheduled Script Executions.",
       "D": "User lists are governed by ACLs, groups, and roles."
     },
@@ -1374,29 +1374,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Use new GlideRecord('sys_user') directly in the client script — it's available everywhere."
+        "text": "Send an email and parse the response."
       },
       {
         "id": "B",
-        "text": "Call a client-callable Script Include via GlideAjax."
+        "text": "Use new GlideRecord('sys_user') directly in the client script — it's available everywhere."
       },
       {
         "id": "C",
-        "text": "Hard-code the manager into the client script."
+        "text": "Call a client-callable Script Include via GlideAjax."
       },
       {
         "id": "D",
-        "text": "Send an email and parse the response."
+        "text": "Hard-code the manager into the client script."
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Client scripts can't run server-side queries directly. The standard bridge is a client-callable Script Include + GlideAjax. The script include does the GlideRecord work server-side and returns a value to the waiting client script.",
     "distractor_notes": {
-      "A": "GlideRecord is server-side (especially in scoped apps). It is not the right tool inside a client script.",
-      "C": "Hard-coding hierarchical relationships is brittle and wrong.",
-      "D": "Email is asynchronous and inappropriate for an in-form lookup."
+      "A": "Email is asynchronous and inappropriate for an in-form lookup.",
+      "B": "GlideRecord is server-side (especially in scoped apps). It is not the right tool inside a client script.",
+      "D": "Hard-coding hierarchical relationships is brittle and wrong."
     },
     "references": [
       {
@@ -1426,29 +1426,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Lets a Client Script call it via GlideAjax."
-      },
-      {
-        "id": "B",
         "text": "Automatically generates UI buttons on every form."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Marks the Script Include as deprecated."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Schedules the script to run nightly."
+      },
+      {
+        "id": "D",
+        "text": "Lets a Client Script call it via GlideAjax."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Client callable extends the script's reach to GlideAjax requests from client scripts. Leave it off when you only want server-side callers — keeping a smaller attack surface and a clearer contract.",
     "distractor_notes": {
-      "B": "Buttons are UI Actions, not Script Includes.",
-      "C": "There's no deprecate flag here.",
-      "D": "Scheduling is separate from script-include configuration."
+      "A": "Buttons are UI Actions, not Script Includes.",
+      "B": "There's no deprecate flag here.",
+      "C": "Scheduling is separate from script-include configuration."
     },
     "references": [
       {
@@ -1473,29 +1473,29 @@
     "options": [
       {
         "id": "A",
-        "text": "var gr = new GlideRecord('x_acme_loaner_request')"
-      },
-      {
-        "id": "B",
         "text": "var gr = new GlideAjax('x_acme_loaner_request'); gr.run();"
       },
       {
+        "id": "B",
+        "text": "var gr = new GlideRecord('x_acme_loaner_request')"
+      },
+      {
         "id": "C",
-        "text": "var gr = g_form.getReference('x_acme_loaner_request');"
+        "text": "SELECT * FROM x_acme_loaner_request WHERE active = true;"
       },
       {
         "id": "D",
-        "text": "SELECT * FROM x_acme_loaner_request WHERE active = true;"
+        "text": "var gr = g_form.getReference('x_acme_loaner_request');"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "GlideRecord is the platform's server-side query API. Pattern: new GlideRecord(table), addQuery(field, value), query(), then next() in a while loop. ACLs and Business Rules are honored automatically.",
     "distractor_notes": {
-      "B": "GlideAjax is a client-side bridge to call server-side Script Includes — not a query API.",
-      "C": "g_form is client-side and getReference() loads a single referenced record on a form, not a query.",
-      "D": "Developers don't run raw SQL against the platform — GlideRecord is the supported abstraction."
+      "A": "GlideAjax is a client-side bridge to call server-side Script Includes — not a query API.",
+      "C": "Developers don't run raw SQL against the platform — GlideRecord is the supported abstraction.",
+      "D": "g_form is client-side and getReference() loads a single referenced record on a form, not a query."
     },
     "references": [
       {
@@ -1521,7 +1521,7 @@
     "options": [
       {
         "id": "A",
-        "text": "gr.get(sysId) — returns true and loads the record."
+        "text": "There's no way to get a single record without iterating."
       },
       {
         "id": "B",
@@ -1529,21 +1529,21 @@
       },
       {
         "id": "C",
-        "text": "gr.fetchAllAsJSON() helper."
+        "text": "gr.get(sysId) — returns true and loads the record."
       },
       {
         "id": "D",
-        "text": "There's no way to get a single record without iterating."
+        "text": "gr.fetchAllAsJSON() helper."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "gr.get(sysIdOrFieldQuery) is the single-record lookup convenience. It returns a boolean and populates the GlideRecord if found. Idiomatic, readable, and avoids the loop boilerplate.",
     "distractor_notes": {
+      "A": "Single-record fetch is absolutely supported — gr.get() does exactly that.",
       "B": "list() isn't a standard GlideRecord method.",
-      "C": "Made up.",
-      "D": "Single-record fetch is absolutely supported — gr.get() does exactly that."
+      "D": "Made up."
     },
     "references": [
       {
@@ -1569,15 +1569,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Increase the database server's RAM."
-      },
-      {
-        "id": "B",
         "text": "Add setLimit/chunking or queue to a Scheduled Script."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Add a sleep() between iterations."
+      },
+      {
+        "id": "C",
+        "text": "Increase the database server's RAM."
       },
       {
         "id": "D",
@@ -1585,12 +1585,12 @@
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Big-table sweeps inside a synchronous Business Rule are an anti-pattern. Move the work async, batch it via a Scheduled Script (or Flow), use setLimit, and ensure indexes. Don't disable security or paper over with sleeps.",
     "distractor_notes": {
-      "A": "Customers don't tune their database server. Even if they could, fixing a bad query shape with more RAM is the wrong instinct.",
-      "C": "sleep just stretches the same workload over more wall-clock time — it doesn't reduce platform impact.",
+      "B": "sleep just stretches the same workload over more wall-clock time — it doesn't reduce platform impact.",
+      "C": "Customers don't tune their database server. Even if they could, fixing a bad query shape with more RAM is the wrong instinct.",
       "D": "Disabling ACLs to chase speed is a serious security regression."
     },
     "references": [
@@ -1617,29 +1617,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A Client Script — the form is where users save records."
+        "text": "An onLoad Client Script — set the field's min attribute."
       },
       {
         "id": "B",
-        "text": "A before/Insert+Update Business Rule."
+        "text": "A Client Script — the form is where users save records."
       },
       {
         "id": "C",
-        "text": "A UI Policy — the most declarative option always wins."
+        "text": "A before/Insert+Update Business Rule."
       },
       {
         "id": "D",
-        "text": "An onLoad Client Script — set the field's min attribute."
+        "text": "A UI Policy — the most declarative option always wins."
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "If the rule must hold for ALL writes (UI, API, integration, scheduled jobs), it has to live server-side. before/Insert+Update Business Rules and Data Policies are the right tools. Client-side gates are easily bypassed by non-UI write paths.",
     "distractor_notes": {
-      "A": "A Client Script only fires when the form is in play. API writes bypass it.",
-      "C": "UI Policies are also client-side. Same bypass problem as A.",
-      "D": "onLoad doesn't gate the save at all."
+      "A": "onLoad doesn't gate the save at all.",
+      "B": "A Client Script only fires when the form is in play. API writes bypass it.",
+      "D": "UI Policies are also client-side. Same bypass problem as A."
     },
     "references": [
       {
@@ -1673,7 +1673,7 @@
       },
       {
         "id": "B",
-        "text": "The order in which Business Rules with the same When."
+        "text": "The number of records the rule can affect per execution."
       },
       {
         "id": "C",
@@ -1681,17 +1681,17 @@
       },
       {
         "id": "D",
-        "text": "The number of records the rule can affect per execution."
+        "text": "The order in which Business Rules with the same When."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Order sequences rules with the same When + Action. Lower numbers run earlier. Use it deliberately when you have multiple BRs that need to coordinate (e.g., one sets a value, the next reads it).",
     "distractor_notes": {
       "A": "Has nothing to do with navigator order.",
-      "C": "There's no built-in retry count on BRs.",
-      "D": "There's no per-execution record cap. The rule fires per record operation."
+      "B": "There's no per-execution record cap. The rule fires per record operation.",
+      "C": "There's no built-in retry count on BRs."
     },
     "references": [
       {
@@ -1720,7 +1720,7 @@
       },
       {
         "id": "B",
-        "text": "Extract it into a Script Include and call it."
+        "text": "Delete three of the four implementations randomly."
       },
       {
         "id": "C",
@@ -1728,17 +1728,17 @@
       },
       {
         "id": "D",
-        "text": "Delete three of the four implementations randomly."
+        "text": "Extract it into a Script Include and call it."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "DRY belongs in ServiceNow too. Script Includes are exactly this — share logic across BRs, UI Actions, and (via GlideAjax) client scripts. One source of truth, one place to test, one place to fix bugs.",
     "distractor_notes": {
       "A": "Copy-pasted business logic always drifts. This is the maintenance pain talking.",
-      "C": "Cramming multiple call sites into one BR doesn't address reuse — it just creates a giant rule.",
-      "D": "Random deletion isn't engineering."
+      "B": "Random deletion isn't engineering.",
+      "C": "Cramming multiple call sites into one BR doesn't address reuse — it just creates a giant rule."
     },
     "references": [
       {
@@ -1769,11 +1769,11 @@
       },
       {
         "id": "B",
-        "text": "A scheduled job that produces records every night."
+        "text": "A reporting view that aggregates record counts."
       },
       {
         "id": "C",
-        "text": "A reporting view that aggregates record counts."
+        "text": "A scheduled job that produces records every night."
       },
       {
         "id": "D",
@@ -1785,8 +1785,8 @@
     ],
     "rationale": "Record Producers are catalog-driven intake. The end user sees a clean form (with variables, descriptions, formatting) and on submit the platform writes a record to the configured target table. Great way to expose an app's intake without exposing the raw table form.",
     "distractor_notes": {
-      "B": "Schedules belong to Scheduled Jobs.",
-      "C": "Aggregation is the job of Reports / Performance Analytics.",
+      "B": "Aggregation is the job of Reports / Performance Analytics.",
+      "C": "Schedules belong to Scheduled Jobs.",
       "D": "Record-creation access is governed by ACLs, but ACLs aren't Record Producers."
     },
     "references": [
@@ -1817,25 +1817,25 @@
       },
       {
         "id": "B",
-        "text": "Build a Record Producer targeting the Loaner Request table, surface it on the Service Portal catalog."
+        "text": "Build it in Studio as a static HTML page."
       },
       {
         "id": "C",
-        "text": "Give every employee the admin role."
+        "text": "Build a Record Producer targeting the Loaner Request table, surface it on the Service Portal catalog."
       },
       {
         "id": "D",
-        "text": "Build it in Studio as a static HTML page."
+        "text": "Give every employee the admin role."
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Record Producer + Service Portal is exactly the workflow ServiceNow designed for this — friendly catalog intake that writes back to a real table. Catalog variables give you customizable inputs, and you keep the table itself out of end users' faces.",
     "distractor_notes": {
       "A": "Email + Word doc bypasses the platform entirely.",
-      "C": "Admin role bypass is a serious security regression.",
-      "D": "Static HTML doesn't integrate with the data model."
+      "B": "Static HTML doesn't integrate with the data model.",
+      "D": "Admin role bypass is a serious security regression."
     },
     "references": [
       {
@@ -1865,7 +1865,7 @@
     "options": [
       {
         "id": "A",
-        "text": "An end-user web portal framework."
+        "text": "A database server host."
       },
       {
         "id": "B",
@@ -1873,21 +1873,21 @@
       },
       {
         "id": "C",
-        "text": "A database server host."
+        "text": "A built-in Slack integration."
       },
       {
         "id": "D",
-        "text": "A built-in Slack integration."
+        "text": "An end-user web portal framework."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Service Portal is the platform's self-service portal framework — pages, widgets, themes, and catalog/knowledge integration. It's the typical home for end-user experiences that shouldn't sit inside the admin/agent UI.",
     "distractor_notes": {
+      "A": "Database servers are infrastructure, not a portal product.",
       "B": "Schedules aren't portals.",
-      "C": "Database servers are infrastructure, not a portal product.",
-      "D": "Slack integration is separate."
+      "C": "Slack integration is separate."
     },
     "references": [
       {
@@ -1912,7 +1912,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Storing global JavaScript variables for the instance."
+        "text": "Tracking the price of catalog items in real time."
       },
       {
         "id": "B",
@@ -1920,11 +1920,11 @@
       },
       {
         "id": "C",
-        "text": "Tracking the price of catalog items in real time."
+        "text": "Configuring email templates."
       },
       {
         "id": "D",
-        "text": "Configuring email templates."
+        "text": "Storing global JavaScript variables for the instance."
       }
     ],
     "correct": [
@@ -1932,9 +1932,9 @@
     ],
     "rationale": "Catalog Variables ARE the form. Each variable becomes a labeled, typed input on the catalog page; on submit the values are written to the target record (per the producer's mapping) or attached to the request.",
     "distractor_notes": {
-      "A": "There's no instance-wide global JavaScript variable mechanism here.",
-      "C": "Pricing isn't dynamically tracked through variables.",
-      "D": "Email templates are configured under Notifications."
+      "A": "Pricing isn't dynamically tracked through variables.",
+      "C": "Email templates are configured under Notifications.",
+      "D": "There's no instance-wide global JavaScript variable mechanism here."
     },
     "references": [
       {
@@ -1960,15 +1960,15 @@
     "options": [
       {
         "id": "A",
-        "text": "An inline, editable list of child records on a form."
-      },
-      {
-        "id": "B",
         "text": "A static screenshot of a list pasted onto a form."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "A spreadsheet attachment file."
+      },
+      {
+        "id": "C",
+        "text": "An inline, editable list of child records on a form."
       },
       {
         "id": "D",
@@ -1976,12 +1976,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Embedded Lists let users interact with related child records (e.g., accessories on a Loaner Request) inline on the parent form — add, edit, remove without navigating away. Configured via list collector / glide_list field types and form layout.",
     "distractor_notes": {
-      "B": "Embedded lists are live data, not screenshots.",
-      "C": "Not related to spreadsheets.",
+      "A": "Embedded lists are live data, not screenshots.",
+      "B": "Not related to spreadsheets.",
       "D": "Not a print artifact."
     },
     "references": [
@@ -2007,15 +2007,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Sets the value used on new records when none is supplied."
+        "text": "Translates the field label into other languages."
       },
       {
         "id": "B",
-        "text": "Sets the maximum number of characters the field will accept."
+        "text": "Sets the value used on new records when none is supplied."
       },
       {
         "id": "C",
-        "text": "Translates the field label into other languages."
+        "text": "Sets the maximum number of characters the field will accept."
       },
       {
         "id": "D",
@@ -2023,12 +2023,12 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Default value populates new records when nothing else writes the field first. You can set a literal value or a script (javascript: prefix) that runs to compute the default. Either way, it's a 'starter' value, not an enforced one.",
     "distractor_notes": {
-      "B": "Max length is its own dictionary attribute.",
-      "C": "Translation lives under language records and field label translations.",
+      "A": "Translation lives under language records and field label translations.",
+      "C": "Max length is its own dictionary attribute.",
       "D": "Read-only is set by ACLs / UI Policy / dictionary read-only attribute — not by 'Default value'."
     },
     "references": [
@@ -2054,15 +2054,15 @@
     "options": [
       {
         "id": "A",
-        "text": "An onLoad Client Script that does math in the browser."
+        "text": "A simple UI Policy condition."
       },
       {
         "id": "B",
-        "text": "A before/Insert Business Rule computing return_date."
+        "text": "An onLoad Client Script that does math in the browser."
       },
       {
         "id": "C",
-        "text": "A simple UI Policy condition."
+        "text": "A before/Insert Business Rule computing return_date."
       },
       {
         "id": "D",
@@ -2070,12 +2070,12 @@
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Cross-field default math (return = pickup + 14) is server-side defaulting work. A before/Insert Business Rule is the most readable home. Scripted Dictionary defaults can also do it but are less discoverable; UI Policies and ACLs can't do this kind of computation at all.",
     "distractor_notes": {
-      "A": "Client-side math is bypassable by API writes and isn't the right enforcement point.",
-      "C": "UI Policies don't compute values — they toggle field state.",
+      "A": "UI Policies don't compute values — they toggle field state.",
+      "B": "Client-side math is bypassable by API writes and isn't the right enforcement point.",
       "D": "ACLs don't compute values."
     },
     "references": [
@@ -2106,29 +2106,29 @@
     "options": [
       {
         "id": "A",
-        "text": "True — desktop and mobile share the exact same layout configuration."
+        "text": "Mobile rendering is determined randomly per session."
       },
       {
         "id": "B",
-        "text": "False — mobile is configured separately for small screens."
+        "text": "True — desktop and mobile share the exact same layout configuration."
       },
       {
         "id": "C",
-        "text": "True for tablets but false for phones."
+        "text": "False — mobile is configured separately for small screens."
       },
       {
         "id": "D",
-        "text": "Mobile rendering is determined randomly per session."
+        "text": "True for tablets but false for phones."
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Mobile experiences are configured separately — Mobile App Builder (and Mobile Cards) shape what shows up in the Now Mobile app. That separation lets developers tailor mobile UI for small screens and touch without compromising the desktop form.",
     "distractor_notes": {
-      "A": "Mobile and desktop have different layout needs and configuration paths.",
-      "C": "Tablets render the Now Mobile experience too; they're not desktop forms.",
-      "D": "Rendering isn't random."
+      "A": "Rendering isn't random.",
+      "B": "Mobile and desktop have different layout needs and configuration paths.",
+      "D": "Tablets render the Now Mobile experience too; they're not desktop forms."
     },
     "references": [
       {
@@ -2154,29 +2154,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Make the onSubmit client script harder to read by minifying it."
-      },
-      {
-        "id": "B",
-        "text": "Add the same validation as a before/Insert Business Rule."
-      },
-      {
-        "id": "C",
         "text": "Disable Service Portal."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Trust the client because most users won't tamper."
+      },
+      {
+        "id": "C",
+        "text": "Make the onSubmit client script harder to read by minifying it."
+      },
+      {
+        "id": "D",
+        "text": "Add the same validation as a before/Insert Business Rule."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Client-side validation is for UX, not security. Real enforcement happens server-side — Business Rules and Data Policies on the table. Any rule that must hold needs to live somewhere the user can't bypass.",
     "distractor_notes": {
-      "A": "Obfuscation is not security.",
-      "C": "Disabling the channel doesn't fix the underlying flaw and breaks the whole portal experience.",
-      "D": "Trusting the client is the bug at the heart of every breach."
+      "A": "Disabling the channel doesn't fix the underlying flaw and breaks the whole portal experience.",
+      "B": "Trusting the client is the bug at the heart of every breach.",
+      "C": "Obfuscation is not security."
     },
     "references": [
       {
@@ -2207,11 +2207,11 @@
     "options": [
       {
         "id": "A",
-        "text": "There's no difference — the terms are interchangeable."
+        "text": "A Catalog Item typically generates a Request."
       },
       {
         "id": "B",
-        "text": "A Catalog Item typically generates a Request."
+        "text": "Catalog Items are paid features; Record Producers are free."
       },
       {
         "id": "C",
@@ -2219,17 +2219,17 @@
       },
       {
         "id": "D",
-        "text": "Catalog Items are paid features; Record Producers are free."
+        "text": "There's no difference — the terms are interchangeable."
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Both surface a friendly intake form, but the back-end differs. Catalog Items spin up Request/RITM workflow plumbing — useful when fulfillment goes through standard catalog approvals and tasks. Record Producers write directly to a target table — useful when you want a clean record on your own app's table without the REQ/RITM ceremony.",
     "distractor_notes": {
-      "A": "They're related but distinct.",
+      "B": "Both are baseline platform features.",
       "C": "Both render fine in either UI.",
-      "D": "Both are baseline platform features."
+      "D": "They're related but distinct."
     },
     "references": [
       {
@@ -2263,7 +2263,7 @@
       },
       {
         "id": "B",
-        "text": "Use new GlideRecord('sys_user') directly in the catalog client script."
+        "text": "Email cannot be looked up from a catalog client script under any condition."
       },
       {
         "id": "C",
@@ -2271,7 +2271,7 @@
       },
       {
         "id": "D",
-        "text": "Email cannot be looked up from a catalog client script under any condition."
+        "text": "Use new GlideRecord('sys_user') directly in the catalog client script."
       }
     ],
     "correct": [
@@ -2279,9 +2279,9 @@
     ],
     "rationale": "From a Catalog Client Script, the supported async paths are g_form.getReference (for fields on a referenced record) and GlideAjax (for arbitrary server work). Both keep the work server-side without blocking the UI.",
     "distractor_notes": {
-      "B": "GlideRecord in catalog client scripts is not the right tool — and in scoped apps it isn't available client-side at all.",
+      "B": "It can absolutely be looked up — A is the answer.",
       "C": "Hard-coding personal data is brittle and a maintenance disaster.",
-      "D": "It can absolutely be looked up — A is the answer."
+      "D": "GlideRecord in catalog client scripts is not the right tool — and in scoped apps it isn't available client-side at all."
     },
     "references": [
       {
@@ -2308,15 +2308,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Add a 7th UI Policy to override the others."
-      },
-      {
-        "id": "B",
         "text": "Map out which rules fire on what trigger, consolidate overlapping behavior."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Delete every rule and start over without testing."
+      },
+      {
+        "id": "C",
+        "text": "Add a 7th UI Policy to override the others."
       },
       {
         "id": "D",
@@ -2324,12 +2324,12 @@
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Tangled rule landscapes happen when multiple developers add behavior incrementally. The fix is to step back, document what each rule does, consolidate overlaps, and pick a single source of truth for enforcement. Adding more rules to fix tangles is how the tangle got there.",
     "distractor_notes": {
-      "A": "Adding more rules is what created the problem.",
-      "C": "Delete-and-rebuild without testing risks regressions.",
+      "B": "Delete-and-rebuild without testing risks regressions.",
+      "C": "Adding more rules is what created the problem.",
       "D": "Randomizing Order doesn't address the underlying complexity."
     },
     "references": [
@@ -2369,11 +2369,11 @@
       },
       {
         "id": "C",
-        "text": "A read ACL on the field."
+        "text": "A scheduled job."
       },
       {
         "id": "D",
-        "text": "A scheduled job."
+        "text": "A read ACL on the field."
       }
     ],
     "correct": [
@@ -2382,8 +2382,8 @@
     "rationale": "UI Policies declaratively make fields mandatory, read-only, or visible based on a condition like State = Resolved — no scripting needed. Reach for a client script only when the rule can't be expressed declaratively.",
     "distractor_notes": {
       "B": "A client script is code; the declarative UI Policy is the intended fit here.",
-      "C": "A read ACL controls visibility/security, not conditional mandatory behavior.",
-      "D": "Scheduled jobs run on a timer, unrelated to form behavior."
+      "C": "Scheduled jobs run on a timer, unrelated to form behavior.",
+      "D": "A read ACL controls visibility/security, not conditional mandatory behavior."
     },
     "references": [
       {
@@ -2409,15 +2409,15 @@
     "options": [
       {
         "id": "A",
-        "text": "An onChange client script."
+        "text": "An onLoad client script."
       },
       {
         "id": "B",
-        "text": "A before business rule."
+        "text": "An onChange client script."
       },
       {
         "id": "C",
-        "text": "An onLoad client script."
+        "text": "A before business rule."
       },
       {
         "id": "D",
@@ -2425,12 +2425,12 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "onChange client scripts react to a specific field changing on the form, ideal for instant browser-side updates. onLoad runs once at open; business rules run server-side after submit.",
     "distractor_notes": {
-      "B": "A before business rule runs server-side at save, not live in the browser.",
-      "C": "onLoad runs only when the form first loads, not on a later change.",
+      "A": "onLoad runs only when the form first loads, not on a later change.",
+      "C": "A before business rule runs server-side at save, not live in the browser.",
       "D": "Scheduled scripts run on a timer, not on form input."
     },
     "references": [
@@ -2465,11 +2465,11 @@
       },
       {
         "id": "C",
-        "text": "Business Rules."
+        "text": "Scheduled Jobs."
       },
       {
         "id": "D",
-        "text": "Scheduled Jobs."
+        "text": "Business Rules."
       }
     ],
     "correct": [
@@ -2478,8 +2478,8 @@
     ],
     "rationale": "Client Scripts and UI Policies execute in the browser on the form. Business Rules and Scheduled Jobs run server-side, so imports and APIs don't bypass them.",
     "distractor_notes": {
-      "C": "Business Rules run server-side on the database operation.",
-      "D": "Scheduled Jobs run server-side on a timer."
+      "C": "Scheduled Jobs run server-side on a timer.",
+      "D": "Business Rules run server-side on the database operation."
     },
     "references": [
       {
@@ -2505,15 +2505,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Inline editing in the list."
+        "text": "A saved favorite."
       },
       {
         "id": "B",
-        "text": "A UI Policy on the form."
+        "text": "Inline editing in the list."
       },
       {
         "id": "C",
-        "text": "A saved favorite."
+        "text": "A UI Policy on the form."
       },
       {
         "id": "D",
@@ -2521,12 +2521,12 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "The list editor lets you edit field values directly in list cells, ideal for fast updates across many rows. UI Policies, favorites, and search don't bulk-edit values.",
     "distractor_notes": {
-      "B": "UI Policies change form behavior, not in-list editing.",
-      "C": "Favorites are navigation shortcuts.",
+      "A": "Favorites are navigation shortcuts.",
+      "C": "UI Policies change form behavior, not in-list editing.",
       "D": "Search finds records; it doesn't edit them."
     },
     "references": [
@@ -2553,7 +2553,7 @@
     "options": [
       {
         "id": "A",
-        "text": "A related list."
+        "text": "A favorite."
       },
       {
         "id": "B",
@@ -2561,21 +2561,21 @@
       },
       {
         "id": "C",
-        "text": "A favorite."
+        "text": "A watch list."
       },
       {
         "id": "D",
-        "text": "A watch list."
+        "text": "A related list."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Related lists appear below the form and show records connected to the current record, like child tasks. Breadcrumbs edit list filters; watch lists handle notifications.",
     "distractor_notes": {
+      "A": "Favorites are saved shortcuts.",
       "B": "Breadcrumbs show and edit a list's filter, not related records.",
-      "C": "Favorites are saved shortcuts.",
-      "D": "Watch lists control who is notified."
+      "C": "Watch lists control who is notified."
     },
     "references": [
       {
@@ -2601,7 +2601,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Personalize Form."
+        "text": "Configure Form Layout."
       },
       {
         "id": "B",
@@ -2609,7 +2609,7 @@
       },
       {
         "id": "C",
-        "text": "Configure Form Layout."
+        "text": "Personalize Form."
       },
       {
         "id": "D",
@@ -2617,12 +2617,12 @@
       }
     ],
     "correct": [
-      "A",
-      "B"
+      "B",
+      "C"
     ],
     "rationale": "Personalize Form and Personalize List apply per user. Configure Form Layout and editing the default view change the experience for everyone.",
     "distractor_notes": {
-      "C": "Configure Form Layout changes the form for all users.",
+      "A": "Configure Form Layout changes the form for all users.",
       "D": "Editing the default view affects everyone on that view."
     },
     "references": [

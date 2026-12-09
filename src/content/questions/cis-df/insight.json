@@ -15,25 +15,25 @@
       },
       {
         "id": "B",
-        "text": "Measure and visualize CMDB data quality."
+        "text": "To store user passwords securely"
       },
       {
         "id": "C",
-        "text": "To approve change requests"
+        "text": "Measure and visualize CMDB data quality."
       },
       {
         "id": "D",
-        "text": "To store user passwords securely"
+        "text": "To approve change requests"
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "CMDB Health is the 'insight' layer: it scores and visualizes data quality so you can see where the CMDB is weak and target improvement. It turns abstract 'is our data good?' into measurable dimensions you can track and act on.",
     "distractor_notes": {
       "A": "Discovering devices is Discovery (Ingest), not the Health dashboard.",
-      "C": "Change approval is a Change Management activity.",
-      "D": "Password storage is a security/identity function, unrelated to CMDB Health."
+      "B": "Password storage is a security/identity function, unrelated to CMDB Health.",
+      "D": "Change approval is a Change Management activity."
     },
     "references": [
       {
@@ -59,29 +59,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Completeness, Compliance, Correctness."
+        "text": "Incident, Problem, and Change"
       },
       {
         "id": "B",
-        "text": "Speed, Cost, and Latency"
-      },
-      {
-        "id": "C",
         "text": "Red, Amber, and Green."
       },
       {
+        "id": "C",
+        "text": "Completeness, Compliance, Correctness."
+      },
+      {
         "id": "D",
-        "text": "Incident, Problem, and Change"
+        "text": "Speed, Cost, and Latency"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "The CMDB Health framework rolls up into three dimensions: Completeness (required attributes and relationships present), Compliance (data conforms to rules/standards), and Correctness (no duplicates, values accurate). Together they give a defensible overall health picture.",
     "distractor_notes": {
-      "B": "Speed/cost/latency are performance concepts, not CMDB data-quality dimensions.",
-      "C": "Red/amber/green are status colors, not the measured dimensions themselves.",
-      "D": "Those are ITSM processes, not CMDB Health dimensions."
+      "A": "Those are ITSM processes, not CMDB Health dimensions.",
+      "B": "Red/amber/green are status colors, not the measured dimensions themselves.",
+      "D": "Speed/cost/latency are performance concepts, not CMDB data-quality dimensions."
     },
     "references": [
       {
@@ -107,7 +107,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Completeness"
+        "text": "Currency"
       },
       {
         "id": "B",
@@ -119,17 +119,17 @@
       },
       {
         "id": "D",
-        "text": "Currency"
+        "text": "Completeness"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Completeness asks 'is the expected data there?' — required attributes filled in and the expected relationships present. A CI missing its owner, support group, or key relationships fails completeness even if every value it does have is accurate.",
     "distractor_notes": {
+      "A": "Currency (staleness) isn't one of the three named core dimensions.",
       "B": "Compliance checks conformance to defined rules/standards, not whether fields are filled.",
-      "C": "Correctness is about accuracy and duplicates, not presence of data.",
-      "D": "Currency (staleness) isn't one of the three named core dimensions."
+      "C": "Correctness is about accuracy and duplicates, not presence of data."
     },
     "references": [
       {
@@ -159,25 +159,25 @@
       },
       {
         "id": "B",
-        "text": "Compliance"
-      },
-      {
-        "id": "C",
         "text": "Correctness"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Capacity"
+      },
+      {
+        "id": "D",
+        "text": "Compliance"
       }
     ],
     "correct": [
-      "C"
+      "B"
     ],
     "rationale": "Correctness measures whether the data is actually right — no duplicate CIs, values that reflect reality, identifiers resolving cleanly. You can have complete and compliant-looking data that's still wrong, which is why correctness is its own dimension.",
     "distractor_notes": {
       "A": "Completeness is about presence of data, not its accuracy.",
-      "B": "Compliance is about conforming to rules/standards, not duplicates per se.",
-      "D": "Capacity isn't a CMDB Health dimension."
+      "C": "Capacity isn't a CMDB Health dimension.",
+      "D": "Compliance is about conforming to rules/standards, not duplicates per se."
     },
     "references": [
       {
@@ -207,7 +207,7 @@
       },
       {
         "id": "B",
-        "text": "Compliance"
+        "text": "It passes all dimensions"
       },
       {
         "id": "C",
@@ -215,17 +215,17 @@
       },
       {
         "id": "D",
-        "text": "It passes all dimensions"
+        "text": "Compliance"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Compliance checks conformance to defined rules and standards — naming conventions, allowed value formats, mandatory policy. The data is present (completeness passes) but breaks a standard, so it's a compliance failure specifically.",
     "distractor_notes": {
       "A": "Completeness passes because the attributes are populated.",
-      "C": "Correctness centers on accuracy/duplicates; a standards violation is compliance.",
-      "D": "It explicitly fails the naming standard, so it doesn't pass all dimensions."
+      "B": "It explicitly fails the naming standard, so it doesn't pass all dimensions.",
+      "C": "Correctness centers on accuracy/duplicates; a standards violation is compliance."
     },
     "references": [
       {
@@ -255,25 +255,25 @@
       },
       {
         "id": "B",
-        "text": "Relationships power service maps, so missing ones hurt."
+        "text": "Relationships set the instance time zone"
       },
       {
         "id": "C",
-        "text": "Relationships determine user login rights"
+        "text": "Relationships power service maps, so missing ones hurt."
       },
       {
         "id": "D",
-        "text": "Relationships set the instance time zone"
+        "text": "Relationships determine user login rights"
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "A CMDB's analytical value comes from how CIs connect — relationships drive service mapping, dependency views, and impact analysis. Health therefore measures relationship quality (orphans, missing expected relationships) because attribute-perfect but disconnected CIs still can't answer 'what depends on what.'",
     "distractor_notes": {
       "A": "Relationships are functionally essential, not decorative.",
-      "C": "Login rights are an identity concern, unrelated to CI relationships.",
-      "D": "Time zone is a system setting, not a relationship attribute."
+      "B": "Time zone is a system setting, not a relationship attribute.",
+      "D": "Login rights are an identity concern, unrelated to CI relationships."
     },
     "references": [
       {
@@ -347,29 +347,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Only view the single top-level number"
+        "text": "Reboot the affected servers"
       },
       {
         "id": "B",
-        "text": "Drill down by dimension/class/rule to the failing CIs."
-      },
-      {
-        "id": "C",
         "text": "Automatically email all employees the score"
       },
       {
+        "id": "C",
+        "text": "Only view the single top-level number"
+      },
+      {
         "id": "D",
-        "text": "Reboot the affected servers"
+        "text": "Drill down by dimension/class/rule to the failing CIs."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Health is actionable because it's drillable: from the headline score you can navigate by dimension, CI class, and specific rule down to the exact failing CIs, then push them into remediation. A number you can't decompose can't drive fixes.",
     "distractor_notes": {
-      "A": "The dashboard is built for drill-down, not a single opaque figure.",
-      "C": "It doesn't mass-email staff; it supports analysis and remediation.",
-      "D": "Health analyzes data quality; it doesn't operate physical servers."
+      "A": "Health analyzes data quality; it doesn't operate physical servers.",
+      "B": "It doesn't mass-email staff; it supports analysis and remediation.",
+      "C": "The dashboard is built for drill-down, not a single opaque figure."
     },
     "references": [
       {
@@ -395,29 +395,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Scheduled health jobs evaluating CIs vs metrics."
-      },
-      {
-        "id": "B",
         "text": "Manual counting by administrators each morning"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "The instance email server."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "A physical hardware sensor"
+      },
+      {
+        "id": "D",
+        "text": "Scheduled health jobs evaluating CIs vs metrics."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Health is computed automatically: scheduled jobs evaluate CIs against the defined metric/rule set and update the dashboards. That automation is what makes the score repeatable and trendable over time, rather than a one-off manual tally.",
     "distractor_notes": {
-      "B": "Manual counting wouldn't scale or stay consistent; Health is automated.",
-      "C": "The email server has no role in computing data-quality metrics.",
-      "D": "There's no physical sensor for CMDB data quality."
+      "A": "Manual counting wouldn't scale or stay consistent; Health is automated.",
+      "B": "The email server has no role in computing data-quality metrics.",
+      "C": "There's no physical sensor for CMDB data quality."
     },
     "references": [
       {
@@ -443,15 +443,15 @@
     "options": [
       {
         "id": "A",
-        "text": "A point-in-time snapshot only"
+        "text": "A list of every CI's sys_id"
       },
       {
         "id": "B",
-        "text": "Health-score trends tracked over time."
+        "text": "A point-in-time snapshot only"
       },
       {
         "id": "C",
-        "text": "A list of every CI's sys_id"
+        "text": "Health-score trends tracked over time."
       },
       {
         "id": "D",
@@ -459,12 +459,12 @@
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Improvement is a trend, so you need history: tracking the health score over time shows whether remediation efforts are moving the needle quarter over quarter. A single snapshot tells you today's state but not the trajectory leadership is asking about.",
     "distractor_notes": {
-      "A": "A snapshot can't show improvement; you need the trend.",
-      "C": "A dump of sys_ids isn't a quality trend.",
+      "A": "A dump of sys_ids isn't a quality trend.",
+      "B": "A snapshot can't show improvement; you need the trend.",
       "D": "Discovery schedules describe ingestion timing, not data-quality progress."
     },
     "references": [
@@ -491,29 +491,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Build queries across CI relationships."
-      },
-      {
-        "id": "B",
         "text": "Writing Discovery patterns"
       },
       {
+        "id": "B",
+        "text": "Configuring SLA definitions"
+      },
+      {
         "id": "C",
-        "text": "Approving change records."
+        "text": "Build queries across CI relationships."
       },
       {
         "id": "D",
-        "text": "Configuring SLA definitions"
+        "text": "Approving change records."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "CMDB Query Builder lets you graphically construct queries that walk CIs and relationships — e.g., 'show me all servers supporting this application and their databases.' It's an exploration/insight tool for getting answers out of the relationship graph without writing code.",
     "distractor_notes": {
-      "B": "Pattern authoring is a Discovery design task, not Query Builder.",
-      "C": "Change approval is a Change Management function.",
-      "D": "SLA configuration is unrelated to querying CI relationships."
+      "A": "Pattern authoring is a Discovery design task, not Query Builder.",
+      "B": "SLA configuration is unrelated to querying CI relationships.",
+      "D": "Change approval is a Change Management function."
     },
     "references": [
       {
@@ -539,7 +539,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Focus quality effort on CIs for critical services."
+        "text": "To permanently hide all data-quality problems"
       },
       {
         "id": "B",
@@ -547,7 +547,7 @@
       },
       {
         "id": "C",
-        "text": "To permanently hide all data-quality problems"
+        "text": "Focus quality effort on CIs for critical services."
       },
       {
         "id": "D",
@@ -555,12 +555,12 @@
       }
     ],
     "correct": [
-      "A",
-      "B"
+      "B",
+      "C"
     ],
     "rationale": "Scoping/weighting makes the score meaningful: concentrate measurement where business impact is highest, and prevent a sea of trivial CIs from diluting (or inflating) the metric for the ones that truly matter. The goal is sharper insight, not hiding problems or inflating counts.",
     "distractor_notes": {
-      "C": "Scoping focuses attention; it isn't a way to bury problems.",
+      "A": "Scoping focuses attention; it isn't a way to bury problems.",
       "D": "Weighting metrics doesn't change how many CIs exist."
     },
     "references": [
@@ -587,29 +587,29 @@
     "options": [
       {
         "id": "A",
-        "text": "How long since the CI was updated or confirmed."
-      },
-      {
-        "id": "B",
-        "text": "The physical temperature of the hardware"
-      },
-      {
-        "id": "C",
         "text": "The number of incidents linked to it"
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "How long since the CI was updated or confirmed."
+      },
+      {
+        "id": "C",
         "text": "The CI's display color"
+      },
+      {
+        "id": "D",
+        "text": "The physical temperature of the hardware"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Staleness measures recency — how long it's been since an authoritative source last updated or confirmed the CI. Stale CIs may no longer reflect reality (decommissioned, changed), so the metric flags candidates for re-verification or lifecycle action.",
     "distractor_notes": {
-      "B": "Hardware temperature is an operational metric, not a CMDB data-quality indicator.",
-      "C": "Incident count is an ITSM relationship, not a staleness measure.",
-      "D": "Display color is cosmetic and unrelated to recency."
+      "A": "Incident count is an ITSM relationship, not a staleness measure.",
+      "C": "Display color is cosmetic and unrelated to recency.",
+      "D": "Hardware temperature is an operational metric, not a CMDB data-quality indicator."
     },
     "references": [
       {
@@ -635,29 +635,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Attributes are filled but duplicated or inaccurate."
+        "text": "All CIs are perfectly accurate"
       },
       {
         "id": "B",
-        "text": "Most CIs are missing required attributes"
-      },
-      {
-        "id": "C",
         "text": "The CMDB has no CIs at all"
       },
       {
+        "id": "C",
+        "text": "Most CIs are missing required attributes"
+      },
+      {
         "id": "D",
-        "text": "All CIs are perfectly accurate"
+        "text": "Attributes are filled but duplicated or inaccurate."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "High completeness means the fields are populated; low correctness means what's in them is wrong or duplicated. This combination is classic for CMDBs that ingest a lot of data without strong identification — plenty of values, but duplicates and inaccuracies undermine trust.",
     "distractor_notes": {
-      "B": "Missing attributes would lower completeness, contradicting the high score.",
-      "C": "An empty CMDB couldn't produce a high completeness score.",
-      "D": "Perfect accuracy would mean high correctness, not low."
+      "A": "Perfect accuracy would mean high correctness, not low.",
+      "B": "An empty CMDB couldn't produce a high completeness score.",
+      "C": "Missing attributes would lower completeness, contradicting the high score."
     },
     "references": [
       {
@@ -683,29 +683,29 @@
     "options": [
       {
         "id": "A",
-        "text": "CMDB managers and data owners."
+        "text": "Anonymous internet users"
       },
       {
         "id": "B",
-        "text": "External customers browsing the website"
-      },
-      {
-        "id": "C",
         "text": "The hardware vendor's sales team"
       },
       {
+        "id": "C",
+        "text": "CMDB managers and data owners."
+      },
+      {
         "id": "D",
-        "text": "Anonymous internet users"
+        "text": "External customers browsing the website"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Health dashboards are built for the people accountable for the CMDB — configuration managers and data owners — who use them to spot, prioritize, and drive remediation. They're an internal governance instrument, not a public-facing or vendor tool.",
     "distractor_notes": {
-      "B": "External customers have no role in CMDB data quality.",
-      "C": "Vendor sales teams aren't the audience for internal health metrics.",
-      "D": "These dashboards are internal and access-controlled, not public."
+      "A": "These dashboards are internal and access-controlled, not public.",
+      "B": "Vendor sales teams aren't the audience for internal health metrics.",
+      "D": "External customers have no role in CMDB data quality."
     },
     "references": [
       {
@@ -735,7 +735,7 @@
       },
       {
         "id": "B",
-        "text": "The font size on the map"
+        "text": "The instance's daily backup time"
       },
       {
         "id": "C",
@@ -743,7 +743,7 @@
       },
       {
         "id": "D",
-        "text": "The instance's daily backup time"
+        "text": "The font size on the map"
       }
     ],
     "correct": [
@@ -751,9 +751,9 @@
     ],
     "rationale": "Service maps are drawn from CI relationships. If servers are missing from the map, the most likely cause is missing or broken relationships between them and the application — a relationship-health gap. Checking those relationships is the first diagnostic step.",
     "distractor_notes": {
-      "B": "Font size is cosmetic and unrelated to which CIs appear.",
+      "B": "Backup timing has nothing to do with relationship completeness.",
       "C": "Company-wide incident counts don't affect this map's structure.",
-      "D": "Backup timing has nothing to do with relationship completeness."
+      "D": "Font size is cosmetic and unrelated to which CIs appear."
     },
     "references": [
       {
@@ -779,7 +779,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Health metrics identify and quantify the issues that feed remediation queues"
+        "text": "Remediation generates the network traffic measured by health"
       },
       {
         "id": "B",
@@ -787,21 +787,21 @@
       },
       {
         "id": "C",
-        "text": "Health metrics are unrelated to remediation"
+        "text": "Health metrics identify and quantify the issues that feed remediation queues"
       },
       {
         "id": "D",
-        "text": "Remediation generates the network traffic measured by health"
+        "text": "Health metrics are unrelated to remediation"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Insight feeds Govern: the metrics surface and size data-quality defects, and those findings become the remediation backlog that owners work. Measuring without fixing is just reporting; the metrics exist precisely to drive corrective action.",
     "distractor_notes": {
+      "A": "Health measures data quality, not network traffic generated by fixes.",
       "B": "Metrics reveal problems; they don't fix them — remediation does.",
-      "C": "They're tightly linked: detection (Insight) drives action (remediation).",
-      "D": "Health measures data quality, not network traffic generated by fixes."
+      "D": "They're tightly linked: detection (Insight) drives action (remediation)."
     },
     "references": [
       {
@@ -831,11 +831,11 @@
       },
       {
         "id": "B",
-        "text": "A single list filter on cmdb_ci_db_instance with no relationship traversal"
+        "text": "The incident list"
       },
       {
         "id": "C",
-        "text": "The incident list"
+        "text": "A single list filter on cmdb_ci_db_instance with no relationship traversal"
       },
       {
         "id": "D",
@@ -847,8 +847,8 @@
     ],
     "rationale": "Multi-hop questions ('what eventually supports this service') require walking the relationship graph, which is exactly what Query Builder does — chaining CI classes and relationship types across hops. A flat list filter can't follow relationships, so it can't answer dependency questions.",
     "distractor_notes": {
-      "B": "A simple list filter can't traverse relationships across multiple hops.",
-      "C": "The incident list shows incidents, not CI dependency chains.",
+      "B": "The incident list shows incidents, not CI dependency chains.",
+      "C": "A simple list filter can't traverse relationships across multiple hops.",
       "D": "The Discovery schedule editor configures scanning, not relationship queries."
     },
     "references": [
@@ -875,29 +875,29 @@
     "options": [
       {
         "id": "A",
-        "text": "So orgs define required attributes and what 'good' means."
-      },
-      {
-        "id": "B",
-        "text": "So the dashboard can change colors automatically"
-      },
-      {
-        "id": "C",
         "text": "So Discovery runs faster"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "So users never have to log in"
+      },
+      {
+        "id": "C",
+        "text": "So the dashboard can change colors automatically"
+      },
+      {
+        "id": "D",
+        "text": "So orgs define required attributes and what 'good' means."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "What counts as complete or compliant varies by organization — different required attributes, different standards. Configurable health rules let each organization encode its own definition of quality, so the score reflects their real expectations instead of a generic default.",
     "distractor_notes": {
-      "B": "Color changes are a trivial display detail, not the reason rules are configurable.",
-      "C": "Health rule configuration doesn't speed up Discovery.",
-      "D": "Authentication is unrelated to health rule configurability."
+      "A": "Health rule configuration doesn't speed up Discovery.",
+      "B": "Authentication is unrelated to health rule configurability.",
+      "C": "Color changes are a trivial display detail, not the reason rules are configurable."
     },
     "references": [
       {
@@ -927,15 +927,15 @@
       },
       {
         "id": "B",
-        "text": "A screenshot saved once and reused indefinitely"
+        "text": "Disabling health so nothing changes"
       },
       {
         "id": "C",
-        "text": "A printed paper copy kept in a drawer"
+        "text": "A screenshot saved once and reused indefinitely"
       },
       {
         "id": "D",
-        "text": "Disabling health so nothing changes"
+        "text": "A printed paper copy kept in a drawer"
       }
     ],
     "correct": [
@@ -943,9 +943,9 @@
     ],
     "rationale": "A scoped, scheduled dashboard stays current automatically — filter to the Tier-1 supporting CIs and let the health jobs refresh it. Static artifacts like screenshots or printouts are stale the moment they're made, and disabling health removes the very insight being asked for.",
     "distractor_notes": {
-      "B": "A one-time screenshot can't reflect 'current' health.",
-      "C": "A printout is immediately outdated and not refreshable.",
-      "D": "Disabling health defeats the goal of an always-current view."
+      "B": "Disabling health defeats the goal of an always-current view.",
+      "C": "A one-time screenshot can't reflect 'current' health.",
+      "D": "A printout is immediately outdated and not refreshable."
     },
     "references": [
       {
@@ -971,11 +971,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Prioritizing remediation where quality is worst."
+        "text": "Showing data-quality improvement over time."
       },
       {
         "id": "B",
-        "text": "Showing data-quality improvement over time."
+        "text": "Replacing the need for any data sources"
       },
       {
         "id": "C",
@@ -983,17 +983,17 @@
       },
       {
         "id": "D",
-        "text": "Replacing the need for any data sources"
+        "text": "Prioritizing remediation where quality is worst."
       }
     ],
     "correct": [
       "A",
-      "B"
+      "D"
     ],
     "rationale": "Measurement gives governance two practical powers: it pinpoints where to spend remediation effort first, and it provides evidence of progress to leadership. It doesn't write software or eliminate the need to ingest data — those aren't functions of a health metric.",
     "distractor_notes": {
-      "C": "Health metrics measure data quality; they don't generate code.",
-      "D": "You still need sources to populate the CMDB; metrics just assess it."
+      "B": "You still need sources to populate the CMDB; metrics just assess it.",
+      "C": "Health metrics measure data quality; they don't generate code."
     },
     "references": [
       {
@@ -1019,29 +1019,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The identification rules and source data."
+        "text": "The color theme of the dashboard"
       },
       {
         "id": "B",
-        "text": "The instance's login banner"
+        "text": "The identification rules and source data."
       },
       {
         "id": "C",
-        "text": "The email signature policy"
+        "text": "The instance's login banner"
       },
       {
         "id": "D",
-        "text": "The color theme of the dashboard"
+        "text": "The email signature policy"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Duplicates are an identity-resolution failure, so the explanation lives upstream in IRE: weak identification rules or a source not supplying the criterion attributes. Correctness is the symptom on the dashboard; the cause is in how that class is identified during ingestion.",
     "distractor_notes": {
-      "B": "A login banner has no effect on CI duplication.",
-      "C": "Email signatures are unrelated to CMDB identity.",
-      "D": "Dashboard theming doesn't create duplicate CIs."
+      "A": "Dashboard theming doesn't create duplicate CIs.",
+      "C": "A login banner has no effect on CI duplication.",
+      "D": "Email signatures are unrelated to CMDB identity."
     },
     "references": [
       {
@@ -1067,29 +1067,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A metric evaluates a specific rule/check"
-      },
-      {
-        "id": "B",
-        "text": "They are identical terms"
-      },
-      {
-        "id": "C",
         "text": "A metric is always 100% and the score is always 0%"
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "A metric evaluates a specific rule/check"
+      },
+      {
+        "id": "C",
         "text": "A score checks one attribute; a metric covers the whole company"
+      },
+      {
+        "id": "D",
+        "text": "They are identical terms"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Metrics are the granular checks (e.g., 'required attribute X populated'); the score rolls many metrics up into an aggregate by dimension and overall. Understanding the hierarchy is what lets you move from a headline number down to the specific failing check.",
     "distractor_notes": {
-      "B": "They're related but distinct: granular check vs aggregate.",
-      "C": "Neither is fixed at a constant value; both vary with the data.",
-      "D": "Reversed and inaccurate — metrics are the granular checks, not the score."
+      "A": "Neither is fixed at a constant value; both vary with the data.",
+      "C": "Reversed and inaccurate — metrics are the granular checks, not the score.",
+      "D": "They're related but distinct: granular check vs aggregate."
     },
     "references": [
       {
@@ -1115,11 +1115,11 @@
     "options": [
       {
         "id": "A",
-        "text": "It inflates the score, not the data quality."
+        "text": "It permanently deletes all CIs"
       },
       {
         "id": "B",
-        "text": "It permanently deletes all CIs"
+        "text": "It inflates the score, not the data quality."
       },
       {
         "id": "C",
@@ -1131,11 +1131,11 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Deleting a rule you're failing just stops measuring the problem — the data is no better, but the dashboard looks healthier. That's gaming the metric. Governance should fix the underlying data (or deliberately revise standards), not quietly remove inconvenient checks.",
     "distractor_notes": {
-      "B": "Removing a health rule doesn't delete CIs.",
+      "A": "Removing a health rule doesn't delete CIs.",
       "C": "Health rules don't control Discovery speed.",
       "D": "Masking failures by deleting checks is an anti-pattern, not best practice."
     },
@@ -1163,29 +1163,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Missing expected relationships"
-      },
-      {
-        "id": "B",
         "text": "Too many fonts on the form"
       },
       {
+        "id": "B",
+        "text": "An over-long instance name"
+      },
+      {
         "id": "C",
-        "text": "A slow office printer"
+        "text": "Missing expected relationships"
       },
       {
         "id": "D",
-        "text": "An over-long instance name"
+        "text": "A slow office printer"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Beyond fully orphaned CIs, health watches for missing expected relationships — an application that should connect to hosting servers but doesn't, for instance. These gaps leave dependency views incomplete even when the CIs themselves exist.",
     "distractor_notes": {
-      "B": "Form fonts aren't a relationship-health concern.",
-      "C": "Printer speed is unrelated to CI relationships.",
-      "D": "Instance name length doesn't affect relationship quality."
+      "A": "Form fonts aren't a relationship-health concern.",
+      "B": "Instance name length doesn't affect relationship quality.",
+      "D": "Printer speed is unrelated to CI relationships."
     },
     "references": [
       {
@@ -1211,29 +1211,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Break the score down by class, service, or owner."
+        "text": "By preventing teams from seeing the dashboard"
       },
       {
         "id": "B",
-        "text": "By assigning blame randomly"
+        "text": "Break the score down by class, service, or owner."
       },
       {
         "id": "C",
-        "text": "By hiding which CIs are failing"
+        "text": "By assigning blame randomly"
       },
       {
         "id": "D",
-        "text": "By preventing teams from seeing the dashboard"
+        "text": "By hiding which CIs are failing"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Decomposing health by class, service, or owner turns a single number into team-specific accountability: each group sees the CIs it's responsible for and the gaps it needs to close. Visibility plus attribution is what makes quality everyone's job, not a vague collective concern.",
     "distractor_notes": {
-      "B": "Accountability is based on ownership, not random blame.",
-      "C": "Health surfaces failing CIs; it doesn't hide them.",
-      "D": "Teams need access to act on their data, not be blocked from it."
+      "A": "Teams need access to act on their data, not be blocked from it.",
+      "C": "Accountability is based on ownership, not random blame.",
+      "D": "Health surfaces failing CIs; it doesn't hide them."
     },
     "references": [
       {
@@ -1259,29 +1259,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Ensure the authoritative source"
+        "text": "Delete the servers that lack OS version"
       },
       {
         "id": "B",
-        "text": "Remove OS version from the completeness check"
+        "text": "Ensure the authoritative source"
       },
       {
         "id": "C",
-        "text": "Manually type random OS versions to fill the field"
+        "text": "Remove OS version from the completeness check"
       },
       {
         "id": "D",
-        "text": "Delete the servers that lack OS version"
+        "text": "Manually type random OS versions to fill the field"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Low completeness on OS version means the data isn't flowing in. The durable fix is upstream: make sure the authoritative source captures and writes OS version (or reassign responsibility). Hiding the check, faking values, or deleting CIs all leave the real ingestion gap unaddressed.",
     "distractor_notes": {
-      "B": "Removing the check masks the gap without filling the data.",
-      "C": "Fabricating values corrupts correctness to flatter completeness.",
-      "D": "Deleting real servers destroys infrastructure records over a missing field."
+      "A": "Deleting real servers destroys infrastructure records over a missing field.",
+      "C": "Removing the check masks the gap without filling the data.",
+      "D": "Fabricating values corrupts correctness to flatter completeness."
     },
     "references": [
       {
@@ -1311,15 +1311,15 @@
       },
       {
         "id": "B",
-        "text": "Automatically deletes CIs that match"
+        "text": "Sends the results to external customers"
       },
       {
         "id": "C",
-        "text": "Disables IRE during the query"
+        "text": "Automatically deletes CIs that match"
       },
       {
         "id": "D",
-        "text": "Sends the results to external customers"
+        "text": "Disables IRE during the query"
       }
     ],
     "correct": [
@@ -1327,9 +1327,9 @@
     ],
     "rationale": "Query Builder democratizes relationship analysis: a visual canvas to chain CI classes and relationships, runnable and shareable, without scripting. That lowers the barrier for configuration managers to answer dependency questions themselves.",
     "distractor_notes": {
-      "B": "Query Builder reads data; it isn't a deletion tool.",
-      "C": "Running a query doesn't disable identity resolution.",
-      "D": "Results stay internal; it doesn't broadcast to customers."
+      "B": "Results stay internal; it doesn't broadcast to customers.",
+      "C": "Query Builder reads data; it isn't a deletion tool.",
+      "D": "Running a query doesn't disable identity resolution."
     },
     "references": [
       {
@@ -1355,15 +1355,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Because perfect data is rarely achievable at scale"
-      },
-      {
-        "id": "B",
         "text": "Because higher data quality is undesirable"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Because thresholds are illegal"
+      },
+      {
+        "id": "C",
+        "text": "Because perfect data is rarely achievable at scale"
       },
       {
         "id": "D",
@@ -1371,12 +1371,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "At enterprise scale, chasing a perfect score on every metric burns effort for diminishing returns and can demoralize teams. Sensible thresholds set an achievable bar that still drives meaningful quality, concentrating work on impactful gaps rather than the last fraction of a percent.",
     "distractor_notes": {
-      "B": "Higher quality is desirable; the point is pragmatic prioritization, not lowering ambition needlessly.",
-      "C": "Setting thresholds is a normal governance practice, not illegal.",
+      "A": "Higher quality is desirable; the point is pragmatic prioritization, not lowering ambition needlessly.",
+      "B": "Setting thresholds is a normal governance practice, not illegal.",
       "D": "A target threshold doesn't delete CIs."
     },
     "references": [
@@ -1459,11 +1459,11 @@
       },
       {
         "id": "C",
-        "text": "By increasing the compliance score"
+        "text": "By hiding them from all views"
       },
       {
         "id": "D",
-        "text": "By hiding them from all views"
+        "text": "By increasing the compliance score"
       }
     ],
     "correct": [
@@ -1472,8 +1472,8 @@
     "rationale": "Duplicates degrade correctness, so Health reports them under that dimension and points to the duplicate sets so they can be merged through de-duplication/remediation. Surfacing them is the first step toward collapsing them back into single, trustworthy CIs.",
     "distractor_notes": {
       "B": "Duplicates aren't a bonus; they harm correctness.",
-      "C": "Duplicates don't improve compliance.",
-      "D": "Health exposes duplicates rather than hiding them."
+      "C": "Health exposes duplicates rather than hiding them.",
+      "D": "Duplicates don't improve compliance."
     },
     "references": [
       {
@@ -1499,29 +1499,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Prioritize the class supporting critical services."
+        "text": "Delete the critical class to simplify"
       },
       {
         "id": "B",
-        "text": "Always fix whichever class is alphabetically first"
-      },
-      {
-        "id": "C",
         "text": "Ignore both since the scores are equal"
       },
       {
+        "id": "C",
+        "text": "Prioritize the class supporting critical services."
+      },
+      {
         "id": "D",
-        "text": "Delete the critical class to simplify"
+        "text": "Always fix whichever class is alphabetically first"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Equal percentages can hide unequal stakes. Insight should be read alongside business context: a completeness gap on CIs underpinning critical services matters more than the same gap on low-impact CIs. Impact, not just the raw number, drives where remediation goes first.",
     "distractor_notes": {
-      "B": "Alphabetical order has no bearing on business impact.",
-      "C": "Equal scores don't justify ignoring an issue on critical CIs.",
-      "D": "Deleting a critical class is destructive and absurd as a prioritization tactic."
+      "A": "Deleting a critical class is destructive and absurd as a prioritization tactic.",
+      "B": "Equal scores don't justify ignoring an issue on critical CIs.",
+      "D": "Alphabetical order has no bearing on business impact."
     },
     "references": [
       {
@@ -1547,29 +1547,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The Insight stage — measuring ingested data quality."
+        "text": "A reporting feature with no governance relevance"
       },
       {
         "id": "B",
-        "text": "The Ingest stage — bringing data in"
-      },
-      {
-        "id": "C",
         "text": "The Configuration stage — defining the class model"
       },
       {
+        "id": "C",
+        "text": "The Ingest stage — bringing data in"
+      },
+      {
         "id": "D",
-        "text": "A reporting feature with no governance relevance"
+        "text": "The Insight stage — measuring ingested data quality."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "In the Data Foundations lifecycle (Ingest → Insight → Govern), CMDB Health is the Insight stage: once data is in, Health measures and explains its quality so governance can act. It sits squarely between bringing data in and managing it.",
     "distractor_notes": {
-      "B": "Ingest is about getting data in (Discovery, connectors), not measuring quality.",
-      "C": "Configuration defines the model; Health measures the data within it.",
-      "D": "Health is central to governance, not a peripheral report."
+      "A": "Health is central to governance, not a peripheral report.",
+      "B": "Configuration defines the model; Health measures the data within it.",
+      "C": "Ingest is about getting data in (Discovery, connectors), not measuring quality."
     },
     "references": [
       {
@@ -1599,25 +1599,25 @@
       },
       {
         "id": "B",
-        "text": "Whether expected relationships exist."
+        "text": "The number of printers in the building"
       },
       {
         "id": "C",
-        "text": "The CEO's calendar availability"
+        "text": "Whether expected relationships exist."
       },
       {
         "id": "D",
-        "text": "The number of printers in the building"
+        "text": "The CEO's calendar availability"
       }
     ],
     "correct": [
       "A",
-      "B"
+      "C"
     ],
     "rationale": "Completeness looks at presence of expected data: are the required attributes filled, and do the expected relationships exist. Calendars and printer counts are unrelated to whether a CI's expected data is present.",
     "distractor_notes": {
-      "C": "Executive calendars have nothing to do with CI completeness.",
-      "D": "Printer counts aren't a completeness input."
+      "B": "Printer counts aren't a completeness input.",
+      "D": "Executive calendars have nothing to do with CI completeness."
     },
     "references": [
       {
@@ -1643,7 +1643,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The health-score trend, this month vs last."
+        "text": "The list of MID Servers"
       },
       {
         "id": "B",
@@ -1651,7 +1651,7 @@
       },
       {
         "id": "C",
-        "text": "The list of MID Servers"
+        "text": "The health-score trend, this month vs last."
       },
       {
         "id": "D",
@@ -1659,12 +1659,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "'Did remediation work?' is a before-and-after question, answered by the health-score trend across the two periods. A rise indicates the fixes improved quality; a flat or falling line says effort isn't translating. Incident counts, MID Server lists, and storage don't speak to data quality movement.",
     "distractor_notes": {
+      "A": "The MID Server list is infrastructure, not a quality trend.",
       "B": "Incident counts reflect operations, not CMDB quality change.",
-      "C": "The MID Server list is infrastructure, not a quality trend.",
       "D": "Storage usage is unrelated to data-quality improvement."
     },
     "references": [
@@ -1695,15 +1695,15 @@
       },
       {
         "id": "B",
-        "text": "Because the score never changes after setup"
-      },
-      {
-        "id": "C",
         "text": "Because reviewing it deletes old CIs"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Because it is required to log in"
+      },
+      {
+        "id": "D",
+        "text": "Because the score never changes after setup"
       }
     ],
     "correct": [
@@ -1711,9 +1711,9 @@
     ],
     "rationale": "CMDBs are living systems — new CIs arrive, sources change, relationships shift — so quality naturally drifts. Regular health review catches emerging completeness, compliance, and correctness problems before they compound, which is why Insight is a continuous practice, not a one-time check.",
     "distractor_notes": {
-      "B": "The score changes constantly as the environment changes.",
-      "C": "Reviewing health doesn't delete CIs.",
-      "D": "Health review is unrelated to authentication."
+      "B": "Reviewing health doesn't delete CIs.",
+      "C": "Health review is unrelated to authentication.",
+      "D": "The score changes constantly as the environment changes."
     },
     "references": [
       {
@@ -1787,7 +1787,7 @@
     "options": [
       {
         "id": "A",
-        "text": "CMDB Query Builder."
+        "text": "The survey designer tool."
       },
       {
         "id": "B",
@@ -1795,21 +1795,21 @@
       },
       {
         "id": "C",
-        "text": "The survey designer tool."
+        "text": "The email client app."
       },
       {
         "id": "D",
-        "text": "The email client app."
+        "text": "CMDB Query Builder."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Impact questions traverse relationships upward from the CI to the services that depend on it — precisely what Query Builder and relationship/impact views provide. The quality of that answer depends on relationship health, tying Insight measurement directly to usefulness.",
     "distractor_notes": {
+      "A": "The survey designer builds surveys, not impact maps.",
       "B": "KB search returns articles, not dependency impact.",
-      "C": "The survey designer builds surveys, not impact maps.",
-      "D": "Email can't traverse CI relationships."
+      "C": "Email can't traverse CI relationships."
     },
     "references": [
       {
@@ -1839,15 +1839,15 @@
       },
       {
         "id": "B",
-        "text": "Metrics should be hidden from the people who can fix them"
-      },
-      {
-        "id": "C",
         "text": "Metrics should only ever be a single number with no detail"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Metrics should automatically reboot servers"
+      },
+      {
+        "id": "D",
+        "text": "Metrics should be hidden from the people who can fix them"
       }
     ],
     "correct": [
@@ -1855,9 +1855,9 @@
     ],
     "rationale": "Actionable means a metric doesn't just report a problem, it leads to one: drill to the failing CIs, understand the rule, and assign a fix. Metrics that can't be decomposed into concrete remediation are vanity numbers — the point of Insight is to enable action.",
     "distractor_notes": {
-      "B": "Hiding metrics from fixers makes them un-actionable.",
-      "C": "A lone number with no detail can't be acted on.",
-      "D": "Metrics inform remediation; they don't operate hardware."
+      "B": "A lone number with no detail can't be acted on.",
+      "C": "Metrics inform remediation; they don't operate hardware.",
+      "D": "Hiding metrics from fixers makes them un-actionable."
     },
     "references": [
       {
@@ -1891,11 +1891,11 @@
       },
       {
         "id": "C",
-        "text": "They are only cosmetic"
+        "text": "They disable Discovery"
       },
       {
         "id": "D",
-        "text": "They disable Discovery"
+        "text": "They are only cosmetic"
       }
     ],
     "correct": [
@@ -1904,8 +1904,8 @@
     "rationale": "Relationship completeness checks flag CIs that should be connected but aren't — for instance a known application class with no hosting relationship. Surfacing these gaps lets teams fill them, producing the complete service maps that impact analysis depends on.",
     "distractor_notes": {
       "B": "These checks identify missing relationships; they don't delete existing ones.",
-      "C": "They're functionally important for accurate dependency views, not cosmetic.",
-      "D": "They don't disable Discovery."
+      "C": "They don't disable Discovery.",
+      "D": "They're functionally important for accurate dependency views, not cosmetic."
     },
     "references": [
       {
@@ -1935,15 +1935,15 @@
       },
       {
         "id": "B",
-        "text": "Immediately disable CMDB Health"
+        "text": "Delete the entire class the source touched"
       },
       {
         "id": "C",
-        "text": "Ignore it because new sources always lower quality"
+        "text": "Immediately disable CMDB Health"
       },
       {
         "id": "D",
-        "text": "Delete the entire class the source touched"
+        "text": "Ignore it because new sources always lower quality"
       }
     ],
     "correct": [
@@ -1951,9 +1951,9 @@
     ],
     "rationale": "A correctness drop right after onboarding points at the new source. Insight's job is diagnosis: drill into correctness to see the duplicates/inaccuracies it introduced, then fix the upstream identification/reconciliation for that connector so the source integrates cleanly.",
     "distractor_notes": {
-      "B": "Disabling Health blinds you exactly when you need the measurement.",
-      "C": "Quality dips from onboarding should be investigated, not accepted.",
-      "D": "Deleting the class destroys legitimate data and overreacts to a fixable integration issue."
+      "B": "Deleting the class destroys legitimate data and overreacts to a fixable integration issue.",
+      "C": "Disabling Health blinds you exactly when you need the measurement.",
+      "D": "Quality dips from onboarding should be investigated, not accepted."
     },
     "references": [
       {
@@ -1979,7 +1979,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Insight measures whether data supports the processes using it."
+        "text": "Insight measures employee satisfaction"
       },
       {
         "id": "B",
@@ -1987,7 +1987,7 @@
       },
       {
         "id": "C",
-        "text": "Insight measures employee satisfaction"
+        "text": "Insight measures whether data supports the processes using it."
       },
       {
         "id": "D",
@@ -1995,12 +1995,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "'Fit for purpose' means the CMDB is reliable enough for the decisions made on it — change impact, incident routing, security. Insight quantifies exactly that fitness through completeness, compliance, and correctness, so you can judge whether the data can be trusted for its intended uses.",
     "distractor_notes": {
+      "A": "Employee satisfaction is an HR metric, not CMDB fitness.",
       "B": "Data-center size is a physical fact, not data fitness.",
-      "C": "Employee satisfaction is an HR metric, not CMDB fitness.",
       "D": "Insight is the primary way fitness for purpose is assessed."
     },
     "references": [
@@ -2031,7 +2031,7 @@
       },
       {
         "id": "B",
-        "text": "Investigate and fix the upstream source or rule causing the failures"
+        "text": "Fabricate attribute values to raise the score"
       },
       {
         "id": "C",
@@ -2039,17 +2039,17 @@
       },
       {
         "id": "D",
-        "text": "Fabricate attribute values to raise the score"
+        "text": "Investigate and fix the upstream source or rule causing the failures"
       }
     ],
     "correct": [
       "A",
-      "B"
+      "D"
     ],
     "rationale": "Legitimate responses fix reality: assign remediation for the affected CIs and correct the upstream cause (source, identification, or rule) so the problem doesn't recur. Deleting the dashboard or faking data only hides or corrupts the truth.",
     "distractor_notes": {
-      "C": "Removing the dashboard hides findings without fixing anything.",
-      "D": "Fabricating values trades a completeness gain for a correctness lie."
+      "B": "Fabricating values trades a completeness gain for a correctness lie.",
+      "C": "Removing the dashboard hides findings without fixing anything."
     },
     "references": [
       {
@@ -2075,29 +2075,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Scope health views/metrics per business unit"
-      },
-      {
-        "id": "B",
-        "text": "Compare the total number of incidents per unit"
-      },
-      {
-        "id": "C",
         "text": "Compare the units' office locations"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Compare how many users each unit has"
+      },
+      {
+        "id": "C",
+        "text": "Scope health views/metrics per business unit"
+      },
+      {
+        "id": "D",
+        "text": "Compare the total number of incidents per unit"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "To compare data quality, compare health scores scoped to each unit — by owning group, service, or CI scope. That yields an apples-to-apples quality comparison. Incident counts, locations, and headcounts measure other things entirely.",
     "distractor_notes": {
-      "B": "Incident volume reflects operations, not CMDB data quality.",
-      "C": "Office location says nothing about data quality.",
-      "D": "User count isn't a data-quality measure."
+      "A": "Office location says nothing about data quality.",
+      "B": "User count isn't a data-quality measure.",
+      "D": "Incident volume reflects operations, not CMDB data quality."
     },
     "references": [
       {
@@ -2123,7 +2123,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Health can measure conformance to the CSDM model."
+        "text": "Health only works if CSDM is disabled"
       },
       {
         "id": "B",
@@ -2131,21 +2131,21 @@
       },
       {
         "id": "C",
-        "text": "CSDM replaces the need for CMDB Health"
+        "text": "Health can measure conformance to the CSDM model."
       },
       {
         "id": "D",
-        "text": "Health only works if CSDM is disabled"
+        "text": "CSDM replaces the need for CMDB Health"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "CSDM defines how services and CIs should be modeled; Health can measure conformance to that model — are service relationships populated, are the right classes used. So Insight doubles as a way to gauge how cleanly CSDM has been adopted.",
     "distractor_notes": {
+      "A": "Health works alongside CSDM, not only when it's off.",
       "B": "They reinforce each other: Health can assess CSDM conformance.",
-      "C": "CSDM is a model; Health is measurement — neither replaces the other.",
-      "D": "Health works alongside CSDM, not only when it's off."
+      "D": "CSDM is a model; Health is measurement — neither replaces the other."
     },
     "references": [
       {
@@ -2171,11 +2171,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Health is monitored on a cadence, findings feed prioritized remediation"
+        "text": "The dashboard is opened once a year and ignored otherwise"
       },
       {
         "id": "B",
-        "text": "The dashboard is opened once a year and ignored otherwise"
+        "text": "Findings are produced but never assigned"
       },
       {
         "id": "C",
@@ -2183,17 +2183,17 @@
       },
       {
         "id": "D",
-        "text": "Findings are produced but never assigned"
+        "text": "Health is monitored on a cadence, findings feed prioritized remediation"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Maturity shows as a closed loop running continuously: regular monitoring, findings translated into prioritized remediation, and measurable upward trends. Ignored dashboards, unknown scores, and unassigned findings are all signs of an immature or stalled program.",
     "distractor_notes": {
-      "B": "Annual glances with no follow-through is immature.",
-      "C": "Not knowing the score means the program isn't being used.",
-      "D": "Findings that are never assigned never get fixed."
+      "A": "Annual glances with no follow-through is immature.",
+      "B": "Findings that are never assigned never get fixed.",
+      "C": "Not knowing the score means the program isn't being used."
     },
     "references": [
       {
@@ -2223,11 +2223,11 @@
       },
       {
         "id": "B",
-        "text": "They both ingest data from the network independently"
+        "text": "Insight creates duplicates and IRE reports them"
       },
       {
         "id": "C",
-        "text": "Insight creates duplicates and IRE reports them"
+        "text": "They both ingest data from the network independently"
       },
       {
         "id": "D",
@@ -2239,8 +2239,8 @@
     ],
     "rationale": "It's a front-line/scoreboard relationship: IRE is the prevention at the door (matching, flagging, de-duplication tasks), while Insight measures how many duplicates remain and surfaces them for cleanup. Together they reduce duplicates and keep them visible.",
     "distractor_notes": {
-      "B": "Insight doesn't ingest from the network; it measures the resulting data.",
-      "C": "Reversed — Insight measures duplicates; it doesn't create them.",
+      "B": "Reversed — Insight measures duplicates; it doesn't create them.",
+      "C": "Insight doesn't ingest from the network; it measures the resulting data.",
       "D": "Both are central to managing duplicate CIs."
     },
     "references": [
@@ -2267,29 +2267,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Report the overall score, with drill-down breakdowns."
-      },
-      {
-        "id": "B",
         "text": "Refuse to provide any number"
       },
       {
+        "id": "B",
+        "text": "Give a different random number each time"
+      },
+      {
         "id": "C",
-        "text": "Provide only the raw CI count instead"
+        "text": "Report the overall score, with drill-down breakdowns."
       },
       {
         "id": "D",
-        "text": "Give a different random number each time"
+        "text": "Provide only the raw CI count instead"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Both needs can be met: give leadership the simple headline they asked for, but back it with drill-down by dimension and class so the nuance isn't lost. That respects the audience while preserving the actionable detail the manager rightly wants to keep visible.",
     "distractor_notes": {
-      "B": "Refusing a summary fails the legitimate executive request.",
-      "C": "A CI count isn't a health measure at all.",
-      "D": "Random numbers destroy credibility and usefulness."
+      "A": "Refusing a summary fails the legitimate executive request.",
+      "B": "Random numbers destroy credibility and usefulness.",
+      "D": "A CI count isn't a health measure at all."
     },
     "references": [
       {
@@ -2315,29 +2315,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Many CIs lack required attributes."
-      },
-      {
-        "id": "B",
         "text": "There are duplicate server CIs"
       },
       {
+        "id": "B",
+        "text": "Many CIs lack required attributes."
+      },
+      {
         "id": "C",
-        "text": "Servers belong to the wrong class"
+        "text": "The MID Server is offline"
       },
       {
         "id": "D",
-        "text": "The MID Server is offline"
+        "text": "Servers belong to the wrong class"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Completeness measures whether required attributes and relationships are populated. A low score means many server CIs are missing required data — distinct from Correctness (duplicates/stale) and Compliance (conformance to required structure).",
     "distractor_notes": {
-      "B": "Duplicates fall under Correctness, not Completeness.",
-      "C": "Wrong-class issues are Compliance concerns.",
-      "D": "MID Server status isn't what the Completeness KPI measures."
+      "A": "Duplicates fall under Correctness, not Completeness.",
+      "C": "MID Server status isn't what the Completeness KPI measures.",
+      "D": "Wrong-class issues are Compliance concerns."
     },
     "references": [
       {
@@ -2363,29 +2363,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Correctness"
-      },
-      {
-        "id": "B",
-        "text": "Completeness"
-      },
-      {
-        "id": "C",
         "text": "Compliance"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Capacity"
+      },
+      {
+        "id": "C",
+        "text": "Correctness"
+      },
+      {
+        "id": "D",
+        "text": "Completeness"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Correctness covers data accuracy problems like duplicates, stale CIs, and orphaned relationships. Completeness is about missing data; Compliance is about conforming to the required model.",
     "distractor_notes": {
-      "B": "Completeness is about missing required attributes/relationships, not duplicates or staleness.",
-      "C": "Compliance is about conformance to required classes/rules.",
-      "D": "Capacity is not a CMDB Health pillar."
+      "A": "Compliance is about conformance to required classes/rules.",
+      "B": "Capacity is not a CMDB Health pillar.",
+      "D": "Completeness is about missing required attributes/relationships, not duplicates or staleness."
     },
     "references": [
       {
@@ -2411,29 +2411,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Compliance"
+        "text": "Availability"
       },
       {
         "id": "B",
-        "text": "Completeness"
-      },
-      {
-        "id": "C",
         "text": "Correctness"
       },
       {
+        "id": "C",
+        "text": "Compliance"
+      },
+      {
         "id": "D",
-        "text": "Availability"
+        "text": "Completeness"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Compliance measures whether CIs conform to required standards — proper class, required identifier rules, and policy. Completeness and Correctness address missing data and accuracy respectively.",
     "distractor_notes": {
-      "B": "Completeness is about missing attributes/relationships.",
-      "C": "Correctness is about duplicates and stale/accurate data.",
-      "D": "Availability isn't a CMDB Health pillar."
+      "A": "Availability isn't a CMDB Health pillar.",
+      "B": "Correctness is about duplicates and stale/accurate data.",
+      "D": "Completeness is about missing attributes/relationships."
     },
     "references": [
       {
@@ -2459,29 +2459,29 @@
     "options": [
       {
         "id": "A",
-        "text": "CMDB Query Builder"
+        "text": "The Service Catalog"
       },
       {
         "id": "B",
-        "text": "A transform map"
+        "text": "CMDB Query Builder"
       },
       {
         "id": "C",
-        "text": "A coalesce field"
+        "text": "A transform map"
       },
       {
         "id": "D",
-        "text": "The Service Catalog"
+        "text": "A coalesce field"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "CMDB Query Builder lets you visually build queries across CI classes and their relationships, ideal for traversing from a business service to its related servers without scripting.",
     "distractor_notes": {
-      "B": "Transform maps move imported data; they don't explore relationships.",
-      "C": "Coalesce matches records on import.",
-      "D": "The Service Catalog is for ordering services."
+      "A": "The Service Catalog is for ordering services.",
+      "C": "Transform maps move imported data; they don't explore relationships.",
+      "D": "Coalesce matches records on import."
     },
     "references": [
       {
@@ -2507,29 +2507,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Correctness (relationship health)"
+        "text": "Capacity planning"
       },
       {
         "id": "B",
-        "text": "Compliance only"
-      },
-      {
-        "id": "C",
         "text": "They never appear in health metrics"
       },
       {
+        "id": "C",
+        "text": "Compliance only"
+      },
+      {
         "id": "D",
-        "text": "Capacity planning"
+        "text": "Correctness (relationship health)"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Orphaned CIs (no relationships) are a relationship-health/correctness concern — they reduce the CMDB's usefulness for impact analysis. Health metrics specifically surface these for remediation.",
     "distractor_notes": {
-      "B": "Compliance is about conformance to required structure, not orphan relationships specifically.",
-      "C": "Health metrics do surface orphan/relationship issues.",
-      "D": "Capacity planning isn't a CMDB Health measure."
+      "A": "Capacity planning isn't a CMDB Health measure.",
+      "B": "Health metrics do surface orphan/relationship issues.",
+      "C": "Compliance is about conformance to required structure, not orphan relationships specifically."
     },
     "references": [
       {
@@ -2555,29 +2555,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Scored KPIs for the three dimensions."
+        "text": "A catalog of orderable items"
       },
       {
         "id": "B",
-        "text": "A list of open incidents"
-      },
-      {
-        "id": "C",
         "text": "The instance's CPU usage"
       },
       {
+        "id": "C",
+        "text": "Scored KPIs for the three dimensions."
+      },
+      {
         "id": "D",
-        "text": "A catalog of orderable items"
+        "text": "A list of open incidents"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "CMDB Health expresses quality as scored KPIs across completeness, correctness, and compliance, so teams can track improvement over time and target remediation where scores are low.",
     "distractor_notes": {
-      "B": "Open incidents aren't a CMDB quality measure.",
-      "C": "CPU usage is infrastructure monitoring, not CMDB health.",
-      "D": "A catalog lists services to order."
+      "A": "A catalog lists services to order.",
+      "B": "CPU usage is infrastructure monitoring, not CMDB health.",
+      "D": "Open incidents aren't a CMDB quality measure."
     },
     "references": [
       {
@@ -2603,11 +2603,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Work the de-duplication tasks to merge duplicates."
+        "text": "Delete the entire CI class"
       },
       {
         "id": "B",
-        "text": "Delete the entire CI class"
+        "text": "Work the de-duplication tasks to merge duplicates."
       },
       {
         "id": "C",
@@ -2619,11 +2619,11 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Duplicates are resolved by working de-duplication tasks, which let a data manager merge the records into a single authoritative CI. Deleting classes or disabling dashboards hides the problem instead of fixing it.",
     "distractor_notes": {
-      "B": "Deleting a whole class is destructive and unnecessary.",
+      "A": "Deleting a whole class is destructive and unnecessary.",
       "C": "Disabling the dashboard removes visibility, not the duplicates.",
       "D": "Adding duplicates makes the problem worse."
     },
@@ -2659,11 +2659,11 @@
       },
       {
         "id": "C",
-        "text": "Use a coalesce field"
+        "text": "Turn off IRE entirely."
       },
       {
         "id": "D",
-        "text": "Turn off IRE entirely."
+        "text": "Use a coalesce field"
       }
     ],
     "correct": [
@@ -2672,8 +2672,8 @@
     "rationale": "CMDB groups define a targeted subset of CIs, letting health dashboards and remediation focus on a specific service or business unit instead of the whole CMDB.",
     "distractor_notes": {
       "B": "Deleting unrelated CIs is destructive and unrelated to scoping a view.",
-      "C": "Coalesce matches import records.",
-      "D": "Turning off IRE would harm data integrity, not scope a dashboard."
+      "C": "Turning off IRE would harm data integrity, not scope a dashboard.",
+      "D": "Coalesce matches import records."
     },
     "references": [
       {
@@ -2699,29 +2699,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Track KPI scores over time to show improvement."
+        "text": "By measuring email volume"
       },
       {
         "id": "B",
-        "text": "By counting how many users logged in"
-      },
-      {
-        "id": "C",
         "text": "By listing all update sets committed"
       },
       {
+        "id": "C",
+        "text": "Track KPI scores over time to show improvement."
+      },
+      {
         "id": "D",
-        "text": "By measuring email volume"
+        "text": "By counting how many users logged in"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Health KPIs are tracked over time, so you can show that completeness/correctness/compliance scores trended up after remediation — concrete evidence of improvement.",
     "distractor_notes": {
-      "B": "Login counts don't reflect CMDB quality.",
-      "C": "Update set counts track config moves, not data quality.",
-      "D": "Email volume is unrelated to CMDB health."
+      "A": "Email volume is unrelated to CMDB health.",
+      "B": "Update set counts track config moves, not data quality.",
+      "D": "Login counts don't reflect CMDB quality."
     },
     "references": [
       {
@@ -2747,7 +2747,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Saving queries for reuse and sharing"
+        "text": "Scheduling instance upgrades"
       },
       {
         "id": "B",
@@ -2755,21 +2755,21 @@
       },
       {
         "id": "C",
-        "text": "Scheduling instance upgrades"
+        "text": "Sending SLA emails"
       },
       {
         "id": "D",
-        "text": "Sending SLA emails"
+        "text": "Saving queries for reuse and sharing"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Query Builder lets you save complex relationship queries so they can be rerun and shared — useful for repeatable analysis across CI classes.",
     "distractor_notes": {
+      "A": "Upgrades are unrelated to querying.",
       "B": "Query Builder explores data; it doesn't encrypt the CMDB.",
-      "C": "Upgrades are unrelated to querying.",
-      "D": "SLA emails are part of service-level management."
+      "C": "SLA emails are part of service-level management."
     },
     "references": [
       {
@@ -2843,11 +2843,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Populate missing required attributes."
+        "text": "Disable identification rules"
       },
       {
         "id": "B",
-        "text": "Resolve de-duplication tasks."
+        "text": "Populate missing required attributes."
       },
       {
         "id": "C",
@@ -2855,17 +2855,17 @@
       },
       {
         "id": "D",
-        "text": "Disable identification rules"
+        "text": "Resolve de-duplication tasks."
       }
     ],
     "correct": [
-      "A",
-      "B"
+      "B",
+      "D"
     ],
     "rationale": "Filling in required data improves completeness and merging duplicates improves correctness — both raise the health score. Hiding the dashboard or disabling identification rules would mask or worsen the problem.",
     "distractor_notes": {
-      "C": "Hiding the dashboard removes visibility, not the underlying issues.",
-      "D": "Disabling identification rules causes more duplicates, lowering correctness."
+      "A": "Disabling identification rules causes more duplicates, lowering correctness.",
+      "C": "Hiding the dashboard removes visibility, not the underlying issues."
     },
     "references": [
       {

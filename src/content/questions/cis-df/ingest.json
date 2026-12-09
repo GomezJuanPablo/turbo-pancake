@@ -11,29 +11,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Find devices/apps on the network and create their CIs."
+        "text": "To define the CSDM service model"
       },
       {
         "id": "B",
-        "text": "To approve change requests for new hardware"
-      },
-      {
-        "id": "C",
         "text": "To calculate CMDB Health scores"
       },
       {
+        "id": "C",
+        "text": "Find devices/apps on the network and create their CIs."
+      },
+      {
         "id": "D",
-        "text": "To define the CSDM service model"
+        "text": "To approve change requests for new hardware"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Discovery is an ingestion engine: it probes the network, identifies devices, servers, and the software running on them, and creates or updates the corresponding CIs (through IRE). It's one of the main automated ways the CMDB stays populated and current.",
     "distractor_notes": {
-      "B": "Change approval is a Change Management process, not Discovery.",
-      "C": "Health scoring is the Insight layer, not Discovery's job.",
-      "D": "CSDM is a modeling framework; Discovery feeds data into it but doesn't define it."
+      "A": "CSDM is a modeling framework; Discovery feeds data into it but doesn't define it.",
+      "B": "Health scoring is the Insight layer, not Discovery's job.",
+      "D": "Change approval is a Change Management process, not Discovery."
     },
     "references": [
       {
@@ -59,29 +59,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A lightweight in-network app that runs probes for the instance."
-      },
-      {
-        "id": "B",
         "text": "It is a cloud-only service that never touches the customer network"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "It is a CMDB table"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "It is a type of CI relationship"
+      },
+      {
+        "id": "D",
+        "text": "A lightweight in-network app that runs probes for the instance."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "The MID (Management, Instrumentation, and Discovery) Server sits inside the customer's network. It executes probes and patterns against local devices and passes results back to the instance — bridging the cloud instance and on-prem infrastructure without exposing internal systems directly.",
     "distractor_notes": {
-      "B": "The MID Server's whole point is to operate within the customer network.",
-      "C": "It's a runtime component, not a database table.",
-      "D": "It isn't a relationship type; it's an execution agent."
+      "A": "The MID Server's whole point is to operate within the customer network.",
+      "B": "It's a runtime component, not a database table.",
+      "C": "It isn't a relationship type; it's an execution agent."
     },
     "references": [
       {
@@ -107,15 +107,15 @@
     "options": [
       {
         "id": "A",
-        "text": "An IRE integration for third-party data."
-      },
-      {
-        "id": "B",
         "text": "A physical cable connecting two servers"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "A dashboard widget tool."
+      },
+      {
+        "id": "C",
+        "text": "An IRE integration for third-party data."
       },
       {
         "id": "D",
@@ -123,12 +123,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Service Graph Connectors are pre-built integrations that bring external data sources into the CMDB the right way — through IRE, mapped to the correct classes, aligned to CSDM. They standardize third-party ingestion so it respects identification and reconciliation rather than dumping raw data.",
     "distractor_notes": {
-      "B": "It's a software integration, not a physical cable.",
-      "C": "It's an ingestion integration, not a dashboard component.",
+      "A": "It's a software integration, not a physical cable.",
+      "B": "It's an ingestion integration, not a dashboard component.",
       "D": "It has nothing to do with incidents."
     },
     "references": [
@@ -159,7 +159,7 @@
       },
       {
         "id": "B",
-        "text": "So the data loads more slowly"
+        "text": "So Discovery patterns are deleted"
       },
       {
         "id": "C",
@@ -167,7 +167,7 @@
       },
       {
         "id": "D",
-        "text": "So Discovery patterns are deleted"
+        "text": "So the data loads more slowly"
       }
     ],
     "correct": [
@@ -175,9 +175,9 @@
     ],
     "rationale": "IRE is the single front door regardless of source. Routing ingestion through it means every incoming record is matched (no duplicates) and reconciled (no unauthorized overwrites). Bypassing IRE on ingestion is the fastest route to a polluted CMDB.",
     "distractor_notes": {
-      "B": "The benefit is data integrity, not slower loading.",
+      "B": "IRE processing doesn't delete patterns.",
       "C": "IRE and the MID Server serve different roles; IRE doesn't replace the MID Server.",
-      "D": "IRE processing doesn't delete patterns."
+      "D": "The benefit is data integrity, not slower loading."
     },
     "references": [
       {
@@ -203,29 +203,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A guided tool to map data to CMDB."
+        "text": "A change calendar view."
       },
       {
         "id": "B",
-        "text": "A tool for editing email templates"
+        "text": "A guided tool to map data to CMDB."
       },
       {
         "id": "C",
-        "text": "A network packet sniffer"
+        "text": "A tool for editing email templates"
       },
       {
         "id": "D",
-        "text": "A change calendar view."
+        "text": "A network packet sniffer"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "IntegrationHub ETL provides a guided, low-code way to map and transform incoming third-party data onto the right CMDB classes and attributes, then load it through IRE. It's how custom data sources are onboarded cleanly when no packaged connector exists.",
     "distractor_notes": {
-      "B": "It's a data transformation/mapping tool, not an email editor.",
-      "C": "It transforms import data; it isn't a packet capture tool.",
-      "D": "It has nothing to do with change calendars."
+      "A": "It has nothing to do with change calendars.",
+      "C": "It's a data transformation/mapping tool, not an email editor.",
+      "D": "It transforms import data; it isn't a packet capture tool."
     },
     "references": [
       {
@@ -259,11 +259,11 @@
       },
       {
         "id": "C",
-        "text": "Horizontal Discovery only works on printers"
+        "text": "Service Mapping deletes CIs"
       },
       {
         "id": "D",
-        "text": "Service Mapping deletes CIs"
+        "text": "Horizontal Discovery only works on printers"
       }
     ],
     "correct": [
@@ -272,8 +272,8 @@
     "rationale": "Horizontal Discovery scans broadly to populate infrastructure CIs and their direct relationships. Service Mapping works top-down from a defined entry point (like a URL) to trace the specific CIs and dependencies that make up a business service — a targeted, service-centric view rather than a broad sweep.",
     "distractor_notes": {
       "B": "They're complementary but distinct approaches.",
-      "C": "Horizontal Discovery covers a wide range of infrastructure, not just printers.",
-      "D": "Service Mapping builds maps; it doesn't delete CIs."
+      "C": "Service Mapping builds maps; it doesn't delete CIs.",
+      "D": "Horizontal Discovery covers a wide range of infrastructure, not just printers."
     },
     "references": [
       {
@@ -299,11 +299,11 @@
     "options": [
       {
         "id": "A",
-        "text": "The import set stages incoming source rows"
+        "text": "They store user passwords"
       },
       {
         "id": "B",
-        "text": "They approve changes automatically"
+        "text": "The import set stages incoming source rows"
       },
       {
         "id": "C",
@@ -311,17 +311,17 @@
       },
       {
         "id": "D",
-        "text": "They store user passwords"
+        "text": "They approve changes automatically"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Imports use a two-step staging pattern: raw source rows land in an import set table, then a transform map defines how each field maps to the target CMDB table and applies any coalescing/transform logic. For CMDB targets this should route through IRE so identification and reconciliation apply.",
     "distractor_notes": {
-      "B": "Imports load data; they don't approve changes.",
+      "A": "They don't store passwords.",
       "C": "Import sets stage data for loading, not email sending.",
-      "D": "They don't store passwords."
+      "D": "Imports load data; they don't approve changes."
     },
     "references": [
       {
@@ -347,15 +347,15 @@
     "options": [
       {
         "id": "A",
-        "text": "A certified Service Graph Connector on the Store."
-      },
-      {
-        "id": "B",
         "text": "A way to write directly to cmdb_ci with a script"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "A new incident category"
+      },
+      {
+        "id": "C",
+        "text": "A certified Service Graph Connector on the Store."
       },
       {
         "id": "D",
@@ -363,12 +363,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "For popular sources, a certified Service Graph Connector is the preferred path: it's pre-built, IRE-based, and CSDM-aligned, minimizing custom work and ensuring clean ingestion. You only fall back to ETL or custom integration when no suitable connector exists.",
     "distractor_notes": {
-      "B": "Direct scripted writes bypass IRE and CSDM alignment — the opposite of the goal.",
-      "C": "Incident categories are unrelated to CMDB ingestion.",
+      "A": "Direct scripted writes bypass IRE and CSDM alignment — the opposite of the goal.",
+      "B": "Incident categories are unrelated to CMDB ingestion.",
       "D": "A UI policy controls form behavior, not data import."
     },
     "references": [
@@ -395,15 +395,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Declarative probe operations."
-      },
-      {
-        "id": "B",
         "text": "A scheduled email job."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "A CMDB Health threshold"
+      },
+      {
+        "id": "C",
+        "text": "Declarative probe operations."
       },
       {
         "id": "D",
@@ -411,12 +411,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Discovery patterns are declarative definitions — built in Pattern Designer — that specify how to interrogate a target and parse out CI attributes and relationships. They're the maintainable, low-code successor to the older probe-and-sensor scripting approach.",
     "distractor_notes": {
-      "B": "Patterns drive discovery logic, not email scheduling.",
-      "C": "Health thresholds are an Insight concept, not a Discovery pattern.",
+      "A": "Patterns drive discovery logic, not email scheduling.",
+      "B": "Health thresholds are an Insight concept, not a Discovery pattern.",
       "D": "A pattern is discovery logic, not a service object."
     },
     "references": [
@@ -451,11 +451,11 @@
       },
       {
         "id": "C",
-        "text": "The CSDM domain definitions"
+        "text": "The incident SLA policy"
       },
       {
         "id": "D",
-        "text": "The incident SLA policy"
+        "text": "The CSDM domain definitions"
       }
     ],
     "correct": [
@@ -464,8 +464,8 @@
     "rationale": "Credential errors across a subnet point straight at access: the credentials the MID Server uses to authenticate to those devices are missing, wrong, or lack permission. Verifying and fixing the credential configuration is the logical first diagnostic step.",
     "distractor_notes": {
       "B": "Dashboard colors have nothing to do with discovery credentials.",
-      "C": "CSDM domain definitions don't cause credential authentication failures.",
-      "D": "Incident SLAs are unrelated to Discovery access."
+      "C": "Incident SLAs are unrelated to Discovery access.",
+      "D": "CSDM domain definitions don't cause credential authentication failures."
     },
     "references": [
       {
@@ -491,29 +491,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Route the load through IRE."
-      },
-      {
-        "id": "B",
-        "text": "Run the import twice as fast"
-      },
-      {
-        "id": "C",
         "text": "Disable the CMDB Health dashboard"
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "Route the load through IRE."
+      },
+      {
+        "id": "C",
         "text": "Add more columns to the import set table"
+      },
+      {
+        "id": "D",
+        "text": "Run the import twice as fast"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Writing directly to the CI table skips identification, so every run inserts anew — hence the duplicates. The fix is to send the load through IRE (via an IRE-aware transform or the CMDB API) so incoming rows are matched to existing CIs instead of blindly inserted.",
     "distractor_notes": {
-      "B": "Speed doesn't address the missing identification step.",
-      "C": "Disabling the dashboard hides the symptom, not the cause.",
-      "D": "Extra columns don't make the load match existing CIs."
+      "A": "Disabling the dashboard hides the symptom, not the cause.",
+      "C": "Extra columns don't make the load match existing CIs.",
+      "D": "Speed doesn't address the missing identification step."
     },
     "references": [
       {
@@ -539,7 +539,7 @@
     "options": [
       {
         "id": "A",
-        "text": "They are pre-mapped to CMDB classes and use IRE for clean identification"
+        "text": "They eliminate the need for any data source"
       },
       {
         "id": "B",
@@ -547,21 +547,21 @@
       },
       {
         "id": "C",
-        "text": "They eliminate the need for any data source"
+        "text": "They automatically write the company's financial reports"
       },
       {
         "id": "D",
-        "text": "They automatically write the company's financial reports"
+        "text": "They are pre-mapped to CMDB classes and use IRE for clean identification"
       }
     ],
     "correct": [
-      "A",
-      "B"
+      "B",
+      "D"
     ],
     "rationale": "Packaged connectors save effort and risk: the class mapping and IRE integration are already built, and the connector is certified to align with CSDM. You still need the underlying source, and they certainly don't produce financial reports — but they get third-party data in correctly with far less custom work.",
     "distractor_notes": {
-      "C": "Connectors ingest from a source; they don't remove the need for one.",
-      "D": "Financial reporting is entirely unrelated to CMDB connectors."
+      "A": "Connectors ingest from a source; they don't remove the need for one.",
+      "C": "Financial reporting is entirely unrelated to CMDB connectors."
     },
     "references": [
       {
@@ -591,11 +591,11 @@
       },
       {
         "id": "B",
-        "text": "Manually run the data source updates in the correct order each time"
+        "text": "Configure data refresh rules with a specific time period"
       },
       {
         "id": "C",
-        "text": "Configure data refresh rules with a specific time period"
+        "text": "Manually run the data source updates in the correct order each time"
       },
       {
         "id": "D",
@@ -607,8 +607,8 @@
     ],
     "rationale": "When several authorized sources write the same attributes, reconciliation rules with data-source priority decide the winner. The higher-priority source's value is retained, giving deterministic control instead of last-write-wins — exactly the multisource problem reconciliation is built to solve.",
     "distractor_notes": {
-      "B": "Manual ordering doesn't scale and isn't how the platform arbitrates attribute authority.",
-      "C": "Refresh timing controls when sources run, not which value wins on conflict.",
+      "B": "Refresh timing controls when sources run, not which value wins on conflict.",
+      "C": "Manual ordering doesn't scale and isn't how the platform arbitrates attribute authority.",
       "D": "Identification rules resolve identity (which CI), not which source is authoritative for an attribute — that's reconciliation."
     },
     "references": [
@@ -639,11 +639,11 @@
       },
       {
         "id": "B",
-        "text": "A duplicate CI error stops all discovery"
+        "text": "The CI is reclassified to a generic Web Server CI"
       },
       {
         "id": "C",
-        "text": "The CI is reclassified to a generic Web Server CI"
+        "text": "A duplicate CI error stops all discovery"
       },
       {
         "id": "D",
@@ -655,8 +655,8 @@
     ],
     "rationale": "Because the criterion attributes match an existing CI, IRE identifies it as the same record and updates it rather than inserting a new one. That match-and-update behavior is precisely how identification rules prevent duplicates across repeated discoveries.",
     "distractor_notes": {
-      "B": "A successful match isn't an error; IRE updates the matched CI.",
-      "C": "Matching identity doesn't trigger reclassification of the class.",
+      "B": "Matching identity doesn't trigger reclassification of the class.",
+      "C": "A successful match isn't an error; IRE updates the matched CI.",
       "D": "Creating a new CI is what happens when nothing matches — here the criteria match."
     },
     "references": [
@@ -683,29 +683,29 @@
     "options": [
       {
         "id": "A",
-        "text": "IntegrationHub ETL"
+        "text": "The incident form"
       },
       {
         "id": "B",
-        "text": "Integration Hub (spokes/flows)"
-      },
-      {
-        "id": "C",
         "text": "CMDB Integrations Dashboard"
       },
       {
+        "id": "C",
+        "text": "Integration Hub (spokes/flows)"
+      },
+      {
         "id": "D",
-        "text": "The incident form"
+        "text": "IntegrationHub ETL"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Service Graph Connectors are built on IntegrationHub ETL, and the ETL interface is where the field-to-field mappings (source attribute to CMDB class/attribute) are defined and reviewed. That's the guided view an admin opens to inspect how imported data was mapped.",
     "distractor_notes": {
-      "B": "IntegrationHub provides spokes/flows for actions; the ETL mapping view is the specific tool for CMDB field mappings.",
-      "C": "There isn't a generic 'CMDB Integrations Dashboard' that exposes the ETL field mappings; ETL itself does.",
-      "D": "The incident form is unrelated to import mappings."
+      "A": "The incident form is unrelated to import mappings.",
+      "B": "There isn't a generic 'CMDB Integrations Dashboard' that exposes the ETL field mappings; ETL itself does.",
+      "C": "IntegrationHub provides spokes/flows for actions; the ETL mapping view is the specific tool for CMDB field mappings."
     },
     "references": [
       {
@@ -731,29 +731,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The SCCM Service Graph Connector"
-      },
-      {
-        "id": "B",
-        "text": "An import set with a JDBC data source and custom transform maps"
-      },
-      {
-        "id": "C",
         "text": "IntegrationHub ETL built from scratch with the Robust Transform Engine"
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "The SCCM Service Graph Connector"
+      },
+      {
+        "id": "C",
         "text": "The SCCM Usage Metering spoke"
+      },
+      {
+        "id": "D",
+        "text": "An import set with a JDBC data source and custom transform maps"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "For a well-known source like SCCM, the certified Service Graph Connector is the fastest path to value: the class mappings, IRE integration, and CSDM alignment are pre-built. Custom import sets or ground-up ETL work all require significant configuration the connector already provides.",
     "distractor_notes": {
-      "B": "A JDBC import with custom transforms is more build-and-maintain effort than a packaged connector.",
-      "C": "Building ETL from scratch is flexible but slower to value than the ready-made connector.",
-      "D": "Usage metering is a different function, not a CMDB ingestion connector for computer CIs."
+      "A": "Building ETL from scratch is flexible but slower to value than the ready-made connector.",
+      "C": "Usage metering is a different function, not a CMDB ingestion connector for computer CIs.",
+      "D": "A JDBC import with custom transforms is more build-and-maintain effort than a packaged connector."
     },
     "references": [
       {
@@ -779,29 +779,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Customized SCCM connector mapping is skipped on upgrade."
+        "text": "The customization is fully supported and auto-merged on upgrade"
       },
       {
         "id": "B",
-        "text": "The connector's scheduled jobs are deleted automatically"
+        "text": "Customized SCCM connector mapping is skipped on upgrade."
       },
       {
         "id": "C",
-        "text": "The data source for the connector is marked Inactive"
+        "text": "The connector's scheduled jobs are deleted automatically"
       },
       {
         "id": "D",
-        "text": "The customization is fully supported and auto-merged on upgrade"
+        "text": "The data source for the connector is marked Inactive"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Customizing a connector's out-of-box mappings/queries means those records are no longer the shipped version, so connector updates that touch them are skipped on upgrade to avoid overwriting your changes. Customizations also fall outside ServiceNow support, which is the trade-off for modifying a packaged connector.",
     "distractor_notes": {
-      "B": "Changing the query doesn't delete scheduled jobs.",
-      "C": "The data source isn't auto-deactivated by editing a query.",
-      "D": "Customizations are not auto-merged and are customer-supported, not vendor-supported."
+      "A": "Customizations are not auto-merged and are customer-supported, not vendor-supported.",
+      "C": "Changing the query doesn't delete scheduled jobs.",
+      "D": "The data source isn't auto-deactivated by editing a query."
     },
     "references": [
       {
@@ -831,15 +831,15 @@
       },
       {
         "id": "B",
-        "text": "Set coalesce on two fields in the transform map and write directly to the CI table"
+        "text": "Disable the transform map"
       },
       {
         "id": "C",
-        "text": "Manually delete duplicates after each import"
+        "text": "Set coalesce on two fields in the transform map and write directly to the CI table"
       },
       {
         "id": "D",
-        "text": "Disable the transform map"
+        "text": "Manually delete duplicates after each import"
       }
     ],
     "correct": [
@@ -847,9 +847,9 @@
     ],
     "rationale": "To get identification (and thus duplicate prevention) from a transform map, route the load through IRE using the CMDBTransformUtil script API. That applies the class's identifier entries during the import so incoming rows match existing CIs instead of inserting new ones.",
     "distractor_notes": {
-      "B": "Coalescing on a couple of fields and writing straight to the CI table bypasses IRE's full identification and still risks duplicates.",
-      "C": "Cleaning up after the fact treats the symptom, not the cause.",
-      "D": "Disabling the transform map stops the import entirely rather than fixing duplication."
+      "B": "Disabling the transform map stops the import entirely rather than fixing duplication.",
+      "C": "Coalescing on a couple of fields and writing straight to the CI table bypasses IRE's full identification and still risks duplicates.",
+      "D": "Cleaning up after the fact treats the symptom, not the cause."
     },
     "references": [
       {
@@ -879,7 +879,7 @@
       },
       {
         "id": "B",
-        "text": "Observability"
+        "text": "Spreadsheet Macros"
       },
       {
         "id": "C",
@@ -887,17 +887,17 @@
       },
       {
         "id": "D",
-        "text": "Spreadsheet Macros"
+        "text": "Observability"
       }
     ],
     "correct": [
       "A",
-      "B"
+      "D"
     ],
     "rationale": "Service Graph Connectors are organized into categories such as Cloud (AWS, Azure, GCP) and Observability (monitoring/event sources). These group the certified connectors by the kind of source they ingest. 'Workflow Automation' and 'Spreadsheet Macros' aren't connector categories.",
     "distractor_notes": {
-      "C": "Workflow Automation isn't a Service Graph Connector category.",
-      "D": "Spreadsheet Macros is not a connector category at all."
+      "B": "Spreadsheet Macros is not a connector category at all.",
+      "C": "Workflow Automation isn't a Service Graph Connector category."
     },
     "references": [
       {
@@ -923,11 +923,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Discovery"
+        "text": "Service Mapping"
       },
       {
         "id": "B",
-        "text": "Service Mapping"
+        "text": "Discovery"
       },
       {
         "id": "C",
@@ -971,7 +971,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The customized mappings are not supported by ServiceNow"
+        "text": "The connector will not run until a change request is attached to each mapping"
       },
       {
         "id": "B",
@@ -979,21 +979,21 @@
       },
       {
         "id": "C",
-        "text": "The connector will not run until a change request is attached to each mapping"
+        "text": "Customizations are guaranteed to survive every future upgrade untouched"
       },
       {
         "id": "D",
-        "text": "Customizations are guaranteed to survive every future upgrade untouched"
+        "text": "The customized mappings are not supported by ServiceNow"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Once you deviate from the certified, out-of-box mappings, those customizations sit outside ServiceNow's support boundary and you own their upkeep — including reconciling them with future connector updates. That support trade-off is the key thing to weigh before customizing a packaged connector.",
     "distractor_notes": {
+      "A": "No per-mapping change-request gate is imposed on execution.",
       "B": "Customization doesn't certify fields; if anything it moves them outside the certified set.",
-      "C": "No per-mapping change-request gate is imposed on execution.",
-      "D": "Customizations are not guaranteed to survive upgrades; related updates may be skipped."
+      "C": "Customizations are not guaranteed to survive upgrades; related updates may be skipped."
     },
     "references": [
       {
@@ -1019,11 +1019,11 @@
     "options": [
       {
         "id": "A",
-        "text": "It integrates third-party data into the CMDB"
+        "text": "It is only able to import Microsoft SCCM data"
       },
       {
         "id": "B",
-        "text": "It uses the IRE to process and integrate data into the CMDB"
+        "text": "It integrates third-party data into the CMDB"
       },
       {
         "id": "C",
@@ -1031,17 +1031,17 @@
       },
       {
         "id": "D",
-        "text": "It is only able to import Microsoft SCCM data"
+        "text": "It uses the IRE to process and integrate data into the CMDB"
       }
     ],
     "correct": [
-      "A",
-      "B"
+      "B",
+      "D"
     ],
     "rationale": "IntegrationHub ETL is a guided transform-and-load tool: it brings third-party data into CMDB (or non-CMDB) tables and, for CMDB targets, processes it through IRE so identification and reconciliation apply. It does not perform discovery, and it's not limited to a single source like SCCM.",
     "distractor_notes": {
-      "C": "Discovery collects infrastructure data; ETL transforms and loads supplied data — it doesn't probe the network.",
-      "D": "ETL works with many sources, not just SCCM."
+      "A": "ETL works with many sources, not just SCCM.",
+      "C": "Discovery collects infrastructure data; ETL transforms and loads supplied data — it doesn't probe the network."
     },
     "references": [
       {
@@ -1071,7 +1071,7 @@
       },
       {
         "id": "B",
-        "text": "To ingest data from multiple sources using import sets"
+        "text": "To approve change requests for CIs"
       },
       {
         "id": "C",
@@ -1079,7 +1079,7 @@
       },
       {
         "id": "D",
-        "text": "To approve change requests for CIs"
+        "text": "To ingest data from multiple sources using import sets"
       }
     ],
     "correct": [
@@ -1087,9 +1087,9 @@
     ],
     "rationale": "CMDB 360 / Multisource CMDB is an analysis and visibility tool: it shows, per attribute, what each source reported and how values were reconciled, so managers can spot conflicts and gaps across sources. It isn't itself an ingestion mechanism or a discovery tool.",
     "distractor_notes": {
-      "B": "Import sets are an ingestion method; Multisource CMDB analyzes the resulting multi-source data.",
+      "B": "Change approval is unrelated to multisource visibility.",
       "C": "Discovery probes the network; Multisource CMDB inspects already-ingested data.",
-      "D": "Change approval is unrelated to multisource visibility."
+      "D": "Import sets are an ingestion method; Multisource CMDB analyzes the resulting multi-source data."
     },
     "references": [
       {
@@ -1115,7 +1115,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Gaps in attribute data across sources."
+        "text": "The corporate travel budget"
       },
       {
         "id": "B",
@@ -1127,17 +1127,17 @@
       },
       {
         "id": "D",
-        "text": "The corporate travel budget"
+        "text": "Gaps in attribute data across sources."
       }
     ],
     "correct": [
-      "A",
-      "B"
+      "B",
+      "D"
     ],
     "rationale": "Multisource analysis is about reconciling what each source says: it surfaces where sources disagree on an attribute's value and where a source leaves attributes empty (gaps). Those two insights drive both reconciliation tuning and source-coverage decisions. Temperatures and budgets are unrelated.",
     "distractor_notes": {
-      "C": "Hardware temperature is an operational metric, not a multisource data insight.",
-      "D": "Travel budgets have nothing to do with CMDB data."
+      "A": "Travel budgets have nothing to do with CMDB data.",
+      "C": "Hardware temperature is an operational metric, not a multisource data insight."
     },
     "references": [
       {
@@ -1163,29 +1163,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Scan (port scan) → Classify → Identify → Explore"
+        "text": "Map → Tag → Approve → Close"
       },
       {
         "id": "B",
-        "text": "Explore → Identify → Classify → Scan"
+        "text": "Scan (port scan) → Classify → Identify → Explore"
       },
       {
         "id": "C",
-        "text": "Certify → Reconcile → Archive → Destroy"
+        "text": "Explore → Identify → Classify → Scan"
       },
       {
         "id": "D",
-        "text": "Map → Tag → Approve → Close"
+        "text": "Certify → Reconcile → Archive → Destroy"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Horizontal Discovery proceeds: a port scan (Shazzam) finds open ports, Classify determines the device type, Identify matches/creates the CI via IRE, and Explore gathers detailed attributes and relationships. The order matters because each phase sets up the next.",
     "distractor_notes": {
-      "B": "That's the phases reversed; you can't explore a device before scanning and classifying it.",
-      "C": "Those are lifecycle/governance actions, not Discovery phases.",
-      "D": "Map/Tag/Approve/Close aren't the horizontal Discovery phases."
+      "A": "Map/Tag/Approve/Close aren't the horizontal Discovery phases.",
+      "C": "That's the phases reversed; you can't explore a device before scanning and classifying it.",
+      "D": "Those are lifecycle/governance actions, not Discovery phases."
     },
     "references": [
       {
@@ -1211,7 +1211,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Tag-based service mapping"
+        "text": "Manual CI creation"
       },
       {
         "id": "B",
@@ -1219,7 +1219,7 @@
       },
       {
         "id": "C",
-        "text": "Manual CI creation"
+        "text": "Tag-based service mapping"
       },
       {
         "id": "D",
@@ -1227,12 +1227,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Tag-based mapping ingests cloud resource tags to assemble services automatically — fast and well-suited to dynamic cloud estates, though it depends entirely on disciplined tagging. Top-down mapping is more precise but pattern-driven from an entry point; it isn't the tag-driven method described.",
     "distractor_notes": {
+      "A": "Manual creation is the opposite of automatic tag-based building.",
       "B": "Top-down mapping traces dependencies from an entry point via patterns, not from resource tags.",
-      "C": "Manual creation is the opposite of automatic tag-based building.",
       "D": "Import set coalescing is a load mechanism, not a service-mapping approach."
     },
     "references": [
@@ -1267,11 +1267,11 @@
       },
       {
         "id": "C",
-        "text": "The knowledge base"
+        "text": "The survey designer"
       },
       {
         "id": "D",
-        "text": "The survey designer"
+        "text": "The knowledge base"
       }
     ],
     "correct": [
@@ -1280,8 +1280,8 @@
     "rationale": "Service Graph Connector Central surfaces source insight within the CMDB Workspace, where configuration managers already monitor health and governance. Centralizing source visibility there keeps data-quality and source management in one role-based place.",
     "distractor_notes": {
       "B": "The incident workspace is for ITSM incidents, not CMDB source insight.",
-      "C": "The knowledge base holds articles, not connector source data.",
-      "D": "The survey designer builds surveys, not source dashboards."
+      "C": "The survey designer builds surveys, not source dashboards.",
+      "D": "The knowledge base holds articles, not connector source data."
     },
     "references": [
       {
@@ -1307,11 +1307,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Service Graph Connectors"
+        "text": "Manual CI entry"
       },
       {
         "id": "B",
-        "text": "Agent Client Collector with custom data collection"
+        "text": "Service Graph Connectors"
       },
       {
         "id": "C",
@@ -1319,17 +1319,17 @@
       },
       {
         "id": "D",
-        "text": "Manual CI entry"
+        "text": "Agent Client Collector with custom data collection"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "For an enterprise source like SCCM, the certified Service Graph Connector delivers value fastest because the integration, mappings, and IRE handling are pre-built. Agent Client Collector requires deploying and configuring agents, and hand-built imports or manual entry are slower and more error-prone.",
     "distractor_notes": {
-      "B": "Agent Client Collector needs agent deployment and configuration — more setup than a packaged connector.",
+      "A": "Manual entry doesn't scale and is the slowest, least reliable option.",
       "C": "Hand-built import sets require significant mapping/transform work.",
-      "D": "Manual entry doesn't scale and is the slowest, least reliable option."
+      "D": "Agent Client Collector needs agent deployment and configuration — more setup than a packaged connector."
     },
     "references": [
       {
@@ -1363,11 +1363,11 @@
       },
       {
         "id": "C",
-        "text": "ETL probes the network and Discovery only loads files"
+        "text": "Neither writes to the CMDB"
       },
       {
         "id": "D",
-        "text": "Neither writes to the CMDB"
+        "text": "ETL probes the network and Discovery only loads files"
       }
     ],
     "correct": [
@@ -1376,8 +1376,8 @@
     "rationale": "Discovery goes out and interrogates devices to gather CI data; IntegrationHub ETL takes data from a source and maps/loads it (through IRE for CMDB targets). One collects by probing, the other transforms what's handed to it — different jobs that complement each other.",
     "distractor_notes": {
       "B": "Only Discovery actively probes; ETL does not.",
-      "C": "Reversed — Discovery probes, ETL transforms/loads.",
-      "D": "Both can result in CMDB writes; the claim is false."
+      "C": "Both can result in CMDB writes; the claim is false.",
+      "D": "Reversed — Discovery probes, ETL transforms/loads."
     },
     "references": [
       {
@@ -1403,29 +1403,29 @@
     "options": [
       {
         "id": "A",
-        "text": "No — CI data can come from many sources, and rules use any."
-      },
-      {
-        "id": "B",
         "text": "Yes — it only works when ITOM Discovery is licensed and running"
       },
       {
+        "id": "B",
+        "text": "No — CI data can come from many sources, and rules use any."
+      },
+      {
         "id": "C",
-        "text": "Yes — it requires all data to come from a single source"
+        "text": "No — but it disables all other data sources"
       },
       {
         "id": "D",
-        "text": "No — but it disables all other data sources"
+        "text": "Yes — it requires all data to come from a single source"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Multisource CMDB is source-agnostic: it analyzes and reconciles data from whatever sources feed the CMDB — Discovery, connectors, imports, integrations — and its reconciliation rules can reference any discovery source. It's not gated on owning ITOM Discovery.",
     "distractor_notes": {
-      "B": "Discovery is one possible source, not a prerequisite for Multisource CMDB.",
-      "C": "The whole point is handling multiple sources, not a single one.",
-      "D": "It doesn't disable other sources; it embraces them."
+      "A": "Discovery is one possible source, not a prerequisite for Multisource CMDB.",
+      "C": "It doesn't disable other sources; it embraces them.",
+      "D": "The whole point is handling multiple sources, not a single one."
     },
     "references": [
       {
@@ -1451,29 +1451,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Saved queries"
-      },
-      {
-        "id": "B",
-        "text": "Scripted queries"
-      },
-      {
-        "id": "C",
         "text": "Email rules"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Survey responses"
+      },
+      {
+        "id": "C",
+        "text": "Scripted queries"
+      },
+      {
+        "id": "D",
+        "text": "Saved queries"
       }
     ],
     "correct": [
-      "A",
-      "B"
+      "C",
+      "D"
     ],
     "rationale": "CMDB Group membership can be defined with saved queries (filter-based) or scripted queries (logic-based) so the group dynamically reflects the CIs that match. Email rules and survey responses aren't mechanisms for defining CI group membership.",
     "distractor_notes": {
-      "C": "Email rules route messages; they don't define CI group membership.",
-      "D": "Survey responses are unrelated to CMDB group definition."
+      "A": "Email rules route messages; they don't define CI group membership.",
+      "B": "Survey responses are unrelated to CMDB group definition."
     },
     "references": [
       {
@@ -1499,7 +1499,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The number of map levels can be changed."
+        "text": "The map can be zoomed in and out"
       },
       {
         "id": "B",
@@ -1507,7 +1507,7 @@
       },
       {
         "id": "C",
-        "text": "The map can be zoomed in and out"
+        "text": "The number of map levels can be changed."
       },
       {
         "id": "D",
@@ -1515,12 +1515,12 @@
       }
     ],
     "correct": [
-      "A",
-      "B"
+      "B",
+      "C"
     ],
     "rationale": "Unified Map adds control over how much of the dependency graph you see: you can set how many levels render and filter nodes to the user's preferences, cutting noise on large maps. Zooming is a basic capability common to both maps, and sending approvals isn't a map function.",
     "distractor_notes": {
-      "C": "Zoom is available in both maps, so it isn't an additional capability.",
+      "A": "Zoom is available in both maps, so it isn't an additional capability.",
       "D": "Maps visualize dependencies; they don't send approval emails."
     },
     "references": [
@@ -1547,29 +1547,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The Robust Transform Engine"
-      },
-      {
-        "id": "B",
-        "text": "The email notification engine"
-      },
-      {
-        "id": "C",
         "text": "The workflow approval engine"
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "The Robust Transform Engine"
+      },
+      {
+        "id": "C",
         "text": "The survey engine"
+      },
+      {
+        "id": "D",
+        "text": "The email notification engine"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "IntegrationHub ETL leverages the Robust Transform Engine to handle large-scale transform-and-load operations efficiently, mapping source records to target tables (and through IRE for CMDB targets). The notification, approval, and survey engines serve unrelated platform functions.",
     "distractor_notes": {
-      "B": "The notification engine sends messages, not data transforms.",
-      "C": "The approval engine governs approvals, not ETL loading.",
-      "D": "The survey engine builds surveys, not data pipelines."
+      "A": "The approval engine governs approvals, not ETL loading.",
+      "C": "The survey engine builds surveys, not data pipelines.",
+      "D": "The notification engine sends messages, not data transforms."
     },
     "references": [
       {
@@ -1603,11 +1603,11 @@
       },
       {
         "id": "C",
-        "text": "Write a custom script per source to bypass IRE"
+        "text": "Allow each source to write directly to cmdb_ci"
       },
       {
         "id": "D",
-        "text": "Allow each source to write directly to cmdb_ci"
+        "text": "Write a custom script per source to bypass IRE"
       }
     ],
     "correct": [
@@ -1616,8 +1616,8 @@
     "rationale": "Consistency across sources comes from shared identification and reconciliation rules: every source is matched by the same identifiers and arbitrated by the same reconciliation logic, so you get one CI per real item with standardized classification. Per-source classes or IRE bypasses reintroduce duplicates and drift.",
     "distractor_notes": {
       "B": "Per-source classes guarantee inconsistency and fragmentation.",
-      "C": "Bypassing IRE with custom scripts removes the duplicate-prevention guardrail.",
-      "D": "Direct writes to the CI table skip identification entirely."
+      "C": "Direct writes to the CI table skip identification entirely.",
+      "D": "Bypassing IRE with custom scripts removes the duplicate-prevention guardrail."
     },
     "references": [
       {
@@ -1643,29 +1643,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Reachability and credentials to the targets."
-      },
-      {
-        "id": "B",
-        "text": "The CMDB Health dashboard color scheme"
-      },
-      {
-        "id": "C",
         "text": "The CSDM domain assignments"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "The incident assignment rules"
+      },
+      {
+        "id": "C",
+        "text": "The CMDB Health dashboard color scheme"
+      },
+      {
+        "id": "D",
+        "text": "Reachability and credentials to the targets."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "If the MID Server is healthy but probes time out across a whole datacenter, the usual culprit is connectivity — blocked ports/firewall or routing — or credentials that prevent authenticated probes. Verifying the MID Server can actually reach and authenticate to the targets is the logical first step.",
     "distractor_notes": {
-      "B": "Dashboard colors don't affect probe connectivity.",
-      "C": "CSDM domain assignments don't cause probe timeouts.",
-      "D": "Incident assignment rules are unrelated to Discovery connectivity."
+      "A": "CSDM domain assignments don't cause probe timeouts.",
+      "B": "Incident assignment rules are unrelated to Discovery connectivity.",
+      "C": "Dashboard colors don't affect probe connectivity."
     },
     "references": [
       {
@@ -1691,11 +1691,11 @@
     "options": [
       {
         "id": "A",
-        "text": "A certified Service Graph Connector"
+        "text": "A direct Table API insert into cmdb_ci"
       },
       {
         "id": "B",
-        "text": "A direct Table API insert into cmdb_ci"
+        "text": "A vendor-provided integration that writes straight to CI tables without IRE"
       },
       {
         "id": "C",
@@ -1703,17 +1703,17 @@
       },
       {
         "id": "D",
-        "text": "A vendor-provided integration that writes straight to CI tables without IRE"
+        "text": "A certified Service Graph Connector"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Certified Service Graph Connectors are the recommended path: they're pre-mapped, run through IRE, and are aligned to CSDM, so third-party data lands cleanly with minimal custom work. Direct API inserts, manual entry, or non-IRE vendor writes all skip the identification/reconciliation that keep the CMDB trustworthy.",
     "distractor_notes": {
-      "B": "A direct Table API insert bypasses IRE and risks duplicates and overwrites.",
-      "C": "Manual entry doesn't scale and lacks any automated quality control.",
-      "D": "Writing straight to CI tables without IRE is exactly what to avoid."
+      "A": "A direct Table API insert bypasses IRE and risks duplicates and overwrites.",
+      "B": "Writing straight to CI tables without IRE is exactly what to avoid.",
+      "C": "Manual entry doesn't scale and lacks any automated quality control."
     },
     "references": [
       {
@@ -1739,7 +1739,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Agent Client Collector (ACC) agent."
+        "text": "Manual CI entry only here."
       },
       {
         "id": "B",
@@ -1747,21 +1747,21 @@
       },
       {
         "id": "C",
-        "text": "Manual CI entry only here."
+        "text": "Disabling the MID Server"
       },
       {
         "id": "D",
-        "text": "Disabling the MID Server"
+        "text": "Agent Client Collector (ACC) agent."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Agent Client Collector puts a lightweight agent on the endpoint, which is ideal when devices can't be reached by agentless probes or live in restricted zones where opening polling access is undesirable. The agent reports data out rather than requiring the platform to reach in.",
     "distractor_notes": {
+      "A": "Manual entry doesn't scale and isn't an automated collection method.",
       "B": "Service Mapping traces service dependencies; it isn't an endpoint data-collection method for unreachable devices.",
-      "C": "Manual entry doesn't scale and isn't an automated collection method.",
-      "D": "Disabling the MID Server removes ingestion capability rather than solving reachability."
+      "C": "Disabling the MID Server removes ingestion capability rather than solving reachability."
     },
     "references": [
       {
@@ -1787,29 +1787,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A scheduled data import via IRE that updates the attributes."
+        "text": "Deleting the CIs that lack serial numbers"
       },
       {
         "id": "B",
-        "text": "Manually typing each serial number once"
-      },
-      {
-        "id": "C",
         "text": "Running Discovery more frequently even though it cannot see the data"
       },
       {
+        "id": "C",
+        "text": "Manually typing each serial number once"
+      },
+      {
         "id": "D",
-        "text": "Deleting the CIs that lack serial numbers"
+        "text": "A scheduled data import via IRE that updates the attributes."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "When data exists in an external source but is non-discoverable, a scheduled import is the right pattern: bring the file in on a cadence and update the CIs (through IRE so identification applies). Re-running Discovery can't surface data it fundamentally can't see, and manual entry won't scale.",
     "distractor_notes": {
-      "B": "Manual entry is unsustainable for ongoing accuracy across many CIs.",
-      "C": "More frequent Discovery doesn't help with data Discovery can't collect.",
-      "D": "Deleting CIs destroys real records instead of enriching them."
+      "A": "Deleting CIs destroys real records instead of enriching them.",
+      "B": "More frequent Discovery doesn't help with data Discovery can't collect.",
+      "C": "Manual entry is unsustainable for ongoing accuracy across many CIs."
     },
     "references": [
       {
@@ -1835,15 +1835,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Detect open ports to classify the device."
+        "text": "To calculate CMDB Health scores"
       },
       {
         "id": "B",
-        "text": "To archive retired CIs"
+        "text": "Detect open ports to classify the device."
       },
       {
         "id": "C",
-        "text": "To calculate CMDB Health scores"
+        "text": "To archive retired CIs"
       },
       {
         "id": "D",
@@ -1851,12 +1851,12 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "The Shazzam port scan probes target IPs to see which ports respond, which tells Discovery what kind of device it's likely dealing with. That open-port signature feeds the Classify phase, which then drives identification and exploration.",
     "distractor_notes": {
-      "B": "Archiving is a Data Manager lifecycle action, not a Discovery phase.",
-      "C": "Health scoring is the Insight layer, not part of port scanning.",
+      "A": "Health scoring is the Insight layer, not part of port scanning.",
+      "C": "Archiving is a Data Manager lifecycle action, not a Discovery phase.",
       "D": "Change approval is unrelated to Discovery's scan phase."
     },
     "references": [
@@ -1883,7 +1883,7 @@
     "options": [
       {
         "id": "A",
-        "text": "In the platform Credentials store"
+        "text": "In the knowledge base"
       },
       {
         "id": "B",
@@ -1895,17 +1895,17 @@
       },
       {
         "id": "D",
-        "text": "In the knowledge base"
+        "text": "In the platform Credentials store"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Credentials are stored centrally in the platform Credentials store and retrieved securely by the MID Server (using affinity/aliases to pick the right one per target). Centralizing them keeps secrets out of patterns and lets you rotate and govern access in one place.",
     "distractor_notes": {
+      "A": "The knowledge base holds articles, not credentials.",
       "B": "Hard-coding credentials into patterns is insecure and unmanageable.",
-      "C": "The incident table stores incidents, not discovery credentials.",
-      "D": "The knowledge base holds articles, not credentials."
+      "C": "The incident table stores incidents, not discovery credentials."
     },
     "references": [
       {
@@ -1935,15 +1935,15 @@
       },
       {
         "id": "B",
-        "text": "The business owner of the CI"
+        "text": "The retirement date of the CI"
       },
       {
         "id": "C",
-        "text": "The CMDB Health score"
+        "text": "The business owner of the CI"
       },
       {
         "id": "D",
-        "text": "The retirement date of the CI"
+        "text": "The CMDB Health score"
       }
     ],
     "correct": [
@@ -1951,9 +1951,9 @@
     ],
     "rationale": "Classify uses the scan results to decide what kind of device a target is, which selects the right identifier and pattern for the Identify and Explore phases. Getting classification right is what lets Discovery apply class-appropriate logic rather than a generic guess.",
     "distractor_notes": {
-      "B": "Business ownership is a governance attribute, not what Classify determines.",
-      "C": "Health scoring is separate from the Discovery classify step.",
-      "D": "Retirement dates are lifecycle data, not a classification output."
+      "B": "Retirement dates are lifecycle data, not a classification output.",
+      "C": "Business ownership is a governance attribute, not what Classify determines.",
+      "D": "Health scoring is separate from the Discovery classify step."
     },
     "references": [
       {
@@ -1979,29 +1979,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Use certified Cloud Service Graph Connectors / Cloud Discovery."
+        "text": "Ignore cloud resources entirely"
       },
       {
         "id": "B",
-        "text": "Manually create a CI for every cloud resource"
-      },
-      {
-        "id": "C",
         "text": "Write each resource directly to cmdb_ci via a one-off script"
       },
       {
+        "id": "C",
+        "text": "Use certified Cloud Service Graph Connectors / Cloud Discovery."
+      },
+      {
         "id": "D",
-        "text": "Ignore cloud resources entirely"
+        "text": "Manually create a CI for every cloud resource"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Cloud estates are large and dynamic, so the supported path is the certified Cloud connectors / Cloud Discovery for AWS, Azure, and GCP — pre-built, IRE-based, and kept current. Manual creation or one-off scripts can't keep pace with cloud churn and skip IRE governance.",
     "distractor_notes": {
-      "B": "Manual creation cannot keep up with elastic cloud resources.",
-      "C": "Direct scripted writes bypass IRE and break at the next change.",
-      "D": "Ignoring cloud leaves a major part of the estate out of the CMDB."
+      "A": "Ignoring cloud leaves a major part of the estate out of the CMDB.",
+      "B": "Direct scripted writes bypass IRE and break at the next change.",
+      "D": "Manual creation cannot keep up with elastic cloud resources."
     },
     "references": [
       {
@@ -2027,29 +2027,29 @@
     "options": [
       {
         "id": "A",
-        "text": "How and where to retrieve the import data."
-      },
-      {
-        "id": "B",
         "text": "The CMDB Health threshold"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "The retirement policy for CIs"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "The incident priority matrix"
+      },
+      {
+        "id": "D",
+        "text": "How and where to retrieve the import data."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "A Data Source record specifies the connection and format for retrieving import data — a file, JDBC query, REST/SOAP endpoint, and so on. It feeds the import set staging table, after which a transform map (ideally via IRE) moves the data to the target CMDB tables.",
     "distractor_notes": {
-      "B": "Health thresholds are an Insight setting, not part of a data source.",
-      "C": "Retirement policy is a Data Manager concern.",
-      "D": "Incident priority is unrelated to import data sources."
+      "A": "Health thresholds are an Insight setting, not part of a data source.",
+      "B": "Retirement policy is a Data Manager concern.",
+      "C": "Incident priority is unrelated to import data sources."
     },
     "references": [
       {
@@ -2079,15 +2079,15 @@
       },
       {
         "id": "B",
-        "text": "CMDB Data Manager destroy policy"
-      },
-      {
-        "id": "C",
         "text": "A data certification campaign"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "A CMDB Health dashboard export"
+      },
+      {
+        "id": "D",
+        "text": "CMDB Data Manager destroy policy"
       }
     ],
     "correct": [
@@ -2095,9 +2095,9 @@
     ],
     "rationale": "Quick Discovery runs an on-demand scan against a single IP, which is exactly the tool for troubleshooting why one target isn't being created or updated — you get immediate, focused results without waiting for the next scheduled run.",
     "distractor_notes": {
-      "B": "A destroy policy removes CIs; it doesn't troubleshoot discovery of one host.",
-      "C": "Certification verifies existing data; it doesn't probe a target.",
-      "D": "Exporting a health dashboard doesn't run discovery."
+      "B": "Certification verifies existing data; it doesn't probe a target.",
+      "C": "Exporting a health dashboard doesn't run discovery.",
+      "D": "A destroy policy removes CIs; it doesn't troubleshoot discovery of one host."
     },
     "references": [
       {
@@ -2123,7 +2123,7 @@
     "options": [
       {
         "id": "A",
-        "text": "A 'Runs on' relationship between app and host."
+        "text": "A knowledge article for the server"
       },
       {
         "id": "B",
@@ -2131,21 +2131,21 @@
       },
       {
         "id": "C",
-        "text": "A knowledge article for the server"
+        "text": "A change request for the application"
       },
       {
         "id": "D",
-        "text": "A change request for the application"
+        "text": "A 'Runs on' relationship between app and host."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Discovery doesn't just create CIs — it wires them together, creating relationships like 'Runs on::Runs' between an application and the server hosting it. Those relationships are what later feed dependency views and service maps, which is much of the CMDB's value.",
     "distractor_notes": {
+      "A": "It doesn't author knowledge articles.",
       "B": "Discovery creates CIs and relationships, not incidents.",
-      "C": "It doesn't author knowledge articles.",
-      "D": "It doesn't open change requests as part of discovery."
+      "C": "It doesn't open change requests as part of discovery."
     },
     "references": [
       {
@@ -2175,15 +2175,15 @@
       },
       {
         "id": "B",
-        "text": "Use a domain administrator account shared across all teams"
-      },
-      {
-        "id": "C",
         "text": "Embed plaintext credentials in each pattern"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Disable credentials so probes run anonymously"
+      },
+      {
+        "id": "D",
+        "text": "Use a domain administrator account shared across all teams"
       }
     ],
     "correct": [
@@ -2191,9 +2191,9 @@
     ],
     "rationale": "Discovery should follow least privilege: credentials scoped to exactly the read access probes require, stored centrally, and rotated. Over-privileged shared admin accounts and embedded plaintext secrets are security risks, and anonymous probing simply can't collect the authenticated detail Discovery needs.",
     "distractor_notes": {
-      "B": "A shared domain admin account is excessive privilege and a security liability.",
-      "C": "Plaintext credentials in patterns are insecure and unmanageable.",
-      "D": "Most useful discovery requires authentication; anonymous probes collect little."
+      "B": "Plaintext credentials in patterns are insecure and unmanageable.",
+      "C": "Most useful discovery requires authentication; anonymous probes collect little.",
+      "D": "A shared domain admin account is excessive privilege and a security liability."
     },
     "references": [
       {
@@ -2219,11 +2219,11 @@
     "options": [
       {
         "id": "A",
-        "text": "A Service Graph Connector"
+        "text": "A hand-built outbound REST script"
       },
       {
         "id": "B",
-        "text": "A hand-built outbound REST script"
+        "text": "A Service Graph Connector"
       },
       {
         "id": "C",
@@ -2235,11 +2235,11 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Service Graph Connectors are certified, prebuilt integrations that bring third-party data into the CMDB through IRE, minimizing custom mapping and maintenance. They're the recommended path for supported sources.",
     "distractor_notes": {
-      "B": "A hand-built REST script is more effort and maintenance than a certified connector.",
+      "A": "A hand-built REST script is more effort and maintenance than a certified connector.",
       "C": "UI policies change form behavior; they don't ingest data.",
       "D": "Bypassing IRE risks duplicates and inconsistent identification."
     },
@@ -2267,7 +2267,7 @@
     "options": [
       {
         "id": "A",
-        "text": "IntegrationHub ETL"
+        "text": "The Service Portal"
       },
       {
         "id": "B",
@@ -2275,21 +2275,21 @@
       },
       {
         "id": "C",
-        "text": "The Service Portal"
+        "text": "A watch list"
       },
       {
         "id": "D",
-        "text": "A watch list"
+        "text": "IntegrationHub ETL"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "IntegrationHub ETL provides a guided, robust transform experience to map external data into CMDB classes, feeding the data through IRE for identification and reconciliation. It's built for flexible source-to-CMDB mapping.",
     "distractor_notes": {
+      "A": "The Service Portal is an end-user interface.",
       "B": "Client scripts run on forms, not server-side ETL.",
-      "C": "The Service Portal is an end-user interface.",
-      "D": "Watch lists handle notifications."
+      "C": "Watch lists handle notifications."
     },
     "references": [
       {
@@ -2315,11 +2315,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Agentless Discovery via a MID Server"
+        "text": "Manual CI entry for every device"
       },
       {
         "id": "B",
-        "text": "Manual CI entry for every device"
+        "text": "Agentless Discovery via a MID Server"
       },
       {
         "id": "C",
@@ -2331,11 +2331,11 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Discovery is agentless and uses a MID Server to probe infrastructure and populate CIs through IRE — ideal for on-prem servers and network devices without per-device agents.",
     "distractor_notes": {
-      "B": "Manual entry doesn't scale and goes stale quickly.",
+      "A": "Manual entry doesn't scale and goes stale quickly.",
       "C": "A portal widget is UI, not infrastructure discovery.",
       "D": "Coalesce matches import records."
     },
@@ -2367,11 +2367,11 @@
       },
       {
         "id": "B",
-        "text": "Agentless Discovery only"
+        "text": "A transform map"
       },
       {
         "id": "C",
-        "text": "A transform map"
+        "text": "Agentless Discovery only"
       },
       {
         "id": "D",
@@ -2383,8 +2383,8 @@
     ],
     "rationale": "Agent Client Collector uses a lightweight agent on endpoints for continuous data collection, complementing agentless Discovery when you want ongoing, host-resident telemetry.",
     "distractor_notes": {
-      "B": "Agentless Discovery is periodic and host-external — not agent-based continuous collection.",
-      "C": "Transform maps move imported data.",
+      "B": "Transform maps move imported data.",
+      "C": "Agentless Discovery is periodic and host-external — not agent-based continuous collection.",
       "D": "The Service Catalog is for ordering services."
     },
     "references": [
@@ -2411,15 +2411,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Manual entry or import."
-      },
-      {
-        "id": "B",
         "text": "Only through agentless Discovery"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "They cannot exist in the CMDB"
+      },
+      {
+        "id": "C",
+        "text": "Manual entry or import."
       },
       {
         "id": "D",
@@ -2427,12 +2427,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Some attributes aren't discoverable (ownership, criticality, business context) and are populated by manual entry or import — ideally still passing through IRE for consistency.",
     "distractor_notes": {
-      "B": "Discovery can't infer business context like ownership.",
-      "C": "Such attributes absolutely belong in the CMDB; they're just sourced differently.",
+      "A": "Discovery can't infer business context like ownership.",
+      "B": "Such attributes absolutely belong in the CMDB; they're just sourced differently.",
       "D": "UI policies change form behavior; they don't source data."
     },
     "references": [
@@ -2507,15 +2507,15 @@
     "options": [
       {
         "id": "A",
-        "text": "A MID Server using outbound connections"
+        "text": "A coalesce field"
       },
       {
         "id": "B",
-        "text": "An inbound firewall rule to each device"
+        "text": "A MID Server using outbound connections"
       },
       {
         "id": "C",
-        "text": "A coalesce field"
+        "text": "An inbound firewall rule to each device"
       },
       {
         "id": "D",
@@ -2523,12 +2523,12 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "The MID Server runs inside the network and initiates outbound connections to the instance, executing Discovery probes against internal devices without exposing inbound ports.",
     "distractor_notes": {
-      "B": "Opening inbound ports per device is the exposure the MID Server avoids.",
-      "C": "Coalesce matches import records.",
+      "A": "Coalesce matches import records.",
+      "C": "Opening inbound ports per device is the exposure the MID Server avoids.",
       "D": "Catalog items are orderable services."
     },
     "references": [
@@ -2555,11 +2555,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Ingest the existing data"
+        "text": "Run Discovery to rediscover everything from scratch"
       },
       {
         "id": "B",
-        "text": "Run Discovery to rediscover everything from scratch"
+        "text": "Ingest the existing data"
       },
       {
         "id": "C",
@@ -2571,11 +2571,11 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "When an authoritative source already has the data, ingesting it (via a Service Graph Connector or IntegrationHub ETL) is more efficient than re-discovering. Discovery shines for scanning the live environment, not re-importing known inventory.",
     "distractor_notes": {
-      "B": "Re-discovering duplicates effort when an authoritative source already exists.",
+      "A": "Re-discovering duplicates effort when an authoritative source already exists.",
       "C": "Manual retyping doesn't scale and is error-prone.",
       "D": "UI policies don't ingest data."
     },
@@ -2603,11 +2603,11 @@
     "options": [
       {
         "id": "A",
-        "text": "ETL offers flexible custom mapping of arbitrary sources"
+        "text": "They are identical with different names"
       },
       {
         "id": "B",
-        "text": "They are identical with different names"
+        "text": "ETL offers flexible custom mapping of arbitrary sources"
       },
       {
         "id": "C",
@@ -2619,11 +2619,11 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "IntegrationHub ETL is the flexible, build-your-own mapping tool for arbitrary sources, while Service Graph Connectors are certified, prebuilt integrations for specific products. Both feed the CMDB through IRE.",
     "distractor_notes": {
-      "B": "They serve different purposes — custom mapping vs certified prebuilt.",
+      "A": "They serve different purposes — custom mapping vs certified prebuilt.",
       "C": "ETL handles arbitrary external data, not just Discovery output.",
       "D": "Service Graph Connectors use IRE; they don't bypass it."
     },
@@ -2651,7 +2651,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Route all sources through IRE with reconciliation precedence."
+        "text": "Disable identification rules for speed"
       },
       {
         "id": "B",
@@ -2659,21 +2659,21 @@
       },
       {
         "id": "C",
-        "text": "Disable identification rules for speed"
+        "text": "Write directly to cmdb_ci, skipping IRE"
       },
       {
         "id": "D",
-        "text": "Write directly to cmdb_ci, skipping IRE"
+        "text": "Route all sources through IRE with reconciliation precedence."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Routing sources through IRE and setting reconciliation precedence prevents duplicates and stops weaker sources from overwriting trusted data. Equal authority or bypassing IRE undermines data quality.",
     "distractor_notes": {
+      "A": "Disabling identification produces duplicates.",
       "B": "Equal authority causes attribute thrashing between sources.",
-      "C": "Disabling identification produces duplicates.",
-      "D": "Skipping IRE bypasses identification/reconciliation entirely."
+      "C": "Skipping IRE bypasses identification/reconciliation entirely."
     },
     "references": [
       {
@@ -2699,29 +2699,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Agentless Discovery via a MID Server."
-      },
-      {
-        "id": "B",
-        "text": "A Service Graph Connector."
-      },
-      {
-        "id": "C",
         "text": "A UI policy on the incident form"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "A watch list entry."
+      },
+      {
+        "id": "C",
+        "text": "A Service Graph Connector."
+      },
+      {
+        "id": "D",
+        "text": "Agentless Discovery via a MID Server."
       }
     ],
     "correct": [
-      "A",
-      "B"
+      "C",
+      "D"
     ],
     "rationale": "Discovery and Service Graph Connectors are both legitimate ingestion methods (along with ETL, import, and API), all flowing through IRE. UI policies and watch lists are unrelated to CMDB population.",
     "distractor_notes": {
-      "C": "UI policies change form behavior; they don't populate CIs.",
-      "D": "Watch lists handle notifications."
+      "A": "UI policies change form behavior; they don't populate CIs.",
+      "B": "Watch lists handle notifications."
     },
     "references": [
       {
@@ -2747,29 +2747,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Discovery scans the live environment for CIs."
-      },
-      {
-        "id": "B",
-        "text": "IntegrationHub ETL maps arbitrary external data to CMDB."
-      },
-      {
-        "id": "C",
         "text": "Ingestion paths each maintain their own separate CMDB"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Discovery requires an agent on every device"
+      },
+      {
+        "id": "C",
+        "text": "Discovery scans the live environment for CIs."
+      },
+      {
+        "id": "D",
+        "text": "IntegrationHub ETL maps arbitrary external data to CMDB."
       }
     ],
     "correct": [
-      "A",
-      "B"
+      "C",
+      "D"
     ],
     "rationale": "Discovery scans the live environment; ETL flexibly maps external data into CMDB classes. There's one CMDB shared across paths, and Discovery is agentless.",
     "distractor_notes": {
-      "C": "All paths write to the single CMDB through IRE.",
-      "D": "Discovery is agentless via the MID Server."
+      "A": "All paths write to the single CMDB through IRE.",
+      "B": "Discovery is agentless via the MID Server."
     },
     "references": [
       {

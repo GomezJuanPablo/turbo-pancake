@@ -11,29 +11,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The Application Navigator"
+        "text": "The Service Portal banner"
       },
       {
         "id": "B",
-        "text": "The Unified Navigation header"
+        "text": "The Application Navigator"
       },
       {
         "id": "C",
-        "text": "The Form header"
+        "text": "The Unified Navigation header"
       },
       {
         "id": "D",
-        "text": "The Service Portal banner"
+        "text": "The Form header"
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "The Unified Navigation header is the persistent top bar in Next Experience. It surfaces the company logo, primary navigation, the global search, and user controls, and stays in place as you move between classic UI pages and Workspaces.",
     "distractor_notes": {
-      "A": "The Application Navigator is the left-side filter/menu tree (favorites, history, all apps) — it's a navigation panel inside a page, not the global header.",
-      "C": "The form header is the band that sits on top of a single record form. It's local to the record, not global.",
-      "D": "The Service Portal banner only appears inside Service Portal pages, not across the Now Platform UI."
+      "A": "The Service Portal banner only appears inside Service Portal pages, not across the Now Platform UI.",
+      "B": "The Application Navigator is the left-side filter/menu tree (favorites, history, all apps) — it's a navigation panel inside a page, not the global header.",
+      "D": "The form header is the band that sits on top of a single record form. It's local to the record, not global."
     },
     "references": [
       {
@@ -59,29 +59,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The Filter Navigator"
-      },
-      {
-        "id": "B",
         "text": "The Breadcrumb"
       },
       {
+        "id": "B",
+        "text": "The Filter Navigator"
+      },
+      {
         "id": "C",
-        "text": "The Reference Lookup"
+        "text": "The Context Menu"
       },
       {
         "id": "D",
-        "text": "The Context Menu"
+        "text": "The Reference Lookup"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "The Filter Navigator sits at the top of the Application Navigator and matches application menus and modules as you type — the fastest way to find a module without scrolling.",
     "distractor_notes": {
-      "B": "Breadcrumbs show where you are inside a list query — they don't filter the nav tree.",
-      "C": "Reference lookups appear on reference fields inside forms to find related records. They aren't part of the nav.",
-      "D": "Context menus are right-click menus on lists, forms, and fields. They don't filter the nav tree."
+      "A": "Breadcrumbs show where you are inside a list query — they don't filter the nav tree.",
+      "C": "Context menus are right-click menus on lists, forms, and fields. They don't filter the nav tree.",
+      "D": "Reference lookups appear on reference fields inside forms to find related records. They aren't part of the nav."
     },
     "references": [
       {
@@ -107,29 +107,29 @@
     "options": [
       {
         "id": "A",
-        "text": "It lists every record the user has ever updated, grouped by table."
-      },
-      {
-        "id": "B",
         "text": "It shows the user's recently visited pages and records in reverse chronological order."
       },
       {
+        "id": "B",
+        "text": "It lists every record the user has ever updated, grouped by table."
+      },
+      {
         "id": "C",
-        "text": "It shows the audit history of the current record."
+        "text": "It lists the modules an admin has hidden from the navigator."
       },
       {
         "id": "D",
-        "text": "It lists the modules an admin has hidden from the navigator."
+        "text": "It shows the audit history of the current record."
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "History keeps a per-user list of recently visited pages and records, newest first, so the user can jump back to something they were just on.",
     "distractor_notes": {
-      "A": "There's no 'everything I've ever updated' view in the Application Navigator. Audit data lives on the record itself.",
-      "C": "Per-record audit history appears on the record (Activity Log, Audit), not in the navigator's History tab.",
-      "D": "Hidden modules are governed by roles and module visibility — not by the History tab."
+      "B": "There's no 'everything I've ever updated' view in the Application Navigator. Audit data lives on the record itself.",
+      "C": "Hidden modules are governed by roles and module visibility — not by the History tab.",
+      "D": "Per-record audit history appears on the record (Activity Log, Audit), not in the navigator's History tab."
     },
     "references": [
       {
@@ -154,7 +154,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Select the star icon next to the module name in the navigator."
+        "text": "Type the module name into the global search and press Enter."
       },
       {
         "id": "B",
@@ -162,7 +162,7 @@
       },
       {
         "id": "C",
-        "text": "Type the module name into the global search and press Enter."
+        "text": "Select the star icon next to the module name in the navigator."
       },
       {
         "id": "D",
@@ -170,12 +170,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Favorites are managed by selecting the star icon next to a module or page. The starred items appear under the user's Favorites in Next Experience and persist per user.",
     "distractor_notes": {
+      "A": "Typing into global search runs a search across configured indexed tables — it doesn't favorite anything.",
       "B": "There's no 'Save as Favorite' option in the form header context menu. Form headers expose record-level actions, not nav favorites.",
-      "C": "Typing into global search runs a search across configured indexed tables — it doesn't favorite anything.",
       "D": "There is no glide.user.favorites system property. Favorites are stored per user in platform tables, managed through the UI."
     },
     "references": [
@@ -202,11 +202,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Tags are stored on a single, system-defined column added to every table."
+        "text": "Tags are user-defined labels applied across many tables."
       },
       {
         "id": "B",
-        "text": "Tags are user-defined labels applied across many tables."
+        "text": "Tags are stored on a single, system-defined column added to every table."
       },
       {
         "id": "C",
@@ -218,11 +218,11 @@
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Tags are flexible labels users (or admins) define and then apply to records across many tables. A tag's visibility can be private, shared with a group, or global, giving teams a lightweight way to group and find records without changing the data model.",
     "distractor_notes": {
-      "A": "Tags aren't stored as a column on each table. They live in label tables (label, label_entry) and are associated to records through references.",
+      "B": "Tags aren't stored as a column on each table. They live in label tables (label, label_entry) and are associated to records through references.",
       "C": "Tags don't replace categories. Category fields keep their own data; tags are an additional, free-form labeling layer.",
       "D": "Tags can be private, but they can also be shared with a user group or made global. Visibility is configurable."
     },
@@ -250,15 +250,15 @@
     "options": [
       {
         "id": "A",
-        "text": "It shows the user's recent navigation history."
-      },
-      {
-        "id": "B",
         "text": "It displays and lets the user edit the active list filter conditions."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "It identifies which form section the list belongs to."
+      },
+      {
+        "id": "C",
+        "text": "It shows the user's recent navigation history."
       },
       {
         "id": "D",
@@ -266,12 +266,12 @@
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "The breadcrumb above a list represents the active filter conditions as clickable segments. Selecting a segment removes everything to its right, which is the fastest way to widen or narrow the result set.",
     "distractor_notes": {
-      "A": "Recent navigation lives under the History tab in the Application Navigator, not in the list breadcrumb.",
-      "C": "Form sections are tabs/groupings inside a single record form. Lists aren't owned by form sections.",
+      "B": "Form sections are tabs/groupings inside a single record form. Lists aren't owned by form sections.",
+      "C": "Recent navigation lives under the History tab in the Application Navigator, not in the list breadcrumb.",
       "D": "Audit history is on the record (Activity Log, Audit related lists), not in the list breadcrumb."
     },
     "references": [
@@ -298,11 +298,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Related List Personalization"
+        "text": "The List Editor"
       },
       {
         "id": "B",
-        "text": "The List Editor"
+        "text": "The Form Designer"
       },
       {
         "id": "C",
@@ -310,17 +310,17 @@
       },
       {
         "id": "D",
-        "text": "The Form Designer"
+        "text": "Related List Personalization"
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "The List Editor lets users update field values directly from the list view by double-clicking a cell — perfect for quick edits to a handful of records without opening each form.",
     "distractor_notes": {
-      "A": "Related list personalization controls which columns appear in a related list and their order. It doesn't enable inline edits.",
+      "B": "Form Designer is for laying out form sections and fields, not bulk-editing data.",
       "C": "Reference qualifiers restrict which records a reference field can select. They have nothing to do with editing values from a list.",
-      "D": "Form Designer is for laying out form sections and fields, not bulk-editing data."
+      "D": "Related list personalization controls which columns appear in a related list and their order. It doesn't enable inline edits."
     },
     "references": [
       {
@@ -346,15 +346,15 @@
     "options": [
       {
         "id": "A",
-        "text": "It is a list of records from another table that share a relationship with the current record."
-      },
-      {
-        "id": "B",
         "text": "It is the audit trail of changes made to the current record."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "It is a list of users who have read access to the current record."
+      },
+      {
+        "id": "C",
+        "text": "It is a list of records from another table that share a relationship with the current record."
       },
       {
         "id": "D",
@@ -362,12 +362,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "A Related List shows records from another table that share a relationship with the record you're on — incidents on a caller, tasks on a change, attachments on an incident, and so on. It's how the form exposes connected data without leaving the page.",
     "distractor_notes": {
-      "B": "Audit information lives in the Activity Log and Audit related lists (which are themselves related lists, but the term 'Related List' is broader and isn't synonymous with audit).",
-      "C": "Read access is governed by ACLs. It isn't surfaced as a generic related list.",
+      "A": "Audit information lives in the Activity Log and Audit related lists (which are themselves related lists, but the term 'Related List' is broader and isn't synonymous with audit).",
+      "B": "Read access is governed by ACLs. It isn't surfaced as a generic related list.",
       "D": "Favorites store navigation shortcuts (modules, pages), not embedded record collections on a form."
     },
     "references": [
@@ -401,11 +401,11 @@
       },
       {
         "id": "C",
-        "text": "Update Set — package the change as a customization."
+        "text": "Business Rule — hide the fields server-side."
       },
       {
         "id": "D",
-        "text": "Business Rule — hide the fields server-side."
+        "text": "Update Set — package the change as a customization."
       }
     ],
     "correct": [
@@ -414,8 +414,8 @@
     "rationale": "Personalize Form (the per-user gear/personalize control on the form) lets an end user hide or rearrange fields for themselves only. It changes their view of the form and leaves the underlying form definition alone for everyone else.",
     "distractor_notes": {
       "A": "Editing the form via Form Layout/Form Designer changes the form for every user with that view. It also requires admin (or a delegated role), which the user doesn't have.",
-      "C": "Update Sets are an admin/developer mechanism for moving configuration between instances, not for personal UI tweaks.",
-      "D": "Business Rules run server-side during database operations. They aren't the right tool for cosmetic, per-user field visibility."
+      "C": "Business Rules run server-side during database operations. They aren't the right tool for cosmetic, per-user field visibility.",
+      "D": "Update Sets are an admin/developer mechanism for moving configuration between instances, not for personal UI tweaks."
     },
     "references": [
       {
@@ -441,15 +441,15 @@
     "options": [
       {
         "id": "A",
-        "text": "A new List Control entry on the incident table."
-      },
-      {
-        "id": "B",
         "text": "A new related list on the incident form."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "A new System Property under glide.ui.context_menu."
+      },
+      {
+        "id": "C",
+        "text": "A new List Control entry on the incident table."
       },
       {
         "id": "D",
@@ -457,12 +457,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "List Controls define the actions, buttons, and context-menu items available on a list view for a given table. To add a right-click action on every Incident list, configure the List Controls on the incident table.",
     "distractor_notes": {
-      "B": "Related lists appear on a form, not on a standalone list view. They don't drive list context menus.",
-      "C": "There's no general 'glide.ui.context_menu' property that adds list actions. System properties tune behavior; they don't define menu items.",
+      "A": "Related lists appear on a form, not on a standalone list view. They don't drive list context menus.",
+      "B": "There's no general 'glide.ui.context_menu' property that adds list actions. System properties tune behavior; they don't define menu items.",
       "D": "UI Pages render custom pages. They aren't how you add a context-menu action to an out-of-the-box list."
     },
     "references": [
@@ -489,29 +489,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The platform searches every column of every table in the instance."
-      },
-      {
-        "id": "B",
-        "text": "The platform searches the tables and fields that have been indexed and are configured for global search."
-      },
-      {
-        "id": "C",
         "text": "The platform opens a list view of the first table that matches and runs the phrase as a filter."
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "The platform searches every column of every table in the instance."
+      },
+      {
+        "id": "C",
         "text": "The platform runs a SQL LIKE query against the user's own records only."
+      },
+      {
+        "id": "D",
+        "text": "The platform searches the tables and fields that have been indexed and are configured for global search."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Global search queries the tables and fields that admins have configured for search indexes, then presents results grouped by record type (Incident, Change, KB, etc.). It's scoped, performant, and respects each user's access rights.",
     "distractor_notes": {
-      "A": "Searching every column of every table would be unusable. Global search is built around configured search groups, not exhaustive scans.",
-      "C": "Global search doesn't pick a single table and turn into a list filter — it returns results across configured tables.",
-      "D": "There's no per-user SQL LIKE behavior. The platform uses indexed search and ACLs to filter what each user sees."
+      "A": "Global search doesn't pick a single table and turn into a list filter — it returns results across configured tables.",
+      "B": "Searching every column of every table would be unusable. Global search is built around configured search groups, not exhaustive scans.",
+      "C": "There's no per-user SQL LIKE behavior. The platform uses indexed search and ACLs to filter what each user sees."
     },
     "references": [
       {
@@ -536,29 +536,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A related list promoted to display inside a form section."
-      },
-      {
-        "id": "B",
         "text": "A read-only summary of audit history pinned to the top of the form."
       },
       {
+        "id": "B",
+        "text": "A list view stored as a favorite for one user."
+      },
+      {
         "id": "C",
-        "text": "A reference field that opens a popup list when clicked."
+        "text": "A related list promoted to display inside a form section."
       },
       {
         "id": "D",
-        "text": "A list view stored as a favorite for one user."
+        "text": "A reference field that opens a popup list when clicked."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "An embedded list is a related list rendered inline as part of a form section, so the connected records are visible without scrolling to the very bottom of the form. It's still a related list — just embedded.",
     "distractor_notes": {
-      "B": "Audit history surfaces in the Activity Log and audit-related lists. It isn't what 'embedded list' means.",
-      "C": "A reference field opens a lookup picker, not an inline list of related records.",
-      "D": "Favorites are personal navigation shortcuts. They don't render inside forms."
+      "A": "Audit history surfaces in the Activity Log and audit-related lists. It isn't what 'embedded list' means.",
+      "B": "Favorites are personal navigation shortcuts. They don't render inside forms.",
+      "D": "A reference field opens a lookup picker, not an inline list of related records."
     },
     "references": [
       {
@@ -584,7 +584,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Configure a custom menu for Unified Navigation in the Now Experience Framework administration."
+        "text": "Create a new Service Portal page and link to it from the homepage."
       },
       {
         "id": "B",
@@ -592,21 +592,21 @@
       },
       {
         "id": "C",
-        "text": "Create a new Service Portal page and link to it from the homepage."
+        "text": "Add a new Application module under System Definition."
       },
       {
         "id": "D",
-        "text": "Add a new Application module under System Definition."
+        "text": "Configure a custom menu for Unified Navigation in the Now Experience Framework administration."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Custom menus for the global header are configured through the Unified Navigation administration tooling. You define the menu, choose what it contains, and assign the audience that should see it — and then it appears in the header for those users.",
     "distractor_notes": {
+      "A": "Service Portal is a separate experience layer for self-service end users; it doesn't drive Next Experience global header menus.",
       "B": "User profiles store per-user data and preferences but don't add globally visible menus to the header.",
-      "C": "Service Portal is a separate experience layer for self-service end users; it doesn't drive Next Experience global header menus.",
-      "D": "Application modules show up inside the Application Navigator's app menu tree, not as items in the global header."
+      "C": "Application modules show up inside the Application Navigator's app menu tree, not as items in the global header."
     },
     "references": [
       {
@@ -632,29 +632,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Forms define columns; tables and fields are views of forms."
-      },
-      {
-        "id": "B",
-        "text": "Tables hold rows of data, fields are the columns on those tables."
-      },
-      {
-        "id": "C",
         "text": "Tables, fields, and forms are independent objects — none of them are related at the data layer."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "A form is a table with no fields, used only for display."
+      },
+      {
+        "id": "C",
+        "text": "Forms define columns; tables and fields are views of forms."
+      },
+      {
+        "id": "D",
+        "text": "Tables hold rows of data, fields are the columns on those tables."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Tables are where records (rows) live. Fields are the columns defined on a table. Forms are the configurable UI used to view or edit one record from a table at a time. Forms render fields; they don't define them.",
     "distractor_notes": {
-      "A": "Backwards. Fields are defined on the table; forms render fields. Forms don't create columns.",
-      "C": "They're tightly related. Forms read from and write to fields on tables.",
-      "D": "A form isn't a table. It's a UI layout pointing at a table and its fields."
+      "A": "They're tightly related. Forms read from and write to fields on tables.",
+      "B": "A form isn't a table. It's a UI layout pointing at a table and its fields.",
+      "C": "Backwards. Fields are defined on the table; forms render fields. Forms don't create columns."
     },
     "references": [
       {
@@ -685,7 +685,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Global Search"
+        "text": "Contextual app pill"
       },
       {
         "id": "B",
@@ -697,7 +697,7 @@
       },
       {
         "id": "D",
-        "text": "Contextual app pill"
+        "text": "Global Search"
       }
     ],
     "correct": [
@@ -705,9 +705,9 @@
     ],
     "rationale": "The Filter field in the Unified Navigation supports fuzzy matching — it accommodates missing letters in queries — letting users quickly jump to a module without typing the exact name.",
     "distractor_notes": {
-      "A": "Global Search searches record content across tables; it does not navigate to modules by name.",
+      "A": "The contextual app pill shows where you currently are and lets you favorite that page; it does not filter modules.",
       "C": "The All menu lists all available modules but does not have a fuzzy-match filter built into the navigation bar itself.",
-      "D": "The contextual app pill shows where you currently are and lets you favorite that page; it does not filter modules."
+      "D": "Global Search searches record content across tables; it does not navigate to modules by name."
     },
     "references": [
       {
@@ -732,7 +732,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Opens the All menu list."
+        "text": "Logs the user out of the instance"
       },
       {
         "id": "B",
@@ -744,7 +744,7 @@
       },
       {
         "id": "D",
-        "text": "Logs the user out of the instance"
+        "text": "Opens the All menu list."
       }
     ],
     "correct": [
@@ -752,9 +752,9 @@
     ],
     "rationale": "The Logo in the Unified Navigation returns you to the Next Experience landing page. Administrators can replace it with a company logo, but its function remains the same.",
     "distractor_notes": {
-      "A": "The All menu is a separate control in the Unified Navigation; the logo does not open it.",
+      "A": "Logging out is done through the User menu, not the logo.",
       "C": "User preferences are accessed through the User menu, not the logo.",
-      "D": "Logging out is done through the User menu, not the logo."
+      "D": "The All menu is a separate control in the Unified Navigation; the logo does not open it."
     },
     "references": [
       {
@@ -831,7 +831,7 @@
       },
       {
         "id": "B",
-        "text": "Select the refresh icon inside the All menu"
+        "text": "Use the Filter field to search for the new module"
       },
       {
         "id": "C",
@@ -839,17 +839,17 @@
       },
       {
         "id": "D",
-        "text": "Use the Filter field to search for the new module"
+        "text": "Select the refresh icon inside the All menu"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "The All menu includes a refresh icon that obtains the latest menu items without needing to manually clear the cache or log out.",
     "distractor_notes": {
       "A": "Logging out would work but is unnecessary — the refresh icon in the All menu is the correct lightweight approach.",
-      "C": "Flushing the system cache from System Properties is an admin operation for server-side caching, not related to Unified Navigation menu state.",
-      "D": "The Filter field searches existing menu items; it does not reload the menu from the server."
+      "B": "The Filter field searches existing menu items; it does not reload the menu from the server.",
+      "C": "Flushing the system cache from System Properties is an admin operation for server-side caching, not related to Unified Navigation menu state."
     },
     "references": [
       {
@@ -875,7 +875,7 @@
     "options": [
       {
         "id": "A",
-        "text": "admin"
+        "text": "No role is required"
       },
       {
         "id": "B",
@@ -883,7 +883,7 @@
       },
       {
         "id": "C",
-        "text": "No role is required"
+        "text": "admin"
       },
       {
         "id": "D",
@@ -891,12 +891,12 @@
       }
     ],
     "correct": [
-      "C"
+      "A"
     ],
     "rationale": "Adding favorites in Next Experience requires no role. Any authenticated user can favorite pages, modules, and records.",
     "distractor_notes": {
-      "A": "The admin role is not required for favorites; this is a basic user feature.",
       "B": "The itil role grants access to ITSM modules but is not related to the favorites feature.",
+      "C": "The admin role is not required for favorites; this is a basic user feature.",
       "D": "personalize_list controls list column personalization, not favorites."
     },
     "references": [
@@ -926,7 +926,7 @@
       },
       {
         "id": "B",
-        "text": "Select the context menu icon next to the record title, then choose Create Favorite"
+        "text": "Navigate to System Settings and add the URL manually"
       },
       {
         "id": "C",
@@ -934,17 +934,17 @@
       },
       {
         "id": "D",
-        "text": "Navigate to System Settings and add the URL manually"
+        "text": "Select the context menu icon next to the record title, then choose Create Favorite"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "From a list or record in the classic environment, select the context menu icon next to the list or record title, then select Create Favorite. Different favorites can be saved for each view of the same record.",
     "distractor_notes": {
       "A": "The star in the contextual app pill works for Next Experience pages; for classic environment records the context menu approach is used.",
-      "C": "Browser bookmarks are not the same as ServiceNow Favorites and do not appear in the Favorites menu.",
-      "D": "There is no System Settings option to manually add URLs as favorites."
+      "B": "There is no System Settings option to manually add URLs as favorites.",
+      "C": "Browser bookmarks are not the same as ServiceNow Favorites and do not appear in the Favorites menu."
     },
     "references": [
       {
@@ -969,11 +969,11 @@
     "options": [
       {
         "id": "A",
-        "text": "The system opens the search results page filtered to that incident number"
+        "text": "The user is taken directly to the matching record"
       },
       {
         "id": "B",
-        "text": "The user is taken directly to the matching record"
+        "text": "The system prompts the user to confirm which table to search"
       },
       {
         "id": "C",
@@ -981,17 +981,17 @@
       },
       {
         "id": "D",
-        "text": "The system prompts the user to confirm which table to search"
+        "text": "The system opens the search results page filtered to that incident number"
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "When a record number matches exactly, the Exact Match preview lets you navigate directly to that record without going through the search results page.",
     "distractor_notes": {
-      "A": "The search results page is bypassed entirely when an Exact Match is selected.",
+      "B": "The Exact Match feature resolves to a specific record automatically with no table confirmation prompt.",
       "C": "No new tab is opened; the record opens in the current context.",
-      "D": "The Exact Match feature resolves to a specific record automatically with no table confirmation prompt."
+      "D": "The search results page is bypassed entirely when an Exact Match is selected."
     },
     "references": [
       {
@@ -1016,29 +1016,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Opens a new global search scoped to only that table"
-      },
-      {
-        "id": "B",
         "text": "Filters the results page to show matches from only that source table"
       },
       {
+        "id": "B",
+        "text": "Exports the results from that table to a spreadsheet"
+      },
+      {
         "id": "C",
-        "text": "Creates a saved filter for that table in the navigator"
+        "text": "Opens a new global search scoped to only that table"
       },
       {
         "id": "D",
-        "text": "Exports the results from that table to a spreadsheet"
+        "text": "Creates a saved filter for that table in the navigator"
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "The search results page includes a list of source tables showing matching record counts. Selecting a source table filters the results to show records from that table only.",
     "distractor_notes": {
-      "A": "No new global search is triggered; you are filtering the existing results.",
-      "C": "Selecting a source table does not create a navigator filter.",
-      "D": "There is no export-to-spreadsheet action when selecting a source table on the results page."
+      "B": "There is no export-to-spreadsheet action when selecting a source table on the results page.",
+      "C": "No new global search is triggered; you are filtering the existing results.",
+      "D": "Selecting a source table does not create a navigator filter."
     },
     "references": [
       {
@@ -1063,29 +1063,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A list of all searchable tables in the instance"
-      },
-      {
-        "id": "B",
         "text": "Recently Searched and Recently Viewed records."
       },
       {
+        "id": "B",
+        "text": "A list of all searchable tables in the instance"
+      },
+      {
         "id": "C",
-        "text": "A prompt to install the global search plugin"
+        "text": "The user's saved search filters"
       },
       {
         "id": "D",
-        "text": "The user's saved search filters"
+        "text": "A prompt to install the global search plugin"
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "When you select the empty search field, the system displays your most recent search queries (Recently Searched) and your most recently viewed search results (Recently Viewed).",
     "distractor_notes": {
-      "A": "Clicking the empty search field does not list all searchable tables.",
-      "C": "Global search is a base platform feature; no plugin prompt appears.",
-      "D": "Saved filters belong to the list/filter context, not the global search field."
+      "B": "Clicking the empty search field does not list all searchable tables.",
+      "C": "Saved filters belong to the list/filter context, not the global search field.",
+      "D": "Global search is a base platform feature; no plugin prompt appears."
     },
     "references": [
       {
@@ -1110,29 +1110,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Control+Shift+k"
-      },
-      {
-        "id": "B",
-        "text": "Control+/"
-      },
-      {
-        "id": "C",
         "text": "Control+Alt+h"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Control+Alt+s"
+      },
+      {
+        "id": "C",
+        "text": "Control+Shift+k"
+      },
+      {
+        "id": "D",
+        "text": "Control+/"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Control+/ (Command+/ on macOS) opens the keyboard shortcuts modal, which shows shortcuts specific to the screen you are currently viewing, grouped by category.",
     "distractor_notes": {
-      "A": "Control+Shift+k is not a documented Next Experience keyboard shortcut.",
-      "C": "Control+Alt+h is not the shortcut for the keyboard shortcuts modal.",
-      "D": "Control+Alt+s is not documented as a keyboard shortcut in Next Experience."
+      "A": "Control+Alt+h is not the shortcut for the keyboard shortcuts modal.",
+      "B": "Control+Alt+s is not documented as a keyboard shortcut in Next Experience.",
+      "C": "Control+Shift+k is not a documented Next Experience keyboard shortcut."
     },
     "references": [
       {
@@ -1156,29 +1156,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Control+n"
-      },
-      {
-        "id": "B",
         "text": "Control+Alt+n"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Shift+Alt+n"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Control+Shift+n"
+      },
+      {
+        "id": "D",
+        "text": "Control+n"
       }
     ],
     "correct": [
-      "C"
+      "B"
     ],
     "rationale": "Shift+Alt+n (Shift+Option+n on macOS) creates a new record in Next Experience.",
     "distractor_notes": {
-      "A": "Control+n is a common browser shortcut for a new tab, not a ServiceNow new record shortcut.",
-      "B": "Control+Alt+n is not documented as the new record shortcut.",
-      "D": "Control+Shift+n opens an incognito window in Chrome, not a new ServiceNow record."
+      "A": "Control+Alt+n is not documented as the new record shortcut.",
+      "C": "Control+Shift+n opens an incognito window in Chrome, not a new ServiceNow record.",
+      "D": "Control+n is a common browser shortcut for a new tab, not a ServiceNow new record shortcut."
     },
     "references": [
       {
@@ -1207,11 +1207,11 @@
       },
       {
         "id": "B",
-        "text": "Control+s"
+        "text": "Control+Shift+s"
       },
       {
         "id": "C",
-        "text": "Control+Shift+s"
+        "text": "Control+s"
       },
       {
         "id": "D",
@@ -1219,12 +1219,12 @@
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Control+s (Command+s on macOS) saves the current record in Next Experience.",
     "distractor_notes": {
       "A": "Control+Enter is not the documented save shortcut in Next Experience.",
-      "C": "Control+Shift+s is not documented as a save shortcut.",
+      "B": "Control+Shift+s is not documented as a save shortcut.",
       "D": "Alt+s is not a documented Next Experience keyboard shortcut."
     },
     "references": [
@@ -1254,25 +1254,25 @@
       },
       {
         "id": "B",
-        "text": "Configurable workspace home"
-      },
-      {
-        "id": "C",
         "text": "Homepages"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "User-selected landing page"
+      },
+      {
+        "id": "D",
+        "text": "Configurable workspace home"
       }
     ],
     "correct": [
-      "C"
+      "B"
     ],
     "rationale": "Homepages are a deprecated feature. From the Tokyo release, homepages are read-only in Next Experience-enabled instances. Administrators should convert them to responsive dashboards.",
     "distractor_notes": {
       "A": "Responsive dashboards are the recommended replacement for deprecated homepages, not deprecated themselves.",
-      "B": "Configurable workspace home is a current, supported start page option.",
-      "D": "User-selected landing page is a supported, current option."
+      "C": "User-selected landing page is a supported, current option.",
+      "D": "Configurable workspace home is a current, supported start page option."
     },
     "references": [
       {
@@ -1302,25 +1302,25 @@
       },
       {
         "id": "B",
-        "text": "Next Experience default landing page"
-      },
-      {
-        "id": "C",
         "text": "Admin-selected landing page"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Responsive dashboard"
+      },
+      {
+        "id": "D",
+        "text": "Next Experience default landing page"
       }
     ],
     "correct": [
-      "C"
+      "B"
     ],
     "rationale": "The admin-selected landing page option supports role-based logic that directs users to different configurable workspaces. The admin configures per-user or global landing pages, including role-based routing.",
     "distractor_notes": {
       "A": "User-selected landing page is set by individual users, not by admins applying role-based logic.",
-      "B": "The Next Experience default landing page is a fixed page, not role-configurable per workspace.",
-      "D": "Responsive dashboards are a valid start page but do not natively support role-based workspace routing."
+      "C": "Responsive dashboards are a valid start page but do not natively support role-based workspace routing.",
+      "D": "The Next Experience default landing page is a fixed page, not role-configurable per workspace."
     },
     "references": [
       {
@@ -1346,15 +1346,15 @@
     "options": [
       {
         "id": "A",
-        "text": "A form that displays one record from a table"
+        "text": "A saved query stored in a user's profile"
       },
       {
         "id": "B",
-        "text": "A set of records displayed from a table"
+        "text": "A form that displays one record from a table"
       },
       {
         "id": "C",
-        "text": "A saved query stored in a user's profile"
+        "text": "A set of records displayed from a table"
       },
       {
         "id": "D",
@@ -1362,12 +1362,12 @@
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "A list in the classic environment displays a set of records from a table. Users can search, sort, filter, and edit data in lists.",
     "distractor_notes": {
-      "A": "That describes a form, not a list. A form displays one record; a list displays many.",
-      "C": "A saved query is a filter condition, not a list itself.",
+      "A": "A saved query is a filter condition, not a list itself.",
+      "B": "That describes a form, not a list. A form displays one record; a list displays many.",
       "D": "A dashboard widget shows aggregated reporting data; that is distinct from a record list."
     },
     "references": [
@@ -1397,25 +1397,25 @@
       },
       {
         "id": "B",
-        "text": "A field on the table being displayed"
-      },
-      {
-        "id": "C",
         "text": "A UI action defined on the table"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "A section defined on the associated form"
+      },
+      {
+        "id": "D",
+        "text": "A field on the table being displayed"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Each column in a list corresponds to a field on the table. The list interface consists of a title bar, filters and breadcrumbs, columns of data, and a footer.",
     "distractor_notes": {
       "A": "Columns represent fields, not related tables. Related tables appear as related lists.",
-      "C": "UI actions are buttons or links, not columns.",
-      "D": "Form sections organize fields on a form view; they do not correspond to list columns."
+      "B": "UI actions are buttons or links, not columns.",
+      "C": "Form sections organize fields on a form view; they do not correspond to list columns."
     },
     "references": [
       {
@@ -1441,29 +1441,29 @@
     "options": [
       {
         "id": "A",
-        "text": "To display records sorted by a parent-child field relationship"
-      },
-      {
-        "id": "B",
-        "text": "To allow users to view related list records without navigating to a form"
-      },
-      {
-        "id": "C",
         "text": "To restrict list access to users with the admin role"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "To merge multiple tables into a single view"
+      },
+      {
+        "id": "C",
+        "text": "To allow users to view related list records without navigating to a form"
+      },
+      {
+        "id": "D",
+        "text": "To display records sorted by a parent-child field relationship"
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Hierarchical lists allow users to view records from related lists directly within list view, without having to navigate to a form. Users expand or collapse sublists using the arrow icon.",
     "distractor_notes": {
-      "A": "Hierarchical lists are about expanding related records in-place, not just sorting by parent-child fields.",
-      "C": "Hierarchical lists do not restrict access; administrators enable them per table.",
-      "D": "Merging multiple tables into one view describes a joined list or reporting feature, not a hierarchical list."
+      "A": "Hierarchical lists do not restrict access; administrators enable them per table.",
+      "B": "Merging multiple tables into one view describes a joined list or reporting feature, not a hierarchical list.",
+      "D": "Hierarchical lists are about expanding related records in-place, not just sorting by parent-child fields."
     },
     "references": [
       {
@@ -1488,29 +1488,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Short Description hides from the list and shows as a detail row."
-      },
-      {
-        "id": "B",
         "text": "The Short Description field is bolded in the list to make it more prominent"
       },
       {
+        "id": "B",
+        "text": "Short Description hides from the list and shows as a detail row."
+      },
+      {
         "id": "C",
-        "text": "The Short Description becomes a mandatory filter on the list"
+        "text": "A second list view is created showing only the Short Description"
       },
       {
         "id": "D",
-        "text": "A second list view is created showing only the Short Description"
+        "text": "The Short Description becomes a mandatory filter on the list"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "When a field is designated as the source for list detail rows, the system hides the list column for that field and instead displays its value as a detail row below each record row.",
     "distractor_notes": {
-      "B": "Detail rows do not bold the field; they display it below each record in a separate row.",
-      "C": "Detail rows have nothing to do with filters or making fields mandatory.",
-      "D": "Detail rows modify the existing list view in place; no second list is created."
+      "A": "Detail rows do not bold the field; they display it below each record in a separate row.",
+      "C": "Detail rows modify the existing list view in place; no second list is created.",
+      "D": "Detail rows have nothing to do with filters or making fields mandatory."
     },
     "references": [
       {
@@ -1535,29 +1535,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A list that groups records by a common field value"
-      },
-      {
-        "id": "B",
         "text": "A view that displays information from one record in a data table"
       },
       {
+        "id": "B",
+        "text": "A list that groups records by a common field value"
+      },
+      {
         "id": "C",
-        "text": "A dashboard that shows performance metrics for a single table"
+        "text": "A template used to pre-populate multiple records at once"
       },
       {
         "id": "D",
-        "text": "A template used to pre-populate multiple records at once"
+        "text": "A dashboard that shows performance metrics for a single table"
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "A form in the classic environment displays information from one record in a data table. Users can view and edit records in forms, and administrators can configure what appears on them.",
     "distractor_notes": {
-      "A": "Grouping records by a field is a list feature, not a form.",
-      "C": "Performance metrics are shown in dashboards/reports, not forms.",
-      "D": "Templates can populate fields on a form, but a template is not the same as a form itself."
+      "B": "Grouping records by a field is a list feature, not a form.",
+      "C": "Templates can populate fields on a form, but a template is not the same as a form itself.",
+      "D": "Performance metrics are shown in dashboards/reports, not forms."
     },
     "references": [
       {
@@ -1586,25 +1586,25 @@
       },
       {
         "id": "B",
-        "text": "Sections"
+        "text": "Embedded lists"
       },
       {
         "id": "C",
-        "text": "Related links"
+        "text": "Sections"
       },
       {
         "id": "D",
-        "text": "Embedded lists"
+        "text": "Related links"
       }
     ],
     "correct": [
-      "C"
+      "D"
     ],
     "rationale": "Related links provide access to additional functions based on record type and system setup. Administrators can add related links to forms using UI actions.",
     "distractor_notes": {
       "A": "Related lists display records in other tables with relationships to the current record, not additional functions.",
-      "B": "Sections group related information on the form; they are not action-based.",
-      "D": "Embedded lists allow editing related records without leaving the form, but are not the mechanism for additional function links."
+      "B": "Embedded lists allow editing related records without leaving the form, but are not the mechanism for additional function links.",
+      "C": "Sections group related information on the form; they are not action-based."
     },
     "references": [
       {
@@ -1630,29 +1630,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The section is reset to expanded by default"
-      },
-      {
-        "id": "B",
         "text": "The section remains collapsed, as the preference is saved per user"
       },
       {
+        "id": "B",
+        "text": "The section is hidden permanently until an admin restores it"
+      },
+      {
         "id": "C",
-        "text": "All other users on the instance also see the section collapsed"
+        "text": "The section is reset to expanded by default"
       },
       {
         "id": "D",
-        "text": "The section is hidden permanently until an admin restores it"
+        "text": "All other users on the instance also see the section collapsed"
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "When a user collapses or expands a form section, the selection is saved as a user preference. The next time they access a record using the same form, the sections remain in the same state.",
     "distractor_notes": {
-      "A": "The preference is persisted, not reset; the section stays collapsed.",
-      "C": "Form section collapse state is a per-user preference, not a global setting affecting all users.",
-      "D": "The section is not hidden permanently; it can be expanded again at any time."
+      "B": "The section is not hidden permanently; it can be expanded again at any time.",
+      "C": "The preference is persisted, not reset; the section stays collapsed.",
+      "D": "Form section collapse state is a per-user preference, not a global setting affecting all users."
     },
     "references": [
       {
@@ -1678,11 +1678,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Embedded lists show records from unrelated tables; related lists show records from the same table"
+        "text": "Changes to an embedded list are saved when the form is saved"
       },
       {
         "id": "B",
-        "text": "Changes to an embedded list are saved when the form is saved"
+        "text": "Embedded lists only display read-only data; related lists allow editing"
       },
       {
         "id": "C",
@@ -1690,17 +1690,17 @@
       },
       {
         "id": "D",
-        "text": "Embedded lists only display read-only data; related lists allow editing"
+        "text": "Embedded lists show records from unrelated tables; related lists show records from the same table"
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "An embedded list allows editing related records without navigating away from the form, and changes are saved when the parent form is saved. Related lists save changes to their records independently.",
     "distractor_notes": {
-      "A": "Both embedded lists and related lists display records from tables related to the current record.",
+      "B": "Embedded lists support editing; they are not read-only.",
       "C": "There is no role restriction on viewing embedded lists vs related lists.",
-      "D": "Embedded lists support editing; they are not read-only."
+      "D": "Both embedded lists and related lists display records from tables related to the current record."
     },
     "references": [
       {
@@ -1726,11 +1726,11 @@
     "options": [
       {
         "id": "A",
-        "text": "User menu"
+        "text": "All menu"
       },
       {
         "id": "B",
-        "text": "All menu"
+        "text": "User menu"
       },
       {
         "id": "C",
@@ -1746,8 +1746,8 @@
     ],
     "rationale": "The contextual app pill in the Unified Navigation shows where you currently are in the instance and allows you to favorite the current item if desired.",
     "distractor_notes": {
-      "A": "The User menu provides access to preferences and profile settings, not current location context.",
-      "B": "The All menu lists all available modules; it does not show your current location.",
+      "A": "The All menu lists all available modules; it does not show your current location.",
+      "B": "The User menu provides access to preferences and profile settings, not current location context.",
       "D": "The Notifications panel shows alerts and notifications, not your current navigation context."
     },
     "references": [
@@ -1777,7 +1777,7 @@
       },
       {
         "id": "B",
-        "text": "Control+Alt+a"
+        "text": "Shift+Alt+a"
       },
       {
         "id": "C",
@@ -1785,17 +1785,17 @@
       },
       {
         "id": "D",
-        "text": "Shift+Alt+a"
+        "text": "Control+Alt+a"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Control+Alt+a (Command+Option+a on macOS) opens the All menu in Next Experience.",
     "distractor_notes": {
       "A": "Control+Shift+a opens the Admin menu, not the All menu.",
-      "C": "Control+Alt+m is not a documented shortcut for the All menu.",
-      "D": "Shift+Alt+a is not the documented shortcut for the All menu."
+      "B": "Shift+Alt+a is not the documented shortcut for the All menu.",
+      "C": "Control+Alt+m is not a documented shortcut for the All menu."
     },
     "references": [
       {
@@ -1824,11 +1824,11 @@
       },
       {
         "id": "B",
-        "text": "Select the star icon next to the application name to favorite all its modules"
+        "text": "Right-click the application name and choose 'Favorite all'"
       },
       {
         "id": "C",
-        "text": "Right-click the application name and choose 'Favorite all'"
+        "text": "Select the star icon next to the application name to favorite all its modules"
       },
       {
         "id": "D",
@@ -1836,12 +1836,12 @@
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "In the All menu, selecting the star icon next to an application name favorites all the modules under that application at once, which is faster than starring each module individually.",
     "distractor_notes": {
       "A": "This would work but is inefficient when you want all modules under an application.",
-      "C": "There is no right-click 'Favorite all' option in the All menu.",
+      "B": "There is no right-click 'Favorite all' option in the All menu.",
       "D": "There is no bulk-favorite option in System Settings."
     },
     "references": [
@@ -1872,25 +1872,25 @@
       },
       {
         "id": "B",
-        "text": "Only users with the admin role"
-      },
-      {
-        "id": "C",
         "text": "Only the user who created it"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "All users in the same group as the creator"
+      },
+      {
+        "id": "D",
+        "text": "Only users with the admin role"
       }
     ],
     "correct": [
-      "C"
+      "B"
     ],
     "rationale": "Personal lists modify a specific list view according to individual preferences. They are visible only to the user who created them and do not affect other users' views.",
     "distractor_notes": {
       "A": "Personal lists are private; changing the default view for all users requires a different approach (list administration).",
-      "B": "Admin role does not grant visibility into other users' personal lists.",
-      "D": "Personal lists are not group-shared; they are strictly per-user."
+      "C": "Personal lists are not group-shared; they are strictly per-user.",
+      "D": "Admin role does not grant visibility into other users' personal lists."
     },
     "references": [
       {
@@ -1919,25 +1919,25 @@
       },
       {
         "id": "B",
-        "text": "Form header"
+        "text": "Fields"
       },
       {
         "id": "C",
-        "text": "Related lists"
+        "text": "Form header"
       },
       {
         "id": "D",
-        "text": "Fields"
+        "text": "Related lists"
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "The form header provides navigation tools and actions related to the record, such as save, insert, and navigation arrows.",
     "distractor_notes": {
       "A": "Sections group related information on the form; they do not provide navigation tools.",
-      "C": "Related lists display records from related tables, not navigation tools.",
-      "D": "Fields store specific data about the record; they are not navigation elements."
+      "B": "Fields store specific data about the record; they are not navigation elements.",
+      "D": "Related lists display records from related tables, not navigation tools."
     },
     "references": [
       {
@@ -1962,29 +1962,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Open the workspace separately and run the search again"
-      },
-      {
-        "id": "B",
-        "text": "Pick the workspace from the context menu by the search field."
-      },
-      {
-        "id": "C",
         "text": "Navigate to the workspace and use its built-in search bar"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Filter the global search results page by source table"
+      },
+      {
+        "id": "C",
+        "text": "Pick the workspace from the context menu by the search field."
+      },
+      {
+        "id": "D",
+        "text": "Open the workspace separately and run the search again"
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "After performing a global search, an arrow appears at the right of the Unified Navigation search field that shows a context menu of available workspace applications. Selecting one switches the results to that workspace.",
     "distractor_notes": {
-      "A": "Re-running the search is unnecessary; the context menu switch is available after the initial search.",
-      "C": "While workspace search is an option, the context menu within the Unified Navigation search field is the correct mechanism described in the docs.",
-      "D": "Filtering by source table still shows global search results, not workspace-scoped results."
+      "A": "While workspace search is an option, the context menu within the Unified Navigation search field is the correct mechanism described in the docs.",
+      "B": "Filtering by source table still shows global search results, not workspace-scoped results.",
+      "D": "Re-running the search is unnecessary; the context menu switch is available after the initial search."
     },
     "references": [
       {
@@ -2010,29 +2010,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A fixed layout identical for all users showing open incidents"
-      },
-      {
-        "id": "B",
-        "text": "Role-specific information including lists, Performance Analytics data"
-      },
-      {
-        "id": "C",
         "text": "A configuration interface for administrators to manage system properties"
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "A fixed layout identical for all users showing open incidents"
+      },
+      {
+        "id": "C",
         "text": "A read-only summary of the past week's activity across all tables"
+      },
+      {
+        "id": "D",
+        "text": "Role-specific information including lists, Performance Analytics data"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Next Experience landing pages provide information specific to the user's role and tasks, typically including lists, Performance Analytics and Reporting (PAR) data, and features to access new and prioritized tasks from one location.",
     "distractor_notes": {
-      "A": "Landing pages are personalized by role, not a fixed incident list for all users.",
-      "C": "System properties are managed in System Administration, not the landing page.",
-      "D": "Landing pages are forward-looking (tasks to do) and role-personalized, not a read-only activity summary."
+      "A": "System properties are managed in System Administration, not the landing page.",
+      "B": "Landing pages are personalized by role, not a fixed incident list for all users.",
+      "C": "Landing pages are forward-looking (tasks to do) and role-personalized, not a read-only activity summary."
     },
     "references": [
       {
@@ -2057,7 +2057,7 @@
     "options": [
       {
         "id": "A",
-        "text": "In the form header, next to the record number"
+        "text": "In the breadcrumb above the form"
       },
       {
         "id": "B",
@@ -2069,7 +2069,7 @@
       },
       {
         "id": "D",
-        "text": "In the breadcrumb above the form"
+        "text": "In the form header, next to the record number"
       }
     ],
     "correct": [
@@ -2077,9 +2077,9 @@
     ],
     "rationale": "The Response Time Indicator appears at the bottom of some forms (and lists) to indicate the processing time required to display the form.",
     "distractor_notes": {
-      "A": "The form header contains navigation tools and record actions, not the response time indicator.",
+      "A": "The breadcrumb shows navigation context above the form, not performance data.",
       "C": "Related lists display related records; the response time indicator is not placed there.",
-      "D": "The breadcrumb shows navigation context above the form, not performance data."
+      "D": "The form header contains navigation tools and record actions, not the response time indicator."
     },
     "references": [
       {
@@ -2104,11 +2104,11 @@
     "options": [
       {
         "id": "A",
-        "text": "A column header that sorts records alphabetically"
+        "text": "A set of conditions applied to a table to display a subset of records"
       },
       {
         "id": "B",
-        "text": "A set of conditions applied to a table to display a subset of records"
+        "text": "A UI policy that hides fields based on record state"
       },
       {
         "id": "C",
@@ -2116,17 +2116,17 @@
       },
       {
         "id": "D",
-        "text": "A UI policy that hides fields based on record state"
+        "text": "A column header that sorts records alphabetically"
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "A filter is a set of conditions applied to a table to help you find and work with a subset of the data in that table. Breadcrumbs at the top of the list indicate the current filter conditions.",
     "distractor_notes": {
-      "A": "Sorting is a separate list function; column headers control sort order, not filtering.",
+      "B": "UI policies control field visibility on forms, not list filtering.",
       "C": "Reports aggregate data; filters restrict what records appear in a list.",
-      "D": "UI policies control field visibility on forms, not list filtering."
+      "D": "Sorting is a separate list function; column headers control sort order, not filtering."
     },
     "references": [
       {
@@ -2156,25 +2156,25 @@
       },
       {
         "id": "B",
-        "text": "All conditions to the right of Category = Software are removed"
+        "text": "A new filter dialog opens to edit the Category condition"
       },
       {
         "id": "C",
-        "text": "All conditions including Category = Software are removed"
+        "text": "All conditions to the right of Category = Software are removed"
       },
       {
         "id": "D",
-        "text": "A new filter dialog opens to edit the Category condition"
+        "text": "All conditions including Category = Software are removed"
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Clicking a breadcrumb removes all the conditions to its right. So clicking 'Category = Software' removes 'Priority = 2' and returns all active incidents in the software category.",
     "distractor_notes": {
       "A": "Clicking a breadcrumb removes conditions to its right, not the breadcrumb itself. To remove only one condition, click the separator (>) before it.",
-      "C": "Clicking 'All' would remove all conditions. Clicking a mid-breadcrumb only removes conditions to its right.",
-      "D": "Clicking a breadcrumb navigates/filters — it does not open an edit dialog."
+      "B": "Clicking a breadcrumb navigates/filters — it does not open an edit dialog.",
+      "D": "Clicking 'All' would remove all conditions. Clicking a mid-breadcrumb only removes conditions to its right."
     },
     "references": [
       {
@@ -2247,7 +2247,7 @@
     "options": [
       {
         "id": "A",
-        "text": "A blank form with no pre-populated values"
+        "text": "A read-only preview of the filter conditions"
       },
       {
         "id": "B",
@@ -2255,11 +2255,11 @@
       },
       {
         "id": "C",
-        "text": "A form that prompts the user to confirm the filter values before opening"
+        "text": "A blank form with no pre-populated values"
       },
       {
         "id": "D",
-        "text": "A read-only preview of the filter conditions"
+        "text": "A form that prompts the user to confirm the filter values before opening"
       }
     ],
     "correct": [
@@ -2267,9 +2267,9 @@
     ],
     "rationale": "Clicking New in a filtered list automatically applies the same filter conditions to the new record. The new form opens with the filter field values pre-populated, such as State = Resolved and Priority = High.",
     "distractor_notes": {
-      "A": "The form is not blank when opened from a filtered list — filter values are applied.",
-      "C": "There is no confirmation prompt; the values are applied directly.",
-      "D": "The New button opens an editable form, not a read-only preview."
+      "A": "The New button opens an editable form, not a read-only preview.",
+      "C": "The form is not blank when opened from a filtered list — filter values are applied.",
+      "D": "There is no confirmation prompt; the values are applied directly."
     },
     "references": [
       {
@@ -2347,25 +2347,25 @@
       },
       {
         "id": "B",
-        "text": "itil, personalize_form, or admin"
-      },
-      {
-        "id": "C",
         "text": "No role is required"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "personalize_list or admin"
+      },
+      {
+        "id": "D",
+        "text": "itil, personalize_form, or admin"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Personalizing a form in Core UI requires the itil, personalize_form, or admin role.",
     "distractor_notes": {
       "A": "Admin is one of the required roles, but itil and personalize_form also grant this capability.",
-      "C": "Unlike adding favorites, form personalization does require a specific role.",
-      "D": "personalize_list controls list column personalization, not form field personalization."
+      "B": "Unlike adding favorites, form personalization does require a specific role.",
+      "C": "personalize_list controls list column personalization, not form field personalization."
     },
     "references": [
       {
@@ -2394,11 +2394,11 @@
       },
       {
         "id": "B",
-        "text": "Only the personalizing user sees the Category field hidden on their view"
+        "text": "The Category field is removed from the form definition permanently"
       },
       {
         "id": "C",
-        "text": "The Category field is removed from the form definition permanently"
+        "text": "Only the personalizing user sees the Category field hidden on their view"
       },
       {
         "id": "D",
@@ -2406,12 +2406,12 @@
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Personal form customizations do not affect what other users see on their forms. The change is visible only to the user who personalized it.",
     "distractor_notes": {
       "A": "Form personalization is per-user, not per-role. Other itil users are unaffected.",
-      "C": "Personalizing does not alter the form definition; configuring the form would affect all users.",
+      "B": "Personalizing does not alter the form definition; configuring the form would affect all users.",
       "D": "No approval workflow is triggered for personal form changes."
     },
     "references": [
@@ -2436,11 +2436,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Hiding a non-mandatory field from your view"
+        "text": "Showing a field that was previously hidden by you"
       },
       {
         "id": "B",
-        "text": "Showing a field that was previously hidden by you"
+        "text": "Hiding a non-mandatory field from your view"
       },
       {
         "id": "C",
@@ -2456,8 +2456,8 @@
     ],
     "rationale": "Form personalization does not allow users to add fields not already configured on the form. Only fields configured to display are available in the Personalize Form menu. Changing the form layout requires form configuration, not personalization.",
     "distractor_notes": {
-      "A": "Hiding non-mandatory fields is allowed through personalization.",
-      "B": "Restoring hidden fields is allowed; clicking Reset restores the default view.",
+      "A": "Restoring hidden fields is allowed; clicking Reset restores the default view.",
+      "B": "Hiding non-mandatory fields is allowed through personalization.",
       "D": "Users can hide fields that the form is configured to display, as long as the fields are not mandatory or hidden by UI policies."
     },
     "references": [
@@ -2483,29 +2483,29 @@
     "options": [
       {
         "id": "A",
-        "text": "admin"
-      },
-      {
-        "id": "B",
         "text": "itil"
       },
       {
+        "id": "B",
+        "text": "watch_list_manager"
+      },
+      {
         "id": "C",
-        "text": "No role is required"
+        "text": "admin"
       },
       {
         "id": "D",
-        "text": "watch_list_manager"
+        "text": "No role is required"
       }
     ],
     "correct": [
-      "C"
+      "D"
     ],
     "rationale": "No role is required to add users to a watch list. Any authenticated user can manage watch list subscriptions on records that have a watch list configured.",
     "distractor_notes": {
-      "A": "Admin role is not required for watch list management.",
-      "B": "The itil role is for ITSM processes, not watch list access.",
-      "D": "watch_list_manager is not a ServiceNow system role."
+      "A": "The itil role is for ITSM processes, not watch list access.",
+      "B": "watch_list_manager is not a ServiceNow system role.",
+      "C": "Admin role is not required for watch list management."
     },
     "references": [
       {
@@ -2530,7 +2530,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The 'Add me' icon"
+        "text": "The 'Add email address' icon"
       },
       {
         "id": "B",
@@ -2538,21 +2538,21 @@
       },
       {
         "id": "C",
-        "text": "The 'Add email address' icon"
+        "text": "The 'Lookup using list' icon"
       },
       {
         "id": "D",
-        "text": "The 'Lookup using list' icon"
+        "text": "The 'Add me' icon"
       }
     ],
     "correct": [
-      "C"
+      "A"
     ],
     "rationale": "The 'Add email address' icon lets you enter an email address for users who are not in the User [sys_user] table or who do not have an email address defined in their user record.",
     "distractor_notes": {
-      "A": "The 'Add me' icon adds the currently logged-in user — not arbitrary email addresses.",
       "B": "The 'Add/remove multiple' icon opens the Edit Members window for users already in sys_user, and is only available after the record has been saved.",
-      "D": "The 'Lookup using list' opens the Users list to select a single user from sys_user — it requires the user to already exist in the table."
+      "C": "The 'Lookup using list' opens the Users list to select a single user from sys_user — it requires the user to already exist in the table.",
+      "D": "The 'Add me' icon adds the currently logged-in user — not arbitrary email addresses."
     },
     "references": [
       {
@@ -2577,11 +2577,11 @@
     "options": [
       {
         "id": "A",
-        "text": "The Edit Members window opens normally"
+        "text": "The action is restricted to admin users on new records"
       },
       {
         "id": "B",
-        "text": "The option is not available until the record has been initially saved"
+        "text": "The Edit Members window opens normally"
       },
       {
         "id": "C",
@@ -2589,17 +2589,17 @@
       },
       {
         "id": "D",
-        "text": "The action is restricted to admin users on new records"
+        "text": "The option is not available until the record has been initially saved"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "The 'Add/remove multiple' icon, which opens the Edit Members window, is not available until a record has been initially saved.",
     "distractor_notes": {
-      "A": "The Edit Members window is unavailable on unsaved records.",
-      "C": "The system does not auto-save the record; the user must save it first.",
-      "D": "This limitation applies to all users, not specifically non-admins."
+      "A": "This limitation applies to all users, not specifically non-admins.",
+      "B": "The Edit Members window is unavailable on unsaved records.",
+      "C": "The system does not auto-save the record; the user must save it first."
     },
     "references": [
       {
@@ -2624,11 +2624,11 @@
     "options": [
       {
         "id": "A",
-        "text": "https://instance.service-now.com/table_name.do?"
+        "text": "https://instance.service-now.com/nav_to.do?uri="
       },
       {
         "id": "B",
-        "text": "https://instance.service-now.com/nav_to.do?uri="
+        "text": "https://instance.service-now.com/sys_id=-1"
       },
       {
         "id": "C",
@@ -2636,17 +2636,17 @@
       },
       {
         "id": "D",
-        "text": "https://instance.service-now.com/sys_id=-1"
+        "text": "https://instance.service-now.com/table_name.do?"
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "The nav_to.do?uri= format displays a page in the standard interface with the banner frame on top and the application navigator on the left.",
     "distractor_notes": {
-      "A": "The .do? suffix opens a form or page directly but does not guarantee the standard framed interface.",
+      "B": "sys_id=-1 is a parameter used to create a new record, not a standalone URL format.",
       "C": "table_name_list.do opens a list view directly without the nav_to wrapper.",
-      "D": "sys_id=-1 is a parameter used to create a new record, not a standalone URL format."
+      "D": "The .do? suffix opens a form or page directly but does not guarantee the standard framed interface."
     },
     "references": [
       {
@@ -2671,29 +2671,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The record does not exist and should be deleted"
-      },
-      {
-        "id": "B",
         "text": "A new record should be created"
       },
       {
+        "id": "B",
+        "text": "The query should return all records regardless of sys_id"
+      },
+      {
         "id": "C",
-        "text": "The system should return the last modified record"
+        "text": "The record does not exist and should be deleted"
       },
       {
         "id": "D",
-        "text": "The query should return all records regardless of sys_id"
+        "text": "The system should return the last modified record"
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "In ServiceNow URL parameters, setting sys_id=-1 tells the system to create a new record. Combined with sysparm_query, it applies filter values to the new record form.",
     "distractor_notes": {
-      "A": "sys_id=-1 is a create signal, not a delete signal.",
-      "C": "There is no built-in URL parameter to retrieve the last modified record by using sys_id=-1.",
-      "D": "sys_id=-1 specifically means new record creation, not an all-records query."
+      "B": "sys_id=-1 specifically means new record creation, not an all-records query.",
+      "C": "sys_id=-1 is a create signal, not a delete signal.",
+      "D": "There is no built-in URL parameter to retrieve the last modified record by using sys_id=-1."
     },
     "references": [
       {
@@ -2718,15 +2718,15 @@
     "options": [
       {
         "id": "A",
-        "text": "sysparm_query=priority=2,active=true"
-      },
-      {
-        "id": "B",
         "text": "sysparm_query=priority=2&active=true"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "sysparm_query=priority=2^active=true"
+      },
+      {
+        "id": "C",
+        "text": "sysparm_query=priority=2,active=true"
       },
       {
         "id": "D",
@@ -2734,12 +2734,12 @@
       }
     ],
     "correct": [
-      "C"
+      "B"
     ],
     "rationale": "In ServiceNow encoded query strings, the caret (^) separates AND conditions. The correct format is sysparm_query=priority=2^active=true.",
     "distractor_notes": {
-      "A": "Commas are not valid encoded query separators in ServiceNow.",
-      "B": "The ampersand (&) separates URL parameters, not query conditions within sysparm_query.",
+      "A": "The ampersand (&) separates URL parameters, not query conditions within sysparm_query.",
+      "C": "Commas are not valid encoded query separators in ServiceNow.",
       "D": "The plus sign (+) is not the ServiceNow encoded query AND operator."
     },
     "references": [
@@ -2766,29 +2766,29 @@
     "options": [
       {
         "id": "A",
-        "text": "incident.do"
-      },
-      {
-        "id": "B",
-        "text": "incident_list.do"
-      },
-      {
-        "id": "C",
         "text": "incident.list"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "list.do?table=incident"
+      },
+      {
+        "id": "C",
+        "text": "incident_list.do"
+      },
+      {
+        "id": "D",
+        "text": "incident.do"
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "To view a list via URL, use the format table_name_list.do. For the Incident table, that is incident_list.do.",
     "distractor_notes": {
-      "A": "incident.do opens a form view, not a list view.",
-      "C": "incident.list is the format used in the Unified Navigation filter field, not a direct URL.",
-      "D": "list.do?table=incident is not a valid ServiceNow URL schema."
+      "A": "incident.list is the format used in the Unified Navigation filter field, not a direct URL.",
+      "B": "list.do?table=incident is not a valid ServiceNow URL schema.",
+      "D": "incident.do opens a form view, not a list view."
     },
     "references": [
       {
@@ -2817,11 +2817,11 @@
       },
       {
         "id": "B",
-        "text": "Accessibility"
+        "text": "Debugging"
       },
       {
         "id": "C",
-        "text": "Debugging"
+        "text": "Accessibility"
       },
       {
         "id": "D",
@@ -2829,12 +2829,12 @@
       }
     ],
     "correct": [
-      "C"
+      "B"
     ],
     "rationale": "The Debugging preferences appear only for users with the admin role, as they are used to detect and remove errors in Next Experience components and scripts.",
     "distractor_notes": {
       "A": "Notification preferences are available to all users.",
-      "B": "Accessibility preferences are available to all users.",
+      "C": "Accessibility preferences are available to all users.",
       "D": "Language and Region preferences are available to all users."
     },
     "references": [
@@ -2865,25 +2865,25 @@
       },
       {
         "id": "B",
-        "text": "Accessibility"
-      },
-      {
-        "id": "C",
         "text": "Notifications"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "User Experience"
+      },
+      {
+        "id": "D",
+        "text": "Accessibility"
       }
     ],
     "correct": [
-      "C"
+      "B"
     ],
     "rationale": "The Notifications preference category controls how and where users receive system and in-product notifications, including banners, badges, and delivery channels such as email.",
     "distractor_notes": {
       "A": "Display preferences control how the interface looks — layout, visual density, presentation.",
-      "B": "Accessibility preferences adjust the interface for accessibility needs such as keyboard navigation and contrast.",
-      "D": "User Experience preferences manage high-level Next Experience behaviors like enabling/disabling the experience and selecting a start page."
+      "C": "User Experience preferences manage high-level Next Experience behaviors like enabling/disabling the experience and selecting a start page.",
+      "D": "Accessibility preferences adjust the interface for accessibility needs such as keyboard navigation and contrast."
     },
     "references": [
       {
@@ -2908,7 +2908,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Display"
+        "text": "Workspace"
       },
       {
         "id": "B",
@@ -2920,7 +2920,7 @@
       },
       {
         "id": "D",
-        "text": "Workspace"
+        "text": "Display"
       }
     ],
     "correct": [
@@ -2928,9 +2928,9 @@
     ],
     "rationale": "The Language and Region preference category lets users define their language, time zone, and date and time formats.",
     "distractor_notes": {
-      "A": "Display preferences control visual layout and density, not localization settings.",
+      "A": "Workspace preferences customize behavior within a specific workspace, not localization.",
       "B": "User Experience preferences manage high-level behaviors, not time zone.",
-      "D": "Workspace preferences customize behavior within a specific workspace, not localization."
+      "D": "Display preferences control visual layout and density, not localization settings."
     },
     "references": [
       {
@@ -2955,11 +2955,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Exact match only — the word must appear verbatim"
+        "text": "Fuzzy search — returns results even with shortened or partial text"
       },
       {
         "id": "B",
-        "text": "Fuzzy search — returns results even with shortened or partial text"
+        "text": "Search is disabled in the Preferences modal"
       },
       {
         "id": "C",
@@ -2967,17 +2967,17 @@
       },
       {
         "id": "D",
-        "text": "Search is disabled in the Preferences modal"
+        "text": "Exact match only — the word must appear verbatim"
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "The Preferences modal search uses a fuzzy search filter, which finds applicable results even with shortened text. The Preferences panel dynamically updates as you type.",
     "distractor_notes": {
-      "A": "The search is fuzzy, not exact-match only.",
+      "B": "The Preferences modal includes a search field that is fully functional.",
       "C": "Regex matching is not how the Preferences search works.",
-      "D": "The Preferences modal includes a search field that is fully functional."
+      "D": "The search is fuzzy, not exact-match only."
     },
     "references": [
       {
@@ -3050,7 +3050,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Control+Alt+f"
+        "text": "Shift+Alt+f"
       },
       {
         "id": "B",
@@ -3058,11 +3058,11 @@
       },
       {
         "id": "C",
-        "text": "Shift+Alt+f"
+        "text": "Control+f"
       },
       {
         "id": "D",
-        "text": "Control+f"
+        "text": "Control+Alt+f"
       }
     ],
     "correct": [
@@ -3070,9 +3070,9 @@
     ],
     "rationale": "Control+Shift+f (Command+Shift+f on macOS) favorites or unfavorites the current page in Next Experience.",
     "distractor_notes": {
-      "A": "Control+Alt+f is not the documented shortcut for favoriting a page.",
-      "C": "Shift+Alt+f is not the documented shortcut for this action.",
-      "D": "Control+f is a browser shortcut for find/search in the page, not a ServiceNow favorite shortcut."
+      "A": "Shift+Alt+f is not the documented shortcut for this action.",
+      "C": "Control+f is a browser shortcut for find/search in the page, not a ServiceNow favorite shortcut.",
+      "D": "Control+Alt+f is not the documented shortcut for favoriting a page."
     },
     "references": [
       {
@@ -3101,11 +3101,11 @@
       },
       {
         "id": "B",
-        "text": "Control+Alt+z"
+        "text": "Control+Home"
       },
       {
         "id": "C",
-        "text": "Control+Home"
+        "text": "Control+Alt+z"
       },
       {
         "id": "D",
@@ -3113,12 +3113,12 @@
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Control+Alt+z (Command+Option+z on macOS) opens the instance landing page in Next Experience.",
     "distractor_notes": {
       "A": "Control+Alt+h is not the shortcut for the landing page.",
-      "C": "Control+Home is a browser-level shortcut to scroll to the top of the page, not a ServiceNow navigation shortcut.",
+      "B": "Control+Home is a browser-level shortcut to scroll to the top of the page, not a ServiceNow navigation shortcut.",
       "D": "Control+Alt+l is not documented as a Next Experience keyboard shortcut."
     },
     "references": [
@@ -3144,29 +3144,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Control+Alt+i"
-      },
-      {
-        "id": "B",
-        "text": "Control+Shift+i"
-      },
-      {
-        "id": "C",
         "text": "Control+Alt+u"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Shift+Alt+i"
+      },
+      {
+        "id": "C",
+        "text": "Control+Shift+i"
+      },
+      {
+        "id": "D",
+        "text": "Control+Alt+i"
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Control+Shift+i (Command+Shift+i on macOS) is the keyboard shortcut to impersonate a user in Next Experience.",
     "distractor_notes": {
-      "A": "Control+Alt+i is not the documented impersonate shortcut.",
-      "C": "Control+Alt+u is not a documented Next Experience shortcut.",
-      "D": "Shift+Alt+i is not documented as the impersonate shortcut."
+      "A": "Control+Alt+u is not a documented Next Experience shortcut.",
+      "B": "Shift+Alt+i is not documented as the impersonate shortcut.",
+      "D": "Control+Alt+i is not the documented impersonate shortcut."
     },
     "references": [
       {
@@ -3191,29 +3191,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Windows"
-      },
-      {
-        "id": "B",
-        "text": "macOS"
-      },
-      {
-        "id": "C",
         "text": "Linux"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "iOS"
+      },
+      {
+        "id": "C",
+        "text": "macOS"
+      },
+      {
+        "id": "D",
+        "text": "Windows"
       }
     ],
     "correct": [
-      "C"
+      "A"
     ],
     "rationale": "The Linux operating system is not currently supported for Next Experience keyboard shortcuts. They are documented for Windows and macOS.",
     "distractor_notes": {
-      "A": "Windows is fully supported with documented keyboard shortcuts.",
-      "B": "macOS is fully supported with documented keyboard shortcuts using Command/Option keys.",
-      "D": "iOS (mobile) is a different platform; the keyboard shortcut documentation specifically calls out Linux as unsupported."
+      "B": "iOS (mobile) is a different platform; the keyboard shortcut documentation specifically calls out Linux as unsupported.",
+      "C": "macOS is fully supported with documented keyboard shortcuts using Command/Option keys.",
+      "D": "Windows is fully supported with documented keyboard shortcuts."
     },
     "references": [
       {
@@ -3238,11 +3238,11 @@
     "options": [
       {
         "id": "A",
-        "text": "From any workspace interface"
+        "text": "From the Unified Navigation notifications panel"
       },
       {
         "id": "B",
-        "text": "From the classic form UI only."
+        "text": "From any workspace interface"
       },
       {
         "id": "C",
@@ -3250,17 +3250,17 @@
       },
       {
         "id": "D",
-        "text": "From the Unified Navigation notifications panel"
+        "text": "From the classic form UI only."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Following records is supported from the classic form UI only, even when your instance uses Next Experience. Following records from within a workspace is not supported.",
     "distractor_notes": {
-      "A": "Following records from within a workspace is explicitly not supported.",
-      "C": "The global search results page is for finding records, not for following them.",
-      "D": "The Notifications panel shows received notifications; it is not where you follow records."
+      "A": "The Notifications panel shows received notifications; it is not where you follow records.",
+      "B": "Following records from within a workspace is explicitly not supported.",
+      "C": "The global search results page is for finding records, not for following them."
     },
     "references": [
       {
@@ -3285,29 +3285,29 @@
     "options": [
       {
         "id": "A",
-        "text": "sysparm_query=view=ess"
-      },
-      {
-        "id": "B",
         "text": "sysparm_view=ess"
       },
       {
+        "id": "B",
+        "text": "sysparm_form_view=ess"
+      },
+      {
         "id": "C",
-        "text": "view=ess"
+        "text": "sysparm_query=view=ess"
       },
       {
         "id": "D",
-        "text": "sysparm_form_view=ess"
+        "text": "view=ess"
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "The sysparm_view parameter specifies which form view to display. For example, appending sysparm_view=ess to the incident URL opens the record in the ESS view.",
     "distractor_notes": {
-      "A": "sysparm_query is for record filters, not view selection.",
-      "C": "view=ess is not a valid standalone URL parameter in ServiceNow.",
-      "D": "sysparm_form_view is not a documented URL parameter; the correct parameter is sysparm_view."
+      "B": "sysparm_form_view is not a documented URL parameter; the correct parameter is sysparm_view.",
+      "C": "sysparm_query is for record filters, not view selection.",
+      "D": "view=ess is not a valid standalone URL parameter in ServiceNow."
     },
     "references": [
       {
@@ -3336,25 +3336,25 @@
       },
       {
         "id": "B",
-        "text": "Right-click the Category value and pick Show Matching."
-      },
-      {
-        "id": "C",
         "text": "Click the Category column header and select Filter"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Use the global search bar to search for category:software"
+      },
+      {
+        "id": "D",
+        "text": "Right-click the Category value and pick Show Matching."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Quick filters allow you to filter a list by right-clicking a value in a field and selecting Show Matching. This instantly filters the list to records with that same value.",
     "distractor_notes": {
       "A": "Editing the URL works but is not the most direct method from within the list interface.",
-      "C": "Clicking the column header sorts the list; it does not open a filter for that value.",
-      "D": "Global search is for full-text searching across tables, not for applying list filters by field value."
+      "B": "Clicking the column header sorts the list; it does not open a filter for that value.",
+      "C": "Global search is for full-text searching across tables, not for applying list filters by field value."
     },
     "references": [
       {
@@ -3380,29 +3380,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Global Search"
-      },
-      {
-        "id": "B",
-        "text": "Application Navigator filter field"
-      },
-      {
-        "id": "C",
         "text": "Notifications panel"
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "Global Search"
+      },
+      {
+        "id": "C",
         "text": "Performance Analytics dashboard"
+      },
+      {
+        "id": "D",
+        "text": "Application Navigator filter field"
       }
     ],
     "correct": [
       "A",
-      "C"
+      "B"
     ],
     "rationale": "The Unified Navigation includes Global Search (to search across the instance) and Notifications (to view and personalize notifications). Both run across the top of every page.",
     "distractor_notes": {
-      "B": "The Application Navigator filter field is part of the classic Core UI, not the Unified Navigation.",
-      "D": "Performance Analytics dashboards are reporting content within the platform, not a Unified Navigation component."
+      "C": "Performance Analytics dashboards are reporting content within the platform, not a Unified Navigation component.",
+      "D": "The Application Navigator filter field is part of the classic Core UI, not the Unified Navigation."
     },
     "references": [
       {
@@ -3427,11 +3427,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Accessibility"
+        "text": "Workspace"
       },
       {
         "id": "B",
-        "text": "Display"
+        "text": "Accessibility"
       },
       {
         "id": "C",
@@ -3439,17 +3439,17 @@
       },
       {
         "id": "D",
-        "text": "Workspace"
+        "text": "Display"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Display preferences control how the Next Experience interface looks and behaves on screen, including layout, visual density, and presentation options. These settings affect only the current user's view.",
     "distractor_notes": {
-      "A": "Accessibility preferences adjust the interface for different abilities (keyboard navigation, contrast, motion), not visual density.",
-      "C": "User Experience preferences manage high-level behaviors like enabling/disabling Next Experience, not visual layout.",
-      "D": "Workspace preferences are scoped to behavior within a specific workspace."
+      "A": "Workspace preferences are scoped to behavior within a specific workspace.",
+      "B": "Accessibility preferences adjust the interface for different abilities (keyboard navigation, contrast, motion), not visual density.",
+      "C": "User Experience preferences manage high-level behaviors like enabling/disabling Next Experience, not visual layout."
     },
     "references": [
       {
@@ -3478,25 +3478,25 @@
       },
       {
         "id": "B",
-        "text": "sysparm_max_rows=5"
-      },
-      {
-        "id": "C",
         "text": "sysparm_force_row_count=5"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "sysparm_count=5"
+      },
+      {
+        "id": "D",
+        "text": "sysparm_max_rows=5"
       }
     ],
     "correct": [
-      "C"
+      "B"
     ],
     "rationale": "The sysparm_force_row_count parameter limits the maximum number of results in a URL query. For example, appending sysparm_force_row_count=5 returns at most 5 records.",
     "distractor_notes": {
       "A": "sysparm_limit is used in the REST API context, not the standard platform URL parameters.",
-      "B": "sysparm_max_rows is not a documented URL parameter for limiting rows.",
-      "D": "sysparm_count is not a documented row-limiting URL parameter."
+      "C": "sysparm_count is not a documented row-limiting URL parameter.",
+      "D": "sysparm_max_rows is not a documented URL parameter for limiting rows."
     },
     "references": [
       {
@@ -3521,29 +3521,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Form view"
-      },
-      {
-        "id": "B",
-        "text": "List title bar"
-      },
-      {
-        "id": "C",
         "text": "Related lists section"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Breadcrumb bar"
+      },
+      {
+        "id": "C",
+        "text": "Form view"
+      },
+      {
+        "id": "D",
+        "text": "List title bar"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "The activity stream icon appears in the list title bar for all task tables, opening a flyout window with live audit and journal entries.",
     "distractor_notes": {
-      "A": "The activity formatter on forms is a different interface from the list activity stream.",
-      "C": "Related lists show related records, not a live activity stream.",
-      "D": "The breadcrumb bar shows filter conditions, not the activity stream."
+      "A": "Related lists show related records, not a live activity stream.",
+      "B": "The breadcrumb bar shows filter conditions, not the activity stream.",
+      "C": "The activity formatter on forms is a different interface from the list activity stream."
     },
     "references": [
       {
@@ -3576,11 +3576,11 @@
       },
       {
         "id": "C",
-        "text": "It is only available to users with the admin role"
+        "text": "It requires a plugin to activate"
       },
       {
         "id": "D",
-        "text": "It requires a plugin to activate"
+        "text": "It is only available to users with the admin role"
       }
     ],
     "correct": [
@@ -3589,8 +3589,8 @@
     "rationale": "The activity stream window in list view is not the same as the activity formatter on forms. Modifications and property settings for the activity formatter are not applied to the activity stream window.",
     "distractor_notes": {
       "A": "They are separate interfaces; the activity formatter settings do not carry over.",
-      "C": "No special role is required to view the list activity stream.",
-      "D": "Activity streams are a base platform feature, no plugin required."
+      "C": "Activity streams are a base platform feature, no plugin required.",
+      "D": "No special role is required to view the list activity stream."
     },
     "references": [
       {
@@ -3614,29 +3614,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The average priority of records in the group"
-      },
-      {
-        "id": "B",
         "text": "The record count for that group"
       },
       {
+        "id": "B",
+        "text": "The assigned user for the group"
+      },
+      {
         "id": "C",
-        "text": "The date the first record was created"
+        "text": "The average priority of records in the group"
       },
       {
         "id": "D",
-        "text": "The assigned user for the group"
+        "text": "The date the first record was created"
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "When a list is grouped, the record count for each group appears next to the group name. The total number of items across all groups also appears near the paging controls.",
     "distractor_notes": {
-      "A": "Grouped lists show record counts, not calculated averages.",
-      "C": "Creation dates are field values on records, not a grouped list summary.",
-      "D": "Assigned users are field values; the grouping itself can be BY assignee but doesn't display a single assigned user next to the group."
+      "B": "Assigned users are field values; the grouping itself can be BY assignee but doesn't display a single assigned user next to the group.",
+      "C": "Grouped lists show record counts, not calculated averages.",
+      "D": "Creation dates are field values on records, not a grouped list summary."
     },
     "references": [
       {
@@ -3664,11 +3664,11 @@
       },
       {
         "id": "B",
-        "text": "Right-click the column name and select Group By"
+        "text": "Apply a filter condition using that field"
       },
       {
         "id": "C",
-        "text": "Apply a filter condition using that field"
+        "text": "Right-click the column name and select Group By"
       },
       {
         "id": "D",
@@ -3676,12 +3676,12 @@
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "A user can group a list by right-clicking the column name and selecting Group By. To remove the grouping, select Ungroup from the same menu. Alternatively, the Group By option is available from the list title bar context menu.",
     "distractor_notes": {
       "A": "Clicking a column header sorts records, it does not group them.",
-      "C": "Applying a filter narrows records shown; it does not group them.",
+      "B": "Applying a filter narrows records shown; it does not group them.",
       "D": "Breadcrumbs are for filter navigation, not grouping."
     },
     "references": [
@@ -3710,11 +3710,11 @@
       },
       {
         "id": "B",
-        "text": "itil"
+        "text": "personalize_list"
       },
       {
         "id": "C",
-        "text": "personalize_list"
+        "text": "itil"
       },
       {
         "id": "D",
@@ -3727,8 +3727,8 @@
     "rationale": "No role is required to group a list in the classic environment. Any authenticated user can group list records.",
     "distractor_notes": {
       "A": "Admin is not required for grouping lists.",
-      "B": "itil grants ITSM access but is not the requirement for grouping.",
-      "C": "personalize_list controls column personalization, not list grouping."
+      "B": "personalize_list controls column personalization, not list grouping.",
+      "C": "itil grants ITSM access but is not the requirement for grouping."
     },
     "references": [
       {
@@ -3757,25 +3757,25 @@
       },
       {
         "id": "B",
-        "text": "512MB"
-      },
-      {
-        "id": "C",
         "text": "1024MB"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "2048MB"
+      },
+      {
+        "id": "D",
+        "text": "512MB"
       }
     ],
     "correct": [
-      "C"
+      "B"
     ],
     "rationale": "The default maximum size limit for an attachment file on a new out-of-box instance is 1024MB (1GB).",
     "distractor_notes": {
       "A": "100MB is not the default; the out-of-box default is 1024MB.",
-      "B": "512MB is not the default attachment size limit.",
-      "D": "2048MB exceeds the default; the default is 1024MB."
+      "C": "2048MB exceeds the default; the default is 1024MB.",
+      "D": "512MB is not the default attachment size limit."
     },
     "references": [
       {
@@ -3800,29 +3800,29 @@
     "options": [
       {
         "id": "A",
-        "text": "itil"
-      },
-      {
-        "id": "B",
         "text": "No role is required"
       },
       {
+        "id": "B",
+        "text": "itil"
+      },
+      {
         "id": "C",
-        "text": "admin"
+        "text": "attachment_admin"
       },
       {
         "id": "D",
-        "text": "attachment_admin"
+        "text": "admin"
       }
     ],
     "correct": [
-      "C"
+      "D"
     ],
     "rationale": "Adding an attachment to a record requires the admin role. Administrators can also configure which users can view attachments by applying ACL rules.",
     "distractor_notes": {
-      "A": "itil is not listed as the required role for adding attachments.",
-      "B": "Unlike favorites and watch lists, adding attachments does require a role.",
-      "D": "attachment_admin is not a standard ServiceNow system role."
+      "A": "Unlike favorites and watch lists, adding attachments does require a role.",
+      "B": "itil is not listed as the required role for adding attachments.",
+      "C": "attachment_admin is not a standard ServiceNow system role."
     },
     "references": [
       {
@@ -3847,29 +3847,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Increase the attachment size limit in System Properties > Security"
-      },
-      {
-        "id": "B",
         "text": "Save the file in a different format"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Grant the user the attachment_admin role"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Disable MIME type checking for all file types"
+      },
+      {
+        "id": "D",
+        "text": "Increase the attachment size limit in System Properties > Security"
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "For a disallowed file extension error, the recommended approach is to save the file in a different allowed format. The .zip extension is often allowed, so compressing the file is a practical workaround.",
     "distractor_notes": {
-      "A": "The size limit property resolves file size errors, not file extension errors.",
-      "C": "attachment_admin is not a standard role; the issue is the file type, not user permissions.",
-      "D": "Disabling MIME type checking is a security risk and not the recommended resolution for an extension error."
+      "B": "attachment_admin is not a standard role; the issue is the file type, not user permissions.",
+      "C": "Disabling MIME type checking is a security risk and not the recommended resolution for an extension error.",
+      "D": "The size limit property resolves file size errors, not file extension errors."
     },
     "references": [
       {
@@ -3894,15 +3894,15 @@
     "options": [
       {
         "id": "A",
-        "text": "itil or admin"
-      },
-      {
-        "id": "B",
         "text": "personalize_list or admin"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "No role is required"
+      },
+      {
+        "id": "C",
+        "text": "itil or admin"
       },
       {
         "id": "D",
@@ -3910,12 +3910,12 @@
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Personalizing a list requires the personalize_list or admin role.",
     "distractor_notes": {
-      "A": "itil does not grant list personalization; personalize_list or admin is required.",
-      "C": "Unlike some other preferences, list personalization requires a specific role.",
+      "B": "Unlike some other preferences, list personalization requires a specific role.",
+      "C": "itil does not grant list personalization; personalize_list or admin is required.",
       "D": "personalize_form controls form personalization, not list personalization."
     },
     "references": [
@@ -3941,29 +3941,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Column selection and ordering"
-      },
-      {
-        "id": "B",
-        "text": "Wrap column text and Compact rows."
-      },
-      {
-        "id": "C",
         "text": "Active row highlighting"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Modern cell coloring"
+      },
+      {
+        "id": "C",
+        "text": "Column selection and ordering"
+      },
+      {
+        "id": "D",
+        "text": "Wrap column text and Compact rows."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "The display options such as Wrap column text and Compact rows apply to all lists when set through the personal list personalization, not just the specific list being configured.",
     "distractor_notes": {
-      "A": "Column selection and ordering are specific to the view being personalized.",
-      "C": "Active row highlighting is a display option that applies globally across lists when set.",
-      "D": "Modern cell coloring is also a global display option."
+      "A": "Active row highlighting is a display option that applies globally across lists when set.",
+      "B": "Modern cell coloring is also a global display option.",
+      "C": "Column selection and ordering are specific to the view being personalized."
     },
     "references": [
       {
@@ -3988,29 +3988,29 @@
     "options": [
       {
         "id": "A",
-        "text": "In the user preferences panel under Display"
-      },
-      {
-        "id": "B",
-        "text": "Click the banner gear and toggle Tabbed forms."
-      },
-      {
-        "id": "C",
         "text": "In System Properties > UI Properties"
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "In the user preferences panel under Display"
+      },
+      {
+        "id": "C",
         "text": "By right-clicking the form header and selecting Tabbed View"
+      },
+      {
+        "id": "D",
+        "text": "Click the banner gear and toggle Tabbed forms."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "To enable or disable form tabs, click the gear icon in the banner frame and toggle the Tabbed forms option.",
     "distractor_notes": {
-      "A": "Display preferences in the user menu control general UI look; tabbed forms is toggled via the gear icon on the form.",
-      "C": "System Properties controls instance-wide settings; tabbed forms is a per-user toggle on the form.",
-      "D": "Right-clicking the form header opens the form context menu, not a tabbed view toggle."
+      "A": "System Properties controls instance-wide settings; tabbed forms is a per-user toggle on the form.",
+      "B": "Display preferences in the user menu control general UI look; tabbed forms is toggled via the gear icon on the form.",
+      "C": "Right-clicking the form header opens the form context menu, not a tabbed view toggle."
     },
     "references": [
       {
@@ -4035,29 +4035,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Opens the filter builder for that condition"
-      },
-      {
-        "id": "B",
-        "text": "Opens that breadcrumb condition's list in a new tab."
-      },
-      {
-        "id": "C",
         "text": "Exports the filtered records to a CSV file"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Applies the filter to all lists globally"
+      },
+      {
+        "id": "C",
+        "text": "Opens the filter builder for that condition"
+      },
+      {
+        "id": "D",
+        "text": "Opens that breadcrumb condition's list in a new tab."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "The 'Copy URL' option on a breadcrumb copies the URL for the results list of that breadcrumb condition. Pasting it into a browser opens that filtered list directly.",
     "distractor_notes": {
-      "A": "Copy URL opens the filtered list, not the filter builder.",
-      "C": "No CSV export is triggered by pasting a breadcrumb URL.",
-      "D": "The URL opens a specific filtered view; it does not apply a global filter."
+      "A": "No CSV export is triggered by pasting a breadcrumb URL.",
+      "B": "The URL opens a specific filtered view; it does not apply a global filter.",
+      "C": "Copy URL opens the filtered list, not the filter builder."
     },
     "references": [
       {
@@ -4082,29 +4082,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Removes all conditions to the right of that separator"
-      },
-      {
-        "id": "B",
         "text": "Removes only the condition immediately following that separator"
       },
       {
+        "id": "B",
+        "text": "Opens an edit dialog for that condition"
+      },
+      {
         "id": "C",
-        "text": "Removes all breadcrumb conditions"
+        "text": "Removes all conditions to the right of that separator"
       },
       {
         "id": "D",
-        "text": "Opens an edit dialog for that condition"
+        "text": "Removes all breadcrumb conditions"
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Clicking the condition separator (>) before a specific condition removes only that condition, leaving all other conditions intact. This is different from clicking the condition itself, which removes everything to its right.",
     "distractor_notes": {
-      "A": "Clicking the condition itself removes all to its right; clicking the separator before it removes only that one condition.",
-      "C": "Clicking 'All' removes all conditions, not the separator.",
-      "D": "No edit dialog opens when clicking the separator."
+      "B": "No edit dialog opens when clicking the separator.",
+      "C": "Clicking the condition itself removes all to its right; clicking the separator before it removes only that one condition.",
+      "D": "Clicking 'All' removes all conditions, not the separator."
     },
     "references": [
       {
@@ -4129,7 +4129,7 @@
     "options": [
       {
         "id": "A",
-        "text": "sysparm_sort"
+        "text": "sysparm_sort_by"
       },
       {
         "id": "B",
@@ -4137,7 +4137,7 @@
       },
       {
         "id": "C",
-        "text": "sysparm_sort_by"
+        "text": "sysparm_sort"
       },
       {
         "id": "D",
@@ -4149,8 +4149,8 @@
     ],
     "rationale": "The sysparm_order parameter specifies the field by which to sort results. Pair it with sysparm_order_direction=asc or desc to control sort direction.",
     "distractor_notes": {
-      "A": "sysparm_sort is not a documented ServiceNow URL parameter.",
-      "C": "sysparm_sort_by is not a documented parameter.",
+      "A": "sysparm_sort_by is not a documented parameter.",
+      "C": "sysparm_sort is not a documented ServiceNow URL parameter.",
       "D": "sysparm_field_sort is not a documented ServiceNow URL parameter."
     },
     "references": [
@@ -4176,7 +4176,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Display"
+        "text": "Accessibility"
       },
       {
         "id": "B",
@@ -4184,7 +4184,7 @@
       },
       {
         "id": "C",
-        "text": "Accessibility"
+        "text": "Display"
       },
       {
         "id": "D",
@@ -4192,12 +4192,12 @@
       }
     ],
     "correct": [
-      "C"
+      "A"
     ],
     "rationale": "Accessibility preferences adjust the interface to support accessibility needs including keyboard navigation, contrast, and motion behavior, making the UI easier to use for different abilities.",
     "distractor_notes": {
-      "A": "Display preferences control visual layout and density, not accessibility-specific settings.",
       "B": "User Experience preferences manage high-level platform behaviors, not accessibility features.",
+      "C": "Display preferences control visual layout and density, not accessibility-specific settings.",
       "D": "Language and Region preferences control localization, not accessibility."
     },
     "references": [
@@ -4223,15 +4223,15 @@
     "options": [
       {
         "id": "A",
-        "text": "The number of records returned by the current filter"
+        "text": "The time since the list was last refreshed"
       },
       {
         "id": "B",
-        "text": "The server processing time required to display the list"
+        "text": "The number of records returned by the current filter"
       },
       {
         "id": "C",
-        "text": "The time since the list was last refreshed"
+        "text": "The server processing time required to display the list"
       },
       {
         "id": "D",
@@ -4239,12 +4239,12 @@
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "The Response Time Indicator icon appears at the bottom right of some lists to indicate the processing time required to display the list.",
     "distractor_notes": {
-      "A": "Record counts appear near the paging controls, not the response time indicator.",
-      "C": "The response time indicator shows processing time, not time since last refresh.",
+      "A": "The response time indicator shows processing time, not time since last refresh.",
+      "B": "Record counts appear near the paging controls, not the response time indicator.",
       "D": "Session duration is not shown in the list interface."
     },
     "references": [
@@ -4270,29 +4270,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The record is deleted from the list"
-      },
-      {
-        "id": "B",
-        "text": "The record activity stream opens"
-      },
-      {
-        "id": "C",
         "text": "The record is opened in a new browser tab"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "The item is marked as read and removed from the stream"
+      },
+      {
+        "id": "C",
+        "text": "The record activity stream opens"
+      },
+      {
+        "id": "D",
+        "text": "The record is deleted from the list"
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Clicking an item in the list activity stream flyout opens the record activity stream, where you can post comments or work notes, preview images, and open the task record directly.",
     "distractor_notes": {
-      "A": "Clicking an activity stream item does not delete the record.",
-      "C": "The record activity stream opens within the flyout/panel, not a new browser tab.",
-      "D": "Activity stream items are not 'marked as read' or removed by clicking."
+      "A": "The record activity stream opens within the flyout/panel, not a new browser tab.",
+      "B": "Activity stream items are not 'marked as read' or removed by clicking.",
+      "D": "Clicking an activity stream item does not delete the record."
     },
     "references": [
       {
@@ -4317,15 +4317,15 @@
     "options": [
       {
         "id": "A",
-        "text": "The star icon in the contextual app pill"
-      },
-      {
-        "id": "B",
         "text": "The pin icon on the menu"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "The lock icon in the navigation panel"
+      },
+      {
+        "id": "C",
+        "text": "The star icon in the contextual app pill"
       },
       {
         "id": "D",
@@ -4333,12 +4333,12 @@
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "In Next Experience, users can select the pin icon to pin a menu to the page so it remains visible while working.",
     "distractor_notes": {
-      "A": "The star icon is for adding favorites, not pinning menus.",
-      "C": "The lock icon is used in the watch list context, not for pinning navigation menus.",
+      "B": "The lock icon is used in the watch list context, not for pinning navigation menus.",
+      "C": "The star icon is for adding favorites, not pinning menus.",
       "D": "There is no right-click 'Pin' option on navigation menus in Next Experience."
     },
     "references": [
@@ -4411,29 +4411,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Via email only delivery."
-      },
-      {
-        "id": "B",
-        "text": "Via banner and Notifications menu."
-      },
-      {
-        "id": "C",
         "text": "Via a daily digest email summary"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Via a mobile push notification only"
+      },
+      {
+        "id": "C",
+        "text": "Via email only delivery."
+      },
+      {
+        "id": "D",
+        "text": "Via banner and Notifications menu."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "When comments or work notes are added to a followed record, the user receives notifications as banners and in the Notifications menu, according to their notification preferences.",
     "distractor_notes": {
-      "A": "Notifications appear as in-product banners and in the Notifications menu, not email only.",
-      "C": "Daily digest is a separate notification feature; following a record triggers real-time in-product notifications.",
-      "D": "Mobile push is not the primary notification mechanism described for followed records."
+      "A": "Daily digest is a separate notification feature; following a record triggers real-time in-product notifications.",
+      "B": "Mobile push is not the primary notification mechanism described for followed records.",
+      "C": "Notifications appear as in-product banners and in the Notifications menu, not email only."
     },
     "references": [
       {
@@ -4458,29 +4458,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Show Matching and Filter Out"
-      },
-      {
-        "id": "B",
         "text": "Show Before and Show After"
       },
       {
+        "id": "B",
+        "text": "Show Matching and Filter Out"
+      },
+      {
         "id": "C",
-        "text": "Group By and Ungroup"
+        "text": "Export and Copy URL"
       },
       {
         "id": "D",
-        "text": "Export and Copy URL"
+        "text": "Group By and Ungroup"
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "For date fields, the quick filter context menu includes Show Before, Show After, and Filter Out — options not available for standard text fields which only have Show Matching and Filter Out.",
     "distractor_notes": {
-      "A": "Show Matching and Filter Out are the options available for non-date fields, not date-specific extras.",
-      "C": "Group By and Ungroup are column header options, not quick filter options.",
-      "D": "Export and Copy URL are not part of the quick filter right-click menu."
+      "B": "Show Matching and Filter Out are the options available for non-date fields, not date-specific extras.",
+      "C": "Export and Copy URL are not part of the quick filter right-click menu.",
+      "D": "Group By and Ungroup are column header options, not quick filter options."
     },
     "references": [
       {
@@ -4506,29 +4506,29 @@
     "options": [
       {
         "id": "A",
-        "text": "In the All menu as pinned items"
-      },
-      {
-        "id": "B",
-        "text": "In the Favorites menu in the Unified Navigation"
-      },
-      {
-        "id": "C",
         "text": "In the user's dashboard as a widget"
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "In the All menu as pinned items"
+      },
+      {
+        "id": "C",
         "text": "In the Recently Viewed section of search"
+      },
+      {
+        "id": "D",
+        "text": "In the Favorites menu in the Unified Navigation"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "After adding favorites, they appear in the Favorites menu in the Next Experience Unified Navigation. Users can customize how favorites appear by editing names, icons, colors, and folder structure.",
     "distractor_notes": {
-      "A": "Favorites do not appear as pinned items in the All menu; they have their own Favorites menu.",
-      "C": "Favorites are navigation shortcuts, not dashboard widgets.",
-      "D": "Recently Viewed is populated by search history, not by adding favorites."
+      "A": "Favorites are navigation shortcuts, not dashboard widgets.",
+      "B": "Favorites do not appear as pinned items in the All menu; they have their own Favorites menu.",
+      "C": "Recently Viewed is populated by search history, not by adding favorites."
     },
     "references": [
       {
@@ -4553,7 +4553,7 @@
     "options": [
       {
         "id": "A",
-        "text": "sysparm_order=number&sysparm_direction=desc"
+        "text": "sysparm_order=number&sysparm_order_direction=desc"
       },
       {
         "id": "B",
@@ -4561,7 +4561,7 @@
       },
       {
         "id": "C",
-        "text": "sysparm_order=number&sysparm_order_direction=desc"
+        "text": "sysparm_order=number&sysparm_direction=desc"
       },
       {
         "id": "D",
@@ -4569,12 +4569,12 @@
       }
     ],
     "correct": [
-      "C"
+      "A"
     ],
     "rationale": "The correct combination is sysparm_order=number (specifies the sort field) and sysparm_order_direction=desc (specifies descending order).",
     "distractor_notes": {
-      "A": "sysparm_direction is not the documented parameter; the correct parameter is sysparm_order_direction.",
       "B": "sysparm_sort is not a documented ServiceNow URL parameter.",
+      "C": "sysparm_direction is not the documented parameter; the correct parameter is sysparm_order_direction.",
       "D": "sysparm_orderby and sysparm_asc are not documented ServiceNow URL parameters."
     },
     "references": [
@@ -4600,7 +4600,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The column becomes read-only for all users"
+        "text": "The sort order is disabled for that column"
       },
       {
         "id": "B",
@@ -4608,11 +4608,11 @@
       },
       {
         "id": "C",
-        "text": "The list fails to load if the referenced table has more than 1000 records"
+        "text": "The column becomes read-only for all users"
       },
       {
         "id": "D",
-        "text": "The sort order is disabled for that column"
+        "text": "The list fails to load if the referenced table has more than 1000 records"
       }
     ],
     "correct": [
@@ -4620,9 +4620,9 @@
     ],
     "rationale": "Values in the first column appear as links. If the first column is a reference field, the link opens the record from the referenced table instead of the current table's record, which can be confusing. It is recommended to avoid using a reference field as the first column.",
     "distractor_notes": {
-      "A": "The column does not become read-only; the issue is link navigation behavior.",
-      "C": "There is no 1000-record loading limit tied to reference fields in the first column.",
-      "D": "Sort order is not disabled for reference fields used as the first column."
+      "A": "Sort order is not disabled for reference fields used as the first column.",
+      "C": "The column does not become read-only; the issue is link navigation behavior.",
+      "D": "There is no 1000-record loading limit tied to reference fields in the first column."
     },
     "references": [
       {
@@ -4647,29 +4647,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Run a new search scoped specifically to the Knowledge table"
-      },
-      {
-        "id": "B",
-        "text": "Select View all next to the Knowledge table title in the results page"
-      },
-      {
-        "id": "C",
         "text": "Navigate to the Knowledge module and apply the same filter manually"
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "Run a new search scoped specifically to the Knowledge table"
+      },
+      {
+        "id": "C",
         "text": "Export the search results and filter locally"
+      },
+      {
+        "id": "D",
+        "text": "Select View all next to the Knowledge table title in the results page"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "When more records exist than can be previewed for a source table, the results page displays a View all link next to the table title. Selecting it shows all matching records from that table.",
     "distractor_notes": {
-      "A": "A new search is unnecessary; the View all link in the current results handles this.",
-      "C": "Navigating to the module and applying a filter manually is inefficient compared to using View all.",
-      "D": "Exporting and filtering locally is not the documented approach."
+      "A": "Navigating to the module and applying a filter manually is inefficient compared to using View all.",
+      "B": "A new search is unnecessary; the View all link in the current results handles this.",
+      "C": "Exporting and filtering locally is not the documented approach."
     },
     "references": [
       {
@@ -4694,7 +4694,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Configure a shared saved filter for all agents"
+        "text": "Pin the Incident table as the default landing page for all users"
       },
       {
         "id": "B",
@@ -4702,11 +4702,11 @@
       },
       {
         "id": "C",
-        "text": "Pin the Incident table as the default landing page for all users"
+        "text": "Create a personal list combining records from both tables"
       },
       {
         "id": "D",
-        "text": "Create a personal list combining records from both tables"
+        "text": "Configure a shared saved filter for all agents"
       }
     ],
     "correct": [
@@ -4714,9 +4714,9 @@
     ],
     "rationale": "Adding frequently used modules to Favorites and organizing them in groups in the Favorites menu is the purpose of the feature — it provides quick access to most-used pages, reducing navigation time.",
     "distractor_notes": {
-      "A": "Saved filters narrow list results; they do not reduce navigation clicks between modules.",
-      "C": "Setting the Incident table as the landing page helps for Incidents but doesn't address quick access to Change.",
-      "D": "Personal lists customize columns on a single table's list view; they cannot merge records from multiple tables for navigation purposes."
+      "A": "Setting the Incident table as the landing page helps for Incidents but doesn't address quick access to Change.",
+      "C": "Personal lists customize columns on a single table's list view; they cannot merge records from multiple tables for navigation purposes.",
+      "D": "Saved filters narrow list results; they do not reduce navigation clicks between modules."
     },
     "references": [
       {
@@ -4789,29 +4789,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Display"
+        "text": "User Experience"
       },
       {
         "id": "B",
-        "text": "Theme"
-      },
-      {
-        "id": "C",
         "text": "Accessibility"
       },
       {
+        "id": "C",
+        "text": "Theme"
+      },
+      {
         "id": "D",
-        "text": "User Experience"
+        "text": "Display"
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "The Theme preference category lets users personalize their Next Experience instance by selecting from available themes and their variants. The themes shown are determined by user access and admin customizations.",
     "distractor_notes": {
-      "A": "Display preferences control layout and density, not theme selection.",
-      "C": "Accessibility preferences adjust the interface for different needs, not aesthetics.",
-      "D": "User Experience preferences manage high-level behaviors, not theme selection."
+      "A": "User Experience preferences manage high-level behaviors, not theme selection.",
+      "B": "Accessibility preferences adjust the interface for different needs, not aesthetics.",
+      "D": "Display preferences control layout and density, not theme selection."
     },
     "references": [
       {
@@ -4836,29 +4836,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Filters records with priority 2 that are active, and groups the results by category"
+        "text": "Creates a new record with priority 2, active, grouped by category"
       },
       {
         "id": "B",
-        "text": "Exports records grouped by category to a spreadsheet"
+        "text": "Filters records with priority 2 that are active, and groups the results by category"
       },
       {
         "id": "C",
-        "text": "Counts the records matching priority 2 and active, broken down by category"
+        "text": "Exports records grouped by category to a spreadsheet"
       },
       {
         "id": "D",
-        "text": "Creates a new record with priority 2, active, grouped by category"
+        "text": "Counts the records matching priority 2 and active, broken down by category"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "The EQ^GROUPBY operator in an encoded query groups results by the specified field. This query filters for active priority-2 records and groups the list results by category.",
     "distractor_notes": {
-      "B": "GROUPBY in a URL query groups the list view display, not an export.",
-      "C": "Counting records by category would require a report, not a URL query parameter.",
-      "D": "GROUPBYcategory is a list display option, not a new record creation parameter."
+      "A": "GROUPBYcategory is a list display option, not a new record creation parameter.",
+      "C": "GROUPBY in a URL query groups the list view display, not an export.",
+      "D": "Counting records by category would require a report, not a URL query parameter."
     },
     "references": [
       {
@@ -4884,11 +4884,11 @@
     "options": [
       {
         "id": "A",
-        "text": "The personal list keeps the inactive field until the user manually removes it"
+        "text": "The personal list resets to follow the default view"
       },
       {
         "id": "B",
-        "text": "The personal list resets to follow the default view"
+        "text": "The personal list is permanently deleted"
       },
       {
         "id": "C",
@@ -4896,17 +4896,17 @@
       },
       {
         "id": "D",
-        "text": "The personal list is permanently deleted"
+        "text": "The personal list keeps the inactive field until the user manually removes it"
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "If an inactive field is removed from an admin-configured default view, personal lists reset to follow the default view, thus removing the inactive field from the personal list as well.",
     "distractor_notes": {
-      "A": "Personal lists do not retain fields removed from the admin default view; they reset.",
+      "B": "The personal list is reset, not deleted entirely.",
       "C": "Admins can manage personal lists; removing fields from the default view is a valid admin action.",
-      "D": "The personal list is reset, not deleted entirely."
+      "D": "Personal lists do not retain fields removed from the admin default view; they reset."
     },
     "references": [
       {
@@ -4931,11 +4931,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Fields holding long text."
+        "text": "Mandatory fields and those hidden by UI policies."
       },
       {
         "id": "B",
-        "text": "Mandatory fields and those hidden by UI policies."
+        "text": "Fields in collapsed form sections"
       },
       {
         "id": "C",
@@ -4943,17 +4943,17 @@
       },
       {
         "id": "D",
-        "text": "Fields in collapsed form sections"
+        "text": "Fields holding long text."
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Mandatory fields and fields already hidden by UI policies or client scripts cannot be hidden through form personalization. They appear as gray, selected check boxes in the Personalize Form menu.",
     "distractor_notes": {
-      "A": "Long text fields can be hidden through personalization if they are not mandatory.",
+      "B": "Fields in collapsed sections can still be shown or hidden through personalization.",
       "C": "Reference fields to sys_user are not specifically excluded from personalization.",
-      "D": "Fields in collapsed sections can still be shown or hidden through personalization."
+      "D": "Long text fields can be hidden through personalization if they are not mandatory."
     },
     "references": [
       {
@@ -4978,11 +4978,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Control+Alt+d"
+        "text": "Control+Alt+t"
       },
       {
         "id": "B",
-        "text": "Control+Alt+t"
+        "text": "Shift+Alt+t"
       },
       {
         "id": "C",
@@ -4990,17 +4990,17 @@
       },
       {
         "id": "D",
-        "text": "Shift+Alt+t"
+        "text": "Control+Alt+d"
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Control+Alt+t (Command+Option+t on macOS) opens the instance toolbar to change domains in Next Experience.",
     "distractor_notes": {
-      "A": "Control+Alt+d is not the documented shortcut for the domain toolbar.",
+      "B": "Shift+Alt+t is not the documented shortcut for this action.",
       "C": "Control+Shift+d is not a documented Next Experience keyboard shortcut.",
-      "D": "Shift+Alt+t is not the documented shortcut for this action."
+      "D": "Control+Alt+d is not the documented shortcut for the domain toolbar."
     },
     "references": [
       {
@@ -5025,29 +5025,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Control+r"
+        "text": "F5"
       },
       {
         "id": "B",
-        "text": "Shift+Alt+r"
-      },
-      {
-        "id": "C",
         "text": "Control+Alt+r"
       },
       {
+        "id": "C",
+        "text": "Shift+Alt+r"
+      },
+      {
         "id": "D",
-        "text": "F5"
+        "text": "Control+r"
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Shift+Alt+r (Shift+Option+r on macOS) refreshes the list in Next Experience.",
     "distractor_notes": {
-      "A": "Control+r is a browser shortcut to refresh the entire page, not the ServiceNow-specific list refresh shortcut.",
-      "C": "Control+Alt+r is not the documented list refresh shortcut.",
-      "D": "F5 is a browser page reload shortcut, not the Next Experience list refresh shortcut."
+      "A": "F5 is a browser page reload shortcut, not the Next Experience list refresh shortcut.",
+      "B": "Control+Alt+r is not the documented list refresh shortcut.",
+      "D": "Control+r is a browser shortcut to refresh the entire page, not the ServiceNow-specific list refresh shortcut."
     },
     "references": [
       {
@@ -5076,25 +5076,25 @@
       },
       {
         "id": "B",
-        "text": "Control+Alt+e"
-      },
-      {
-        "id": "C",
         "text": "Control+Shift+e"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Shift+Alt+e"
+      },
+      {
+        "id": "D",
+        "text": "Control+Alt+e"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Control+Alt+e (Command+Option+e on macOS) composes an email in Next Experience.",
     "distractor_notes": {
       "A": "Control+Alt+m is not the documented email compose shortcut.",
-      "C": "Control+Shift+e is not the documented email compose shortcut.",
-      "D": "Shift+Alt+e is not the documented email compose shortcut."
+      "B": "Control+Shift+e is not the documented email compose shortcut.",
+      "C": "Shift+Alt+e is not the documented email compose shortcut."
     },
     "references": [
       {
@@ -5127,21 +5127,21 @@
       },
       {
         "id": "C",
-        "text": "Responsive dashboard"
+        "text": "Next Experience default landing page"
       },
       {
         "id": "D",
-        "text": "Next Experience default landing page"
+        "text": "Responsive dashboard"
       }
     ],
     "correct": [
-      "C"
+      "D"
     ],
     "rationale": "Responsive dashboards are the recommended start page option when most data is in the classic environment rather than configurable workspaces, since they provide access to classic environment content.",
     "distractor_notes": {
       "A": "User-selected landing page is set per-user and is not specifically tied to classic environment data.",
       "B": "Configurable workspace home is suited when data and workflows live in workspaces.",
-      "D": "The Next Experience default landing page is role-personalized but not specifically optimized for classic environment-heavy instances."
+      "C": "The Next Experience default landing page is role-personalized but not specifically optimized for classic environment-heavy instances."
     },
     "references": [
       {
@@ -5174,11 +5174,11 @@
       },
       {
         "id": "C",
-        "text": "Embedded lists require admin approval before changes are committed"
+        "text": "The browser does not support embedded list editing"
       },
       {
         "id": "D",
-        "text": "The browser does not support embedded list editing"
+        "text": "Embedded lists require admin approval before changes are committed"
       }
     ],
     "correct": [
@@ -5187,8 +5187,8 @@
     "rationale": "Changes to an embedded list are saved when the parent form is saved, not independently. If the agent edited the embedded list but did not save the parent form, the changes were lost.",
     "distractor_notes": {
       "A": "The itil role allows editing records; embedded list editing does not require a special approval role.",
-      "C": "No approval workflow exists for embedded list edits.",
-      "D": "Browser support is not the documented reason for unsaved embedded list changes."
+      "C": "Browser support is not the documented reason for unsaved embedded list changes.",
+      "D": "No approval workflow exists for embedded list edits."
     },
     "references": [
       {
@@ -5214,29 +5214,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The column header sort arrows"
-      },
-      {
-        "id": "B",
-        "text": "The list search option in the title bar"
-      },
-      {
-        "id": "C",
         "text": "The global search bar in the Unified Navigation"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "The breadcrumb bar at the top of the list"
+      },
+      {
+        "id": "C",
+        "text": "The column header sort arrows"
+      },
+      {
+        "id": "D",
+        "text": "The list search option in the title bar"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "The list title bar includes options for searching the list directly, allowing users to find records quickly without building a full filter condition.",
     "distractor_notes": {
-      "A": "Column header sort arrows order records, they do not search them.",
-      "C": "Global search searches across multiple tables; list search is scoped to the current list.",
-      "D": "The breadcrumb bar shows active filter conditions, it is not a search input."
+      "A": "Global search searches across multiple tables; list search is scoped to the current list.",
+      "B": "The breadcrumb bar shows active filter conditions, it is not a search input.",
+      "C": "Column header sort arrows order records, they do not search them."
     },
     "references": [
       {
@@ -5261,29 +5261,29 @@
     "options": [
       {
         "id": "A",
-        "text": "User menu"
+        "text": "Notifications"
       },
       {
         "id": "B",
-        "text": "All menu"
-      },
-      {
-        "id": "C",
         "text": "Help"
       },
       {
+        "id": "C",
+        "text": "All menu"
+      },
+      {
         "id": "D",
-        "text": "Notifications"
+        "text": "User menu"
       }
     ],
     "correct": [
-      "C"
+      "B"
     ],
     "rationale": "The Help component in the Unified Navigation provides access to on-demand help when users need it, including information about the instance, plugins, and permissions.",
     "distractor_notes": {
-      "A": "The User menu is for preferences and profile settings, not on-demand help.",
-      "B": "The All menu lists available modules and applications.",
-      "D": "Notifications shows system and in-product alerts, not help content."
+      "A": "Notifications shows system and in-product alerts, not help content.",
+      "C": "The All menu lists available modules and applications.",
+      "D": "The User menu is for preferences and profile settings, not on-demand help."
     },
     "references": [
       {
@@ -5308,29 +5308,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Right-click the article title and select Add to Favorites"
+        "text": "Bookmark the article URL in the browser"
       },
       {
         "id": "B",
-        "text": "Navigate to All > Self-Service > Knowledge, open an article"
+        "text": "Right-click the article title and select Add to Favorites"
       },
       {
         "id": "C",
-        "text": "Add the knowledge base module to favorites from the All menu"
+        "text": "Navigate to All > Self-Service > Knowledge, open an article"
       },
       {
         "id": "D",
-        "text": "Bookmark the article URL in the browser"
+        "text": "Add the knowledge base module to favorites from the All menu"
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "To favorite a knowledge article, navigate to All > Self-Service > Knowledge, open the article, and select the star icon in the header. Only the currently viewed version is added if the article has multiple versions.",
     "distractor_notes": {
-      "A": "Right-clicking the article title does not offer an 'Add to Favorites' option.",
-      "C": "Favoriting the Knowledge module adds access to the Knowledge homepage, not a specific article.",
-      "D": "Browser bookmarks are not ServiceNow Favorites and do not appear in the Favorites menu."
+      "A": "Browser bookmarks are not ServiceNow Favorites and do not appear in the Favorites menu.",
+      "B": "Right-clicking the article title does not offer an 'Add to Favorites' option.",
+      "D": "Favoriting the Knowledge module adds access to the Knowledge homepage, not a specific article."
     },
     "references": [
       {
@@ -5355,29 +5355,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Open new window"
-      },
-      {
-        "id": "B",
-        "text": "Copy URL"
-      },
-      {
-        "id": "C",
         "text": "Copy query"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Refresh results"
+      },
+      {
+        "id": "C",
+        "text": "Open new window"
+      },
+      {
+        "id": "D",
+        "text": "Copy URL"
       }
     ],
     "correct": [
-      "C"
+      "A"
     ],
     "rationale": "The 'Copy query' option is not available for the 'All' breadcrumb — it only applies to specific filter conditions. 'All' represents no filter, so there is no encoded query to copy.",
     "distractor_notes": {
-      "A": "Open new window is available for the All breadcrumb.",
-      "B": "Copy URL is available for the All breadcrumb.",
-      "D": "Refresh results is a list-level action, not a breadcrumb right-click option."
+      "B": "Refresh results is a list-level action, not a breadcrumb right-click option.",
+      "C": "Open new window is available for the All breadcrumb.",
+      "D": "Copy URL is available for the All breadcrumb."
     },
     "references": [
       {
@@ -5402,7 +5402,7 @@
     "options": [
       {
         "id": "A",
-        "text": "On a list, sysparm_query filters records shown"
+        "text": "sysparm_query behaves identically in both contexts"
       },
       {
         "id": "B",
@@ -5410,21 +5410,21 @@
       },
       {
         "id": "C",
-        "text": "sysparm_query behaves identically in both contexts"
+        "text": "On a form, sysparm_query is ignored; it only works on lists"
       },
       {
         "id": "D",
-        "text": "On a form, sysparm_query is ignored; it only works on lists"
+        "text": "On a list, sysparm_query filters records shown"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "The sysparm_query parameter behaves differently by context: on a list it returns records matching the query conditions; on a form with sys_id=-1 it applies the values to the new record as pre-populated defaults.",
     "distractor_notes": {
+      "A": "The behavior is explicitly different between list and form contexts.",
       "B": "sysparm_query does not control sort order; sysparm_order does that.",
-      "C": "The behavior is explicitly different between list and form contexts.",
-      "D": "sysparm_query is valid on forms (with sys_id=-1) to pre-populate new record fields."
+      "C": "sysparm_query is valid on forms (with sys_id=-1) to pre-populate new record fields."
     },
     "references": [
       {
@@ -5453,25 +5453,25 @@
       },
       {
         "id": "B",
-        "text": "The total number of items across all groups appears near the paging controls"
+        "text": "The total only appears when all groups are expanded"
       },
       {
         "id": "C",
-        "text": "Each group shows a percentage of total rather than absolute count"
+        "text": "The total number of items across all groups appears near the paging controls"
       },
       {
         "id": "D",
-        "text": "The total only appears when all groups are expanded"
+        "text": "Each group shows a percentage of total rather than absolute count"
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "When a list is grouped, the total number of items across all groups appears near the paging controls. This total displays only when the list is grouped on a field.",
     "distractor_notes": {
       "A": "The total is not hidden; it appears near paging controls when a list is grouped.",
-      "C": "Record counts are displayed as absolute numbers, not percentages.",
-      "D": "The total appears regardless of whether groups are expanded or collapsed."
+      "B": "The total appears regardless of whether groups are expanded or collapsed.",
+      "D": "Record counts are displayed as absolute numbers, not percentages."
     },
     "references": [
       {
@@ -5496,11 +5496,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Set the attachment visibility field on each record"
+        "text": "Move attachments to a restricted knowledge base"
       },
       {
         "id": "B",
-        "text": "Apply ACL rules to limit which users can view attachments"
+        "text": "Set the attachment visibility field on each record"
       },
       {
         "id": "C",
@@ -5508,17 +5508,17 @@
       },
       {
         "id": "D",
-        "text": "Move attachments to a restricted knowledge base"
+        "text": "Apply ACL rules to limit which users can view attachments"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Administrators can limit the users who can view attachments by applying ACL (Access Control List) rules. This is the standard security mechanism for controlling attachment visibility.",
     "distractor_notes": {
-      "A": "There is no built-in attachment visibility field on records; ACLs are the correct mechanism.",
-      "C": "Hiding the UI icon does not prevent direct access; ACLs control actual data access.",
-      "D": "Moving content to a knowledge base does not control attachment access on records."
+      "A": "Moving content to a knowledge base does not control attachment access on records.",
+      "B": "There is no built-in attachment visibility field on records; ACLs are the correct mechanism.",
+      "C": "Hiding the UI icon does not prevent direct access; ACLs control actual data access."
     },
     "references": [
       {
@@ -5544,11 +5544,11 @@
     "options": [
       {
         "id": "A",
-        "text": "From the form context menu by right-clicking the form title"
+        "text": "By clicking the personalize form icon in the form header"
       },
       {
         "id": "B",
-        "text": "By clicking the personalize form icon in the form header"
+        "text": "From the form context menu by right-clicking the form title"
       },
       {
         "id": "C",
@@ -5560,11 +5560,11 @@
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "To personalize a form, open any record and click the personalize form icon in the form header. This opens the Personalize Form menu and reveals hide field icons on the form.",
     "distractor_notes": {
-      "A": "Right-clicking the form title opens the form context menu for different actions.",
+      "B": "Right-clicking the form title opens the form context menu for different actions.",
       "C": "User preferences in the panel control interface settings, not individual form field visibility.",
       "D": "System Settings > Form Layout is for admin-level configuration that affects all users, not personal personalization."
     },
@@ -5591,29 +5591,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Always in the global search results page"
-      },
-      {
-        "id": "B",
         "text": "In the CSM workspace, since that is the selected context"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "In a new browser tab regardless of context"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "In the classic form view only"
+      },
+      {
+        "id": "D",
+        "text": "Always in the global search results page"
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Exact matches open in the selected workspace application when a workspace context is selected in the search context menu. If CSM workspace is active, the exact match record opens there.",
     "distractor_notes": {
-      "A": "Exact Match bypasses the search results page.",
-      "C": "No new tab is opened; the record opens in the current context.",
-      "D": "The record opens in the active workspace context, not necessarily the classic form view."
+      "B": "No new tab is opened; the record opens in the current context.",
+      "C": "The record opens in the active workspace context, not necessarily the classic form view.",
+      "D": "Exact Match bypasses the search results page."
     },
     "references": [
       {
@@ -5639,15 +5639,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Column selection and ordering"
-      },
-      {
-        "id": "B",
         "text": "Wrap column text"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Compact rows"
+      },
+      {
+        "id": "C",
+        "text": "Column selection and ordering"
       },
       {
         "id": "D",
@@ -5655,12 +5655,12 @@
       }
     ],
     "correct": [
-      "B",
-      "C"
+      "A",
+      "B"
     ],
     "rationale": "Wrap column text and Compact rows are display options that apply to all lists when set, not just the view being personalized. Column selection/ordering and Active row highlighting apply to the specific list context.",
     "distractor_notes": {
-      "A": "Column selection and ordering are specific to the view being personalized.",
+      "C": "Column selection and ordering are specific to the view being personalized.",
       "D": "Active row highlighting is actually also a global option, but Wrap column text and Compact rows are the most clearly documented global ones from the procedure steps."
     },
     "references": [
@@ -5686,7 +5686,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Build the filter and save it as a favorite."
+        "text": "Personalize the form layout"
       },
       {
         "id": "B",
@@ -5694,7 +5694,7 @@
       },
       {
         "id": "C",
-        "text": "Personalize the form layout"
+        "text": "Build the filter and save it as a favorite."
       },
       {
         "id": "D",
@@ -5702,12 +5702,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "The condition builder lets you define multi-field filters, and saving the result (as a favorite or saved filter) makes the view one click to reopen later. Sorting only reorders rows; it doesn't restrict them to the team's active records.",
     "distractor_notes": {
+      "A": "Form personalization changes a form's fields, not a list filter.",
       "B": "Sorting changes order, not which records are shown.",
-      "C": "Form personalization changes a form's fields, not a list filter.",
       "D": "Time zone affects how times display, not record filtering."
     },
     "references": [
@@ -5734,29 +5734,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Inline editing in the list"
+        "text": "The global search box"
       },
       {
         "id": "B",
-        "text": "A UI policy on the form"
-      },
-      {
-        "id": "C",
         "text": "A saved favorite"
       },
       {
+        "id": "C",
+        "text": "A UI policy on the form"
+      },
+      {
         "id": "D",
-        "text": "The global search box"
+        "text": "Inline editing in the list"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "The list editor lets you edit field values directly from a list by double-clicking a cell — perfect for fast updates across many rows. For identical changes you could also use a list's bulk actions, but inline editing is the built-in per-cell tool.",
     "distractor_notes": {
-      "B": "UI policies control form behavior, not in-list editing.",
-      "C": "Favorites store quick links, not editing tools.",
-      "D": "Global search finds records; it doesn't edit them in bulk."
+      "A": "Global search finds records; it doesn't edit them in bulk.",
+      "B": "Favorites store quick links, not editing tools.",
+      "C": "UI policies control form behavior, not in-list editing."
     },
     "references": [
       {
@@ -5782,15 +5782,15 @@
     "options": [
       {
         "id": "A",
-        "text": "A related list"
-      },
-      {
-        "id": "B",
         "text": "A breadcrumb"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "A favorite"
+      },
+      {
+        "id": "C",
+        "text": "A related list"
       },
       {
         "id": "D",
@@ -5798,12 +5798,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Related lists appear below the form and display records connected to the current record — like child tasks pointing back to this incident. They make relationships visible and editable from the parent record.",
     "distractor_notes": {
-      "B": "Breadcrumbs show and edit the current filter on a list, not related records.",
-      "C": "Favorites are saved navigation shortcuts.",
+      "A": "Breadcrumbs show and edit the current filter on a list, not related records.",
+      "B": "Favorites are saved navigation shortcuts.",
       "D": "A watch list controls who gets notified, not related record display."
     },
     "references": [
@@ -5830,29 +5830,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Click the breadcrumb segment."
+        "text": "Personalize the list layout."
       },
       {
         "id": "B",
-        "text": "Refresh the whole browser."
-      },
-      {
-        "id": "C",
         "text": "Re-sort the list view."
       },
       {
+        "id": "C",
+        "text": "Click the breadcrumb segment."
+      },
+      {
         "id": "D",
-        "text": "Personalize the list layout."
+        "text": "Refresh the whole browser."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "The breadcrumb above a list shows the active filter conditions left to right. Clicking a segment re-runs the query up to that point, so clicking the second-to-last segment drops the last condition instantly.",
     "distractor_notes": {
-      "B": "A refresh reloads the same filter; it doesn't remove a condition.",
-      "C": "Sorting changes order, not the filter conditions.",
-      "D": "Layout personalization changes columns, not the active filter."
+      "A": "Layout personalization changes columns, not the active filter.",
+      "B": "Sorting changes order, not the filter conditions.",
+      "D": "A refresh reloads the same filter; it doesn't remove a condition."
     },
     "references": [
       {
@@ -5878,7 +5878,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Personalize Form (only that user)."
+        "text": "An ACL on each field."
       },
       {
         "id": "B",
@@ -5890,17 +5890,17 @@
       },
       {
         "id": "D",
-        "text": "An ACL on each field."
+        "text": "Personalize Form (only that user)."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Personalize Form is per-user: it hides or shows fields just for that individual's view. Configure Form Layout, by contrast, changes the form for everyone, so it's the wrong tool for a personal tweak.",
     "distractor_notes": {
+      "A": "ACLs restrict access for security, not personal field visibility preferences.",
       "B": "Configure Form Layout changes the form for all users — broader than intended.",
-      "C": "Business rules run server logic; they don't personalize a single user's form.",
-      "D": "ACLs restrict access for security, not personal field visibility preferences."
+      "C": "Business rules run server logic; they don't personalize a single user's form."
     },
     "references": [
       {
@@ -5926,29 +5926,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Add them to the record's watch list"
+        "text": "Add the incident to their favorites"
       },
       {
         "id": "B",
-        "text": "Assign the incident to them"
-      },
-      {
-        "id": "C",
         "text": "Give them the admin role"
       },
       {
+        "id": "C",
+        "text": "Assign the incident to them"
+      },
+      {
         "id": "D",
-        "text": "Add the incident to their favorites"
+        "text": "Add them to the record's watch list"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "A watch list adds people who should receive notifications about a record's activity without changing ownership. It's the right way to keep an interested stakeholder informed.",
     "distractor_notes": {
-      "B": "Reassigning changes ownership and workload — more than the stakeholder needs.",
-      "C": "The admin role is a major over-grant just to follow one record.",
-      "D": "Favorites create a personal shortcut but don't send update notifications."
+      "A": "Favorites create a personal shortcut but don't send update notifications.",
+      "B": "The admin role is a major over-grant just to follow one record.",
+      "C": "Reassigning changes ownership and workload — more than the stakeholder needs."
     },
     "references": [
       {
@@ -5974,29 +5974,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Use the record's URL containing its table and sys_id"
+        "text": "Add a UI policy"
       },
       {
         "id": "B",
-        "text": "Bookmark the global search box"
-      },
-      {
-        "id": "C",
         "text": "Save the incident number as a system property"
       },
       {
+        "id": "C",
+        "text": "Use the record's URL containing its table and sys_id"
+      },
+      {
         "id": "D",
-        "text": "Add a UI policy"
+        "text": "Bookmark the global search box"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "A record's URL identifies it by table and sys_id, so that link reliably reopens the exact record. The sys_id is the unique key behind every record, which is why URL-based navigation is precise.",
     "distractor_notes": {
-      "B": "Bookmarking search would just reopen a search box, not the record.",
-      "C": "System properties store configuration values, not navigation links.",
-      "D": "UI policies change form behavior, not navigation."
+      "A": "UI policies change form behavior, not navigation.",
+      "B": "System properties store configuration values, not navigation links.",
+      "D": "Bookmarking search would just reopen a search box, not the record."
     },
     "references": [
       {
@@ -6022,7 +6022,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Matching records grouped by the tables"
+        "text": "Scheduled jobs"
       },
       {
         "id": "B",
@@ -6030,21 +6030,21 @@
       },
       {
         "id": "C",
-        "text": "Update sets containing the phrase"
+        "text": "Matching records grouped by the tables"
       },
       {
         "id": "D",
-        "text": "Scheduled jobs"
+        "text": "Update sets containing the phrase"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Global search runs across the tables/search groups configured for it and presents matches grouped by source, so you can jump to the right type of record (incidents, knowledge, users, and so on). It's a fast cross-platform lookup.",
     "distractor_notes": {
+      "A": "Scheduled jobs run on timers; they're not search categories.",
       "B": "Favorites are personal shortcuts, not search result groupings.",
-      "C": "Update sets capture configuration changes, unrelated to search results.",
-      "D": "Scheduled jobs run on timers; they're not search categories."
+      "D": "Update sets capture configuration changes, unrelated to search results."
     },
     "references": [
       {
@@ -6070,29 +6070,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Group By on the list column"
+        "text": "An inbound email action"
       },
       {
         "id": "B",
-        "text": "A watch list"
-      },
-      {
-        "id": "C",
         "text": "Form personalization"
       },
       {
+        "id": "C",
+        "text": "A watch list"
+      },
+      {
         "id": "D",
-        "text": "An inbound email action"
+        "text": "Group By on the list column"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Group By reorganizes a list into collapsible groups (for example, by Priority) with a count on each group header — a quick way to see distribution without leaving the list.",
     "distractor_notes": {
-      "B": "Watch lists handle notifications, not grouping.",
-      "C": "Form personalization changes form fields, not list grouping.",
-      "D": "Inbound email actions process email, unrelated to lists."
+      "A": "Inbound email actions process email, unrelated to lists.",
+      "B": "Form personalization changes form fields, not list grouping.",
+      "C": "Watch lists handle notifications, not grouping."
     },
     "references": [
       {
@@ -6118,7 +6118,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Tags"
+        "text": "ACLs"
       },
       {
         "id": "B",
@@ -6126,21 +6126,21 @@
       },
       {
         "id": "C",
-        "text": "ACLs"
+        "text": "Dictionary overrides"
       },
       {
         "id": "D",
-        "text": "Dictionary overrides"
+        "text": "Tags"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Tags let a user label records (privately or shared) and then pull up everything with that tag, even across different tables. They're a lightweight, personal way to group things you're watching.",
     "distractor_notes": {
+      "A": "ACLs control access, not personal grouping.",
       "B": "Update sets package configuration changes, not record labels.",
-      "C": "ACLs control access, not personal grouping.",
-      "D": "Dictionary overrides change field behavior on extended tables."
+      "C": "Dictionary overrides change field behavior on extended tables."
     },
     "references": [
       {
@@ -6166,29 +6166,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Inline-edit a field in the list."
-      },
-      {
-        "id": "B",
         "text": "Group rows by a column."
       },
       {
+        "id": "B",
+        "text": "Change another user's password"
+      },
+      {
         "id": "C",
-        "text": "Activate a plugin remotely."
+        "text": "Inline-edit a field in the list."
       },
       {
         "id": "D",
-        "text": "Change another user's password"
+        "text": "Activate a plugin remotely."
       }
     ],
     "correct": [
       "A",
-      "B"
+      "C"
     ],
     "rationale": "Lists are powerful on their own: you can inline-edit cells and group rows by a column to summarize — both without opening a record. Plugin activation and password changes are administrative tasks done elsewhere.",
     "distractor_notes": {
-      "C": "Activating plugins is done in plugin administration, not from a list.",
-      "D": "Password management is a user-administration task, not a list action."
+      "B": "Password management is a user-administration task, not a list action.",
+      "D": "Activating plugins is done in plugin administration, not from a list."
     },
     "references": [
       {
@@ -6214,29 +6214,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The Application Navigator filter text box helps you quickly find modules"
-      },
-      {
-        "id": "B",
-        "text": "Favorites provide one-click shortcuts to records, lists"
-      },
-      {
-        "id": "C",
         "text": "Global search can only search a single table at a time"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Breadcrumbs are used to assign records to users"
+      },
+      {
+        "id": "C",
+        "text": "Favorites provide one-click shortcuts to records, lists"
+      },
+      {
+        "id": "D",
+        "text": "The Application Navigator filter text box helps you quickly find modules"
       }
     ],
     "correct": [
-      "A",
-      "B"
+      "C",
+      "D"
     ],
     "rationale": "The Application Navigator's filter box quickly narrows to the module you want, and favorites give one-click access to the things you use most. Global search spans multiple configured tables, and breadcrumbs edit filters — not assignments.",
     "distractor_notes": {
-      "C": "Global search covers multiple configured search groups/tables, not just one.",
-      "D": "Breadcrumbs show and edit the active list filter; they don't assign records."
+      "A": "Global search covers multiple configured search groups/tables, not just one.",
+      "B": "Breadcrumbs show and edit the active list filter; they don't assign records."
     },
     "references": [
       {

@@ -11,7 +11,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Document and manage IT services in a standard format."
+        "text": "Detect scheduling conflicts between changes"
       },
       {
         "id": "B",
@@ -23,17 +23,17 @@
       },
       {
         "id": "D",
-        "text": "Detect scheduling conflicts between changes"
+        "text": "Document and manage IT services in a standard format."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Service Portfolio Management is about describing and governing your IT services in a consistent, structured way — improving IT business operations and meeting customer demand, rather than handling day-to-day disruptions.",
     "distractor_notes": {
+      "A": "Conflict detection is part of Change Management.",
       "B": "Restoring service quickly is Incident Management.",
-      "C": "Root cause analysis is Problem Management.",
-      "D": "Conflict detection is part of Change Management."
+      "C": "Root cause analysis is Problem Management."
     },
     "references": [
       {
@@ -58,34 +58,34 @@
     "options": [
       {
         "id": "A",
-        "text": "Services available now."
-      },
-      {
-        "id": "B",
-        "text": "Possible future services."
-      },
-      {
-        "id": "C",
         "text": "Past (retired) services."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Incidents opened this week"
       },
       {
-        "id": "E",
+        "id": "C",
+        "text": "Services available now."
+      },
+      {
+        "id": "D",
         "text": "Pending change approvals"
+      },
+      {
+        "id": "E",
+        "text": "Possible future services."
       }
     ],
     "correct": [
       "A",
-      "B",
-      "C"
+      "C",
+      "E"
     ],
     "rationale": "A service portfolio spans the full timeline of services — current, future (planned), and retired/past — so you can evaluate their business impact in one place. Incidents and change approvals are operational records, not portfolio contents.",
     "distractor_notes": {
-      "D": "Incidents are tracked in Incident Management, not as portfolio entries.",
-      "E": "Change approvals belong to Change Management."
+      "B": "Incidents are tracked in Incident Management, not as portfolio entries.",
+      "D": "Change approvals belong to Change Management."
     },
     "references": [
       {
@@ -115,11 +115,11 @@
       },
       {
         "id": "B",
-        "text": "Incidents, problems, and changes"
+        "text": "Catalog items, workflows, and flows"
       },
       {
         "id": "C",
-        "text": "Catalog items, workflows, and flows"
+        "text": "Incidents, problems, and changes"
       },
       {
         "id": "D",
@@ -131,8 +131,8 @@
     ],
     "rationale": "SPM centers on three building blocks: services, the service offerings derived from them, and the portfolios that organize them.",
     "distractor_notes": {
-      "B": "Incidents/problems/changes are the operational ITSM processes, not SPM's structural entities.",
-      "C": "Catalog items, workflows, and flows are fulfillment/automation constructs.",
+      "B": "Catalog items, workflows, and flows are fulfillment/automation constructs.",
+      "C": "Incidents/problems/changes are the operational ITSM processes, not SPM's structural entities.",
       "D": "CIs, relationships, and discovery are CMDB/Data Foundations concepts."
     },
     "references": [
@@ -159,15 +159,15 @@
     "options": [
       {
         "id": "A",
-        "text": "A service offering derives from a service"
+        "text": "A service offering is a type of incident"
       },
       {
         "id": "B",
-        "text": "A service offering is unrelated to any service"
+        "text": "A service offering derives from a service"
       },
       {
         "id": "C",
-        "text": "A service offering is a type of incident"
+        "text": "A service offering is unrelated to any service"
       },
       {
         "id": "D",
@@ -175,12 +175,12 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Think parent and child: the service is the broad capability, and a service offering refines it to a particular business need and performance level (for example, gold vs. silver support tiers of the same service).",
     "distractor_notes": {
-      "B": "An offering is explicitly derived from a parent service.",
-      "C": "Offerings aren't incidents.",
+      "A": "Offerings aren't incidents.",
+      "C": "An offering is explicitly derived from a parent service.",
       "D": "Discovery sources are a CMDB concept, not service offerings."
     },
     "references": [
@@ -214,11 +214,11 @@
       },
       {
         "id": "C",
-        "text": "It is set by the CMDB identification engine"
+        "text": "It is copied from the incident SLA"
       },
       {
         "id": "D",
-        "text": "It is copied from the incident SLA"
+        "text": "It is set by the CMDB identification engine"
       }
     ],
     "correct": [
@@ -227,8 +227,8 @@
     "rationale": "Service offerings inherit their pricing structure from the parent service — so if the parent's model is per-unit, each offering needs a price unit, with the actual unit price set on the offering record.",
     "distractor_notes": {
       "B": "Offerings can be priced; they aren't inherently free.",
-      "C": "The identification engine is a CMDB reconciliation component, unrelated to pricing.",
-      "D": "Incident SLAs don't set offering pricing."
+      "C": "Incident SLAs don't set offering pricing.",
+      "D": "The identification engine is a CMDB reconciliation component, unrelated to pricing."
     },
     "references": [
       {
@@ -254,7 +254,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Its availability, scope, and pricing."
+        "text": "The change blackout windows"
       },
       {
         "id": "B",
@@ -262,21 +262,21 @@
       },
       {
         "id": "C",
-        "text": "The on-call escalation roster"
+        "text": "Its availability, scope, and pricing."
       },
       {
         "id": "D",
-        "text": "The change blackout windows"
+        "text": "The on-call escalation roster"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "A service commitment spells out what the offering promises — its availability guarantees, scope, and pricing — which is what availability results are then measured against.",
     "distractor_notes": {
+      "A": "Blackout windows are a Change Management scheduling concept.",
       "B": "CMDB class is a Data Foundations attribute.",
-      "C": "On-call rosters relate to major incident handling.",
-      "D": "Blackout windows are a Change Management scheduling concept."
+      "D": "On-call rosters relate to major incident handling."
     },
     "references": [
       {
@@ -306,15 +306,15 @@
       },
       {
         "id": "B",
-        "text": "A list of all open incidents"
-      },
-      {
-        "id": "C",
         "text": "A schedule of CMDB discovery jobs"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "A set of change approval policies"
+      },
+      {
+        "id": "D",
+        "text": "A list of all open incidents"
       }
     ],
     "correct": [
@@ -322,9 +322,9 @@
     ],
     "rationale": "The taxonomy is the organizing skeleton: layers form the highest containment levels and nodes branch beneath them, giving the portfolio a top-to-bottom hierarchical structure.",
     "distractor_notes": {
-      "B": "Open incident lists are an Incident Management view.",
-      "C": "Discovery scheduling is ITOM.",
-      "D": "Approval policies belong to Change Management."
+      "B": "Discovery scheduling is ITOM.",
+      "C": "Approval policies belong to Change Management.",
+      "D": "Open incident lists are an Incident Management view."
     },
     "references": [
       {
@@ -349,15 +349,15 @@
     "options": [
       {
         "id": "A",
-        "text": "The Common Service Data Model"
+        "text": "The Knowledge-Centered Service (KCS) methodology"
       },
       {
         "id": "B",
-        "text": "The Incident priority matrix"
+        "text": "The Common Service Data Model"
       },
       {
         "id": "C",
-        "text": "The Knowledge-Centered Service (KCS) methodology"
+        "text": "The Incident priority matrix"
       },
       {
         "id": "D",
@@ -365,12 +365,12 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "SPM aligns to the Common Service Data Model so that service data scattered across applications relates consistently and can be viewed together — the same framework Digital Portfolio Management uses.",
     "distractor_notes": {
-      "B": "The priority matrix is an Incident Management construct.",
-      "C": "KCS is a knowledge methodology.",
+      "A": "KCS is a knowledge methodology.",
+      "C": "The priority matrix is an Incident Management construct.",
       "D": "The CAB charter governs change reviews, not service data modeling."
     },
     "references": [
@@ -396,7 +396,7 @@
     "options": [
       {
         "id": "A",
-        "text": "So they can order the offering from the catalog"
+        "text": "To convert the offering into an incident"
       },
       {
         "id": "B",
@@ -408,17 +408,17 @@
       },
       {
         "id": "D",
-        "text": "To convert the offering into an incident"
+        "text": "So they can order the offering from the catalog"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Subscribing entities to a service offering is what makes it orderable from the catalog for them — you can subscribe individual users or whole companies, locations, groups, and departments.",
     "distractor_notes": {
+      "A": "Offerings aren't converted into incidents.",
       "B": "Subscribing enables ordering; it doesn't delete the offering.",
-      "C": "Subscriptions don't grant platform roles.",
-      "D": "Offerings aren't converted into incidents."
+      "C": "Subscriptions don't grant platform roles."
     },
     "references": [
       {
@@ -448,11 +448,11 @@
       },
       {
         "id": "B",
-        "text": "Open an incident against Disaster Recovery"
+        "text": "Delete the Disaster Recovery service"
       },
       {
         "id": "C",
-        "text": "Delete the Disaster Recovery service"
+        "text": "Open an incident against Disaster Recovery"
       },
       {
         "id": "D",
@@ -464,8 +464,8 @@
     ],
     "rationale": "Scope is exactly the tool for this: In Scope items define what a service provides and Out of Scope items define what it cannot, so the same capability can be In Scope for one service and Out of Scope for another.",
     "distractor_notes": {
-      "B": "An incident records a disruption; it doesn't define service scope.",
-      "C": "Deleting the service is drastic and loses the distinction you want to record.",
+      "B": "Deleting the service is drastic and loses the distinction you want to record.",
+      "C": "An incident records a disruption; it doesn't define service scope.",
       "D": "A change request modifies CIs; it doesn't express service scope."
     },
     "references": [
@@ -492,29 +492,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Adjust a commitment's availability."
-      },
-      {
-        "id": "B",
         "text": "To create a new taxonomy layer"
       },
       {
+        "id": "B",
+        "text": "To set the offering's price unit"
+      },
+      {
         "id": "C",
-        "text": "To subscribe a user to an offering"
+        "text": "Adjust a commitment's availability."
       },
       {
         "id": "D",
-        "text": "To set the offering's price unit"
+        "text": "To subscribe a user to an offering"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Logging an outage feeds the availability math — it adjusts the recorded availability of a business or technical service commitment so the results reflect real downtime.",
     "distractor_notes": {
-      "B": "Taxonomy layers are created separately from outage logging.",
-      "C": "Subscriptions are a different action entirely.",
-      "D": "Price units are set on the offering record, not by logging outages."
+      "A": "Taxonomy layers are created separately from outage logging.",
+      "B": "Price units are set on the offering record, not by logging outages.",
+      "D": "Subscriptions are a different action entirely."
     },
     "references": [
       {
@@ -540,15 +540,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Service Level Management"
-      },
-      {
-        "id": "B",
         "text": "Discovery"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Knowledge Management"
+      },
+      {
+        "id": "C",
+        "text": "Service Level Management"
       },
       {
         "id": "D",
@@ -556,12 +556,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "SPM doesn't reinvent SLAs — it leans on the Service Level Management application, surfacing a module to manage SLA definitions and view their results alongside service performance.",
     "distractor_notes": {
-      "B": "Discovery populates the CMDB; it doesn't manage SLAs.",
-      "C": "Knowledge Management handles articles, not SLAs.",
+      "A": "Discovery populates the CMDB; it doesn't manage SLAs.",
+      "B": "Knowledge Management handles articles, not SLAs.",
       "D": "Walk-up Experience manages in-person support queues."
     },
     "references": [

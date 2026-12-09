@@ -11,11 +11,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Connected tables of a company's assets/services."
+        "text": "A single flat list of purchased hardware"
       },
       {
         "id": "B",
-        "text": "A single flat list of purchased hardware"
+        "text": "Connected tables of a company's assets/services."
       },
       {
         "id": "C",
@@ -27,11 +27,11 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "The CMDB is a set of connected tables modeling the company's assets and business services along with their configurations — the system of record that ITSM processes lean on.",
     "distractor_notes": {
-      "B": "A flat list is exactly what the CMDB improves on; it models connected data, not a single list.",
+      "A": "A flat list is exactly what the CMDB improves on; it models connected data, not a single list.",
       "C": "An incident queue is an Incident Management view.",
       "D": "The standard change catalog is a Change Management construct."
     },
@@ -59,29 +59,29 @@
     "options": [
       {
         "id": "A",
-        "text": "It tracks CIs and the relationships between them."
-      },
-      {
-        "id": "B",
         "text": "It only stores the purchase price of each asset"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "It cannot store more than one CI type"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "It replaces the need for Change Management"
+      },
+      {
+        "id": "D",
+        "text": "It tracks CIs and the relationships between them."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "The CMDB's value is in the connections: it records CIs and the relationships between them, so you can see how a database supports an application that supports a business service.",
     "distractor_notes": {
-      "B": "The CMDB stores far more than price; relationships are its key advantage.",
-      "C": "The CMDB models many CI types across its class hierarchy.",
-      "D": "The CMDB informs Change Management; it doesn't replace it."
+      "A": "The CMDB stores far more than price; relationships are its key advantage.",
+      "B": "The CMDB models many CI types across its class hierarchy.",
+      "C": "The CMDB informs Change Management; it doesn't replace it."
     },
     "references": [
       {
@@ -107,7 +107,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Framework to identify/reconcile source data."
+        "text": "A method to calculate change risk"
       },
       {
         "id": "B",
@@ -115,21 +115,21 @@
       },
       {
         "id": "C",
-        "text": "A method to calculate change risk"
+        "text": "A self-service catalog for ordering items"
       },
       {
         "id": "D",
-        "text": "A self-service catalog for ordering items"
+        "text": "Framework to identify/reconcile source data."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "IRE is the gatekeeper for CMDB data quality: a central framework that identifies and reconciles records coming from multiple data sources, keeping the CMDB (and some non-CMDB tables) consistent.",
     "distractor_notes": {
+      "A": "Change risk uses the risk lookup, not IRE.",
       "B": "CAB scheduling is Change Management.",
-      "C": "Change risk uses the risk lookup, not IRE.",
-      "D": "The service catalog is for requesting items."
+      "C": "The service catalog is for requesting items."
     },
     "references": [
       {
@@ -155,34 +155,34 @@
     "options": [
       {
         "id": "A",
-        "text": "Identification rules"
+        "text": "Incident priority lookup rules"
       },
       {
         "id": "B",
-        "text": "Reconciliation rules"
-      },
-      {
-        "id": "C",
-        "text": "De-duplication tasks"
-      },
-      {
-        "id": "D",
         "text": "Change blackout windows"
       },
       {
+        "id": "C",
+        "text": "Identification rules"
+      },
+      {
+        "id": "D",
+        "text": "Reconciliation rules"
+      },
+      {
         "id": "E",
-        "text": "Incident priority lookup rules"
+        "text": "De-duplication tasks"
       }
     ],
     "correct": [
-      "A",
-      "B",
-      "C"
+      "C",
+      "D",
+      "E"
     ],
     "rationale": "IRE is supported by identification rules, reconciliation rules, data source rules, de-duplication tasks, and reclassification tasks. Blackout windows and incident priority lookups belong to Change and Incident Management respectively.",
     "distractor_notes": {
-      "D": "Blackout windows are a Change Management scheduling concept.",
-      "E": "Priority lookup rules set incident priority, not CMDB identity."
+      "A": "Priority lookup rules set incident priority, not CMDB identity.",
+      "B": "Blackout windows are a Change Management scheduling concept."
     },
     "references": [
       {
@@ -212,11 +212,11 @@
       },
       {
         "id": "B",
-        "text": "The change conflict calendar"
+        "text": "The incident auto-close job"
       },
       {
         "id": "C",
-        "text": "The incident auto-close job"
+        "text": "The change conflict calendar"
       },
       {
         "id": "D",
@@ -228,8 +228,8 @@
     ],
     "rationale": "Identification is exactly what stops duplicates: the IRE matches incoming payloads against existing CIs (using identification rules) so the same server updates one CI instead of spawning a second.",
     "distractor_notes": {
-      "B": "The conflict calendar handles change scheduling, not CI identity.",
-      "C": "Auto-close is an Incident Management behavior.",
+      "B": "Auto-close is an Incident Management behavior.",
+      "C": "The conflict calendar handles change scheduling, not CI identity.",
       "D": "The wish list saves catalog items for later."
     },
     "references": [
@@ -257,11 +257,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Health indicators such as duplicate CIs, required CI fields"
+        "text": "It counts the number of open incidents per CI"
       },
       {
         "id": "B",
-        "text": "It counts the number of open incidents per CI"
+        "text": "It reports catalog request volume"
       },
       {
         "id": "C",
@@ -269,17 +269,17 @@
       },
       {
         "id": "D",
-        "text": "It reports catalog request volume"
+        "text": "Health indicators such as duplicate CIs, required CI fields"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "CMDB Health rolls indicators — duplicates, required fields, audits — into scores at the class, health group, and service levels, and offers a framework for standardized CI remediation.",
     "distractor_notes": {
-      "B": "Open incident counts are an Incident Management metric.",
-      "C": "Change success score is a Change Management measure.",
-      "D": "Catalog request volume is a Request Management metric."
+      "A": "Open incident counts are an Incident Management metric.",
+      "B": "Catalog request volume is a Request Management metric.",
+      "C": "Change success score is a Change Management measure."
     },
     "references": [
       {
@@ -305,29 +305,29 @@
     "options": [
       {
         "id": "A",
-        "text": "View and edit class and IRE settings."
-      },
-      {
-        "id": "B",
-        "text": "Schedule change maintenance windows"
-      },
-      {
-        "id": "C",
         "text": "Resolve incidents on behalf of agents"
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "View and edit class and IRE settings."
+      },
+      {
+        "id": "C",
         "text": "Author knowledge articles"
+      },
+      {
+        "id": "D",
+        "text": "Schedule change maintenance windows"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "CI Class Manager is the central console for CMDB class work — class definitions, the IRE settings for those classes, CMDB Health, and some Service Mapping definitions.",
     "distractor_notes": {
-      "B": "Maintenance windows are Change Management.",
-      "C": "Resolving incidents is Incident Management.",
-      "D": "Article authoring is Knowledge Management."
+      "A": "Resolving incidents is Incident Management.",
+      "C": "Article authoring is Knowledge Management.",
+      "D": "Maintenance windows are Change Management."
     },
     "references": [
       {
@@ -353,29 +353,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Create or modify CI relationships."
+        "text": "Publish a knowledge article"
       },
       {
         "id": "B",
-        "text": "Calculate an incident's priority"
+        "text": "Create or modify CI relationships."
       },
       {
         "id": "C",
-        "text": "Approve a change request"
+        "text": "Calculate an incident's priority"
       },
       {
         "id": "D",
-        "text": "Publish a knowledge article"
+        "text": "Approve a change request"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "The relationship editor is where you manage the connections between CIs — viewing, creating, modifying, or deleting relationships — launched from the CI Relations formatter.",
     "distractor_notes": {
-      "B": "Incident priority comes from impact and urgency.",
-      "C": "Change approvals happen in Change Management.",
-      "D": "Publishing articles is Knowledge Management."
+      "A": "Publishing articles is Knowledge Management.",
+      "C": "Incident priority comes from impact and urgency.",
+      "D": "Change approvals happen in Change Management."
     },
     "references": [
       {
@@ -401,29 +401,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Examine a CI and its relationships."
-      },
-      {
-        "id": "B",
         "text": "Detect change scheduling conflicts"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Set the incident on-hold reason"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Configure a service catalog item"
+      },
+      {
+        "id": "D",
+        "text": "Examine a CI and its relationships."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "The CI Relations formatter is the relationship lens on the CI form — explore the CI's relationships in different views and jump into the relationship editor from there.",
     "distractor_notes": {
-      "B": "Conflict detection is a Change Management feature.",
-      "C": "On-hold reasons are an Incident Management field.",
-      "D": "Catalog item configuration is a Service Catalog task."
+      "A": "Conflict detection is a Change Management feature.",
+      "B": "On-hold reasons are an Incident Management field.",
+      "C": "Catalog item configuration is a Service Catalog task."
     },
     "references": [
       {
@@ -453,11 +453,11 @@
       },
       {
         "id": "B",
-        "text": "Scheduling CAB meetings"
+        "text": "Calculating change risk scores"
       },
       {
         "id": "C",
-        "text": "Calculating change risk scores"
+        "text": "Scheduling CAB meetings"
       },
       {
         "id": "D",
@@ -469,8 +469,8 @@
     ],
     "rationale": "The Query Builder lets you visually construct rich queries across multiple classes and tables, traversing the relationships that connect CIs — far beyond what a single list filter can express.",
     "distractor_notes": {
-      "B": "CAB scheduling is Change Management.",
-      "C": "Change risk uses the risk lookup.",
+      "B": "Change risk uses the risk lookup.",
+      "C": "CAB scheduling is Change Management.",
       "D": "Bulk incident resolution is Incident Management."
     },
     "references": [
@@ -497,11 +497,11 @@
     "options": [
       {
         "id": "A",
-        "text": "A modern workspace to search and explore the CMDB."
+        "text": "A queue of catalog requests awaiting approval"
       },
       {
         "id": "B",
-        "text": "A queue of catalog requests awaiting approval"
+        "text": "A modern workspace to search and explore the CMDB."
       },
       {
         "id": "C",
@@ -513,11 +513,11 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "CMDB Workspace is the modern home base for CMDB work — searching and exploring CIs, checking health and activity, and reaching the dashboards and tools you need.",
     "distractor_notes": {
-      "B": "A request approval queue is Request/Change Management.",
+      "A": "A request approval queue is Request/Change Management.",
       "C": "Problem lists are Problem Management.",
       "D": "The change schedule is Change Management."
     },
@@ -552,11 +552,11 @@
       },
       {
         "id": "C",
-        "text": "Define service offering pricing"
+        "text": "Assess a problem"
       },
       {
         "id": "D",
-        "text": "Assess a problem"
+        "text": "Define service offering pricing"
       }
     ],
     "correct": [
@@ -565,8 +565,8 @@
     "rationale": "Baseline CMDB captures a reference point so you can see and control how CIs have changed over time — useful for spotting drift and unexpected modifications.",
     "distractor_notes": {
       "B": "Ordering on behalf is a Service Catalog capability.",
-      "C": "Offering pricing is Service Portfolio Management.",
-      "D": "Assessing a problem is Problem Management."
+      "C": "Assessing a problem is Problem Management.",
+      "D": "Offering pricing is Service Portfolio Management."
     },
     "references": [
       {
@@ -596,15 +596,15 @@
       },
       {
         "id": "B",
-        "text": "A coalesce field map."
+        "text": "A simple UI Policy."
       },
       {
         "id": "C",
-        "text": "A record watch list."
+        "text": "A coalesce field map."
       },
       {
         "id": "D",
-        "text": "A simple UI Policy."
+        "text": "A record watch list."
       }
     ],
     "correct": [
@@ -612,9 +612,9 @@
     ],
     "rationale": "CI relationships connect CIs so the platform can show dependencies and perform impact analysis — for example, which services a server supports. Without relationships, CIs are isolated.",
     "distractor_notes": {
-      "B": "Coalesce is an import-matching concept.",
-      "C": "Watch lists handle notifications.",
-      "D": "UI Policies change form behavior."
+      "B": "UI Policies change form behavior.",
+      "C": "Coalesce is an import-matching concept.",
+      "D": "Watch lists handle notifications."
     },
     "references": [
       {

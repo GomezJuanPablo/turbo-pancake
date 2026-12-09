@@ -11,29 +11,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Identify the cause of errors in the IT infrastructure that surface as related incidents"
-      },
-      {
-        "id": "B",
         "text": "Restore service as fast as possible without investigating the cause"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Fulfill catalog requests for hardware and software"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Control the lifecycle of all infrastructure changes"
+      },
+      {
+        "id": "D",
+        "text": "Identify the cause of errors in the IT infrastructure that surface as related incidents"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Problem Management hunts the root cause behind recurring incidents and works to stop them coming back. It's the 'why does this keep happening' process, sitting behind the day-to-day firefighting.",
     "distractor_notes": {
-      "B": "Restoring service fast without finding the cause is Incident Management's job.",
-      "C": "Fulfilling catalog requests is Request Management.",
-      "D": "Controlling change lifecycles is Change Management."
+      "A": "Restoring service fast without finding the cause is Incident Management's job.",
+      "B": "Fulfilling catalog requests is Request Management.",
+      "C": "Controlling change lifecycles is Change Management."
     },
     "references": [
       {
@@ -59,11 +59,11 @@
     "options": [
       {
         "id": "A",
-        "text": "The cause of one or more incidents"
+        "text": "A pre-approved low-risk change"
       },
       {
         "id": "B",
-        "text": "A pre-approved low-risk change"
+        "text": "The cause of one or more incidents"
       },
       {
         "id": "C",
@@ -75,11 +75,11 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "A problem is the underlying cause of one or more incidents. You create one to chase down that cause and keep the incidents from recurring.",
     "distractor_notes": {
-      "B": "A pre-approved low-risk change is a standard change.",
+      "A": "A pre-approved low-risk change is a standard change.",
       "C": "A request for a new service is handled through Request Management.",
       "D": "A CI is a record in the CMDB, not a problem."
     },
@@ -110,7 +110,7 @@
       },
       {
         "id": "B",
-        "text": "Speed of resolution always outweighs finding the root cause"
+        "text": "Problems exist only to track service requests"
       },
       {
         "id": "C",
@@ -118,7 +118,7 @@
       },
       {
         "id": "D",
-        "text": "Problems exist only to track service requests"
+        "text": "Speed of resolution always outweighs finding the root cause"
       }
     ],
     "correct": [
@@ -126,9 +126,9 @@
     ],
     "rationale": "Problem Management is methodical: time to resolution takes a back seat to actually identifying and resolving the root cause. That's the opposite emphasis from Incident Management, which races to restore service.",
     "distractor_notes": {
-      "B": "That's the Incident mindset; Problem deliberately prioritizes root cause over speed.",
+      "B": "Service requests are tracked by Request Management, not problems.",
       "C": "Skipping investigation defeats the entire purpose of Problem Management.",
-      "D": "Service requests are tracked by Request Management, not problems."
+      "D": "That's the Incident mindset; Problem deliberately prioritizes root cause over speed."
     },
     "references": [
       {
@@ -154,29 +154,29 @@
     "options": [
       {
         "id": "A",
-        "text": "New → Assess → Root Cause Analysis → Fix in Progress → Resolved → Closed"
-      },
-      {
-        "id": "B",
         "text": "New → In Progress → On Hold → Resolved → Closed"
       },
       {
+        "id": "B",
+        "text": "Open → Awaiting Caller → Resolved → Cancelled"
+      },
+      {
         "id": "C",
-        "text": "Draft → Review → Approved → Implemented → Closed"
+        "text": "New → Assess → Root Cause Analysis → Fix in Progress → Resolved → Closed"
       },
       {
         "id": "D",
-        "text": "Open → Awaiting Caller → Resolved → Cancelled"
+        "text": "Draft → Review → Approved → Implemented → Closed"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "The redesigned problem state model walks New → Assess → Root Cause Analysis → Fix in Progress → Resolved → Closed, guiding the investigation from triage through root cause to a verified fix.",
     "distractor_notes": {
-      "B": "New/In Progress/On Hold/Resolved/Closed is the Incident state model, not Problem.",
-      "C": "Draft/Review/Approved/Implemented resembles a change approval flow.",
-      "D": "Awaiting Caller is an incident On Hold reason, not a problem state."
+      "A": "New/In Progress/On Hold/Resolved/Closed is the Incident state model, not Problem.",
+      "B": "Awaiting Caller is an incident On Hold reason, not a problem state.",
+      "D": "Draft/Review/Approved/Implemented resembles a change approval flow."
     },
     "references": [
       {
@@ -206,7 +206,7 @@
       },
       {
         "id": "B",
-        "text": "To permanently close the problem"
+        "text": "To approve a change request"
       },
       {
         "id": "C",
@@ -214,7 +214,7 @@
       },
       {
         "id": "D",
-        "text": "To approve a change request"
+        "text": "To permanently close the problem"
       }
     ],
     "correct": [
@@ -222,9 +222,9 @@
     ],
     "rationale": "Assess is the triage gate: you weigh the scale, extent, cause, and effect to decide whether the problem warrants a full investigation before sinking effort into root cause analysis.",
     "distractor_notes": {
-      "B": "Closing happens at the end of the lifecycle, not during Assess.",
+      "B": "Approving a change is a Change Management step.",
       "C": "Ordering hardware is a request action, unrelated to assessing a problem.",
-      "D": "Approving a change is a Change Management step."
+      "D": "Closing happens at the end of the lifecycle, not during Assess."
     },
     "references": [
       {
@@ -258,11 +258,11 @@
       },
       {
         "id": "C",
-        "text": "catalog_admin"
+        "text": "knowledge_guest"
       },
       {
         "id": "D",
-        "text": "knowledge_guest"
+        "text": "catalog_admin"
       }
     ],
     "correct": [
@@ -271,8 +271,8 @@
     "rationale": "Assessing a problem is allowed for problem_coordinator (along with problem_manager, problem_admin, and admin) — the roles that actually drive the problem process.",
     "distractor_notes": {
       "B": "sn_incident_read is read-only incident access, not a problem role.",
-      "C": "catalog_admin manages the service catalog, not problems.",
-      "D": "knowledge_guest is a knowledge consumer role, unrelated to problem assessment."
+      "C": "knowledge_guest is a knowledge consumer role, unrelated to problem assessment.",
+      "D": "catalog_admin manages the service catalog, not problems."
     },
     "references": [
       {
@@ -298,29 +298,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The assess dialog's mandatory fields must be filled."
-      },
-      {
-        "id": "B",
-        "text": "A change request must be approved by the CAB"
-      },
-      {
-        "id": "C",
         "text": "The CMDB must be rebuilt"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "The caller must reply to an email"
+      },
+      {
+        "id": "C",
+        "text": "A change request must be approved by the CAB"
+      },
+      {
+        "id": "D",
+        "text": "The assess dialog's mandatory fields must be filled."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Transitioning New to Assess prompts an assess dialog with mandatory fields. Fill them in and the problem advances — those fields make sure the basics are captured before investigation.",
     "distractor_notes": {
-      "B": "CAB approval belongs to Change Management, not the problem assess transition.",
-      "C": "Rebuilding the CMDB has nothing to do with advancing a problem state.",
-      "D": "Caller email replies relate to incidents, not the problem assess gate."
+      "A": "Rebuilding the CMDB has nothing to do with advancing a problem state.",
+      "B": "Caller email replies relate to incidents, not the problem assess gate.",
+      "C": "CAB approval belongs to Change Management, not the problem assess transition."
     },
     "references": [
       {
@@ -346,29 +346,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A temporary way to restore service without a fix."
+        "text": "A mandatory CAB approval step"
       },
       {
         "id": "B",
-        "text": "The permanent fix that closes the problem"
-      },
-      {
-        "id": "C",
         "text": "A type of configuration item"
       },
       {
+        "id": "C",
+        "text": "A temporary way to restore service without a fix."
+      },
+      {
         "id": "D",
-        "text": "A mandatory CAB approval step"
+        "text": "The permanent fix that closes the problem"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "A workaround buys time: it temporarily restores service or reduces the impact of a problem while the permanent resolution is still being worked out.",
     "distractor_notes": {
-      "B": "The permanent fix is the resolution, not the workaround.",
-      "C": "A workaround is documented guidance, not a CI.",
-      "D": "CAB approval is a change step, unrelated to defining a workaround."
+      "A": "CAB approval is a change step, unrelated to defining a workaround.",
+      "B": "A workaround is documented guidance, not a CI.",
+      "D": "The permanent fix is the resolution, not the workaround."
     },
     "references": [
       {
@@ -446,15 +446,15 @@
       },
       {
         "id": "B",
-        "text": "The approval chain for a change request"
+        "text": "The on-call schedule for major incidents"
       },
       {
         "id": "C",
-        "text": "The list of CMDB identification rules"
+        "text": "The approval chain for a change request"
       },
       {
         "id": "D",
-        "text": "The on-call schedule for major incidents"
+        "text": "The list of CMDB identification rules"
       }
     ],
     "correct": [
@@ -462,9 +462,9 @@
     ],
     "rationale": "A known error article captures the root cause plus the workaround so the same issue can be recognized and handled fast next time — deflecting incidents before they pile up.",
     "distractor_notes": {
-      "B": "Change approval chains live in Change Management.",
-      "C": "Identification rules are CMDB / Data Foundations configuration.",
-      "D": "On-call schedules are part of major incident handling, not known errors."
+      "B": "On-call schedules are part of major incident handling, not known errors.",
+      "C": "Change approval chains live in Change Management.",
+      "D": "Identification rules are CMDB / Data Foundations configuration."
     },
     "references": [
       {
@@ -490,7 +490,7 @@
     "options": [
       {
         "id": "A",
-        "text": "A change request"
+        "text": "A service catalog item"
       },
       {
         "id": "B",
@@ -498,7 +498,7 @@
       },
       {
         "id": "C",
-        "text": "A service catalog item"
+        "text": "A change request"
       },
       {
         "id": "D",
@@ -506,12 +506,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Permanent fixes touch the live environment, so they go through Change Management. You submit a change request from the problem to implement the resolution in a controlled way.",
     "distractor_notes": {
+      "A": "A catalog item fulfills a user request, not a problem's permanent fix.",
       "B": "A new incident records a fresh disruption; it doesn't implement the fix.",
-      "C": "A catalog item fulfills a user request, not a problem's permanent fix.",
       "D": "Role requests are unrelated to implementing a problem fix."
     },
     "references": [
@@ -538,11 +538,11 @@
     "options": [
       {
         "id": "A",
-        "text": "It lets the coordinator ask SMEs for root cause/fix."
+        "text": "It closes all related incidents automatically"
       },
       {
         "id": "B",
-        "text": "It closes all related incidents automatically"
+        "text": "It lets the coordinator ask SMEs for root cause/fix."
       },
       {
         "id": "C",
@@ -554,11 +554,11 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Problem tasks split the investigation into pieces. The problem coordinator uses them to pull in SMEs — assigning tasks to different groups or users — to chase down the root cause and a proposed fix.",
     "distractor_notes": {
-      "B": "Closing related incidents is a separate action, not the purpose of a problem task.",
+      "A": "Closing related incidents is a separate action, not the purpose of a problem task.",
       "C": "Approving the change is a Change Management activity.",
       "D": "Publishing a known error is a knowledge step, not a problem task."
     },
@@ -586,15 +586,15 @@
     "options": [
       {
         "id": "A",
-        "text": "The feasibility of working on the task"
-      },
-      {
-        "id": "B",
         "text": "The caller's satisfaction rating"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "The CMDB health score"
+      },
+      {
+        "id": "C",
+        "text": "The feasibility of working on the task"
       },
       {
         "id": "D",
@@ -602,12 +602,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Assessing a problem task is about judging whether the task is feasible to work on before committing effort — the same triage spirit as assessing the parent problem.",
     "distractor_notes": {
-      "B": "Satisfaction ratings relate to incidents/requests, not assessing a problem task.",
-      "C": "CMDB health is a Data Foundations metric.",
+      "A": "Satisfaction ratings relate to incidents/requests, not assessing a problem task.",
+      "B": "CMDB health is a Data Foundations metric.",
       "D": "Change risk is evaluated in Change Management."
     },
     "references": [
@@ -634,11 +634,11 @@
     "options": [
       {
         "id": "A",
-        "text": "The smallest unit of work on a problem."
+        "text": "A duplicate copy of the parent problem"
       },
       {
         "id": "B",
-        "text": "A duplicate copy of the parent problem"
+        "text": "The smallest unit of work on a problem."
       },
       {
         "id": "C",
@@ -650,11 +650,11 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "A problem task is the smallest unit of work toward completing a problem — a discrete chunk of the investigation that can be tracked and assigned on its own.",
     "distractor_notes": {
-      "B": "It's a child unit of work, not a duplicate of the problem.",
+      "A": "It's a child unit of work, not a duplicate of the problem.",
       "C": "A change request is a separate record type in Change Management.",
       "D": "CMDB relationship records live in the CMDB, not Problem Management."
     },
@@ -686,15 +686,15 @@
       },
       {
         "id": "B",
-        "text": "To delete it from the system"
-      },
-      {
-        "id": "C",
         "text": "To convert it into an incident"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "To hide it from all reports"
+      },
+      {
+        "id": "D",
+        "text": "To delete it from the system"
       }
     ],
     "correct": [
@@ -702,9 +702,9 @@
     ],
     "rationale": "Flagging a problem as major bumps its priority and signals that it warrants a review — making sure the heaviest-hitting problems get the attention they need.",
     "distractor_notes": {
-      "B": "Categorizing doesn't delete the problem.",
-      "C": "Problems and incidents are distinct; categorizing as major doesn't convert it.",
-      "D": "Marking it major surfaces it for attention, not hides it."
+      "B": "Problems and incidents are distinct; categorizing as major doesn't convert it.",
+      "C": "Marking it major surfaces it for attention, not hides it.",
+      "D": "Categorizing doesn't delete the problem."
     },
     "references": [
       {
@@ -730,7 +730,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The impact and urgency of the problem"
+        "text": "The assigned group's headcount"
       },
       {
         "id": "B",
@@ -738,21 +738,21 @@
       },
       {
         "id": "C",
-        "text": "The order in which problems were created"
+        "text": "The impact and urgency of the problem"
       },
       {
         "id": "D",
-        "text": "The assigned group's headcount"
+        "text": "The order in which problems were created"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Just like incidents, problems are prioritized from impact and urgency — typically via a data lookup — so the most consequential problems rise to the top.",
     "distractor_notes": {
+      "A": "Team size has nothing to do with how a problem is prioritized.",
       "B": "Attached articles don't drive problem priority.",
-      "C": "Creation order isn't the basis for priority.",
-      "D": "Team size has nothing to do with how a problem is prioritized."
+      "D": "Creation order isn't the basis for priority."
     },
     "references": [
       {
@@ -778,29 +778,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Define assignment rules for problems"
+        "text": "Run CMDB Discovery"
       },
       {
         "id": "B",
-        "text": "Set the problem to On Hold"
-      },
-      {
-        "id": "C",
         "text": "Create a known error article"
       },
       {
+        "id": "C",
+        "text": "Set the problem to On Hold"
+      },
+      {
         "id": "D",
-        "text": "Run CMDB Discovery"
+        "text": "Define assignment rules for problems"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Assignment rules automate routing: once a problem is logged, the rule sends it to the right group or person based on predefined conditions, so it doesn't sit unassigned.",
     "distractor_notes": {
-      "B": "On Hold is an incident pause state and doesn't route a problem.",
-      "C": "A known error documents cause and workaround; it doesn't assign the problem.",
-      "D": "Discovery populates the CMDB; it doesn't assign problems."
+      "A": "Discovery populates the CMDB; it doesn't assign problems.",
+      "B": "A known error documents cause and workaround; it doesn't assign the problem.",
+      "C": "On Hold is an incident pause state and doesn't route a problem."
     },
     "references": [
       {
@@ -826,29 +826,29 @@
     "options": [
       {
         "id": "A",
-        "text": "To avoid multiple problems for the same issue."
-      },
-      {
-        "id": "B",
-        "text": "To increase the problem's reopen count"
-      },
-      {
-        "id": "C",
         "text": "To grant the caller the itil role"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "To bypass root cause analysis"
+      },
+      {
+        "id": "C",
+        "text": "To increase the problem's reopen count"
+      },
+      {
+        "id": "D",
+        "text": "To avoid multiple problems for the same issue."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "If many incidents stem from one cause, you attach them to a single problem rather than spinning up duplicate problems — one investigation covers them all.",
     "distractor_notes": {
-      "B": "Reopen count is an incident metric, unrelated to attaching incidents to a problem.",
-      "C": "Linking incidents doesn't grant roles.",
-      "D": "Grouping incidents supports root cause analysis; it doesn't bypass it."
+      "A": "Linking incidents doesn't grant roles.",
+      "B": "Grouping incidents supports root cause analysis; it doesn't bypass it.",
+      "C": "Reopen count is an incident metric, unrelated to attaching incidents to a problem."
     },
     "references": [
       {
@@ -878,15 +878,15 @@
       },
       {
         "id": "B",
-        "text": "To merge the problem into the CMDB"
-      },
-      {
-        "id": "C",
         "text": "To auto-close all related incidents without resolution"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "To reset the problem to the New state"
+      },
+      {
+        "id": "D",
+        "text": "To merge the problem into the CMDB"
       }
     ],
     "correct": [
@@ -894,9 +894,9 @@
     ],
     "rationale": "Some fixes take more than one change. Attaching multiple change requests to the problem captures the full set of changes required to resolve it, all in one place.",
     "distractor_notes": {
-      "B": "Attaching changes doesn't merge the problem into the CMDB.",
-      "C": "Closing incidents without resolution isn't the purpose of linking changes.",
-      "D": "Linking changes doesn't reset the problem state."
+      "B": "Closing incidents without resolution isn't the purpose of linking changes.",
+      "C": "Linking changes doesn't reset the problem state.",
+      "D": "Attaching changes doesn't merge the problem into the CMDB."
     },
     "references": [
       {
@@ -922,15 +922,15 @@
     "options": [
       {
         "id": "A",
-        "text": "To find all CIs affected by the problem."
-      },
-      {
-        "id": "B",
         "text": "To recalculate each CI's purchase cost"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "To delete unused CIs from the CMDB"
+      },
+      {
+        "id": "C",
+        "text": "To find all CIs affected by the problem."
       },
       {
         "id": "D",
@@ -938,12 +938,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Linking the affected and impacted CIs to a problem shows the full footprint — every configuration item touched by the same underlying issue — which sharpens impact analysis.",
     "distractor_notes": {
-      "B": "Cost recalculation isn't a function of associating CIs with a problem.",
-      "C": "Associating CIs doesn't delete anything from the CMDB.",
+      "A": "Cost recalculation isn't a function of associating CIs with a problem.",
+      "B": "Associating CIs doesn't delete anything from the CMDB.",
       "D": "It maps affected CIs; it doesn't reassign ownership."
     },
     "references": [
@@ -970,29 +970,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Related incidents are impacted and notified per update."
-      },
-      {
-        "id": "B",
-        "text": "Related incidents are permanently deleted"
-      },
-      {
-        "id": "C",
         "text": "Nothing — problems and incidents are never linked"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "The CMDB is rebuilt"
+      },
+      {
+        "id": "C",
+        "text": "Related incidents are impacted and notified per update."
+      },
+      {
+        "id": "D",
+        "text": "Related incidents are permanently deleted"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Problem and incident records are connected, so updating the problem ripples to its related incidents and fires a notification for each update — keeping everyone working the issue in the loop.",
     "distractor_notes": {
-      "B": "Updates notify related incidents; they don't delete them.",
-      "C": "Problems and incidents are explicitly linked in this synchronization.",
-      "D": "The CMDB isn't rebuilt by a problem update."
+      "A": "Problems and incidents are explicitly linked in this synchronization.",
+      "B": "The CMDB isn't rebuilt by a problem update.",
+      "D": "Updates notify related incidents; they don't delete them."
     },
     "references": [
       {
@@ -1066,29 +1066,29 @@
     "options": [
       {
         "id": "A",
-        "text": "You can create a KB article before the problem closes."
-      },
-      {
-        "id": "B",
         "text": "A knowledge article can only be created after the problem is closed"
       },
       {
+        "id": "B",
+        "text": "You can create a KB article before the problem closes."
+      },
+      {
         "id": "C",
-        "text": "Knowledge articles cannot be created from problems"
+        "text": "Only an incident can generate a knowledge article"
       },
       {
         "id": "D",
-        "text": "Only an incident can generate a knowledge article"
+        "text": "Knowledge articles cannot be created from problems"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "You don't have to wait for closure — you can post a knowledge article straight from the problem as soon as you have something worth sharing, so insights spread while they're fresh.",
     "distractor_notes": {
-      "B": "Knowledge can be posted immediately, not only after closure.",
-      "C": "Problems can absolutely generate knowledge articles.",
-      "D": "Both incidents and problems can produce knowledge articles."
+      "A": "Knowledge can be posted immediately, not only after closure.",
+      "C": "Both incidents and problems can produce knowledge articles.",
+      "D": "Problems can absolutely generate knowledge articles."
     },
     "references": [
       {
@@ -1114,29 +1114,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Add a resolution note for reference."
-      },
-      {
-        "id": "B",
-        "text": "Delete the problem record"
-      },
-      {
-        "id": "C",
         "text": "Remove all related incidents"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Clear the root cause field"
+      },
+      {
+        "id": "C",
+        "text": "Add a resolution note for reference."
+      },
+      {
+        "id": "D",
+        "text": "Delete the problem record"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Capturing a detailed resolution note pays dividends later: it documents exactly how the problem was solved so future incidents on the same issue can be handled quickly.",
     "distractor_notes": {
-      "B": "Deleting the record throws away the history and the lesson learned.",
-      "C": "Related incidents stay linked for traceability.",
-      "D": "The root cause is exactly what you want to keep, not clear."
+      "A": "Related incidents stay linked for traceability.",
+      "B": "The root cause is exactly what you want to keep, not clear.",
+      "D": "Deleting the record throws away the history and the lesson learned."
     },
     "references": [
       {
@@ -1162,7 +1162,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Tailor processes with custom states/transitions."
+        "text": "Auto-approve every change request"
       },
       {
         "id": "B",
@@ -1170,21 +1170,21 @@
       },
       {
         "id": "C",
-        "text": "Disable all notifications globally"
+        "text": "Tailor processes with custom states/transitions."
       },
       {
         "id": "D",
-        "text": "Auto-approve every change request"
+        "text": "Disable all notifications globally"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Problem Management models let you craft custom states and transitions, so the process can flex to fit different kinds of problems rather than forcing one rigid flow.",
     "distractor_notes": {
+      "A": "Change approvals are governed by Change Management, not problem models.",
       "B": "Models tailor the problem process; they don't touch the CMDB structure.",
-      "C": "Models don't globally disable notifications.",
-      "D": "Change approvals are governed by Change Management, not problem models."
+      "D": "Models don't globally disable notifications."
     },
     "references": [
       {
@@ -1214,11 +1214,11 @@
       },
       {
         "id": "B",
-        "text": "Delete the default problem state model"
+        "text": "Grant every user the admin role"
       },
       {
         "id": "C",
-        "text": "Grant every user the admin role"
+        "text": "Delete the default problem state model"
       },
       {
         "id": "D",
@@ -1230,8 +1230,8 @@
     ],
     "rationale": "Custom models are gated behind a system property — enable Problem Management models first, and then you can build and use models with your own states and transitions.",
     "distractor_notes": {
-      "B": "You don't delete the default model; you enable the models capability.",
-      "C": "Handing everyone admin is both unnecessary and unsafe.",
+      "B": "Handing everyone admin is both unnecessary and unsafe.",
+      "C": "You don't delete the default model; you enable the models capability.",
       "D": "Disabling the CMDB is unrelated and would break far more than problem models."
     },
     "references": [
@@ -1262,11 +1262,11 @@
       },
       {
         "id": "B",
-        "text": "The company's financial year"
+        "text": "The MID Server cluster size"
       },
       {
         "id": "C",
-        "text": "The MID Server cluster size"
+        "text": "The company's financial year"
       },
       {
         "id": "D",
@@ -1278,8 +1278,8 @@
     ],
     "rationale": "A problem model is where you define the custom states and transitions for a particular use case, letting different problem types follow flows that actually fit them.",
     "distractor_notes": {
-      "B": "Financial year settings are unrelated to problem models.",
-      "C": "MID Server configuration is discovery infrastructure.",
+      "B": "MID Server configuration is discovery infrastructure.",
+      "C": "Financial year settings are unrelated to problem models.",
       "D": "Portal theming is UI configuration, not a problem model."
     },
     "references": [
@@ -1306,7 +1306,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Whether you can create a problem task on a closed problem"
+        "text": "The number of CIs in a dynamic CI group"
       },
       {
         "id": "B",
@@ -1314,21 +1314,21 @@
       },
       {
         "id": "C",
-        "text": "The number of CIs in a dynamic CI group"
+        "text": "The SLA pause schedule for changes"
       },
       {
         "id": "D",
-        "text": "The SLA pause schedule for changes"
+        "text": "Whether you can create a problem task on a closed problem"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Problem properties toggle process behaviors like allowing a problem task on a closed problem and reanalyzing a closed or canceled problem — the switches that shape how your problem process behaves.",
     "distractor_notes": {
+      "A": "Dynamic CI group limits are a CMDB setting.",
       "B": "Chrome colors are a UI theming concern, not a problem property.",
-      "C": "Dynamic CI group limits are a CMDB setting.",
-      "D": "SLA pause schedules are configured in SLA definitions, not problem properties."
+      "C": "SLA pause schedules are configured in SLA definitions, not problem properties."
     },
     "references": [
       {
@@ -1402,29 +1402,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Data lookup/assignment rules auto-assign the task."
-      },
-      {
-        "id": "B",
-        "text": "Designing CSDM service models"
-      },
-      {
-        "id": "C",
         "text": "Building MID Server clusters"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Writing Service Graph Connector transforms"
+      },
+      {
+        "id": "C",
+        "text": "Data lookup/assignment rules auto-assign the task."
+      },
+      {
+        "id": "D",
+        "text": "Designing CSDM service models"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Setting up Problem Management involves shaping form layouts, categories, and — importantly — data lookup and assignment rules that auto-assign work based on conditions you define.",
     "distractor_notes": {
-      "B": "CSDM service modeling is Data Foundations work, not Problem configuration.",
-      "C": "MID Server clusters are discovery infrastructure.",
-      "D": "Service Graph Connector transforms are ingestion configuration."
+      "A": "MID Server clusters are discovery infrastructure.",
+      "B": "Service Graph Connector transforms are ingestion configuration.",
+      "D": "CSDM service modeling is Data Foundations work, not Problem configuration."
     },
     "references": [
       {
@@ -1450,11 +1450,11 @@
     "options": [
       {
         "id": "A",
-        "text": "A problem"
+        "text": "A standard change"
       },
       {
         "id": "B",
-        "text": "A standard change"
+        "text": "A problem"
       },
       {
         "id": "C",
@@ -1466,11 +1466,11 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Recurring incidents from one root cause is the textbook trigger for a problem. You raise a problem to investigate the cause and stop the incidents at the source.",
     "distractor_notes": {
-      "B": "A standard change implements a pre-approved fix; it doesn't investigate a recurring cause.",
+      "A": "A standard change implements a pre-approved fix; it doesn't investigate a recurring cause.",
       "C": "A service request handles user asks, not recurring incident root causes.",
       "D": "An SLA defines response/resolution targets; it doesn't find root causes."
     },
@@ -1498,29 +1498,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A workaround"
-      },
-      {
-        "id": "B",
-        "text": "A resolution code"
-      },
-      {
-        "id": "C",
         "text": "A close notes entry that closes the problem"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "A new caller record"
+      },
+      {
+        "id": "C",
+        "text": "A workaround"
+      },
+      {
+        "id": "D",
+        "text": "A resolution code"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "A temporary measure that keeps service going while you chase the real fix is a workaround. Documenting and communicating it tells related incidents and users that relief is available.",
     "distractor_notes": {
-      "B": "A resolution code is for when the problem is actually resolved, not a temporary measure.",
-      "C": "Closing the problem would be premature — there's no permanent fix yet.",
-      "D": "Caller records belong to incidents, not problem workarounds."
+      "A": "Closing the problem would be premature — there's no permanent fix yet.",
+      "B": "Caller records belong to incidents, not problem workarounds.",
+      "D": "A resolution code is for when the problem is actually resolved, not a temporary measure."
     },
     "references": [
       {
@@ -1546,29 +1546,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A change request"
-      },
-      {
-        "id": "B",
         "text": "Another problem"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "A knowledge_guest role"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "A duplicate incident"
+      },
+      {
+        "id": "D",
+        "text": "A change request"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Modifying production safely is exactly what Change Management is for, so you create a change request from the problem to implement the permanent fix under proper control.",
     "distractor_notes": {
-      "B": "You already have the problem and its root cause; another problem adds nothing.",
-      "C": "A role request doesn't implement a production fix.",
-      "D": "A duplicate incident records a symptom; it doesn't implement the fix."
+      "A": "You already have the problem and its root cause; another problem adds nothing.",
+      "B": "A role request doesn't implement a production fix.",
+      "C": "A duplicate incident records a symptom; it doesn't implement the fix."
     },
     "references": [
       {
@@ -1594,7 +1594,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Problem tasks assigned to the groups."
+        "text": "A service catalog item"
       },
       {
         "id": "B",
@@ -1602,21 +1602,21 @@
       },
       {
         "id": "C",
-        "text": "A major incident"
+        "text": "Problem tasks assigned to the groups."
       },
       {
         "id": "D",
-        "text": "A service catalog item"
+        "text": "A major incident"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Problem tasks let the coordinator split the investigation and assign pieces to different SME groups, all while keeping everything tied to the one parent problem.",
     "distractor_notes": {
+      "A": "A catalog item fulfills user requests, unrelated to investigating a problem.",
       "B": "Spawning a problem per group fragments the investigation and duplicates effort.",
-      "C": "A major incident is about a live high-impact outage, not splitting a problem investigation.",
-      "D": "A catalog item fulfills user requests, unrelated to investigating a problem."
+      "D": "A major incident is about a live high-impact outage, not splitting a problem investigation."
     },
     "references": [
       {
@@ -1642,29 +1642,29 @@
     "options": [
       {
         "id": "A",
-        "text": "It resolves incidents fast and prevents duplicate problems."
-      },
-      {
-        "id": "B",
         "text": "It automatically upgrades the instance to the next release"
       },
       {
+        "id": "B",
+        "text": "It disables the CMDB health dashboard"
+      },
+      {
         "id": "C",
-        "text": "It deletes the related incidents"
+        "text": "It resolves incidents fast and prevents duplicate problems."
       },
       {
         "id": "D",
-        "text": "It disables the CMDB health dashboard"
+        "text": "It deletes the related incidents"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Writing down the cause and resolution turns a solved problem into a fast lane for the future — incoming incidents on the same issue get handled quickly, and duplicate problems don't get raised.",
     "distractor_notes": {
-      "B": "Documenting an outcome has nothing to do with release upgrades.",
-      "C": "It informs incident handling; it doesn't delete incidents.",
-      "D": "It doesn't touch the CMDB health dashboard."
+      "A": "Documenting an outcome has nothing to do with release upgrades.",
+      "B": "It doesn't touch the CMDB health dashboard.",
+      "D": "It informs incident handling; it doesn't delete incidents."
     },
     "references": [
       {
@@ -1690,34 +1690,34 @@
     "options": [
       {
         "id": "A",
-        "text": "New"
-      },
-      {
-        "id": "B",
-        "text": "Root Cause Analysis"
-      },
-      {
-        "id": "C",
         "text": "Fix in Progress"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Awaiting Caller"
       },
       {
-        "id": "E",
+        "id": "C",
         "text": "Implementation"
+      },
+      {
+        "id": "D",
+        "text": "New"
+      },
+      {
+        "id": "E",
+        "text": "Root Cause Analysis"
       }
     ],
     "correct": [
       "A",
-      "B",
-      "C"
+      "D",
+      "E"
     ],
     "rationale": "New, Root Cause Analysis, and Fix in Progress are genuine problem states (alongside Assess, Resolved, and Closed). Awaiting Caller is an incident On Hold reason, and Implementation isn't a baseline problem state.",
     "distractor_notes": {
-      "D": "Awaiting Caller is an incident On Hold reason, not a problem state.",
-      "E": "Implementation isn't a state in the baseline problem state model."
+      "B": "Awaiting Caller is an incident On Hold reason, not a problem state.",
+      "C": "Implementation isn't a state in the baseline problem state model."
     },
     "references": [
       {
@@ -1751,11 +1751,11 @@
       },
       {
         "id": "C",
-        "text": "A new catalog item."
+        "text": "A duplicate incident."
       },
       {
         "id": "D",
-        "text": "A duplicate incident."
+        "text": "A new catalog item."
       }
     ],
     "correct": [
@@ -1764,8 +1764,8 @@
     "rationale": "A workaround temporarily restores service or reduces impact while a permanent fix is pending, and it can notify related incidents. It's the standard interim control on a problem.",
     "distractor_notes": {
       "B": "A standard change is a pre-approved change, not an interim restore.",
-      "C": "A catalog item is for requests, not interim fixes.",
-      "D": "Duplicating incidents doesn't restore service."
+      "C": "Duplicating incidents doesn't restore service.",
+      "D": "A catalog item is for requests, not interim fixes."
     },
     "references": [
       {
@@ -1799,11 +1799,11 @@
       },
       {
         "id": "C",
-        "text": "As a standard change."
+        "text": "As a service request."
       },
       {
         "id": "D",
-        "text": "As a service request."
+        "text": "As a standard change."
       }
     ],
     "correct": [
@@ -1812,8 +1812,8 @@
     "rationale": "A known error records a confirmed root cause with a workaround, available for fast handling of recurrences until a permanent fix lands. It's a core Problem Management output.",
     "distractor_notes": {
       "B": "A closed incident is one resolved ticket, not the documented root cause.",
-      "C": "A standard change implements work; it doesn't capture the known error.",
-      "D": "A service request is for routine catalog requests."
+      "C": "A service request is for routine catalog requests.",
+      "D": "A standard change implements work; it doesn't capture the known error."
     },
     "references": [
       {
