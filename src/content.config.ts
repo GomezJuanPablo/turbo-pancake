@@ -1,8 +1,10 @@
 // GlideUp — Astro content collection config + Zod schemas
-// These schemas mirror the canonical shape in CLAUDE.md §"Question schema"
+// These schemas mirror the canonical shape in README §"Question schema"
 // and the validator in scripts/validate-questions.mjs. Keep all three in sync.
 
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
 
 /* ============================================================
    Question schema
@@ -120,7 +122,7 @@ export const questionSchema = z
 export type Question = z.infer<typeof questionSchema>;
 
 const questionsCollection = defineCollection({
-  type: 'data',
+  loader: glob({ pattern: '**/*.json', base: './src/content/questions' }),
   schema: z.array(questionSchema),
 });
 
@@ -147,7 +149,7 @@ export const blueprintSchema = z.object({
 export type Blueprint = z.infer<typeof blueprintSchema>;
 
 const blueprintsCollection = defineCollection({
-  type: 'data',
+  loader: glob({ pattern: '**/*.json', base: './src/content/blueprints' }),
   schema: blueprintSchema,
 });
 
@@ -165,7 +167,7 @@ export const achievementSchema = z.object({
 export type Achievement = z.infer<typeof achievementSchema>;
 
 const achievementsCollection = defineCollection({
-  type: 'data',
+  loader: glob({ pattern: '**/*.json', base: './src/content/achievements' }),
   schema: z.array(achievementSchema),
 });
 
