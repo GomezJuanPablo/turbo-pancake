@@ -11,29 +11,29 @@
     "options": [
       {
         "id": "A",
-        "text": "CI Class Manager"
-      },
-      {
-        "id": "B",
         "text": "CI Identifiers module"
       },
       {
+        "id": "B",
+        "text": "CMDB Data Manager"
+      },
+      {
         "id": "C",
-        "text": "CMDB Workspace"
+        "text": "CI Class Manager"
       },
       {
         "id": "D",
-        "text": "CMDB Data Manager"
+        "text": "CMDB Workspace"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "CI Class Manager is the single administrative surface for a class: it shows the class's attributes, its identification and reconciliation (IRE) rules, identifier entries, dependent relationships, and suggested relationships together. That makes it the natural source for class documentation.",
     "distractor_notes": {
-      "B": "The CI Identifiers module is a piece of the picture (identifiers) but not the consolidated class view.",
-      "C": "CMDB Workspace focuses on health, remediation, and data management, not class definitions.",
-      "D": "CMDB Data Manager handles CI lifecycle policies, not class structure documentation."
+      "A": "The CI Identifiers module is a piece of the picture (identifiers) but not the consolidated class view.",
+      "B": "CMDB Data Manager handles CI lifecycle policies, not class structure documentation.",
+      "D": "CMDB Workspace focuses on health, remediation, and data management, not class definitions."
     },
     "references": [
       {
@@ -59,29 +59,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Add the class under an appropriate parent to inherit structure."
-      },
-      {
-        "id": "B",
         "text": "Install/update 'CMDB CI Class Models' and check it doesn't exist."
       },
       {
+        "id": "B",
+        "text": "Delete an unused class and replace it with the new one"
+      },
+      {
         "id": "C",
-        "text": "Repurpose and rename an unrelated existing class"
+        "text": "Add the class under an appropriate parent to inherit structure."
       },
       {
         "id": "D",
-        "text": "Delete an unused class and replace it with the new one"
+        "text": "Repurpose and rename an unrelated existing class"
       }
     ],
     "correct": [
       "A",
-      "B"
+      "C"
     ],
     "rationale": "Best practice is to reuse before you build: check the CMDB CI Class Models content (kept current via the store) so you don't reinvent an existing class, and when you do add one, place it under the right parent so it inherits the proper table structure and behavior. Repurposing or deleting classes corrupts the model.",
     "distractor_notes": {
-      "C": "Renaming an unrelated class creates confusing, mismatched structure and breaks inheritance intent.",
-      "D": "Deleting a class to reuse its slot risks data loss and a misaligned hierarchy."
+      "B": "Deleting a class to reuse its slot risks data loss and a misaligned hierarchy.",
+      "D": "Renaming an unrelated class creates confusing, mismatched structure and breaks inheritance intent."
     },
     "references": [
       {
@@ -115,11 +115,11 @@
       },
       {
         "id": "C",
-        "text": "Edit an unrelated existing class and add the new fields to it"
+        "text": "Define the class in Service Catalog instead"
       },
       {
         "id": "D",
-        "text": "Define the class in Service Catalog instead"
+        "text": "Edit an unrelated existing class and add the new fields to it"
       }
     ],
     "correct": [
@@ -128,8 +128,8 @@
     "rationale": "The CMDB is an extended-table hierarchy rooted at cmdb_ci. A new class should be created in CI Class Manager and set to inherit from the correct parent, so it picks up the base structure, identification behavior, and relationships rather than living as a disconnected island.",
     "distractor_notes": {
       "B": "No inheritance breaks the class out of the CMDB model and loses base structure/behavior.",
-      "C": "Bolting fields onto an unrelated class pollutes that class and misrepresents the data.",
-      "D": "Service Catalog defines catalog items, not CMDB CI classes."
+      "C": "Service Catalog defines catalog items, not CMDB CI classes.",
+      "D": "Bolting fields onto an unrelated class pollutes that class and misrepresents the data."
     },
     "references": [
       {
@@ -155,29 +155,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Added"
+        "text": "Child"
       },
       {
         "id": "B",
-        "text": "All"
-      },
-      {
-        "id": "C",
         "text": "Derived"
       },
       {
+        "id": "C",
+        "text": "Added"
+      },
+      {
         "id": "D",
-        "text": "Child"
+        "text": "All"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "The Added tab isolates the attributes introduced at that specific class, separating them from the many attributes inherited from parent tables. It's the quick way to see what makes a class distinct versus what it gets from cmdb_ci and intermediate classes.",
     "distractor_notes": {
-      "B": "The All tab shows every attribute including inherited ones, not just the class-specific additions.",
-      "C": "'Derived' is not the tab that lists class-specific added attributes.",
-      "D": "'Child' is not an Attributes tab for showing added attributes."
+      "A": "'Child' is not an Attributes tab for showing added attributes.",
+      "B": "'Derived' is not the tab that lists class-specific added attributes.",
+      "D": "The All tab shows every attribute including inherited ones, not just the class-specific additions."
     },
     "references": [
       {
@@ -203,29 +203,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Install/upgrade 'CMDB CI Class Models' to find a suitable class."
-      },
-      {
-        "id": "B",
         "text": "Extend an existing CI class table for the attributes."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Repurpose a base CI class and rename its attributes as needed"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Extend an existing Asset class table to hold the custom CI attributes"
+      },
+      {
+        "id": "D",
+        "text": "Install/upgrade 'CMDB CI Class Models' to find a suitable class."
       }
     ],
     "correct": [
       "A",
-      "B"
+      "D"
     ],
     "rationale": "Favor existing, supported structures: first see whether the CMDB CI Class Models content already provides a fitting class, and if a new one is truly needed, extend an appropriate existing CI class so it inherits cleanly. Repurposing/renaming base classes or extending Asset tables for CIs creates fragile, non-standard models.",
     "distractor_notes": {
-      "C": "Renaming base-class attributes breaks platform expectations and upgrades.",
-      "D": "Asset classes model assets, not CIs; extending them for CI data mixes the two domains."
+      "B": "Renaming base-class attributes breaks platform expectations and upgrades.",
+      "C": "Asset classes model assets, not CIs; extending them for CI data mixes the two domains."
     },
     "references": [
       {
@@ -251,29 +251,29 @@
     "options": [
       {
         "id": "A",
-        "text": "On the class's Basic Info tab."
-      },
-      {
-        "id": "B",
         "text": "In CMDB Data Manager"
       },
       {
+        "id": "B",
+        "text": "On the class's Basic Info tab."
+      },
+      {
         "id": "C",
-        "text": "In System Properties only"
+        "text": "On each individual CI record"
       },
       {
         "id": "D",
-        "text": "On each individual CI record"
+        "text": "In System Properties only"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Principal Class is a class-level flag set in CI Class Manager on the Basic Info tab. Marking a class principal limits CI reference fields to those meaningful classes, so users picking a CI on an incident or change see only relevant, managed classes rather than every leaf class.",
     "distractor_notes": {
-      "B": "Data Manager governs CI lifecycle, not the Principal Class designation.",
-      "C": "Principal Class is configured on the class in CI Class Manager, not via a system property.",
-      "D": "It's a class-level setting, not something toggled per CI."
+      "A": "Data Manager governs CI lifecycle, not the Principal Class designation.",
+      "C": "It's a class-level setting, not something toggled per CI.",
+      "D": "Principal Class is configured on the class in CI Class Manager, not via a system property."
     },
     "references": [
       {
@@ -303,15 +303,15 @@
       },
       {
         "id": "B",
-        "text": "Independent"
+        "text": "Main Record"
       },
       {
         "id": "C",
-        "text": "Extensible"
+        "text": "Independent"
       },
       {
         "id": "D",
-        "text": "Main Record"
+        "text": "Extensible"
       }
     ],
     "correct": [
@@ -319,9 +319,9 @@
     ],
     "rationale": "The Principal Class checkbox is what filters CI reference pickers down to the classes that matter operationally. 'Independent', 'Extensible', and 'Main Record' control other behaviors (identification independence, whether the class can be extended, etc.) and don't govern reference-field visibility.",
     "distractor_notes": {
-      "B": "'Independent' relates to identification (can the CI be identified on its own), not reference-field display.",
-      "C": "'Extensible' controls whether a class can have child classes.",
-      "D": "'Main Record' is not the setting that scopes reference-field class visibility."
+      "B": "'Main Record' is not the setting that scopes reference-field class visibility.",
+      "C": "'Independent' relates to identification (can the CI be identified on its own), not reference-field display.",
+      "D": "'Extensible' controls whether a class can have child classes."
     },
     "references": [
       {
@@ -347,29 +347,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Application 'Runs on::Runs' Server"
+        "text": "Application 'Runs::Runs on' Server (reversed)"
       },
       {
         "id": "B",
-        "text": "Application 'Used by::Uses' Server"
-      },
-      {
-        "id": "C",
         "text": "Application 'Depends on::Used by' Server"
       },
       {
+        "id": "C",
+        "text": "Application 'Runs on::Runs' Server"
+      },
+      {
         "id": "D",
-        "text": "Application 'Runs::Runs on' Server (reversed)"
+        "text": "Application 'Used by::Uses' Server"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "The directional relationship reads from the application's side as 'Runs on' the server, and from the server's side as 'Runs' the application — i.e., Application Runs on::Runs Server. Getting the direction right matters because impact and dependency analysis follow these relationship semantics.",
     "distractor_notes": {
-      "B": "'Used by::Uses' describes consumption, not hosting.",
-      "C": "That mixes relationship types and directions that don't model hosting.",
-      "D": "This reverses the parent/child direction of the hosting relationship."
+      "A": "This reverses the parent/child direction of the hosting relationship.",
+      "B": "That mixes relationship types and directions that don't model hosting.",
+      "D": "'Used by::Uses' describes consumption, not hosting."
     },
     "references": [
       {
@@ -395,11 +395,11 @@
     "options": [
       {
         "id": "A",
-        "text": "One-to-many (one server to many applications)"
+        "text": "One-to-one"
       },
       {
         "id": "B",
-        "text": "One-to-one"
+        "text": "No relationship is needed"
       },
       {
         "id": "C",
@@ -407,17 +407,17 @@
       },
       {
         "id": "D",
-        "text": "No relationship is needed"
+        "text": "One-to-many (one server to many applications)"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "If a single Application Server hosts one or more Applications, the hosting relationship from the server outward is one-to-many: one parent server related to many child application CIs. Modeling cardinality correctly keeps dependency maps and impact analysis accurate.",
     "distractor_notes": {
-      "B": "One-to-one would wrongly limit each server to a single hosted application.",
-      "C": "Many-to-one inverts the described direction (it would mean many servers to one app).",
-      "D": "The relationship is exactly what carries the hosting dependency; it's needed."
+      "A": "One-to-one would wrongly limit each server to a single hosted application.",
+      "B": "The relationship is exactly what carries the hosting dependency; it's needed.",
+      "C": "Many-to-one inverts the described direction (it would mean many servers to one app)."
     },
     "references": [
       {
@@ -443,29 +443,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Class Upgrade"
-      },
-      {
-        "id": "B",
         "text": "Class Downgrade"
       },
       {
+        "id": "B",
+        "text": "Class Deletion"
+      },
+      {
         "id": "C",
-        "text": "Class Switch"
+        "text": "Class Upgrade"
       },
       {
         "id": "D",
-        "text": "Class Deletion"
+        "text": "Class Switch"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Moving a CI to a more specific (deeper, child) class is a Class Upgrade — the CI gains the additional structure of the more specific class. Moving up to a more generic parent would be a Class Downgrade. IRE performs these reclassifications as better-classified data arrives.",
     "distractor_notes": {
-      "B": "Downgrade is reclassifying to a more general parent class — the opposite direction.",
-      "C": "'Class Switch' isn't the IRE term for this hierarchy move.",
-      "D": "Reclassification changes the class; it doesn't delete the CI."
+      "A": "Downgrade is reclassifying to a more general parent class — the opposite direction.",
+      "B": "Reclassification changes the class; it doesn't delete the CI.",
+      "D": "'Class Switch' isn't the IRE term for this hierarchy move."
     },
     "references": [
       {
@@ -491,29 +491,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Pinned Classes"
-      },
-      {
-        "id": "B",
-        "text": "CMDB Health export"
-      },
-      {
-        "id": "C",
         "text": "Service Catalog favorites"
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "Pinned Classes"
+      },
+      {
+        "id": "C",
         "text": "Incident templates"
+      },
+      {
+        "id": "D",
+        "text": "CMDB Health export"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Pinned Classes let an owner keep frequently managed classes readily accessible in CI Class Manager, so they don't have to search the full hierarchy each time. It's a small productivity feature aimed at class owners who live in a few specific classes.",
     "distractor_notes": {
-      "B": "A health export is an Insight artifact, not a class-navigation aid.",
-      "C": "Service Catalog favorites apply to catalog items, not CI classes.",
-      "D": "Incident templates are an ITSM convenience, unrelated to class management."
+      "A": "Service Catalog favorites apply to catalog items, not CI classes.",
+      "C": "Incident templates are an ITSM convenience, unrelated to class management.",
+      "D": "A health export is an Insight artifact, not a class-navigation aid."
     },
     "references": [
       {
@@ -539,11 +539,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Configuration file path"
+        "text": "The Version field."
       },
       {
         "id": "B",
-        "text": "The Version field."
+        "text": "Configuration file path"
       },
       {
         "id": "C",
@@ -555,11 +555,11 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Two installs of the same application on one host share name, version, and class, but each lives at a distinct configuration file path. Using the path as a criterion attribute lets IRE tell the instances apart and avoid collapsing them into a single CI.",
     "distractor_notes": {
-      "B": "Both installs may run the same version, so version can't distinguish them.",
+      "A": "Both installs may run the same version, so version can't distinguish them.",
       "C": "They're the same class, so class doesn't separate the instances.",
       "D": "Same application means same vendor; it won't differentiate two installs."
     },
@@ -587,29 +587,29 @@
     "options": [
       {
         "id": "A",
-        "text": "cmdb_ci"
-      },
-      {
-        "id": "B",
         "text": "task"
       },
       {
+        "id": "B",
+        "text": "cmdb_ci"
+      },
+      {
         "id": "C",
-        "text": "alm_asset"
+        "text": "sys_user"
       },
       {
         "id": "D",
-        "text": "sys_user"
+        "text": "alm_asset"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "The CMDB is an extended-table hierarchy rooted at cmdb_ci. Every CI class — server, application, database, network gear — ultimately extends cmdb_ci, inheriting its common attributes. Understanding this root is key to how inheritance and identification flow down the class tree.",
     "distractor_notes": {
-      "B": "'task' is the base for task-type records (incident, change), not CIs.",
-      "C": "alm_asset is the base for assets, a separate (related) hierarchy from CIs.",
-      "D": "sys_user holds user records, not configuration items."
+      "A": "'task' is the base for task-type records (incident, change), not CIs.",
+      "C": "sys_user holds user records, not configuration items.",
+      "D": "alm_asset is the base for assets, a separate (related) hierarchy from CIs."
     },
     "references": [
       {
@@ -635,29 +635,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Use the Asset-CI Field Mapping module to create a rule replicating the value between the asset and its CI"
+        "text": "Manually copy the value whenever it changes"
       },
       {
         "id": "B",
-        "text": "Hide the field on the asset and dot-walk to the CI on every form"
-      },
-      {
-        "id": "C",
         "text": "Write a custom business rule on the computer table to script-populate the asset field"
       },
       {
+        "id": "C",
+        "text": "Use the Asset-CI Field Mapping module to create a rule replicating the value between the asset and its CI"
+      },
+      {
         "id": "D",
-        "text": "Manually copy the value whenever it changes"
+        "text": "Hide the field on the asset and dot-walk to the CI on every form"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Assets and CIs are distinct but linked records, and the Asset-CI Field Mapping module exists specifically to keep designated fields synchronized between them. A mapping rule is the out-of-box, supported way to replicate 'Assigned to' automatically without custom scripting.",
     "distractor_notes": {
-      "B": "Dot-walking displays the CI value but doesn't store/sync it on the asset, and hiding fields adds fragility.",
-      "C": "A custom business rule is unsupported maintenance overhead when a configured module already does this.",
-      "D": "Manual copying doesn't scale and drifts out of sync."
+      "A": "Manual copying doesn't scale and drifts out of sync.",
+      "B": "A custom business rule is unsupported maintenance overhead when a configured module already does this.",
+      "D": "Dot-walking displays the CI value but doesn't store/sync it on the asset, and hiding fields adds fragility."
     },
     "references": [
       {
@@ -687,15 +687,15 @@
       },
       {
         "id": "B",
-        "text": "The CI can never be related to other CIs"
+        "text": "The CI cannot be discovered"
       },
       {
         "id": "C",
-        "text": "The CI is excluded from CMDB Health"
+        "text": "The CI can never be related to other CIs"
       },
       {
         "id": "D",
-        "text": "The CI cannot be discovered"
+        "text": "The CI is excluded from CMDB Health"
       }
     ],
     "correct": [
@@ -703,9 +703,9 @@
     ],
     "rationale": "An independent identifier means the class's CIs stand on their own for identification — their criterion attributes are enough to establish identity. Dependent identifiers, by contrast, require a qualifying related CI (like a host) to pin down identity.",
     "distractor_notes": {
-      "B": "Independence is about identification, not whether the CI can have relationships.",
-      "C": "It has nothing to do with health inclusion.",
-      "D": "It doesn't affect whether the CI can be discovered."
+      "B": "It doesn't affect whether the CI can be discovered.",
+      "C": "Independence is about identification, not whether the CI can have relationships.",
+      "D": "It has nothing to do with health inclusion."
     },
     "references": [
       {
@@ -731,11 +731,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Recommend expected relationship types."
+        "text": "To automatically delete relationships"
       },
       {
         "id": "B",
-        "text": "To automatically delete relationships"
+        "text": "Recommend expected relationship types."
       },
       {
         "id": "C",
@@ -747,11 +747,11 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Suggested Relationships define the relationships a class is expected to have, helping admins and discovery model dependencies consistently. They also support relationship completeness checks — flagging CIs that lack an expected relationship.",
     "distractor_notes": {
-      "B": "They guide creation of relationships, not deletion.",
+      "A": "They guide creation of relationships, not deletion.",
       "C": "Health scheduling is unrelated to suggested relationships.",
       "D": "Incident assignment is an ITSM concern, not a class relationship setting."
     },
@@ -779,11 +779,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Basic Info"
+        "text": "Attributes"
       },
       {
         "id": "B",
-        "text": "Attributes"
+        "text": "CI List"
       },
       {
         "id": "C",
@@ -791,17 +791,17 @@
       },
       {
         "id": "D",
-        "text": "CI List"
+        "text": "Basic Info"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Class-level presentation and behavior settings — including the icon and the Principal Class flag — live on the Basic Info tab of CI Class Manager. Attributes and relationships have their own tabs; the icon is a basic class property.",
     "distractor_notes": {
-      "B": "The Attributes tab manages fields, not the class icon.",
-      "C": "Suggested Relationships configures relationships, not the icon.",
-      "D": "CI List shows instances of the class, not class settings."
+      "A": "The Attributes tab manages fields, not the class icon.",
+      "B": "CI List shows instances of the class, not class settings.",
+      "C": "Suggested Relationships configures relationships, not the icon."
     },
     "references": [
       {
@@ -827,7 +827,7 @@
     "options": [
       {
         "id": "A",
-        "text": "sn_cmdb_admin"
+        "text": "catalog_admin"
       },
       {
         "id": "B",
@@ -839,17 +839,17 @@
       },
       {
         "id": "D",
-        "text": "catalog_admin"
+        "text": "sn_cmdb_admin"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Creating and administering CI classes requires the CMDB administration role, sn_cmdb_admin, which grants access to CI Class Manager's class-creation and structure-editing functions. General ITIL or catalog/knowledge roles don't include CMDB class administration.",
     "distractor_notes": {
+      "A": "catalog_admin manages the service catalog, not the CMDB class model.",
       "B": "itil provides service-desk access but not CMDB class administration.",
-      "C": "knowledge_admin manages knowledge bases, not CI classes.",
-      "D": "catalog_admin manages the service catalog, not the CMDB class model."
+      "C": "knowledge_admin manages knowledge bases, not CI classes."
     },
     "references": [
       {
@@ -875,7 +875,7 @@
     "options": [
       {
         "id": "A",
-        "text": "glide.identification_engine.multisource_enabled"
+        "text": "glide.discovery.engine.enabled"
       },
       {
         "id": "B",
@@ -883,21 +883,21 @@
       },
       {
         "id": "C",
-        "text": "glide.discovery.engine.enabled"
+        "text": "glide.cmdb.health.scan.enabled"
       },
       {
         "id": "D",
-        "text": "glide.cmdb.health.scan.enabled"
+        "text": "glide.identification_engine.multisource_enabled"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Multisource CMDB is turned on with the identification-engine property glide.identification_engine.multisource_enabled, which tells IRE to retain per-source attribute values for comparison and reconciliation. The other named properties don't control multisource.",
     "distractor_notes": {
+      "A": "Enabling Discovery doesn't enable multisource tracking.",
       "B": "There's no such theme property governing multisource functionality.",
-      "C": "Enabling Discovery doesn't enable multisource tracking.",
-      "D": "A health property doesn't control multisource CMDB."
+      "C": "A health property doesn't control multisource CMDB."
     },
     "references": [
       {
@@ -923,29 +923,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Narrow which CIs the identification process includes."
-      },
-      {
-        "id": "B",
-        "text": "Increase the CMDB Health score automatically"
-      },
-      {
-        "id": "C",
         "text": "Delete duplicate CIs without review"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Define the icon for the class"
+      },
+      {
+        "id": "C",
+        "text": "Narrow which CIs the identification process includes."
+      },
+      {
+        "id": "D",
+        "text": "Increase the CMDB Health score automatically"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Inclusion (scoping) rules let IRE limit which CIs/payload items the identification process applies to, based on conditions. They give fine-grained control so identification focuses on the intended population rather than every record.",
     "distractor_notes": {
-      "B": "They scope identification; they don't manipulate health scores.",
-      "C": "They don't auto-delete duplicates; de-duplication is a separate remediation.",
-      "D": "Class icons are set on Basic Info, unrelated to inclusion rules."
+      "A": "They don't auto-delete duplicates; de-duplication is a separate remediation.",
+      "B": "Class icons are set on Basic Info, unrelated to inclusion rules.",
+      "D": "They scope identification; they don't manipulate health scores."
     },
     "references": [
       {
@@ -975,25 +975,25 @@
       },
       {
         "id": "B",
-        "text": "Use CI Class Manager to standardize classes and attributes."
+        "text": "Script ad-hoc adjustments per source before storing data"
       },
       {
         "id": "C",
-        "text": "Let each discovery source define its own CI class"
+        "text": "Use CI Class Manager to standardize classes and attributes."
       },
       {
         "id": "D",
-        "text": "Script ad-hoc adjustments per source before storing data"
+        "text": "Let each discovery source define its own CI class"
       }
     ],
     "correct": [
       "A",
-      "B"
+      "C"
     ],
     "rationale": "Standardization comes from a shared model plus shared identity logic: define standard classes/attributes in CI Class Manager and enforce identification/reconciliation so every source maps to the same CIs and classes. Per-source classes or per-source scripts reintroduce exactly the inconsistency you're trying to remove.",
     "distractor_notes": {
-      "C": "Source-specific classes guarantee inconsistent classification and duplicates.",
-      "D": "Per-source ad-hoc scripts are unmaintainable and bypass standardized governance."
+      "B": "Per-source ad-hoc scripts are unmaintainable and bypass standardized governance.",
+      "D": "Source-specific classes guarantee inconsistent classification and duplicates."
     },
     "references": [
       {
@@ -1023,7 +1023,7 @@
       },
       {
         "id": "B",
-        "text": "Whether the class appears in CMDB Health"
+        "text": "Whether the class can be retired"
       },
       {
         "id": "C",
@@ -1031,7 +1031,7 @@
       },
       {
         "id": "D",
-        "text": "Whether the class can be retired"
+        "text": "Whether the class appears in CMDB Health"
       }
     ],
     "correct": [
@@ -1039,9 +1039,9 @@
     ],
     "rationale": "Marking a class extensible allows other classes to be created beneath it, extending its table. It defines the class's place in the inheritance tree — whether it can serve as a parent — rather than affecting discovery, health, or retirement.",
     "distractor_notes": {
-      "B": "Health inclusion is governed separately, not by extensibility.",
+      "B": "Retirement is a lifecycle action unrelated to extensibility.",
       "C": "Discoverability depends on patterns/identifiers, not the extensible flag.",
-      "D": "Retirement is a lifecycle action unrelated to extensibility."
+      "D": "Health inclusion is governed separately, not by extensibility."
     },
     "references": [
       {
@@ -1067,11 +1067,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Inherited from parent classes up the hierarchy."
+        "text": "They are copied from the incident table"
       },
       {
         "id": "B",
-        "text": "They are copied from the incident table"
+        "text": "They come from the knowledge base"
       },
       {
         "id": "C",
@@ -1079,17 +1079,17 @@
       },
       {
         "id": "D",
-        "text": "They come from the knowledge base"
+        "text": "Inherited from parent classes up the hierarchy."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Because the CMDB uses table inheritance, a class automatically has all attributes defined by its ancestors — Windows Server inherits from Server, which inherits from cmdb_ci. The Added tab separates what the class defines itself from this inherited set.",
     "distractor_notes": {
-      "B": "Attributes aren't copied from unrelated tables like incident.",
-      "C": "Attributes are defined by the schema, not generated randomly.",
-      "D": "The knowledge base doesn't supply CI class attributes."
+      "A": "Attributes aren't copied from unrelated tables like incident.",
+      "B": "The knowledge base doesn't supply CI class attributes.",
+      "C": "Attributes are defined by the schema, not generated randomly."
     },
     "references": [
       {
@@ -1115,7 +1115,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Class Downgrade"
+        "text": "Class Archive"
       },
       {
         "id": "B",
@@ -1123,21 +1123,21 @@
       },
       {
         "id": "C",
-        "text": "Class Merge"
+        "text": "Class Downgrade"
       },
       {
         "id": "D",
-        "text": "Class Archive"
+        "text": "Class Merge"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Moving a CI to a more general parent class is a Class Downgrade (it loses the specificity of the child class). Moving to a more specific child class is a Class Upgrade. IRE applies these based on how well incoming data classifies the CI.",
     "distractor_notes": {
+      "A": "Archiving is a lifecycle action, not a reclassification.",
       "B": "Upgrade is the opposite — moving to a more specific class.",
-      "C": "Merging combines duplicate CIs; it isn't a hierarchy reclassification.",
-      "D": "Archiving is a lifecycle action, not a reclassification."
+      "D": "Merging combines duplicate CIs; it isn't a hierarchy reclassification."
     },
     "references": [
       {
@@ -1163,11 +1163,11 @@
     "options": [
       {
         "id": "A",
-        "text": "A dependent identifier that uses the hosting relationship to a parent CI"
+        "text": "An independent identifier using only the instance's own name"
       },
       {
         "id": "B",
-        "text": "An independent identifier using only the instance's own name"
+        "text": "A dependent identifier that uses the hosting relationship to a parent CI"
       },
       {
         "id": "C",
@@ -1179,11 +1179,11 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "When a CI isn't unique on its own, a dependent identifier resolves identity using a qualifying related (parent) CI — here, the hosting server — plus the dependent CI's attributes. That relationship context is what distinguishes otherwise-similar database instances.",
     "distractor_notes": {
-      "B": "An independent identifier assumes the CI is uniquely identifiable alone, which it isn't here.",
+      "A": "An independent identifier assumes the CI is uniquely identifiable alone, which it isn't here.",
       "C": "Principal Class controls reference-field visibility, not contextual identification.",
       "D": "A health rule measures quality; it doesn't establish identity."
     },
@@ -1211,29 +1211,29 @@
     "options": [
       {
         "id": "A",
-        "text": "In the CI Relationship Type table"
-      },
-      {
-        "id": "B",
-        "text": "In the incident table"
-      },
-      {
-        "id": "C",
         "text": "In the user profile"
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "In the CI Relationship Type table"
+      },
+      {
+        "id": "C",
         "text": "In the email templates"
+      },
+      {
+        "id": "D",
+        "text": "In the incident table"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Relationship types — with their directional parent and child descriptors — are defined in the cmdb_rel_type table. CI relationships then reference these types, which is what gives dependency and impact analysis its consistent, directional semantics.",
     "distractor_notes": {
-      "B": "The incident table stores incidents, not relationship type definitions.",
-      "C": "User profiles hold user data, not CI relationship types.",
-      "D": "Email templates are unrelated to relationship definitions."
+      "A": "User profiles hold user data, not CI relationship types.",
+      "C": "Email templates are unrelated to relationship definitions.",
+      "D": "The incident table stores incidents, not relationship type definitions."
     },
     "references": [
       {
@@ -1259,15 +1259,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Managed by group"
-      },
-      {
-        "id": "B",
         "text": "Approval group"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Change group"
+      },
+      {
+        "id": "C",
+        "text": "Managed by group"
       },
       {
         "id": "D",
@@ -1275,12 +1275,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "The 'Managed by group' captured at the class level is the operational owner, so aligning Data Manager policy task assignment to it routes lifecycle work to the team responsible for those CIs. Approval/change groups serve other processes and don't represent class ownership.",
     "distractor_notes": {
-      "B": "Approval group handles approvals, not operational ownership of the class.",
-      "C": "Change group relates to change activities, not class ownership.",
+      "A": "Approval group handles approvals, not operational ownership of the class.",
+      "B": "Change group relates to change activities, not class ownership.",
       "D": "A watch list is a notification list, not an ownership field."
     },
     "references": [
@@ -1315,11 +1315,11 @@
       },
       {
         "id": "C",
-        "text": "short_description"
+        "text": "sys_created_on"
       },
       {
         "id": "D",
-        "text": "sys_created_on"
+        "text": "short_description"
       }
     ],
     "correct": [
@@ -1328,8 +1328,8 @@
     "rationale": "install_status (Status) carries the CI's operational lifecycle state — Installed/In Use, In Maintenance, Retired, and so on. Lifecycle governance and reporting key off this field, and it's distinct from immutable system fields like sys_id or creation timestamps.",
     "distractor_notes": {
       "B": "sys_id is the immutable record key, not a lifecycle state.",
-      "C": "short_description is free text, not a lifecycle status.",
-      "D": "sys_created_on is a creation timestamp, not the operational state."
+      "C": "sys_created_on is a creation timestamp, not the operational state.",
+      "D": "short_description is free text, not a lifecycle status."
     },
     "references": [
       {
@@ -1359,15 +1359,15 @@
       },
       {
         "id": "B",
-        "text": "The CI List tab here."
-      },
-      {
-        "id": "C",
         "text": "The Dashboard view tab."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "The Notifications panel."
+      },
+      {
+        "id": "D",
+        "text": "The CI List tab here."
       }
     ],
     "correct": [
@@ -1375,9 +1375,9 @@
     ],
     "rationale": "CI Class Manager exposes a class's identification and reconciliation configuration — identifier entries, criterion attributes, reconciliation rules — on its Identification/Reconciliation area. That's where you tune how IRE matches and arbitrates data for the class.",
     "distractor_notes": {
-      "B": "CI List shows instances, not the identification configuration.",
-      "C": "There's no class 'Dashboard' tab for editing identifier entries.",
-      "D": "Notifications are unrelated to class identification rules."
+      "B": "There's no class 'Dashboard' tab for editing identifier entries.",
+      "C": "Notifications are unrelated to class identification rules.",
+      "D": "CI List shows instances, not the identification configuration."
     },
     "references": [
       {
@@ -1407,11 +1407,11 @@
       },
       {
         "id": "B",
-        "text": "The class is hidden from all users"
+        "text": "The class can no longer be discovered"
       },
       {
         "id": "C",
-        "text": "The class can no longer be discovered"
+        "text": "The class is hidden from all users"
       },
       {
         "id": "D",
@@ -1423,8 +1423,8 @@
     ],
     "rationale": "Principal Class designation curates the CI reference experience: it makes a class's CIs selectable in reference fields while non-principal (often low-level) classes are filtered out. Users then pick from meaningful, managed classes instead of the entire leaf-level hierarchy.",
     "distractor_notes": {
-      "B": "Principal Class surfaces a class in pickers; it doesn't hide it.",
-      "C": "It doesn't affect discoverability.",
+      "B": "It doesn't affect discoverability.",
+      "C": "Principal Class surfaces a class in pickers; it doesn't hide it.",
       "D": "It has no relationship to retirement."
     },
     "references": [
@@ -1451,7 +1451,7 @@
     "options": [
       {
         "id": "A",
-        "text": "An attribute describes a property of one CI"
+        "text": "Attributes connect CIs; relationships store single values"
       },
       {
         "id": "B",
@@ -1459,7 +1459,7 @@
       },
       {
         "id": "C",
-        "text": "Attributes connect CIs; relationships store single values"
+        "text": "An attribute describes a property of one CI"
       },
       {
         "id": "D",
@@ -1467,12 +1467,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Attributes are fields holding a single CI's properties (name, OS, serial); relationships are links between two CIs that capture how they depend on or relate to each other. Relationships are what make the CMDB a graph that supports service maps and impact analysis.",
     "distractor_notes": {
+      "A": "Reversed — attributes store values, relationships connect CIs.",
       "B": "They're distinct constructs — properties vs links.",
-      "C": "Reversed — attributes store values, relationships connect CIs.",
       "D": "Relationships exist on active CIs; they aren't limited to retired ones."
     },
     "references": [
@@ -1507,11 +1507,11 @@
       },
       {
         "id": "C",
-        "text": "Delete a similar existing class first"
+        "text": "Disable IRE for the new class"
       },
       {
         "id": "D",
-        "text": "Disable IRE for the new class"
+        "text": "Delete a similar existing class first"
       }
     ],
     "correct": [
@@ -1520,8 +1520,8 @@
     "rationale": "Reuse beats rebuild: the CMDB CI Class Models content (kept current through the store) often already includes the class you need. Checking first avoids redundant, hard-to-maintain custom classes and keeps the model aligned with ServiceNow's standard hierarchy.",
     "distractor_notes": {
       "B": "Creating with no parent breaks inheritance and standard structure.",
-      "C": "Deleting a similar class risks data loss and doesn't help reuse.",
-      "D": "Disabling IRE removes duplicate protection for the new class."
+      "C": "Disabling IRE removes duplicate protection for the new class.",
+      "D": "Deleting a similar class risks data loss and doesn't help reuse."
     },
     "references": [
       {
@@ -1547,29 +1547,29 @@
     "options": [
       {
         "id": "A",
-        "text": "In the class's identifier entry."
-      },
-      {
-        "id": "B",
-        "text": "On the incident form layout"
-      },
-      {
-        "id": "C",
         "text": "In the email notification engine"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "In the user's preferences"
+      },
+      {
+        "id": "C",
+        "text": "In the class's identifier entry."
+      },
+      {
+        "id": "D",
+        "text": "On the incident form layout"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "To make serial number drive identity, add it as a criterion attribute in the hardware class's identifier entry. IRE then uses it to match incoming data to existing CIs, which is how a unique attribute becomes the basis for reliable, duplicate-free identification.",
     "distractor_notes": {
-      "B": "Form layout controls display, not identification behavior.",
-      "C": "Notifications don't define identification criteria.",
-      "D": "User preferences are personal settings, unrelated to class identification."
+      "A": "Notifications don't define identification criteria.",
+      "B": "User preferences are personal settings, unrelated to class identification.",
+      "D": "Form layout controls display, not identification behavior."
     },
     "references": [
       {
@@ -1595,29 +1595,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The central tool to manage classes and rules."
+        "text": "It is the email server configuration"
       },
       {
         "id": "B",
-        "text": "It is where incidents are triaged"
-      },
-      {
-        "id": "C",
         "text": "It is the network scanning engine"
       },
       {
+        "id": "C",
+        "text": "It is where incidents are triaged"
+      },
+      {
         "id": "D",
-        "text": "It is the email server configuration"
+        "text": "The central tool to manage classes and rules."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "CI Class Manager is the single pane for the CMDB's class model: it surfaces each class's structure (attributes), identity logic (IRE rules and identifiers), and relationships, and is where classes are created and maintained. It's the Configuration domain's primary administrative tool.",
     "distractor_notes": {
-      "B": "Incident triage is an ITSM activity, not a class-management function.",
-      "C": "Network scanning is Discovery, not CI Class Manager.",
-      "D": "Email server settings are unrelated to the CMDB class model."
+      "A": "Email server settings are unrelated to the CMDB class model.",
+      "B": "Network scanning is Discovery, not CI Class Manager.",
+      "C": "Incident triage is an ITSM activity, not a class-management function."
     },
     "references": [
       {
@@ -1643,29 +1643,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Contains::Contained by"
-      },
-      {
-        "id": "B",
-        "text": "Runs on::Runs"
-      },
-      {
-        "id": "C",
         "text": "Used by::Uses"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Managed by::Manages"
+      },
+      {
+        "id": "C",
+        "text": "Contains::Contained by"
+      },
+      {
+        "id": "D",
+        "text": "Runs on::Runs"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Containment (whole-to-part) is modeled with the Contains::Contained by relationship — the cluster Contains the nodes, the nodes are Contained by the cluster. 'Runs on' expresses hosting, and 'Used by' expresses consumption, which are different semantics.",
     "distractor_notes": {
-      "B": "'Runs on::Runs' models hosting of software on infrastructure, not containment.",
-      "C": "'Used by::Uses' models consumption/usage, not whole-to-part containment.",
-      "D": "'Managed by::Manages' expresses management responsibility, not containment."
+      "A": "'Used by::Uses' models consumption/usage, not whole-to-part containment.",
+      "B": "'Managed by::Manages' expresses management responsibility, not containment.",
+      "D": "'Runs on::Runs' models hosting of software on infrastructure, not containment."
     },
     "references": [
       {
@@ -1691,29 +1691,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Base-class changes ripple to children."
-      },
-      {
-        "id": "B",
-        "text": "Base classes cannot store any attributes"
-      },
-      {
-        "id": "C",
         "text": "It instantly deletes all CIs"
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "Base-class changes ripple to children."
+      },
+      {
+        "id": "C",
         "text": "It disables CMDB Health permanently"
+      },
+      {
+        "id": "D",
+        "text": "Base classes cannot store any attributes"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Because every CI class inherits from the base, attributes added high up the tree propagate everywhere — bloating unrelated classes and complicating upgrades and performance. Best practice is to extend the specific class that actually needs the attribute, keeping changes targeted.",
     "distractor_notes": {
-      "B": "Base classes do hold attributes; the concern is over-broad propagation.",
-      "C": "Adding an attribute doesn't delete CIs.",
-      "D": "It doesn't disable CMDB Health."
+      "A": "Adding an attribute doesn't delete CIs.",
+      "C": "It doesn't disable CMDB Health.",
+      "D": "Base classes do hold attributes; the concern is over-broad propagation."
     },
     "references": [
       {
@@ -1787,29 +1787,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Reclassify the CIs to the correct class"
-      },
-      {
-        "id": "B",
         "text": "Delete and let Discovery recreate them in the right class by chance"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Edit the sys_id to point to the new class"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Add them to a watch list"
+      },
+      {
+        "id": "D",
+        "text": "Reclassify the CIs to the correct class"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Reclassification moves a CI to the appropriate class (upgrade/downgrade/switch) while preserving its identity and data. Fixing identification rules then prevents future mis-classification.",
     "distractor_notes": {
-      "B": "Deleting risks data loss and doesn't guarantee correct re-creation.",
-      "C": "You don't hand-edit sys_id; reclassification is the supported action.",
-      "D": "Watch lists handle notifications."
+      "A": "Deleting risks data loss and doesn't guarantee correct re-creation.",
+      "B": "You don't hand-edit sys_id; reclassification is the supported action.",
+      "C": "Watch lists handle notifications."
     },
     "references": [
       {
@@ -1835,29 +1835,29 @@
     "options": [
       {
         "id": "A",
-        "text": "An identification rule with identifier entries"
-      },
-      {
-        "id": "B",
         "text": "A coalesce field on a transform map only"
       },
       {
+        "id": "B",
+        "text": "An identification rule with identifier entries"
+      },
+      {
         "id": "C",
-        "text": "A UI policy"
+        "text": "A scheduled report"
       },
       {
         "id": "D",
-        "text": "A scheduled report"
+        "text": "A UI policy"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Identification rules (with identifier entries listing the criterion attributes, like serial number) tell IRE how to uniquely match records for that class. Without them, IRE can't dedupe and creates duplicates.",
     "distractor_notes": {
-      "B": "A transform map coalesce only helps a single import, not cross-source IRE identity.",
-      "C": "UI policies change form behavior.",
-      "D": "Reports measure data; they don't define identity."
+      "A": "A transform map coalesce only helps a single import, not cross-source IRE identity.",
+      "C": "Reports measure data; they don't define identity.",
+      "D": "UI policies change form behavior."
     },
     "references": [
       {
@@ -1883,11 +1883,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Extend the server class so the new class inherits attributes."
+        "text": "Use a coalesce field"
       },
       {
         "id": "B",
-        "text": "Create a standalone class duplicating every attribute"
+        "text": "Extend the server class so the new class inherits attributes."
       },
       {
         "id": "C",
@@ -1895,17 +1895,17 @@
       },
       {
         "id": "D",
-        "text": "Use a coalesce field"
+        "text": "Create a standalone class duplicating every attribute"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Extending the parent class makes the new class inherit the parent's attributes; you then add only the specialized ones. This keeps the model consistent and avoids duplicating fields.",
     "distractor_notes": {
-      "B": "Duplicating every attribute causes drift and inconsistency.",
+      "A": "Coalesce is an import-matching concept.",
       "C": "A single field can't represent a new class with its own attributes.",
-      "D": "Coalesce is an import-matching concept."
+      "D": "Duplicating every attribute causes drift and inconsistency."
     },
     "references": [
       {
@@ -1935,7 +1935,7 @@
       },
       {
         "id": "B",
-        "text": "A simple UI policy rule."
+        "text": "A coalesce field mapping."
       },
       {
         "id": "C",
@@ -1943,7 +1943,7 @@
       },
       {
         "id": "D",
-        "text": "A coalesce field mapping."
+        "text": "A simple UI policy rule."
       }
     ],
     "correct": [
@@ -1951,9 +1951,9 @@
     ],
     "rationale": "Reconciliation rules assign authoritative sources at the attribute level, so asset management can own 'assigned to' while Discovery owns technical fields — managed in CI Class Manager.",
     "distractor_notes": {
-      "B": "UI policies change form behavior, not source authority.",
+      "B": "Coalesce matches import records.",
       "C": "Favorites are shortcuts.",
-      "D": "Coalesce matches import records."
+      "D": "UI policies change form behavior, not source authority."
     },
     "references": [
       {
@@ -1979,11 +1979,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Asset and CI are separate but synchronized records."
+        "text": "They must be merged into one record to be valid"
       },
       {
         "id": "B",
-        "text": "They must be merged into one record to be valid"
+        "text": "Asset and CI are separate but synchronized records."
       },
       {
         "id": "C",
@@ -1995,11 +1995,11 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "ServiceNow models an item as both an asset (financial/lifecycle view in alm_asset) and a CI (operational view in cmdb_ci), kept in sync. Each view serves a different audience while representing the same physical thing.",
     "distractor_notes": {
-      "B": "They are intentionally separate, synchronized records — not merged.",
+      "A": "They are intentionally separate, synchronized records — not merged.",
       "C": "A CI commonly has a paired asset record.",
       "D": "Assets are managed records, not staging import set rows."
     },
@@ -2027,29 +2027,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A CI relationship (Runs on)."
+        "text": "A simple UI policy."
       },
       {
         "id": "B",
-        "text": "A coalesce field map."
+        "text": "A CI relationship (Runs on)."
       },
       {
         "id": "C",
-        "text": "A watch list entry."
+        "text": "A coalesce field map."
       },
       {
         "id": "D",
-        "text": "A simple UI policy."
+        "text": "A watch list entry."
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "CI relationships (like 'Runs on/Runs') connect CIs so the platform can perform impact analysis and service mapping. Without relationships, CIs are isolated and far less useful.",
     "distractor_notes": {
-      "B": "Coalesce matches import records.",
-      "C": "Watch lists handle notifications.",
-      "D": "UI policies change form behavior."
+      "A": "UI policies change form behavior.",
+      "C": "Coalesce matches import records.",
+      "D": "Watch lists handle notifications."
     },
     "references": [
       {
@@ -2075,29 +2075,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Child-specific attributes may no longer apply on the parent class"
-      },
-      {
-        "id": "B",
-        "text": "All attributes are always preserved regardless of class"
-      },
-      {
-        "id": "C",
         "text": "The CI is deleted"
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "Child-specific attributes may no longer apply on the parent class"
+      },
+      {
+        "id": "C",
         "text": "The sys_id changes"
+      },
+      {
+        "id": "D",
+        "text": "All attributes are always preserved regardless of class"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Moving a CI to a less specific (parent) class means attributes defined only on the child class may no longer apply. That's why reclassification direction (upgrade/downgrade/switch) matters and should be done deliberately.",
     "distractor_notes": {
-      "B": "Attributes unique to the child class aren't part of the parent class.",
-      "C": "Reclassification changes class, not deletes the CI.",
-      "D": "The sys_id (identity) is preserved during reclassification."
+      "A": "Reclassification changes class, not deletes the CI.",
+      "C": "The sys_id (identity) is preserved during reclassification.",
+      "D": "Attributes unique to the child class aren't part of the parent class."
     },
     "references": [
       {
@@ -2123,29 +2123,29 @@
     "options": [
       {
         "id": "A",
-        "text": "cmdb_ci"
+        "text": "sc_req_item"
       },
       {
         "id": "B",
-        "text": "sys_user"
-      },
-      {
-        "id": "C",
         "text": "task"
       },
       {
+        "id": "C",
+        "text": "cmdb_ci"
+      },
+      {
         "id": "D",
-        "text": "sc_req_item"
+        "text": "sys_user"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "cmdb_ci is the base Configuration Item class; specific CI classes extend it, inheriting common attributes while adding their own. (Task is the base for ITSM records, not CIs.)",
     "distractor_notes": {
-      "B": "sys_user stores user accounts.",
-      "C": "task is the base for incidents/changes, not CIs.",
-      "D": "sc_req_item is a catalog requested item."
+      "A": "sc_req_item is a catalog requested item.",
+      "B": "task is the base for incidents/changes, not CIs.",
+      "D": "sys_user stores user accounts."
     },
     "references": [
       {
@@ -2171,7 +2171,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The criterion attributes to match a CI."
+        "text": "The branding logo image."
       },
       {
         "id": "B",
@@ -2183,17 +2183,17 @@
       },
       {
         "id": "D",
-        "text": "The branding logo image."
+        "text": "The criterion attributes to match a CI."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "An identifier entry lists the criterion attributes (such as serial number, or name plus IP) that IRE uses to determine whether incoming data matches an existing CI. Ordered entries let IRE try strong matches first.",
     "distractor_notes": {
+      "A": "Branding is unrelated to identification.",
       "B": "Recipients belong to notifications, not identification.",
-      "C": "Schedules belong to SLAs.",
-      "D": "Branding is unrelated to identification."
+      "C": "Schedules belong to SLAs."
     },
     "references": [
       {
@@ -2223,7 +2223,7 @@
       },
       {
         "id": "B",
-        "text": "A class's attributes and relationships"
+        "text": "A user's login credentials"
       },
       {
         "id": "C",
@@ -2231,17 +2231,17 @@
       },
       {
         "id": "D",
-        "text": "A user's login credentials"
+        "text": "A class's attributes and relationships"
       }
     ],
     "correct": [
       "A",
-      "B"
+      "D"
     ],
     "rationale": "CI Class Manager centralizes class definition — identification/reconciliation rules, attributes, and dependent relationships. Email server settings and user credentials are managed elsewhere.",
     "distractor_notes": {
-      "C": "Email server configuration is in email properties, not CI Class Manager.",
-      "D": "Credentials are managed in user administration."
+      "B": "Credentials are managed in user administration.",
+      "C": "Email server configuration is in email properties, not CI Class Manager."
     },
     "references": [
       {
@@ -2267,19 +2267,19 @@
     "options": [
       {
         "id": "A",
-        "text": "It moves a CI between classes, keeping identity."
-      },
-      {
-        "id": "B",
         "text": "Fixing identification rules stops mis-classification."
       },
       {
+        "id": "B",
+        "text": "It moves a CI between classes, keeping identity."
+      },
+      {
         "id": "C",
-        "text": "It always deletes the original CI"
+        "text": "It requires changing the sys_id manually"
       },
       {
         "id": "D",
-        "text": "It requires changing the sys_id manually"
+        "text": "It always deletes the original CI"
       }
     ],
     "correct": [
@@ -2288,8 +2288,8 @@
     ],
     "rationale": "Reclassification changes a CI's class while keeping its identity, and correcting identification rules stops the mis-classification from recurring. It doesn't delete the CI or require editing sys_id.",
     "distractor_notes": {
-      "C": "The CI is preserved, not deleted.",
-      "D": "sys_id is preserved automatically; you don't edit it."
+      "C": "sys_id is preserved automatically; you don't edit it.",
+      "D": "The CI is preserved, not deleted."
     },
     "references": [
       {

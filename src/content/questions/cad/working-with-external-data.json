@@ -11,29 +11,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A staging table for raw imported rows."
-      },
-      {
-        "id": "B",
         "text": "A snapshot of a database for backup."
       },
       {
+        "id": "B",
+        "text": "A staging table for raw imported rows."
+      },
+      {
         "id": "C",
-        "text": "A type of UI Action record."
+        "text": "A scheduled job that runs every hour."
       },
       {
         "id": "D",
-        "text": "A scheduled job that runs every hour."
+        "text": "A type of UI Action record."
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Import Sets are the staging pattern. Raw rows land in a staging table (sys_import_set_row + a per-import schema), then Transform Maps shape and move the data into target tables. Two-step design lets you re-run transforms, debug, and audit.",
     "distractor_notes": {
-      "B": "Not a database snapshot.",
-      "C": "Not a UI Action.",
-      "D": "Schedules can run imports, but an Import Set itself is the staging concept."
+      "A": "Not a database snapshot.",
+      "C": "Schedules can run imports, but an Import Set itself is the staging concept.",
+      "D": "Not a UI Action."
     },
     "references": [
       {
@@ -54,33 +54,33 @@
     "subdomain": "Transform Maps",
     "difficulty": "recall",
     "type": "single_select",
-    "stem": "What is a Transform Map?",
+    "stem": "In an import built for a custom application, what does a Transform Map do?",
     "options": [
       {
         "id": "A",
-        "text": "Maps staging fields to target fields."
-      },
-      {
-        "id": "B",
-        "text": "A reporting visualization."
-      },
-      {
-        "id": "C",
         "text": "A type of access rule."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "A backup mechanism record."
+      },
+      {
+        "id": "C",
+        "text": "Maps staging fields to target fields."
+      },
+      {
+        "id": "D",
+        "text": "A reporting visualization."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Transform Maps define the field-by-field mapping from staging to target, with optional source scripts to compute target values. Multiple maps can run against the same Import Set (one row → many tables, for example).",
     "distractor_notes": {
-      "B": "Not a report.",
-      "C": "Not an ACL.",
-      "D": "Not a backup."
+      "A": "Not an ACL.",
+      "B": "Not a backup.",
+      "D": "Not a report."
     },
     "references": [
       {
@@ -109,7 +109,7 @@
       },
       {
         "id": "B",
-        "text": "The font of every field."
+        "text": "An access control rule."
       },
       {
         "id": "C",
@@ -117,7 +117,7 @@
       },
       {
         "id": "D",
-        "text": "An access control rule."
+        "text": "The font of every field."
       }
     ],
     "correct": [
@@ -125,9 +125,9 @@
     ],
     "rationale": "Each Field Map is a single source→target field rule. Configure Choice Actions (Reject, Create, etc.), the Coalesce flag (use this field to find existing records to update), and optionally a source script to compute the value.",
     "distractor_notes": {
-      "B": "Not fonts.",
+      "B": "Not ACL.",
       "C": "Not delete control.",
-      "D": "Not ACL."
+      "D": "Not fonts."
     },
     "references": [
       {
@@ -152,11 +152,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Set Coalesce = true on the Field Map for the unique key."
+        "text": "Delete the target table before each import."
       },
       {
         "id": "B",
-        "text": "Delete the target table before each import."
+        "text": "Set Coalesce = true on the Field Map for the unique key."
       },
       {
         "id": "C",
@@ -168,11 +168,11 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Coalesce is the upsert mechanism. Mark the unique-identifier field map as Coalesce = true, and the transform does find-or-create per row. Multiple coalesce fields combine as AND.",
     "distractor_notes": {
-      "B": "Truncating before each load destroys history and isn't idempotent.",
+      "A": "Truncating before each load destroys history and isn't idempotent.",
       "C": "Post-hoc dedup is bug-prone and wasteful.",
       "D": "Disabling ACLs is a security regression."
     },
@@ -204,7 +204,7 @@
       },
       {
         "id": "B",
-        "text": "A type of access rule."
+        "text": "A subset of the User table."
       },
       {
         "id": "C",
@@ -212,7 +212,7 @@
       },
       {
         "id": "D",
-        "text": "A subset of the User table."
+        "text": "A type of access rule."
       }
     ],
     "correct": [
@@ -220,9 +220,9 @@
     ],
     "rationale": "Data Source = where and how to fetch the raw data. The platform pulls per the configuration (or accepts file uploads), and lands rows in the associated Import Set staging table. Then transforms run.",
     "distractor_notes": {
-      "B": "Not an ACL.",
+      "B": "Not user data.",
       "C": "Not scheduled email.",
-      "D": "Not user data."
+      "D": "Not an ACL."
     },
     "references": [
       {
@@ -251,25 +251,25 @@
       },
       {
         "id": "B",
-        "text": "Load the data using Import Sets."
-      },
-      {
-        "id": "C",
         "text": "Type each row by hand into the table form."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Email the CSV to ServiceNow Support."
+      },
+      {
+        "id": "D",
+        "text": "Load the data using Import Sets."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Import Sets are exactly the supported one-time and ongoing load path. Stage → transform → review → repeat. The Transform History gives you per-row success/error visibility.",
     "distractor_notes": {
       "A": "Not how BRs work.",
-      "C": "Manual entry for thousands of rows is impractical.",
-      "D": "Support doesn't load customer data."
+      "B": "Manual entry for thousands of rows is impractical.",
+      "C": "Support doesn't load customer data."
     },
     "references": [
       {
@@ -295,15 +295,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Hooks at specific transform points."
-      },
-      {
-        "id": "B",
         "text": "Replace ACLs during the import."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Send out marketing emails."
+      },
+      {
+        "id": "C",
+        "text": "Hooks at specific transform points."
       },
       {
         "id": "D",
@@ -311,12 +311,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Transform Map scripts are the hooks: onBefore (modify target before insert/update), onAfter (post-transform logic per record), onForeignInsert (handle missing referenced records), onStart/onComplete (per-import boundary work). Powerful — but use only when field maps alone can't do it.",
     "distractor_notes": {
-      "B": "Not ACL replacement.",
-      "C": "Not marketing.",
+      "A": "Not ACL replacement.",
+      "B": "Not marketing.",
       "D": "Not SAML."
     },
     "references": [
@@ -343,29 +343,29 @@
     "options": [
       {
         "id": "A",
-        "text": "ServiceNow randomly duplicates records."
-      },
-      {
-        "id": "B",
         "text": "Source employee_number values are inconsistent."
       },
       {
+        "id": "B",
+        "text": "Coalesce never worked in Zurich."
+      },
+      {
         "id": "C",
-        "text": "The instance is corrupted."
+        "text": "ServiceNow randomly duplicates records."
       },
       {
         "id": "D",
-        "text": "Coalesce never worked in Zurich."
+        "text": "The instance is corrupted."
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Coalesce is an exact-match query. ' 00123 ' != '123'. Inconsistent source formatting is the classic duplicate-creator. Normalize in the source script (or upstream) so coalesce sees a single canonical value.",
     "distractor_notes": {
-      "A": "Not random.",
-      "C": "Corruption is unlikely.",
-      "D": "Coalesce works fine."
+      "B": "Coalesce works fine.",
+      "C": "Not random.",
+      "D": "Corruption is unlikely."
     },
     "references": [
       {
@@ -396,11 +396,11 @@
       },
       {
         "id": "B",
-        "text": "Transform Map Generator."
+        "text": "CI Relationship Builder."
       },
       {
         "id": "C",
-        "text": "CI Relationship Builder."
+        "text": "Transform Map Generator."
       },
       {
         "id": "D",
@@ -412,8 +412,8 @@
     ],
     "rationale": "Auto Map Matching Fields scaffolds Field Maps where source and target field names match. Saves clicking when your source data has been pre-shaped to match target column names.",
     "distractor_notes": {
-      "B": "Not a real utility.",
-      "C": "CI Relationship Builder is for CMDB graph, not field mapping.",
+      "B": "CI Relationship Builder is for CMDB graph, not field mapping.",
+      "C": "Not a real utility.",
       "D": "BSM Map is for service-relationship visualization."
     },
     "references": [
@@ -447,11 +447,11 @@
       },
       {
         "id": "C",
-        "text": "Check ACL Debug."
+        "text": "Browser DevTools console."
       },
       {
         "id": "D",
-        "text": "Browser DevTools console."
+        "text": "Check ACL Debug."
       }
     ],
     "correct": [
@@ -460,8 +460,8 @@
     "rationale": "Transform History (sys_import_set_run / Transform History) is the source of truth: counts per outcome and links to per-row results. Always inspect it after meaningful imports.",
     "distractor_notes": {
       "B": "Email logs are unrelated.",
-      "C": "ACL Debug is for access decisions.",
-      "D": "DevTools are client-side."
+      "C": "DevTools are client-side.",
+      "D": "ACL Debug is for access decisions."
     },
     "references": [
       {
@@ -486,7 +486,7 @@
     "options": [
       {
         "id": "A",
-        "text": "A Scheduled Import on the Data Source."
+        "text": "Hard-code the schedule in a Business Rule."
       },
       {
         "id": "B",
@@ -494,21 +494,21 @@
       },
       {
         "id": "C",
-        "text": "Hard-code the schedule in a Business Rule."
+        "text": "There's no scheduled import; it has to be manual."
       },
       {
         "id": "D",
-        "text": "There's no scheduled import; it has to be manual."
+        "text": "A Scheduled Import on the Data Source."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Scheduled Imports attach a cadence to a Data Source. The platform pulls, stages, and transforms on schedule. Each run is logged so you can see results and re-run if needed.",
     "distractor_notes": {
+      "A": "Business Rules don't pull data from external sources.",
       "B": "Manual nudges aren't automation.",
-      "C": "Business Rules don't pull data from external sources.",
-      "D": "Scheduled imports are core to the feature."
+      "C": "Scheduled imports are core to the feature."
     },
     "references": [
       {
@@ -533,11 +533,11 @@
     "options": [
       {
         "id": "A",
-        "text": "The platform is broken."
+        "text": "Some CSV values don't match a department."
       },
       {
         "id": "B",
-        "text": "Some CSV values don't match a department."
+        "text": "Disable ACLs to fix it."
       },
       {
         "id": "C",
@@ -545,17 +545,17 @@
       },
       {
         "id": "D",
-        "text": "Disable ACLs to fix it."
+        "text": "The platform is broken."
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Reference fields in imports require resolution. Unresolvable means the source string didn't match any target record. Fix the source data, add missing referenced records, or use a Choice Action / onForeignInsert hook to handle it gracefully.",
     "distractor_notes": {
-      "A": "Not broken — your data is mismatched.",
+      "B": "Not an ACL issue.",
       "C": "Reference fields are routinely imported.",
-      "D": "Not an ACL issue."
+      "D": "Not broken — your data is mismatched."
     },
     "references": [
       {
@@ -582,15 +582,15 @@
     "options": [
       {
         "id": "A",
-        "text": "A built-in set of REST endpoints."
-      },
-      {
-        "id": "B",
         "text": "A scheduled job that polls external sites."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "A UI Action."
+      },
+      {
+        "id": "C",
+        "text": "A built-in set of REST endpoints."
       },
       {
         "id": "D",
@@ -598,12 +598,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Inbound REST = external callers hitting your instance. The platform provides standard table APIs (/api/now/table/...) and lets you define Scripted REST APIs (/api/{namespace}/...) for custom endpoints. ACLs and authentication apply.",
     "distractor_notes": {
-      "B": "Polling outward is Outbound REST.",
-      "C": "Not a UI Action.",
+      "A": "Polling outward is Outbound REST.",
+      "B": "Not a UI Action.",
       "D": "Not an ACL."
     },
     "references": [
@@ -629,7 +629,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The platform makes HTTP calls to external APIs."
+        "text": "Browsing the web from the navigator."
       },
       {
         "id": "B",
@@ -637,7 +637,7 @@
       },
       {
         "id": "C",
-        "text": "Browsing the web from the navigator."
+        "text": "The platform makes HTTP calls to external APIs."
       },
       {
         "id": "D",
@@ -645,12 +645,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Outbound REST is the instance reaching out. Configure a REST Message (or use Flow's REST Step / IntegrationHub spoke), and the instance calls the external endpoint with auth, headers, params, and body. Results come back into the calling script or flow.",
     "distractor_notes": {
+      "A": "Not browser browsing.",
       "B": "Outbound REST doesn't disable ACLs.",
-      "C": "Not browser browsing.",
       "D": "Inbound is the opposite direction."
     },
     "references": [
@@ -677,7 +677,7 @@
     "options": [
       {
         "id": "A",
-        "text": "SOAP is a legacy XML-based web services protocol."
+        "text": "SOAP is a UI theme."
       },
       {
         "id": "B",
@@ -689,17 +689,17 @@
       },
       {
         "id": "D",
-        "text": "SOAP is a UI theme."
+        "text": "SOAP is a legacy XML-based web services protocol."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "SOAP is the older XML-based web services protocol. The platform supports it for compatibility with legacy systems, but for new work REST is the modern default. Know SOAP exists; prefer REST.",
     "distractor_notes": {
+      "A": "Not a theme.",
       "B": "Not encryption.",
-      "C": "Not an ACL.",
-      "D": "Not a theme."
+      "C": "Not an ACL."
     },
     "references": [
       {
@@ -729,7 +729,7 @@
       },
       {
         "id": "B",
-        "text": "Write raw socket code in JavaScript."
+        "text": "Store credentials in plain text in the script."
       },
       {
         "id": "C",
@@ -737,7 +737,7 @@
       },
       {
         "id": "D",
-        "text": "Store credentials in plain text in the script."
+        "text": "Write raw socket code in JavaScript."
       }
     ],
     "correct": [
@@ -745,9 +745,9 @@
     ],
     "rationale": "REST Message records separate config (endpoint, auth, default params) from code (which method to call, what to pass). That makes credentials manageable, auth changes safe, and the script readable. Use it.",
     "distractor_notes": {
-      "B": "Not how the platform calls REST.",
+      "B": "Plaintext credentials in code is a serious security issue.",
       "C": "Not automation.",
-      "D": "Plaintext credentials in code is a serious security issue."
+      "D": "Not how the platform calls REST."
     },
     "references": [
       {
@@ -773,7 +773,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Basic Auth, OAuth 2.0, and API key."
+        "text": "No auth — REST is always anonymous."
       },
       {
         "id": "B",
@@ -781,21 +781,21 @@
       },
       {
         "id": "C",
-        "text": "No auth — REST is always anonymous."
+        "text": "Only SAML is supported."
       },
       {
         "id": "D",
-        "text": "Only SAML is supported."
+        "text": "Basic Auth, OAuth 2.0, and API key."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "ServiceNow supports the common auth flavors for outbound REST: Basic, OAuth 2.0, mutual TLS, API keys, etc. Use Connection & Credential Aliases to share credentials across multiple REST Messages without duplicating secrets.",
     "distractor_notes": {
+      "A": "Most external APIs require auth.",
       "B": "Far more options than Basic.",
-      "C": "Most external APIs require auth.",
-      "D": "SAML is for SSO, not API auth."
+      "C": "SAML is for SSO, not API auth."
     },
     "references": [
       {
@@ -821,29 +821,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A custom REST endpoint you define."
-      },
-      {
-        "id": "B",
         "text": "An old name for the Table API."
       },
       {
+        "id": "B",
+        "text": "A custom REST endpoint you define."
+      },
+      {
         "id": "C",
-        "text": "A client-side JS library."
+        "text": "A type of UI Action."
       },
       {
         "id": "D",
-        "text": "A type of UI Action."
+        "text": "A client-side JS library."
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Scripted REST APIs let you expose custom endpoints with arbitrary URL paths and per-method scripts. Use them when the standard Table API would be a clumsy fit — for example, an endpoint that aggregates several tables into a single response.",
     "distractor_notes": {
-      "B": "Table API is built-in and separate.",
-      "C": "Not client-side.",
-      "D": "Not a UI Action."
+      "A": "Table API is built-in and separate.",
+      "C": "Not a UI Action.",
+      "D": "Not client-side."
     },
     "references": [
       {
@@ -916,29 +916,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A Java app inside the network."
-      },
-      {
-        "id": "B",
-        "text": "A type of UI Action."
-      },
-      {
-        "id": "C",
         "text": "A scheduled job record."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "A Service Portal page."
+      },
+      {
+        "id": "C",
+        "text": "A Java app inside the network."
+      },
+      {
+        "id": "D",
+        "text": "A type of UI Action."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "MID Server is the agent-in-the-customer's-network. The cloud instance posts work to it; the MID Server executes locally (where firewalls allow it to reach internal systems) and returns results. That's how integrations to on-prem systems usually work.",
     "distractor_notes": {
-      "B": "Not a UI Action.",
-      "C": "Not a scheduled job.",
-      "D": "Not a portal page."
+      "A": "Not a scheduled job.",
+      "B": "Not a portal page.",
+      "D": "Not a UI Action."
     },
     "references": [
       {
@@ -963,29 +963,29 @@
     "options": [
       {
         "id": "A",
-        "text": "SOAP — it's more verbose so it's safer."
+        "text": "Both — for redundancy."
       },
       {
         "id": "B",
-        "text": "REST — simpler and JSON-based."
-      },
-      {
-        "id": "C",
         "text": "Neither — only use Import Sets."
       },
       {
+        "id": "C",
+        "text": "REST — simpler and JSON-based."
+      },
+      {
         "id": "D",
-        "text": "Both — for redundancy."
+        "text": "SOAP — it's more verbose so it's safer."
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "When both exist, REST is the modern default for new ServiceNow integrations. Better Flow Designer support, JSON over XML, simpler payloads. SOAP is the answer when the external system only offers SOAP.",
     "distractor_notes": {
-      "A": "Verbosity isn't safety.",
-      "C": "Import Sets are file/batch oriented; not the right shape for live API integration.",
-      "D": "Building both doubles maintenance for no benefit."
+      "A": "Building both doubles maintenance for no benefit.",
+      "B": "Import Sets are file/batch oriented; not the right shape for live API integration.",
+      "D": "Verbosity isn't safety."
     },
     "references": [
       {
@@ -1015,29 +1015,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Add more rows to make it run faster by paradox."
+        "text": "Disable ACLs on the target table."
       },
       {
         "id": "B",
-        "text": "Audit the transform: scripts, indexes, and rows returned."
-      },
-      {
-        "id": "C",
         "text": "Run it manually on the developer's PDI."
       },
       {
+        "id": "C",
+        "text": "Audit the transform: scripts, indexes, and rows returned."
+      },
+      {
         "id": "D",
-        "text": "Disable ACLs on the target table."
+        "text": "Add more rows to make it run faster by paradox."
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Long-running imports usually have inefficient field maps, missing indexes on coalesce fields, or pull more rows than needed. Audit the slow parts, ship deltas instead of full loads where possible, and schedule wisely.",
     "distractor_notes": {
-      "A": "Paradox isn't an optimization.",
-      "C": "PDI isn't production.",
-      "D": "Disabling ACLs introduces a security regression."
+      "A": "Disabling ACLs introduces a security regression.",
+      "B": "PDI isn't production.",
+      "D": "Paradox isn't an optimization."
     },
     "references": [
       {
@@ -1063,15 +1063,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Allow anonymous access — anyone needs to be able to hit it."
-      },
-      {
-        "id": "B",
         "text": "Require authentication on the endpoint."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Add obfuscated URLs."
+      },
+      {
+        "id": "C",
+        "text": "Allow anonymous access — anyone needs to be able to hit it."
       },
       {
         "id": "D",
@@ -1079,12 +1079,12 @@
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Authentication + role-gated ACLs are the primary controls. Optionally constrain by source IP if you trust your partner's network controls. Obscurity (long URLs) is not a control.",
     "distractor_notes": {
-      "A": "Anonymous is a serious risk.",
-      "C": "Obscurity isn't security.",
+      "B": "Obscurity isn't security.",
+      "C": "Anonymous is a serious risk.",
       "D": "Disabling isn't an integration strategy."
     },
     "references": [
@@ -1111,15 +1111,15 @@
     "options": [
       {
         "id": "A",
-        "text": "The Table API — full CRUD via /api/now/table."
+        "text": "There is no built-in API; everything must be a Scripted REST API."
       },
       {
         "id": "B",
-        "text": "The ACL REST API."
+        "text": "The Table API — full CRUD via /api/now/table."
       },
       {
         "id": "C",
-        "text": "There is no built-in API; everything must be a Scripted REST API."
+        "text": "The ACL REST API."
       },
       {
         "id": "D",
@@ -1127,12 +1127,12 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "The Table API is the platform-provided CRUD REST endpoint. /api/now/table/incident does GET/POST/PATCH/DELETE with sysparm_query, sysparm_fields, sysparm_limit, etc. Honors ACLs (so the calling user only sees what they're allowed to). Often the right starting point before writing a custom Scripted REST API.",
     "distractor_notes": {
-      "B": "ACLs aren't called as an API.",
-      "C": "Table API exists.",
+      "A": "Table API exists.",
+      "C": "ACLs aren't called as an API.",
       "D": "Not a thing."
     },
     "references": [
@@ -1163,15 +1163,15 @@
       },
       {
         "id": "B",
-        "text": "A larger import batch size."
-      },
-      {
-        "id": "C",
         "text": "A read ACL on the table."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "A UI Policy on the form."
+      },
+      {
+        "id": "D",
+        "text": "A larger import batch size."
       }
     ],
     "correct": [
@@ -1179,9 +1179,9 @@
     ],
     "rationale": "Marking a unique field (like email) as coalesce tells the transform to update the matching record instead of inserting a new one — eliminating duplicates.",
     "distractor_notes": {
-      "B": "Batch size affects throughput, not duplicate matching.",
-      "C": "An ACL controls access, not import matching.",
-      "D": "UI Policies act on forms, not server-side imports."
+      "B": "An ACL controls access, not import matching.",
+      "C": "UI Policies act on forms, not server-side imports.",
+      "D": "Batch size affects throughput, not duplicate matching."
     },
     "references": [
       {
@@ -1207,29 +1207,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A Data Source."
+        "text": "An ACL."
       },
       {
         "id": "B",
-        "text": "A Transform Map."
-      },
-      {
-        "id": "C",
         "text": "A coalesce field."
       },
       {
+        "id": "C",
+        "text": "A Data Source."
+      },
+      {
         "id": "D",
-        "text": "An ACL."
+        "text": "A Transform Map."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "A Data Source defines where imported data comes from and its format (file, JDBC, etc.), feeding the import set table. A transform map then maps those rows to the target.",
     "distractor_notes": {
-      "B": "A transform map maps staged rows to the target, not the source.",
-      "C": "Coalesce controls match-on-update behavior.",
-      "D": "ACLs govern access, not ingestion."
+      "A": "ACLs govern access, not ingestion.",
+      "B": "Coalesce controls match-on-update behavior.",
+      "D": "A transform map maps staged rows to the target, not the source."
     },
     "references": [
       {

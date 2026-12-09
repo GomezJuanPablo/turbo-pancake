@@ -11,29 +11,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A low-code environment for building automated logic."
-      },
-      {
-        "id": "B",
         "text": "A drag-and-drop form designer for end users."
       },
       {
+        "id": "B",
+        "text": "A low-code environment for building automated logic."
+      },
+      {
         "id": "C",
-        "text": "A scheduled job to clean log tables."
+        "text": "A read-only viewer for the legacy Workflow tool."
       },
       {
         "id": "D",
-        "text": "A read-only viewer for the legacy Workflow tool."
+        "text": "A scheduled job to clean log tables."
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Flow Designer is the modern low-code automation tool. Admins compose a trigger (when), one or more actions (what), and optional subflows (reusable units) to automate business processes — often without writing scripts.",
     "distractor_notes": {
-      "B": "Form Designer handles forms. Flow Designer is for automation logic.",
-      "C": "Cleanup jobs are scheduled scripts, not Flow Designer's purpose.",
-      "D": "Flow Designer is a separate, modern tool — not a viewer for the legacy Workflow editor."
+      "A": "Form Designer handles forms. Flow Designer is for automation logic.",
+      "C": "Flow Designer is a separate, modern tool — not a viewer for the legacy Workflow editor.",
+      "D": "Cleanup jobs are scheduled scripts, not Flow Designer's purpose."
     },
     "references": [
       {
@@ -59,7 +59,7 @@
     "options": [
       {
         "id": "A",
-        "text": "A record-based trigger (Created/Updated) on a table."
+        "text": "A trigger that fires only when the instance is being upgraded."
       },
       {
         "id": "B",
@@ -67,7 +67,7 @@
       },
       {
         "id": "C",
-        "text": "A trigger that fires only when the instance is being upgraded."
+        "text": "A record-based trigger (Created/Updated) on a table."
       },
       {
         "id": "D",
@@ -75,12 +75,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Record triggers — Created, Updated, Created or Updated, Deleted — on a chosen table with a condition are the workhorse trigger types. Scheduled and async triggers also exist, but record triggers are the most common starting point.",
     "distractor_notes": {
+      "A": "Upgrades aren't a user-defined trigger type.",
       "B": "Browser tab state isn't a server-side trigger.",
-      "C": "Upgrades aren't a user-defined trigger type.",
       "D": "Keyboard language isn't a flow trigger."
     },
     "references": [
@@ -106,29 +106,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A reusable block that performs one operation."
+        "text": "A read-only checkbox on a form."
       },
       {
         "id": "B",
-        "text": "A column on the user table."
-      },
-      {
-        "id": "C",
         "text": "A scheduled job that emails the admin."
       },
       {
+        "id": "C",
+        "text": "A reusable block that performs one operation."
+      },
+      {
         "id": "D",
-        "text": "A read-only checkbox on a form."
+        "text": "A column on the user table."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Actions are the verbs of Flow Designer — each action does one thing, takes typed inputs, and exposes outputs the rest of the flow can reference. Out-of-the-box actions cover most common needs.",
     "distractor_notes": {
-      "B": "User table columns aren't actions.",
-      "C": "Scheduled jobs are a different mechanism.",
-      "D": "A checkbox is a UI element, not a flow construct."
+      "A": "A checkbox is a UI element, not a flow construct.",
+      "B": "Scheduled jobs are a different mechanism.",
+      "D": "User table columns aren't actions."
     },
     "references": [
       {
@@ -153,11 +153,11 @@
     "options": [
       {
         "id": "A",
-        "text": "A reusable flow with inputs and outputs, like a function."
+        "text": "A copy of a flow used solely for testing."
       },
       {
         "id": "B",
-        "text": "A flow that runs only when the instance is in maintenance mode."
+        "text": "A reusable flow with inputs and outputs, like a function."
       },
       {
         "id": "C",
@@ -165,17 +165,17 @@
       },
       {
         "id": "D",
-        "text": "A copy of a flow used solely for testing."
+        "text": "A flow that runs only when the instance is in maintenance mode."
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Subflows are reusable flows. Define one with typed inputs and outputs, then call it from any flow or action. Subflows are how you keep automation DRY.",
     "distractor_notes": {
-      "B": "Maintenance mode isn't tied to subflow definitions.",
+      "A": "Test copies are a habit, not a defined platform concept.",
       "C": "Subflows are active reusable building blocks, not archives.",
-      "D": "Test copies are a habit, not a defined platform concept."
+      "D": "Maintenance mode isn't tied to subflow definitions."
     },
     "references": [
       {
@@ -201,15 +201,15 @@
     "options": [
       {
         "id": "A",
-        "text": "A flow with a Record Created trigger on Incident."
-      },
-      {
-        "id": "B",
         "text": "A new Catalog Item that emails the user when submitted."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "A change request submitted to CAB."
+      },
+      {
+        "id": "C",
+        "text": "A flow with a Record Created trigger on Incident."
       },
       {
         "id": "D",
@@ -217,12 +217,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "The trigger captures 'a P1 incident was created'; the Send Email action delivers the message to assigned_to. That two-step composition is the canonical pattern for this scenario.",
     "distractor_notes": {
-      "B": "Catalog items handle requests, not reactive notifications on incidents.",
-      "C": "CAB doesn't relate to per-incident notifications.",
+      "A": "Catalog items handle requests, not reactive notifications on incidents.",
+      "B": "CAB doesn't relate to per-incident notifications.",
       "D": "KB articles inform but don't alert."
     },
     "references": [
@@ -253,15 +253,15 @@
       },
       {
         "id": "B",
-        "text": "Flow Designer is read-only and only used for viewing legacy workflows."
+        "text": "The two are identical and interchangeable in every way."
       },
       {
         "id": "C",
-        "text": "Workflow is a newer tool that replaced Flow Designer."
+        "text": "Flow Designer is read-only and only used for viewing legacy workflows."
       },
       {
         "id": "D",
-        "text": "The two are identical and interchangeable in every way."
+        "text": "Workflow is a newer tool that replaced Flow Designer."
       }
     ],
     "correct": [
@@ -269,9 +269,9 @@
     ],
     "rationale": "Flow Designer is the strategic, modern automation tool. Legacy Workflow still exists for content built in it, but new development should use Flow Designer where possible.",
     "distractor_notes": {
-      "B": "Flow Designer is the build tool, not a viewer.",
-      "C": "Backwards — Flow Designer is newer than Workflow.",
-      "D": "They have different models, inputs, debugging, and limitations."
+      "B": "They have different models, inputs, debugging, and limitations.",
+      "C": "Flow Designer is the build tool, not a viewer.",
+      "D": "Backwards — Flow Designer is newer than Workflow."
     },
     "references": [
       {
@@ -297,11 +297,11 @@
     "options": [
       {
         "id": "A",
-        "text": "A REST action (from a Spoke or custom REST step)."
+        "text": "A business rule using GlideAjax."
       },
       {
         "id": "B",
-        "text": "A UI policy on the form."
+        "text": "A REST action (from a Spoke or custom REST step)."
       },
       {
         "id": "C",
@@ -309,17 +309,17 @@
       },
       {
         "id": "D",
-        "text": "A business rule using GlideAjax."
+        "text": "A UI policy on the form."
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Flow Designer has REST steps and spokes (pre-built REST integrations) for calling external APIs inside a flow. That keeps the integration in the same low-code model as the rest of the automation.",
     "distractor_notes": {
-      "B": "UI policies run in the browser. They don't make outbound API calls.",
+      "A": "Business rules run server-side, but Flow Designer is the right tool when the call is part of an automation.",
       "C": "Scheduled job polling is overkill for one-off API calls during a flow.",
-      "D": "Business rules run server-side, but Flow Designer is the right tool when the call is part of an automation."
+      "D": "UI policies run in the browser. They don't make outbound API calls."
     },
     "references": [
       {
@@ -345,29 +345,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A reference to a piece of data."
-      },
-      {
-        "id": "B",
-        "text": "A pill-shaped notification banner on the form."
-      },
-      {
-        "id": "C",
         "text": "A new type of incident priority."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "A user-rating widget on a KB article."
+      },
+      {
+        "id": "C",
+        "text": "A pill-shaped notification banner on the form."
+      },
+      {
+        "id": "D",
+        "text": "A reference to a piece of data."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Data pills are the platform's way of passing data through a flow. Drag a pill from a trigger or earlier action into an input on a later step, and the value flows through at runtime.",
     "distractor_notes": {
-      "B": "Notification banners aren't data pills.",
-      "C": "Priority is a different concept entirely.",
-      "D": "Article rating is a Knowledge feature."
+      "A": "Priority is a different concept entirely.",
+      "B": "Article rating is a Knowledge feature.",
+      "C": "Notification banners aren't data pills."
     },
     "references": [
       {
@@ -392,11 +392,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Configure the action's error handling."
+        "text": "Disable the flow permanently."
       },
       {
         "id": "B",
-        "text": "Disable the flow permanently."
+        "text": "Configure the action's error handling."
       },
       {
         "id": "C",
@@ -408,11 +408,11 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Flow Designer lets you set error behavior per step — continue, stop with error, or branch on error. That's how a flow gracefully handles upstream failures instead of just blowing up.",
     "distractor_notes": {
-      "B": "Permanently disabling the flow doesn't fix the actual error path.",
+      "A": "Permanently disabling the flow doesn't fix the actual error path.",
       "C": "Removing the step changes the behavior of the flow entirely.",
       "D": "sys_id is immutable platform metadata."
     },
@@ -439,29 +439,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Extract the shared sequence into a Subflow and call it from both flows."
-      },
-      {
-        "id": "B",
         "text": "Copy and paste the steps into each flow and keep them in sync manually."
       },
       {
+        "id": "B",
+        "text": "Convert the flow into a Client Script."
+      },
+      {
         "id": "C",
-        "text": "Convert the flow into a Business Rule."
+        "text": "Extract the shared sequence into a Subflow and call it from both flows."
       },
       {
         "id": "D",
-        "text": "Convert the flow into a Client Script."
+        "text": "Convert the flow into a Business Rule."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Extract once, call from many — that's the subflow pattern. Maintain the logic in one place, and both flows pick up changes automatically.",
     "distractor_notes": {
-      "B": "Copy-paste drifts. Changes will land in one place and not the other.",
-      "C": "Business rules run in a different context; they aren't a substitute for flow logic.",
-      "D": "Client scripts run in the browser; flows run server-side."
+      "A": "Copy-paste drifts. Changes will land in one place and not the other.",
+      "B": "Client scripts run in the browser; flows run server-side.",
+      "D": "Business rules run in a different context; they aren't a substitute for flow logic."
     },
     "references": [
       {
@@ -486,29 +486,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The Executions view of the flow."
+        "text": "The sys_user record of the admin who created the flow."
       },
       {
         "id": "B",
-        "text": "The user's browser localStorage."
-      },
-      {
-        "id": "C",
         "text": "The favicon.svg of the instance."
       },
       {
+        "id": "C",
+        "text": "The user's browser localStorage."
+      },
+      {
         "id": "D",
-        "text": "The sys_user record of the admin who created the flow."
+        "text": "The Executions view of the flow."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Each flow has an Executions view. It records the runs and shows what happened at each step, with inputs, outputs, and status. It's the debugger.",
     "distractor_notes": {
-      "B": "Server-side runs don't write to browser storage.",
-      "C": "Favicon is just an icon file.",
-      "D": "Flow runs aren't recorded on the author's user row."
+      "A": "Flow runs aren't recorded on the author's user row.",
+      "B": "Favicon is just an icon file.",
+      "C": "Server-side runs don't write to browser storage."
     },
     "references": [
       {
@@ -534,11 +534,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Set the flow to run with the System User."
+        "text": "Grant the admin role to every requester."
       },
       {
         "id": "B",
-        "text": "Grant the admin role to every requester."
+        "text": "Move the records to a public KB."
       },
       {
         "id": "C",
@@ -546,17 +546,17 @@
       },
       {
         "id": "D",
-        "text": "Move the records to a public KB."
+        "text": "Set the flow to run with the System User."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Flows can run as the System User (or a service account), letting the automation perform work the end-user trigger wouldn't be allowed to do directly. The user keeps their normal permissions; the flow does its job.",
     "distractor_notes": {
-      "B": "Handing out admin solves the problem by destroying the security model.",
-      "C": "Disabling ACLs is a non-starter.",
-      "D": "Knowledge bases don't determine record write permissions."
+      "A": "Handing out admin solves the problem by destroying the security model.",
+      "B": "Knowledge bases don't determine record write permissions.",
+      "C": "Disabling ACLs is a non-starter."
     },
     "references": [
       {
@@ -582,15 +582,15 @@
     "options": [
       {
         "id": "A",
-        "text": "A server-side script that runs on database operations."
+        "text": "A read-only checklist on a record."
       },
       {
         "id": "B",
-        "text": "A browser-side script that decorates the form after submission."
+        "text": "A server-side script that runs on database operations."
       },
       {
         "id": "C",
-        "text": "A read-only checklist on a record."
+        "text": "A browser-side script that decorates the form after submission."
       },
       {
         "id": "D",
@@ -598,12 +598,12 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Business Rules run on the server when records are inserted, updated, deleted, queried — or when the form is displayed. They enforce policy, derive fields, or call other code at the data layer.",
     "distractor_notes": {
-      "B": "Browser-side scripts are Client Scripts, not Business Rules.",
-      "C": "Checklists aren't a Business Rule.",
+      "A": "Checklists aren't a Business Rule.",
+      "C": "Browser-side scripts are Client Scripts, not Business Rules.",
       "D": "Widgets render UI; they aren't server-side rules."
     },
     "references": [
@@ -629,7 +629,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Before"
+        "text": "Async"
       },
       {
         "id": "B",
@@ -637,7 +637,7 @@
       },
       {
         "id": "C",
-        "text": "Async"
+        "text": "Before"
       },
       {
         "id": "D",
@@ -645,12 +645,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Before runs in the same transaction as the operation, before the write is committed. It's the right pick when you want to mutate current/previous values or reject the write.",
     "distractor_notes": {
+      "A": "Async runs in a separate scheduled context after the transaction.",
       "B": "After runs once the write is committed — useful for side effects, not for modifying the record being written.",
-      "C": "Async runs in a separate scheduled context after the transaction.",
       "D": "Display runs as the form is being rendered to the user, not on writes."
     },
     "references": [
@@ -676,29 +676,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Before — modify the current record values before the write."
-      },
-      {
-        "id": "B",
         "text": "Async — modify the record in a future scheduled run."
       },
       {
+        "id": "B",
+        "text": "After — modify the record after the write is committed."
+      },
+      {
         "id": "C",
-        "text": "Display — modify the record while the user is viewing it."
+        "text": "Before — modify the current record values before the write."
       },
       {
         "id": "D",
-        "text": "After — modify the record after the write is committed."
+        "text": "Display — modify the record while the user is viewing it."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Setting fields on the record being saved is the canonical 'Before' use case. The script runs in the same transaction, edits current values, and the write captures the changes.",
     "distractor_notes": {
-      "B": "Async would do the work in a separate transaction — slower and out of sync.",
-      "C": "Display rules adjust what the user sees, not what's written.",
-      "D": "After-write field edits trigger an extra database write. Before is more efficient and idiomatic."
+      "A": "Async would do the work in a separate transaction — slower and out of sync.",
+      "B": "After-write field edits trigger an extra database write. Before is more efficient and idiomatic.",
+      "D": "Display rules adjust what the user sees, not what's written."
     },
     "references": [
       {
@@ -775,15 +775,15 @@
       },
       {
         "id": "B",
-        "text": "A server-side script that runs nightly."
-      },
-      {
-        "id": "C",
         "text": "A scheduled job triggered by login."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "A database trigger that fires on table insert."
+      },
+      {
+        "id": "D",
+        "text": "A server-side script that runs nightly."
       }
     ],
     "correct": [
@@ -791,9 +791,9 @@
     ],
     "rationale": "Client scripts run in the browser — onLoad, onChange, onSubmit, onCellEdit. They react to user input without going back to the server, but they have to be paired with server-side validation since the user can bypass client logic.",
     "distractor_notes": {
-      "B": "Server-side scripts run on the server. Client scripts run client-side.",
-      "C": "Scheduled jobs aren't client scripts.",
-      "D": "Triggers are server-side. Client scripts are not."
+      "B": "Scheduled jobs aren't client scripts.",
+      "C": "Triggers are server-side. Client scripts are not.",
+      "D": "Server-side scripts run on the server. Client scripts run client-side."
     },
     "references": [
       {
@@ -818,7 +818,7 @@
     "options": [
       {
         "id": "A",
-        "text": "onLoad"
+        "text": "onCellEdit"
       },
       {
         "id": "B",
@@ -830,17 +830,17 @@
       },
       {
         "id": "D",
-        "text": "onCellEdit"
+        "text": "onLoad"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "onLoad fires when the form first renders — useful for initial setup like setting default visibility or warning the user about record state.",
     "distractor_notes": {
+      "A": "onCellEdit fires when a list-editor cell is edited.",
       "B": "onChange fires when a watched field changes.",
-      "C": "onSubmit fires when the user submits the form.",
-      "D": "onCellEdit fires when a list-editor cell is edited."
+      "C": "onSubmit fires when the user submits the form."
     },
     "references": [
       {
@@ -865,11 +865,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Declaratively control field visibility and state."
+        "text": "A server-side ACL rule."
       },
       {
         "id": "B",
-        "text": "A server-side ACL rule."
+        "text": "Declaratively control field visibility and state."
       },
       {
         "id": "C",
@@ -881,11 +881,11 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "UI Policies declaratively set field visibility, mandatory, and read-only based on conditions. They cover the common 'show this field if that other field is X' need without script.",
     "distractor_notes": {
-      "B": "ACLs control access. UI Policies control form behavior.",
+      "A": "ACLs control access. UI Policies control form behavior.",
       "C": "Scheduled jobs aren't UI policies.",
       "D": "UI Policies aren't field types."
     },
@@ -916,15 +916,15 @@
       },
       {
         "id": "B",
-        "text": "A client script that hand-rolls the visibility/mandatory logic."
-      },
-      {
-        "id": "C",
         "text": "A business rule that rejects the save with a hardcoded error."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "A scheduled job that emails the assignee at midnight."
+      },
+      {
+        "id": "D",
+        "text": "A client script that hand-rolls the visibility/mandatory logic."
       }
     ],
     "correct": [
@@ -932,9 +932,9 @@
     ],
     "rationale": "This is exactly the use case UI Policies were built for: declarative, condition-driven mandatory. Client scripts could do it, but UI Policies are clearer and easier for the next person to read.",
     "distractor_notes": {
-      "B": "Custom client scripts work but are heavier than needed.",
-      "C": "Business rules can enforce it on save, but they don't update the form to indicate mandatory until submit — bad UX.",
-      "D": "Email at midnight doesn't enforce anything at the moment the user is saving."
+      "B": "Business rules can enforce it on save, but they don't update the form to indicate mandatory until submit — bad UX.",
+      "C": "Email at midnight doesn't enforce anything at the moment the user is saving.",
+      "D": "Custom client scripts work but are heavier than needed."
     },
     "references": [
       {
@@ -960,29 +960,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Server-side, in a Business Rule."
+        "text": "In a KB article telling everyone the rule."
       },
       {
         "id": "B",
-        "text": "Client-side only, in a client script — users can be trusted."
-      },
-      {
-        "id": "C",
         "text": "In CSS on the form."
       },
       {
+        "id": "C",
+        "text": "Client-side only, in a client script — users can be trusted."
+      },
+      {
         "id": "D",
-        "text": "In a KB article telling everyone the rule."
+        "text": "Server-side, in a Business Rule."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Anything load-bearing has to be enforced server-side. The same write can come from the UI, the API, a flow, or an integration — only server-side enforcement covers all paths. A client script can add UI friction, but the rule has to live where it can't be bypassed.",
     "distractor_notes": {
-      "B": "Client scripts can be skipped (API calls, scripts, importers). Trust the server, not the browser.",
-      "C": "CSS hides things; it doesn't enforce anything.",
-      "D": "Documentation isn't enforcement."
+      "A": "Documentation isn't enforcement.",
+      "B": "CSS hides things; it doesn't enforce anything.",
+      "C": "Client scripts can be skipped (API calls, scripts, importers). Trust the server, not the browser."
     },
     "references": [
       {
@@ -1012,15 +1012,15 @@
       },
       {
         "id": "B",
-        "text": "current"
-      },
-      {
-        "id": "C",
         "text": "g_form"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "GlideUser"
+      },
+      {
+        "id": "D",
+        "text": "current"
       }
     ],
     "correct": [
@@ -1028,9 +1028,9 @@
     ],
     "rationale": "Inside a server-side business rule, `previous` holds the pre-update state and `current` holds the values about to be written. Compare them to detect a transition like priority changing from 3 to 1.",
     "distractor_notes": {
-      "B": "current is the incoming values, not the prior state.",
-      "C": "g_form is a client-side object on the form, not server-side.",
-      "D": "GlideUser provides info about the running user, not record state."
+      "B": "g_form is a client-side object on the form, not server-side.",
+      "C": "GlideUser provides info about the running user, not record state.",
+      "D": "current is the incoming values, not the prior state."
     },
     "references": [
       {
@@ -1056,7 +1056,7 @@
     "options": [
       {
         "id": "A",
-        "text": "g_form.getValue('field_name')"
+        "text": "GlideRecord('incident').get('field_name')"
       },
       {
         "id": "B",
@@ -1064,21 +1064,21 @@
       },
       {
         "id": "C",
-        "text": "GlideRecord('incident').get('field_name')"
+        "text": "previous.getValue('field_name')"
       },
       {
         "id": "D",
-        "text": "previous.getValue('field_name')"
+        "text": "g_form.getValue('field_name')"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "g_form is the client-side form API. getValue retrieves a field's current value as the user sees it. It's the right tool inside a client script.",
     "distractor_notes": {
+      "A": "Synchronous server queries in client scripts are an anti-pattern and not what g_form provides.",
       "B": "current is server-side. Client scripts don't have it.",
-      "C": "Synchronous server queries in client scripts are an anti-pattern and not what g_form provides.",
-      "D": "previous is server-side, not available in client scripts."
+      "C": "previous is server-side, not available in client scripts."
     },
     "references": [
       {
@@ -1103,7 +1103,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Tighten Filter Conditions and consider Async 'When'."
+        "text": "Delete every incident older than a week."
       },
       {
         "id": "B",
@@ -1111,21 +1111,21 @@
       },
       {
         "id": "C",
-        "text": "Delete every incident older than a week."
+        "text": "Disable the entire Incident table."
       },
       {
         "id": "D",
-        "text": "Disable the entire Incident table."
+        "text": "Tighten Filter Conditions and consider Async 'When'."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Performance fixes start with: run less, and run later if possible. Tighten the Filter Conditions so the rule only fires when it actually needs to, and consider Async to move heavy work outside the user's save transaction.",
     "distractor_notes": {
+      "A": "Deleting data is a destructive non-fix and addresses the wrong problem.",
       "B": "More rules makes it worse, not better.",
-      "C": "Deleting data is a destructive non-fix and addresses the wrong problem.",
-      "D": "Disabling the table is wildly disproportionate."
+      "C": "Disabling the table is wildly disproportionate."
     },
     "references": [
       {
@@ -1151,7 +1151,7 @@
     "options": [
       {
         "id": "A",
-        "text": "A configurable self-service web interface (portals/pages)."
+        "text": "A read-only mobile app for browsing incidents."
       },
       {
         "id": "B",
@@ -1159,7 +1159,7 @@
       },
       {
         "id": "C",
-        "text": "A read-only mobile app for browsing incidents."
+        "text": "A configurable self-service web interface (portals/pages)."
       },
       {
         "id": "D",
@@ -1167,12 +1167,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Service Portal is the self-service experience layer — branded, responsive, and built from portals, pages, and reusable widgets. It's where end users see the catalog, knowledge, and request status.",
     "distractor_notes": {
+      "A": "Service Portal is a full self-service interface, not read-only.",
       "B": "Licensing settings live in admin tools, not Service Portal.",
-      "C": "Service Portal is a full self-service interface, not read-only.",
       "D": "Service Portal is online; there's no offline catalog mode."
     },
     "references": [
@@ -1198,11 +1198,11 @@
     "options": [
       {
         "id": "A",
-        "text": "A reusable, self-contained UI component."
+        "text": "A toggle on a form for marking it as a favorite."
       },
       {
         "id": "B",
-        "text": "A toggle on a form for marking it as a favorite."
+        "text": "A reusable, self-contained UI component."
       },
       {
         "id": "C",
@@ -1214,11 +1214,11 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Widgets are the building blocks of Service Portal pages. Each widget bundles HTML, client and server controllers, and CSS, and can be reused across pages.",
     "distractor_notes": {
-      "B": "Favoriting forms is a classic UI feature, not a widget.",
+      "A": "Favoriting forms is a classic UI feature, not a widget.",
       "C": "Audit history is a different platform feature.",
       "D": "Approvals are records, not portal widgets."
     },
@@ -1245,11 +1245,11 @@
     "options": [
       {
         "id": "A",
-        "text": "A saved query with a chosen visualization."
+        "text": "An incident ticket with priority 1."
       },
       {
         "id": "B",
-        "text": "An incident ticket with priority 1."
+        "text": "A saved query with a chosen visualization."
       },
       {
         "id": "C",
@@ -1261,11 +1261,11 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "A Report is a saved query + visualization. Define a table, conditions, and how to render the result, then share it or surface it on a dashboard.",
     "distractor_notes": {
-      "B": "An incident is a work item, not a report.",
+      "A": "An incident is a work item, not a report.",
       "C": "Scheduled jobs can run reports, but the report itself is the saved query/viz.",
       "D": "Business rules are server-side scripts, not reports."
     },
@@ -1340,7 +1340,7 @@
     "options": [
       {
         "id": "A",
-        "text": "A page surfacing multiple reports and widgets."
+        "text": "An audit trail of dashboard edits."
       },
       {
         "id": "B",
@@ -1352,17 +1352,17 @@
       },
       {
         "id": "D",
-        "text": "An audit trail of dashboard edits."
+        "text": "A page surfacing multiple reports and widgets."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Dashboards aggregate reports and analytics into one configurable page — typically with tabs. They're how teams keep an eye on KPIs without opening reports one by one.",
     "distractor_notes": {
+      "A": "Edits to dashboards are tracked in version history, not in the dashboard itself.",
       "B": "User prefs are stored on sys_user, but they're not dashboards.",
-      "C": "Dashboards can be scheduled, but the dashboard is the configurable page, not the job.",
-      "D": "Edits to dashboards are tracked in version history, not in the dashboard itself."
+      "C": "Dashboards can be scheduled, but the dashboard is the configurable page, not the job."
     },
     "references": [
       {
@@ -1387,7 +1387,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Performance Analytics captures time-series snapshots of KPIs so trends, targets."
+        "text": "Performance Analytics replaces the entire Reporting feature."
       },
       {
         "id": "B",
@@ -1395,21 +1395,21 @@
       },
       {
         "id": "C",
-        "text": "Performance Analytics replaces the entire Reporting feature."
+        "text": "Performance Analytics runs only on the user's phone."
       },
       {
         "id": "D",
-        "text": "Performance Analytics runs only on the user's phone."
+        "text": "Performance Analytics captures time-series snapshots of KPIs so trends, targets."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "PA is built around indicators that snapshot KPI values over time. That historical record lets you trend and compare against targets. Reports run live and don't keep history without you wiring up snapshots yourself.",
     "distractor_notes": {
+      "A": "Reports continue to exist alongside PA.",
       "B": "They're related but distinct products with different capabilities and licensing.",
-      "C": "Reports continue to exist alongside PA.",
-      "D": "PA runs on the server; it's not phone-only."
+      "C": "PA runs on the server; it's not phone-only."
     },
     "references": [
       {
@@ -1435,29 +1435,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A Portal record (sp_portal) with URL suffix and theme."
+        "text": "An ACL on the catalog item table."
       },
       {
         "id": "B",
-        "text": "A System Property named glide.url_suffix."
-      },
-      {
-        "id": "C",
         "text": "A business rule on every table."
       },
       {
+        "id": "C",
+        "text": "A System Property named glide.url_suffix."
+      },
+      {
         "id": "D",
-        "text": "An ACL on the catalog item table."
+        "text": "A Portal record (sp_portal) with URL suffix and theme."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "A Portal record defines the URL suffix, homepage page, theme, and other top-level settings for the portal experience. /sp is the default Service Portal.",
     "distractor_notes": {
-      "B": "There's no single glide.url_suffix property that defines a portal.",
-      "C": "Business rules are server-side scripts unrelated to portal routing.",
-      "D": "ACLs gate access; they don't route portal URLs."
+      "A": "ACLs gate access; they don't route portal URLs.",
+      "B": "Business rules are server-side scripts unrelated to portal routing.",
+      "C": "There's no single glide.url_suffix property that defines a portal."
     },
     "references": [
       {
@@ -1483,11 +1483,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Reports can be shared with specific users, groups, or roles."
+        "text": "Reports are public by default and anyone on the internet can see them."
       },
       {
         "id": "B",
-        "text": "Reports are public by default and anyone on the internet can see them."
+        "text": "Shared reports bypass ACLs so the recipient sees every row."
       },
       {
         "id": "C",
@@ -1495,17 +1495,17 @@
       },
       {
         "id": "D",
-        "text": "Shared reports bypass ACLs so the recipient sees every row."
+        "text": "Reports can be shared with specific users, groups, or roles."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Reports are shared with explicit audiences, and the platform's ACLs still apply at runtime. So even a shared report only shows the recipient rows they're allowed to read.",
     "distractor_notes": {
-      "B": "Reports aren't public to the internet by default.",
-      "C": "Sharing is a built-in feature.",
-      "D": "ACLs always apply — reports don't bypass them."
+      "A": "Reports aren't public to the internet by default.",
+      "B": "ACLs always apply — reports don't bypass them.",
+      "C": "Sharing is a built-in feature."
     },
     "references": [
       {
@@ -1531,15 +1531,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Create one dashboard, share it with the Network Ops group."
-      },
-      {
-        "id": "B",
         "text": "Have each user create their own personal dashboard from scratch."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Email static PNG screenshots every morning."
+      },
+      {
+        "id": "C",
+        "text": "Create one dashboard, share it with the Network Ops group."
       },
       {
         "id": "D",
@@ -1547,12 +1547,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "One central dashboard, shared with the right audience, is the maintainable pattern. Updates land in one place, every team member sees the latest, and ACLs still gate row-level access.",
     "distractor_notes": {
-      "B": "Personal dashboards drift instantly.",
-      "C": "Static PNGs are stale the moment they're sent.",
+      "A": "Personal dashboards drift instantly.",
+      "B": "Static PNGs are stale the moment they're sent.",
       "D": "KB articles don't refresh against live data."
     },
     "references": [
@@ -1579,11 +1579,11 @@
     "options": [
       {
         "id": "A",
-        "text": "ACLs filter rows differently by the users' roles."
+        "text": "The user's screen resolution is changing the math."
       },
       {
         "id": "B",
-        "text": "Reports run on cached random snapshots that vary per user."
+        "text": "ACLs filter rows differently by the users' roles."
       },
       {
         "id": "C",
@@ -1591,17 +1591,17 @@
       },
       {
         "id": "D",
-        "text": "The user's screen resolution is changing the math."
+        "text": "Reports run on cached random snapshots that vary per user."
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Reports honor each user's ACLs. Two users querying the same report can legitimately see different totals because the underlying rows they're allowed to read differ. That's a feature, not a bug.",
     "distractor_notes": {
-      "B": "There's no per-user random caching of totals.",
+      "A": "Screen resolution doesn't change values.",
       "C": "Browser type doesn't change report math.",
-      "D": "Screen resolution doesn't change values."
+      "D": "There's no per-user random caching of totals."
     },
     "references": [
       {
@@ -1627,29 +1627,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Service Portal is for end users; agents use workspaces."
-      },
-      {
-        "id": "B",
         "text": "Service Portal completely replaces the classic UI for all users including fulfillers."
       },
       {
+        "id": "B",
+        "text": "Service Portal only works for incidents, not for any other table."
+      },
+      {
         "id": "C",
-        "text": "Classic UI cannot be used at the same time as Service Portal."
+        "text": "Service Portal is for end users; agents use workspaces."
       },
       {
         "id": "D",
-        "text": "Service Portal only works for incidents, not for any other table."
+        "text": "Classic UI cannot be used at the same time as Service Portal."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Service Portal is the self-service surface for end users. Fulfillers and admins live in Next Experience and workspaces. The two coexist on the same instance.",
     "distractor_notes": {
-      "B": "Fulfillers usually prefer Next Experience/agent workspace.",
-      "C": "They can run side by side.",
-      "D": "Service Portal supports incidents, requests, KB, custom apps — not just incidents."
+      "A": "Fulfillers usually prefer Next Experience/agent workspace.",
+      "B": "Service Portal supports incidents, requests, KB, custom apps — not just incidents.",
+      "D": "They can run side by side."
     },
     "references": [
       {
@@ -1675,29 +1675,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A Performance Analytics indicator snapshotting on a schedule."
-      },
-      {
-        "id": "B",
         "text": "Take a manual screenshot every week and store it in a KB article."
       },
       {
+        "id": "B",
+        "text": "A Performance Analytics indicator snapshotting on a schedule."
+      },
+      {
         "id": "C",
-        "text": "Run a one-time report and assume the number won't change."
+        "text": "Save the report to a USB drive every week."
       },
       {
         "id": "D",
-        "text": "Save the report to a USB drive every week."
+        "text": "Run a one-time report and assume the number won't change."
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Time-series snapshots of a KPI are exactly the PA indicator pattern. Schedule the snapshot, accumulate history, then chart and target against it.",
     "distractor_notes": {
-      "B": "Screenshots aren't queryable or chartable.",
-      "C": "One-time reports lose the trend signal.",
-      "D": "USB archiving doesn't power reporting."
+      "A": "Screenshots aren't queryable or chartable.",
+      "C": "USB archiving doesn't power reporting.",
+      "D": "One-time reports lose the trend signal."
     },
     "references": [
       {
@@ -1723,29 +1723,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A record that defines a measurable commitment."
-      },
-      {
-        "id": "B",
         "text": "A read-only audit log of agent activity."
       },
       {
+        "id": "B",
+        "text": "A field on the user record."
+      },
+      {
         "id": "C",
-        "text": "A type of ACL."
+        "text": "A record that defines a measurable commitment."
       },
       {
         "id": "D",
-        "text": "A field on the user record."
+        "text": "A type of ACL."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "An SLA Definition declares the commitment (e.g., 'P1 incident resolved within 4 hours'), the conditions that start/pause/stop the timer, and the schedule used to count business or 24x7 time. The platform creates Task SLA records to track each one in flight.",
     "distractor_notes": {
-      "B": "Activity logs are unrelated.",
-      "C": "ACLs control access, not commitments.",
-      "D": "SLA definitions live on their own table, not on the user."
+      "A": "Activity logs are unrelated.",
+      "B": "SLA definitions live on their own table, not on the user.",
+      "D": "ACLs control access, not commitments."
     },
     "references": [
       {
@@ -1770,11 +1770,11 @@
     "options": [
       {
         "id": "A",
-        "text": "A Schedule on the SLA Definition setting business hours."
+        "text": "An ACL that blocks updates after 5pm."
       },
       {
         "id": "B",
-        "text": "A scheduled job that ticks a counter every minute."
+        "text": "A Schedule on the SLA Definition setting business hours."
       },
       {
         "id": "C",
@@ -1782,17 +1782,17 @@
       },
       {
         "id": "D",
-        "text": "An ACL that blocks updates after 5pm."
+        "text": "A scheduled job that ticks a counter every minute."
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Schedules define business hours, holidays, and time zones. The SLA Definition references a Schedule, so the breach timer respects business hours instead of running 24x7.",
     "distractor_notes": {
-      "B": "Manual minute-counters are not how SLA timers work.",
+      "A": "ACLs control access, not time accounting.",
       "C": "UI policies don't affect SLA timing.",
-      "D": "ACLs control access, not time accounting."
+      "D": "Manual minute-counters are not how SLA timers work."
     },
     "references": [
       {
@@ -1818,29 +1818,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A Pause condition on the SLA Definition."
-      },
-      {
-        "id": "B",
         "text": "Delete the SLA when the state changes."
       },
       {
+        "id": "B",
+        "text": "Disable email so the caller can't be contacted."
+      },
+      {
         "id": "C",
-        "text": "Move the incident to a different table."
+        "text": "A Pause condition on the SLA Definition."
       },
       {
         "id": "D",
-        "text": "Disable email so the caller can't be contacted."
+        "text": "Move the incident to a different table."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "SLAs support Start/Pause/Stop conditions. Setting a Pause condition on 'Awaiting Caller' freezes the timer while the state is true and resumes when it isn't — exactly the right tool here.",
     "distractor_notes": {
-      "B": "Deleting the SLA loses the history.",
-      "C": "Moving tables would lose all linkage.",
-      "D": "Disabling email doesn't change the time math."
+      "A": "Deleting the SLA loses the history.",
+      "B": "Disabling email doesn't change the time math.",
+      "D": "Moving tables would lose all linkage."
     },
     "references": [
       {
@@ -1866,29 +1866,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Designing surveys with questions and categories."
+        "text": "Creating SAML identity providers."
       },
       {
         "id": "B",
-        "text": "Sending push notifications to mobile devices."
-      },
-      {
-        "id": "C",
         "text": "Logging audit changes to records."
       },
       {
+        "id": "C",
+        "text": "Designing surveys with questions and categories."
+      },
+      {
         "id": "D",
-        "text": "Creating SAML identity providers."
+        "text": "Sending push notifications to mobile devices."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Survey Management designs the survey instrument, distributes it (typically when an incident is closed, a request fulfilled, etc.), and reports on responses. It's the platform's voice-of-customer feature.",
     "distractor_notes": {
-      "B": "Push notifications aren't surveys.",
-      "C": "Audit changes live in audit tables, separate from surveys.",
-      "D": "SAML configuration is a security feature."
+      "A": "SAML configuration is a security feature.",
+      "B": "Audit changes live in audit tables, separate from surveys.",
+      "D": "Push notifications aren't surveys."
     },
     "references": [
       {
@@ -1913,29 +1913,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A config that runs when matching email arrives."
+        "text": "A type of UI policy rule."
       },
       {
         "id": "B",
-        "text": "A spam filter for the user's personal inbox."
-      },
-      {
-        "id": "C",
         "text": "A scheduled job that empties the syslog table."
       },
       {
+        "id": "C",
+        "text": "A spam filter for the user's personal inbox."
+      },
+      {
         "id": "D",
-        "text": "A type of UI policy rule."
+        "text": "A config that runs when matching email arrives."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Inbound email actions are how the platform turns incoming mail into work — create or update incidents, append comments, reply to senders, kick off automation. Conditions and order govern which action processes a given message.",
     "distractor_notes": {
-      "B": "Inbound actions are server-side and instance-level.",
-      "C": "Syslog cleanup is unrelated.",
-      "D": "UI policies are about form behavior."
+      "A": "UI policies are about form behavior.",
+      "B": "Syslog cleanup is unrelated.",
+      "C": "Inbound actions are server-side and instance-level."
     },
     "references": [
       {
@@ -1960,7 +1960,7 @@
     "options": [
       {
         "id": "A",
-        "text": "An Inbound Email Action of type 'New' on Incident."
+        "text": "Add a scheduled job that polls a separate IMAP server."
       },
       {
         "id": "B",
@@ -1968,21 +1968,21 @@
       },
       {
         "id": "C",
-        "text": "Add a scheduled job that polls a separate IMAP server."
+        "text": "Write a business rule on sys_user_group."
       },
       {
         "id": "D",
-        "text": "Write a business rule on sys_user_group."
+        "text": "An Inbound Email Action of type 'New' on Incident."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Inbound Email Actions of type 'New' are designed to spawn records from inbound mail. Set the target table to Incident, define the conditions, and map subject/body to fields.",
     "distractor_notes": {
+      "A": "Custom IMAP polling re-invents what the platform already does.",
       "B": "UI policies don't process inbound mail.",
-      "C": "Custom IMAP polling re-invents what the platform already does.",
-      "D": "Business rules on a group don't see inbound mail."
+      "C": "Business rules on a group don't see inbound mail."
     },
     "references": [
       {
@@ -2007,29 +2007,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A server-side task that runs on a schedule."
-      },
-      {
-        "id": "B",
-        "text": "A type of attachment on a record."
-      },
-      {
-        "id": "C",
         "text": "A free-text field on the user form."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "A read-only audit row."
+      },
+      {
+        "id": "C",
+        "text": "A server-side task that runs on a schedule."
+      },
+      {
+        "id": "D",
+        "text": "A type of attachment on a record."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Scheduled Jobs run server-side on a schedule. Use them for recurring work like cleanups, summary reports, periodic integrations, or kicking off a flow on a cadence.",
     "distractor_notes": {
-      "B": "Attachments are files, not jobs.",
-      "C": "Free-text fields aren't jobs.",
-      "D": "Audit rows are history, not scheduled work."
+      "A": "Free-text fields aren't jobs.",
+      "B": "Audit rows are history, not scheduled work.",
+      "D": "Attachments are files, not jobs."
     },
     "references": [
       {
@@ -2058,15 +2058,15 @@
       },
       {
         "id": "B",
-        "text": "A new Change Request record."
-      },
-      {
-        "id": "C",
         "text": "A new sys_user row."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "A new Problem record."
+      },
+      {
+        "id": "D",
+        "text": "A new Change Request record."
       }
     ],
     "correct": [
@@ -2074,9 +2074,9 @@
     ],
     "rationale": "Task SLA records (task_sla) are the per-task instances of an SLA Definition. They carry the elapsed time, remaining time, breach time, and lifecycle for that one task's commitment.",
     "distractor_notes": {
-      "B": "Change requests aren't SLA instances.",
-      "C": "Users aren't SLA instances.",
-      "D": "Problems aren't SLA instances."
+      "B": "Users aren't SLA instances.",
+      "C": "Problems aren't SLA instances.",
+      "D": "Change requests aren't SLA instances."
     },
     "references": [
       {
@@ -2101,29 +2101,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Review and tighten the job's scope."
-      },
-      {
-        "id": "B",
-        "text": "Disable the platform's job scheduler entirely."
-      },
-      {
-        "id": "C",
         "text": "Increase the run interval to every 5 seconds."
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "Review and tighten the job's scope."
+      },
+      {
+        "id": "C",
         "text": "Delete the syslog table."
+      },
+      {
+        "id": "D",
+        "text": "Disable the platform's job scheduler entirely."
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Performance fix: do less, run less often, run when it won't compete with users. Tightening filter conditions and reducing frequency typically resolves overlap without surgery.",
     "distractor_notes": {
-      "B": "Disabling the whole scheduler is wildly disproportionate.",
-      "C": "Running every 5 seconds will make the overlap dramatically worse.",
-      "D": "Deleting log data doesn't change the job's runtime."
+      "A": "Running every 5 seconds will make the overlap dramatically worse.",
+      "C": "Deleting log data doesn't change the job's runtime.",
+      "D": "Disabling the whole scheduler is wildly disproportionate."
     },
     "references": [
       {
@@ -2152,11 +2152,11 @@
       },
       {
         "id": "B",
-        "text": "An ACL that prevents incidents from closing."
+        "text": "A UI policy that adds a star to the form."
       },
       {
         "id": "C",
-        "text": "A UI policy that adds a star to the form."
+        "text": "An ACL that prevents incidents from closing."
       },
       {
         "id": "D",
@@ -2168,8 +2168,8 @@
     ],
     "rationale": "Survey Management supports triggered distribution. Configure the survey to be sent when an incident transitions to Closed — either directly or via a flow/business rule that calls the survey.",
     "distractor_notes": {
-      "B": "Blocking closure has nothing to do with surveying.",
-      "C": "A star on a form isn't a survey.",
+      "B": "A star on a form isn't a survey.",
+      "C": "Blocking closure has nothing to do with surveying.",
       "D": "A KB article is information, not a measurement instrument."
     },
     "references": [
@@ -2196,7 +2196,7 @@
     "options": [
       {
         "id": "A",
-        "text": "An Inbound Email Action of type 'Reply'."
+        "text": "A UI policy on the email form."
       },
       {
         "id": "B",
@@ -2208,17 +2208,17 @@
       },
       {
         "id": "D",
-        "text": "A UI policy on the email form."
+        "text": "An Inbound Email Action of type 'Reply'."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Reply/Update inbound actions match incoming mail to an existing record (typically via a watermark or subject prefix) and apply the change there. That's how '[INC0010023] Network outage' threading works without creating duplicate records.",
     "distractor_notes": {
+      "A": "UI policies don't process email.",
       "B": "Inbound mail is event-driven, not poll-driven.",
-      "C": "ACLs don't categorize inbound mail.",
-      "D": "UI policies don't process email."
+      "C": "ACLs don't categorize inbound mail."
     },
     "references": [
       {
@@ -2244,29 +2244,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A before business rule"
-      },
-      {
-        "id": "B",
-        "text": "An after business rule"
-      },
-      {
-        "id": "C",
         "text": "An async business rule"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "A display business rule"
+      },
+      {
+        "id": "C",
+        "text": "An after business rule"
+      },
+      {
+        "id": "D",
+        "text": "A before business rule"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Before business rules run during the save, before the database write, so you can inspect and modify field values on current. After/async run once the write has happened — too late to change what's stored.",
     "distractor_notes": {
-      "B": "After rules run post-write, so changing field values there won't affect the saved record without an extra update.",
-      "C": "Async rules run later via the scheduler, well after the save.",
-      "D": "Display rules run before a form loads to set up client data, not at save time."
+      "A": "Async rules run later via the scheduler, well after the save.",
+      "B": "Display rules run before a form loads to set up client data, not at save time.",
+      "C": "After rules run post-write, so changing field values there won't affect the saved record without an extra update."
     },
     "references": [
       {
@@ -2300,11 +2300,11 @@
       },
       {
         "id": "C",
-        "text": "A client script"
+        "text": "A UI policy"
       },
       {
         "id": "D",
-        "text": "A UI policy"
+        "text": "A client script"
       }
     ],
     "correct": [
@@ -2313,8 +2313,8 @@
     "rationale": "Async business rules are queued to the scheduler and run after the transaction commits, so the user isn't blocked by slow work like external callouts. Before rules would delay the save; client-side options can't do server work.",
     "distractor_notes": {
       "B": "A before rule runs inline during save and would make the user wait.",
-      "C": "Client scripts run in the browser and can't perform server-side callouts reliably.",
-      "D": "UI policies manipulate form fields, not server processing."
+      "C": "UI policies manipulate form fields, not server processing.",
+      "D": "Client scripts run in the browser and can't perform server-side callouts reliably."
     },
     "references": [
       {
@@ -2340,29 +2340,29 @@
     "options": [
       {
         "id": "A",
-        "text": "In a server-side business rule"
-      },
-      {
-        "id": "B",
-        "text": "In an onSubmit client script"
-      },
-      {
-        "id": "C",
         "text": "In a UI policy"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "In the form layout"
+      },
+      {
+        "id": "C",
+        "text": "In a server-side business rule"
+      },
+      {
+        "id": "D",
+        "text": "In an onSubmit client script"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Client scripts and UI policies only run in the browser/form, so imports and web services slip past them. A business rule runs server-side on the database operation, so it enforces the rule across every entry channel.",
     "distractor_notes": {
-      "B": "onSubmit client scripts only fire when a form is submitted, not on imports or APIs.",
-      "C": "UI policies are form-only and won't catch non-form data.",
-      "D": "Form layout controls appearance, not validation."
+      "A": "UI policies are form-only and won't catch non-form data.",
+      "B": "Form layout controls appearance, not validation.",
+      "D": "onSubmit client scripts only fire when a form is submitted, not on imports or APIs."
     },
     "references": [
       {
@@ -2392,15 +2392,15 @@
       },
       {
         "id": "B",
-        "text": "An onLoad client script"
+        "text": "A scheduled job"
       },
       {
         "id": "C",
-        "text": "An async business rule"
+        "text": "An onLoad client script"
       },
       {
         "id": "D",
-        "text": "A scheduled job"
+        "text": "An async business rule"
       }
     ],
     "correct": [
@@ -2408,9 +2408,9 @@
     ],
     "rationale": "onChange client scripts fire when a specific field's value changes on the form, ideal for live, in-browser reactions. onLoad runs once when the form opens; server-side options don't react to a live field change.",
     "distractor_notes": {
-      "B": "onLoad runs only when the form first loads, not on a later change.",
-      "C": "Async rules run server-side after save, not live in the browser.",
-      "D": "Scheduled jobs run on a timer, unrelated to a form field change."
+      "B": "Scheduled jobs run on a timer, unrelated to a form field change.",
+      "C": "onLoad runs only when the form first loads, not on a later change.",
+      "D": "Async rules run server-side after save, not live in the browser."
     },
     "references": [
       {
@@ -2436,29 +2436,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A record Created trigger."
-      },
-      {
-        "id": "B",
-        "text": "An onLoad client script."
-      },
-      {
-        "id": "C",
         "text": "A coalesce field map."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "A dictionary override."
+      },
+      {
+        "id": "C",
+        "text": "An onLoad client script."
+      },
+      {
+        "id": "D",
+        "text": "A record Created trigger."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Flows begin with a trigger. A record trigger set to 'Created' on Incident launches the flow whenever a new incident is inserted. Triggers can also be scheduled, inbound email, or based on updates.",
     "distractor_notes": {
-      "B": "Client scripts run on forms; they don't trigger flows.",
-      "C": "Coalesce is an import concept, not a flow trigger.",
-      "D": "Dictionary overrides adjust field behavior, not automation triggers."
+      "A": "Coalesce is an import concept, not a flow trigger.",
+      "B": "Dictionary overrides adjust field behavior, not automation triggers.",
+      "C": "Client scripts run on forms; they don't trigger flows."
     },
     "references": [
       {
@@ -2484,29 +2484,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Build it as a subflow and call it from each flow"
-      },
-      {
-        "id": "B",
         "text": "Copy the steps into every flow"
       },
       {
+        "id": "B",
+        "text": "Build it as a subflow and call it from each flow"
+      },
+      {
         "id": "C",
-        "text": "Use an onLoad client script"
+        "text": "Create a separate update set per flow"
       },
       {
         "id": "D",
-        "text": "Create a separate update set per flow"
+        "text": "Use an onLoad client script"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "A subflow packages reusable logic with defined inputs and outputs, callable from many flows. Define once, reuse everywhere — easier to maintain than copy-pasted steps.",
     "distractor_notes": {
-      "B": "Copying steps creates duplication and drift — the problem subflows solve.",
-      "C": "Client scripts are unrelated to flow reuse.",
-      "D": "Update sets move config between instances; they don't make flow logic reusable."
+      "A": "Copying steps creates duplication and drift — the problem subflows solve.",
+      "C": "Update sets move config between instances; they don't make flow logic reusable.",
+      "D": "Client scripts are unrelated to flow reuse."
     },
     "references": [
       {
@@ -2532,29 +2532,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The flow's 'Run As' setting"
-      },
-      {
-        "id": "B",
-        "text": "The flow's trigger type"
-      },
-      {
-        "id": "C",
         "text": "A coalesce field on the trigger"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "The instance time zone"
+      },
+      {
+        "id": "C",
+        "text": "The flow's trigger type"
+      },
+      {
+        "id": "D",
+        "text": "The flow's 'Run As' setting"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Flow Designer's 'Run As' setting decides whose security context the flow uses: the triggering user (ACLs apply to them) or System (elevated). Choose 'User who initiates' when the flow should honor the user's own permissions.",
     "distractor_notes": {
-      "B": "The trigger decides when a flow starts, not whose permissions it runs under.",
-      "C": "Coalesce is an import concept and has no role here.",
-      "D": "Time zone affects scheduling/display, not security context."
+      "A": "Coalesce is an import concept and has no role here.",
+      "B": "Time zone affects scheduling/display, not security context.",
+      "C": "The trigger decides when a flow starts, not whose permissions it runs under."
     },
     "references": [
       {
@@ -2584,11 +2584,11 @@
       },
       {
         "id": "B",
-        "text": "An outbound REST message"
+        "text": "A UI policy"
       },
       {
         "id": "C",
-        "text": "A UI policy"
+        "text": "An outbound REST message"
       },
       {
         "id": "D",
@@ -2600,8 +2600,8 @@
     ],
     "rationale": "Inbound email actions match incoming messages and run logic to create or update records — for example, turning a support email into an incident. They're the standard email-to-record automation.",
     "distractor_notes": {
-      "B": "Outbound REST sends data out; it doesn't process inbound email.",
-      "C": "UI policies act on forms, not email processing.",
+      "B": "UI policies act on forms, not email processing.",
+      "C": "Outbound REST sends data out; it doesn't process inbound email.",
       "D": "Coalesce is for import matching, not email."
     },
     "references": [
@@ -2628,7 +2628,7 @@
     "options": [
       {
         "id": "A",
-        "text": "An SLA with start, pause, stop."
+        "text": "A dictionary override."
       },
       {
         "id": "B",
@@ -2640,17 +2640,17 @@
       },
       {
         "id": "D",
-        "text": "A dictionary override."
+        "text": "An SLA with start, pause, stop."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "SLA definitions track time against a target using start, pause, and stop conditions plus a schedule — so the clock can pause while a ticket is On hold and resume later. That's exactly the response/resolution tracking management wants.",
     "distractor_notes": {
+      "A": "Dictionary overrides change field behavior, not time tracking.",
       "B": "Coalesce is an import matching concept.",
-      "C": "A client script can't track elapsed SLA time with pause logic.",
-      "D": "Dictionary overrides change field behavior, not time tracking."
+      "C": "A client script can't track elapsed SLA time with pause logic."
     },
     "references": [
       {
@@ -2676,29 +2676,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A scheduled job"
-      },
-      {
-        "id": "B",
-        "text": "An onChange client script"
-      },
-      {
-        "id": "C",
         "text": "A before business rule"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "An ACL"
+      },
+      {
+        "id": "C",
+        "text": "An onChange client script"
+      },
+      {
+        "id": "D",
+        "text": "A scheduled job"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Scheduled jobs run scripts (or other tasks) on a defined schedule, such as nightly at 2 a.m. Business rules and client scripts run in response to record or form events, not on a timer.",
     "distractor_notes": {
-      "B": "Client scripts react to form events, not a nightly timer.",
-      "C": "Before rules run on a database operation, not on a schedule.",
-      "D": "ACLs control access, not scheduling."
+      "A": "Before rules run on a database operation, not on a schedule.",
+      "B": "ACLs control access, not scheduling.",
+      "C": "Client scripts react to form events, not a nightly timer."
     },
     "references": [
       {
@@ -2724,11 +2724,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Before rules can change saved field values."
+        "text": "After rules run after the write."
       },
       {
         "id": "B",
-        "text": "After rules run after the write."
+        "text": "After rules cannot access the current record"
       },
       {
         "id": "C",
@@ -2736,17 +2736,17 @@
       },
       {
         "id": "D",
-        "text": "After rules cannot access the current record"
+        "text": "Before rules can change saved field values."
       }
     ],
     "correct": [
       "A",
-      "B"
+      "D"
     ],
     "rationale": "Before rules run during the save and can still shape what's written via current; after rules run once the write is done (handy for related updates or notifications). Both are server-side and both can read current.",
     "distractor_notes": {
-      "C": "Business rules are server-side, not browser-side — that's client scripts.",
-      "D": "After rules can absolutely access current; they just run after the write."
+      "B": "After rules can absolutely access current; they just run after the write.",
+      "C": "Business rules are server-side, not browser-side — that's client scripts."
     },
     "references": [
       {
@@ -2772,29 +2772,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Flows start from a trigger such as a record change or a schedule"
+        "text": "A flow's security context cannot be configured"
       },
       {
         "id": "B",
-        "text": "Reusable logic can be packaged as a subflow with inputs and outputs"
+        "text": "Flows start from a trigger such as a record change or a schedule"
       },
       {
         "id": "C",
-        "text": "Flows can only be built by writing server-side scripts"
+        "text": "Reusable logic can be packaged as a subflow with inputs and outputs"
       },
       {
         "id": "D",
-        "text": "A flow's security context cannot be configured"
+        "text": "Flows can only be built by writing server-side scripts"
       }
     ],
     "correct": [
-      "A",
-      "B"
+      "B",
+      "C"
     ],
     "rationale": "Flow Designer is low-code: flows start from triggers and can call reusable subflows with inputs/outputs. You don't have to script it, and you can set its 'Run As' security context.",
     "distractor_notes": {
-      "C": "Flow Designer is low-code/no-code; scripting is optional, not required.",
-      "D": "The 'Run As' setting configures the flow's security context."
+      "A": "The 'Run As' setting configures the flow's security context.",
+      "D": "Flow Designer is low-code/no-code; scripting is optional, not required."
     },
     "references": [
       {
@@ -2820,29 +2820,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A pie (or donut) report"
-      },
-      {
-        "id": "B",
-        "text": "A single-score report"
-      },
-      {
-        "id": "C",
         "text": "A calendar report"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "A map report"
+      },
+      {
+        "id": "C",
+        "text": "A single-score report"
+      },
+      {
+        "id": "D",
+        "text": "A pie (or donut) report"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Pie/donut reports show parts of a whole, ideal for proportions across categories like assignment group. A bar chart also works for comparison, but proportions of a whole map naturally to a pie.",
     "distractor_notes": {
-      "B": "A single score shows one number, not a breakdown by group.",
-      "C": "Calendar reports plot records by date, not category proportions.",
-      "D": "Map reports plot geographic data."
+      "A": "Calendar reports plot records by date, not category proportions.",
+      "B": "Map reports plot geographic data.",
+      "C": "A single score shows one number, not a breakdown by group."
     },
     "references": [
       {
@@ -2868,11 +2868,11 @@
     "options": [
       {
         "id": "A",
-        "text": "A single-score report"
+        "text": "A pivot table"
       },
       {
         "id": "B",
-        "text": "A pivot table"
+        "text": "A list report"
       },
       {
         "id": "C",
@@ -2880,17 +2880,17 @@
       },
       {
         "id": "D",
-        "text": "A list report"
+        "text": "A single-score report"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "A single-score report displays one aggregate value (like a current count) prominently — perfect for a KPI tile. Pivot, trend, and list reports show breakdowns or rows, not a single headline number.",
     "distractor_notes": {
-      "B": "Pivot tables cross two dimensions; that's more than one number.",
-      "C": "Trend reports plot a value over time, not a single current count.",
-      "D": "List reports show rows of records."
+      "A": "Pivot tables cross two dimensions; that's more than one number.",
+      "B": "List reports show rows of records.",
+      "C": "Trend reports plot a value over time, not a single current count."
     },
     "references": [
       {
@@ -2916,7 +2916,7 @@
     "options": [
       {
         "id": "A",
-        "text": "A dashboard containing the reports"
+        "text": "A coalesce field"
       },
       {
         "id": "B",
@@ -2924,21 +2924,21 @@
       },
       {
         "id": "C",
-        "text": "An update set"
+        "text": "A dashboard containing the reports"
       },
       {
         "id": "D",
-        "text": "A coalesce field"
+        "text": "An update set"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Dashboards assemble multiple reports/widgets on one canvas and can apply interactive filters across them. They're the standard way to give a combined, at-a-glance view.",
     "distractor_notes": {
+      "A": "Coalesce is an import concept.",
       "B": "A knowledge article is static text, not live reports.",
-      "C": "Update sets move configuration, not display dashboards to users.",
-      "D": "Coalesce is an import concept."
+      "D": "Update sets move configuration, not display dashboards to users."
     },
     "references": [
       {
@@ -2964,29 +2964,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Performance Analytics"
-      },
-      {
-        "id": "B",
         "text": "A single list report"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "A UI policy"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "An ACL"
+      },
+      {
+        "id": "D",
+        "text": "Performance Analytics"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Performance Analytics captures periodic snapshots (scores) so you can analyze trends over time — exactly what month-over-month tracking needs. Standard reports show point-in-time data without that historical time series.",
     "distractor_notes": {
-      "B": "A list report shows current rows, not historical trend snapshots.",
-      "C": "UI policies change form behavior.",
-      "D": "ACLs control access."
+      "A": "A list report shows current rows, not historical trend snapshots.",
+      "B": "UI policies change form behavior.",
+      "C": "ACLs control access."
     },
     "references": [
       {
@@ -3016,11 +3016,11 @@
       },
       {
         "id": "B",
-        "text": "The Application Navigator"
+        "text": "A transform map"
       },
       {
         "id": "C",
-        "text": "A transform map"
+        "text": "The Application Navigator"
       },
       {
         "id": "D",
@@ -3032,8 +3032,8 @@
     ],
     "rationale": "Service Portal is the configurable, branded self-service front end built from pages and widgets, giving end users knowledge search and catalog ordering without the platform admin UI.",
     "distractor_notes": {
-      "B": "The Application Navigator is the admin/agent navigation, not an end-user portal.",
-      "C": "Transform maps move imported data.",
+      "B": "Transform maps move imported data.",
+      "C": "The Application Navigator is the admin/agent navigation, not an end-user portal.",
       "D": "Scheduled jobs run on timers."
     },
     "references": [
@@ -3060,29 +3060,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Reference its output as a data pill."
-      },
-      {
-        "id": "B",
-        "text": "By hard-coding the value in."
-      },
-      {
-        "id": "C",
         "text": "With a coalesce field map."
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "Reference its output as a data pill."
+      },
+      {
+        "id": "C",
         "text": "Through an ACL rule."
+      },
+      {
+        "id": "D",
+        "text": "By hard-coding the value in."
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Flow Designer passes data between steps using data pills — drag the earlier step's output (or trigger data) into a later step's input. That keeps flows dynamic instead of hard-coded.",
     "distractor_notes": {
-      "B": "Hard-coding ignores the actual runtime value from the prior step.",
-      "C": "Coalesce is an import-matching concept.",
-      "D": "ACLs control access, not data passing in a flow."
+      "A": "Coalesce is an import-matching concept.",
+      "C": "ACLs control access, not data passing in a flow.",
+      "D": "Hard-coding ignores the actual runtime value from the prior step."
     },
     "references": [
       {
@@ -3108,11 +3108,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Set the Filter Conditions."
+        "text": "Add a UI policy rule."
       },
       {
         "id": "B",
-        "text": "Add a UI policy rule."
+        "text": "Lower the table's ACLs."
       },
       {
         "id": "C",
@@ -3120,17 +3120,17 @@
       },
       {
         "id": "D",
-        "text": "Lower the table's ACLs."
+        "text": "Set the Filter Conditions."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Business rules have condition fields (and field-change options like 'changes to') that gate execution, so the rule only fires when Priority changes to 1 — efficient and precise. Checking inside the script after it always runs is wasteful.",
     "distractor_notes": {
-      "B": "UI policies run on forms, not server-side on every update.",
-      "C": "Coalesce is for imports.",
-      "D": "ACLs control access, not rule triggering."
+      "A": "UI policies run on forms, not server-side on every update.",
+      "B": "ACLs control access, not rule triggering.",
+      "C": "Coalesce is for imports."
     },
     "references": [
       {
@@ -3160,15 +3160,15 @@
       },
       {
         "id": "B",
-        "text": "A coalesce field map."
-      },
-      {
-        "id": "C",
         "text": "A simple UI policy."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "The user's favorites list."
+      },
+      {
+        "id": "D",
+        "text": "A coalesce field map."
       }
     ],
     "correct": [
@@ -3176,9 +3176,9 @@
     ],
     "rationale": "A schedule defines the working hours an SLA counts, so off-hours don't burn the clock. Pair it with start/pause/stop conditions for accurate response/resolution tracking.",
     "distractor_notes": {
-      "B": "Coalesce matches import records.",
-      "C": "UI policies change form behavior.",
-      "D": "Favorites are personal shortcuts."
+      "B": "UI policies change form behavior.",
+      "C": "Favorites are personal shortcuts.",
+      "D": "Coalesce matches import records."
     },
     "references": [
       {
@@ -3204,11 +3204,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Survey Management"
+        "text": "A transform map"
       },
       {
         "id": "B",
-        "text": "A transform map"
+        "text": "Survey Management"
       },
       {
         "id": "C",
@@ -3220,11 +3220,11 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Survey Management creates and distributes surveys (like post-resolution CSAT) and collects responses for analysis — the built-in tool for structured feedback.",
     "distractor_notes": {
-      "B": "Transform maps move imported data, not collect survey responses.",
+      "A": "Transform maps move imported data, not collect survey responses.",
       "C": "ACLs control access.",
       "D": "Coalesce is an import-matching concept."
     },
@@ -3252,7 +3252,7 @@
     "options": [
       {
         "id": "A",
-        "text": "A scheduled report job."
+        "text": "A simple UI policy."
       },
       {
         "id": "B",
@@ -3260,7 +3260,7 @@
       },
       {
         "id": "C",
-        "text": "A simple UI policy."
+        "text": "A scheduled report job."
       },
       {
         "id": "D",
@@ -3268,12 +3268,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Scheduled jobs run tasks on a defined cadence; a scheduled report uses this to generate and email a report (for example, every Monday at 7am). Client scripts and UI policies are event/form driven, not time driven.",
     "distractor_notes": {
+      "A": "UI policies change form behavior.",
       "B": "Client scripts react to form events, not a weekly timer.",
-      "C": "UI policies change form behavior.",
       "D": "Coalesce matches import records."
     },
     "references": [
@@ -3300,19 +3300,19 @@
     "options": [
       {
         "id": "A",
-        "text": "A dashboard can display multiple reports together with shared filters"
-      },
-      {
-        "id": "B",
         "text": "Report types include bar, pie, trend, and single score"
       },
       {
+        "id": "B",
+        "text": "A dashboard can display multiple reports together with shared filters"
+      },
+      {
         "id": "C",
-        "text": "Reports can only be built by administrators with scripting"
+        "text": "Dashboards store the source data instead of querying it"
       },
       {
         "id": "D",
-        "text": "Dashboards store the source data instead of querying it"
+        "text": "Reports can only be built by administrators with scripting"
       }
     ],
     "correct": [
@@ -3321,8 +3321,8 @@
     ],
     "rationale": "Dashboards combine multiple reports with interactive filters, and the report designer offers many types (bar, pie, trend, single score, and more) without scripting. Dashboards visualize live queries; they don't store the data.",
     "distractor_notes": {
-      "C": "Reports are built in a no-code designer, not exclusively by scripting.",
-      "D": "Dashboards render live report queries; they don't hold the source data."
+      "C": "Dashboards render live report queries; they don't hold the source data.",
+      "D": "Reports are built in a no-code designer, not exclusively by scripting."
     },
     "references": [
       {
@@ -3348,29 +3348,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Assign and notify on record creation."
-      },
-      {
-        "id": "B",
         "text": "Call a reusable subflow."
       },
       {
+        "id": "B",
+        "text": "Encrypt a field at rest"
+      },
+      {
         "id": "C",
-        "text": "Enforce field-level read security"
+        "text": "Assign and notify on record creation."
       },
       {
         "id": "D",
-        "text": "Encrypt a field at rest"
+        "text": "Enforce field-level read security"
       }
     ],
     "correct": [
       "A",
-      "B"
+      "C"
     ],
     "rationale": "Flow Designer automates record-driven work (assignment, notifications) and can call reusable subflows. Field-level security is an ACL job and encryption is a data-security control — not flow responsibilities.",
     "distractor_notes": {
-      "C": "Read security is enforced by ACLs, not flows.",
-      "D": "Encryption at rest is a data-security feature, not automation."
+      "B": "Encryption at rest is a data-security feature, not automation.",
+      "D": "Read security is enforced by ACLs, not flows."
     },
     "references": [
       {

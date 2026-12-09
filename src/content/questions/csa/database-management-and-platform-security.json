@@ -15,7 +15,7 @@
       },
       {
         "id": "B",
-        "text": "By writing SQL CREATE TABLE statements in System Log."
+        "text": "Only by ServiceNow Support on a ticket."
       },
       {
         "id": "C",
@@ -23,7 +23,7 @@
       },
       {
         "id": "D",
-        "text": "Only by ServiceNow Support on a ticket."
+        "text": "By writing SQL CREATE TABLE statements in System Log."
       }
     ],
     "correct": [
@@ -31,9 +31,9 @@
     ],
     "rationale": "Admins create tables through Table Administration. The platform handles the underlying schema; users provide the label/name and choose whether to extend an existing table.",
     "distractor_notes": {
-      "B": "Direct DDL isn't how the platform works — tables are configuration records.",
+      "B": "Customer admins create their own tables.",
       "C": "Favicons are unrelated to the database.",
-      "D": "Customer admins create their own tables."
+      "D": "Direct DDL isn't how the platform works — tables are configuration records."
     },
     "references": [
       {
@@ -105,29 +105,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Label is the user-visible name."
-      },
-      {
-        "id": "B",
         "text": "They are exactly the same and one is auto-copied from the other forever."
       },
       {
+        "id": "B",
+        "text": "Neither is editable."
+      },
+      {
         "id": "C",
-        "text": "Label is the database name and Name is the user-visible name."
+        "text": "Label is the user-visible name."
       },
       {
         "id": "D",
-        "text": "Neither is editable."
+        "text": "Label is the database name and Name is the user-visible name."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Label is what users see in lists and forms. Name is the internal identifier the platform uses in queries, scripts, and APIs — typically lowercase with underscores (e.g., u_vendor_contact).",
     "distractor_notes": {
-      "B": "Label is initialized from Name but they're distinct.",
-      "C": "Backwards.",
-      "D": "Both are editable when creating a table."
+      "A": "Label is initialized from Name but they're distinct.",
+      "B": "Both are editable when creating a table.",
+      "D": "Backwards."
     },
     "references": [
       {
@@ -152,15 +152,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Reference"
-      },
-      {
-        "id": "B",
         "text": "String"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Choice"
+      },
+      {
+        "id": "C",
+        "text": "Reference"
       },
       {
         "id": "D",
@@ -168,12 +168,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Reference fields store a pointer (sys_id) to a record on another table, and the platform shows the display value to users. They power relationships like incident.assigned_to → sys_user.",
     "distractor_notes": {
-      "B": "String stores arbitrary text.",
-      "C": "Choice stores a value from a fixed list.",
+      "A": "String stores arbitrary text.",
+      "B": "Choice stores a value from a fixed list.",
       "D": "Boolean stores true/false."
     },
     "references": [
@@ -199,15 +199,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Choice"
+        "text": "Reference"
       },
       {
         "id": "B",
-        "text": "String (unbounded)"
+        "text": "Choice"
       },
       {
         "id": "C",
-        "text": "Reference"
+        "text": "String (unbounded)"
       },
       {
         "id": "D",
@@ -215,12 +215,12 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Choice fields enforce a discrete set of values with labels and underlying values. They keep data clean and feed reporting reliably.",
     "distractor_notes": {
-      "B": "Unbounded strings allow drift like 'high', 'High', 'HIGH', 'hi'.",
-      "C": "Reference is for pointing at records on another table.",
+      "A": "Reference is for pointing at records on another table.",
+      "C": "Unbounded strings allow drift like 'high', 'High', 'HIGH', 'hi'.",
       "D": "Date/Time stores moments in time."
     },
     "references": [
@@ -293,15 +293,15 @@
     "options": [
       {
         "id": "A",
-        "text": "A 32-character globally unique identifier."
+        "text": "A user-facing label for the record."
       },
       {
         "id": "B",
-        "text": "An incrementing integer per table, like incident.number."
+        "text": "A 32-character globally unique identifier."
       },
       {
         "id": "C",
-        "text": "A user-facing label for the record."
+        "text": "An incrementing integer per table, like incident.number."
       },
       {
         "id": "D",
@@ -309,12 +309,12 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "sys_id is the platform's universal primary key — a 32-character GUID on every record. Numbers like INC0010023 are display identifiers; sys_id is the immutable internal one.",
     "distractor_notes": {
-      "B": "incident.number is the display identifier, separate from sys_id.",
-      "C": "Labels are display strings, not sys_ids.",
+      "A": "Labels are display strings, not sys_ids.",
+      "C": "incident.number is the display identifier, separate from sys_id.",
       "D": "Colors aren't a sys_id property."
     },
     "references": [
@@ -340,29 +340,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A Dictionary Override on the Incident table for that field."
-      },
-      {
-        "id": "B",
         "text": "Modify the parent field on Task and break the consistency for every other extending table."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Create a duplicate field on Incident with a different name."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Hide the field on Incident with a UI policy."
+      },
+      {
+        "id": "D",
+        "text": "A Dictionary Override on the Incident table for that field."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Dictionary Overrides let you customize attributes of an inherited field on the child table without changing the parent. Different default, mandatory, calculation — without forking the schema.",
     "distractor_notes": {
-      "B": "Editing the parent affects every child — that's the wrong-scope change.",
-      "C": "Duplicate fields create drift and confusion.",
-      "D": "Hiding the field doesn't change its default value."
+      "A": "Editing the parent affects every child — that's the wrong-scope change.",
+      "B": "Duplicate fields create drift and confusion.",
+      "C": "Hiding the field doesn't change its default value."
     },
     "references": [
       {
@@ -391,7 +391,7 @@
       },
       {
         "id": "B",
-        "text": "Boolean"
+        "text": "Reference"
       },
       {
         "id": "C",
@@ -399,7 +399,7 @@
       },
       {
         "id": "D",
-        "text": "Reference"
+        "text": "Boolean"
       }
     ],
     "correct": [
@@ -407,9 +407,9 @@
     ],
     "rationale": "HTML fields hold rich, formatted content with optional images. They're how knowledge bodies and rich descriptions are stored.",
     "distractor_notes": {
-      "B": "Boolean is true/false.",
+      "B": "Reference points at another record.",
       "C": "Integer is a number.",
-      "D": "Reference points at another record."
+      "D": "Boolean is true/false."
     },
     "references": [
       {
@@ -434,29 +434,29 @@
     "options": [
       {
         "id": "A",
-        "text": "u_ (e.g., u_business_unit)"
-      },
-      {
-        "id": "B",
         "text": "x_ (e.g., x_business_unit)"
       },
       {
+        "id": "B",
+        "text": "No prefix is used at all."
+      },
+      {
         "id": "C",
-        "text": "sys_ (e.g., sys_business_unit)"
+        "text": "u_ (e.g., u_business_unit)"
       },
       {
         "id": "D",
-        "text": "No prefix is used at all."
+        "text": "sys_ (e.g., sys_business_unit)"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Custom fields on OOB tables get the u_ prefix automatically. This makes them easy to distinguish from platform fields and protects upgrades. (x_ is reserved for scoped apps; sys_ is platform-reserved.)",
     "distractor_notes": {
-      "B": "x_ is the convention for scoped applications' resources, not custom fields on OOB tables.",
-      "C": "sys_ is the platform's namespace.",
-      "D": "The platform enforces the prefix to keep things tidy."
+      "A": "x_ is the convention for scoped applications' resources, not custom fields on OOB tables.",
+      "B": "The platform enforces the prefix to keep things tidy.",
+      "D": "sys_ is the platform's namespace."
     },
     "references": [
       {
@@ -482,29 +482,29 @@
     "options": [
       {
         "id": "A",
-        "text": "On the Choice list for the State field on Incident."
-      },
-      {
-        "id": "B",
-        "text": "By creating a new sys_user row."
-      },
-      {
-        "id": "C",
         "text": "By writing a business rule that intercepts saves."
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "On the Choice list for the State field on Incident."
+      },
+      {
+        "id": "C",
         "text": "By editing the favicon.svg."
+      },
+      {
+        "id": "D",
+        "text": "By creating a new sys_user row."
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Choice list values for a given table+field live on sys_choice. Add an entry with a label, value, and sequence to add a new option.",
     "distractor_notes": {
-      "B": "Users have nothing to do with choice values.",
-      "C": "Business rules don't define choice values.",
-      "D": "Favicon is unrelated."
+      "A": "Business rules don't define choice values.",
+      "C": "Favicon is unrelated.",
+      "D": "Users have nothing to do with choice values."
     },
     "references": [
       {
@@ -537,11 +537,11 @@
       },
       {
         "id": "C",
-        "text": "Only on Vendor Contact."
+        "text": "On sys_dictionary directly with a JSON edit."
       },
       {
         "id": "D",
-        "text": "On sys_dictionary directly with a JSON edit."
+        "text": "Only on Vendor Contact."
       }
     ],
     "correct": [
@@ -550,8 +550,8 @@
     "rationale": "Add at the right level of the hierarchy. If it applies to every task, it goes on Task — every child inherits automatically. That's exactly why inheritance exists.",
     "distractor_notes": {
       "B": "Per-child duplication drifts and is brittle to upgrades.",
-      "C": "Only Vendor Contact would have it — defeats the requirement.",
-      "D": "Directly editing sys_dictionary outside the supported tools is risky and unnecessary."
+      "C": "Directly editing sys_dictionary outside the supported tools is risky and unnecessary.",
+      "D": "Only Vendor Contact would have it — defeats the requirement."
     },
     "references": [
       {
@@ -576,29 +576,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The field must have a value when saved."
-      },
-      {
-        "id": "B",
         "text": "The field becomes invisible to non-admin users."
       },
       {
+        "id": "B",
+        "text": "The field must have a value when saved."
+      },
+      {
         "id": "C",
-        "text": "The field is automatically backed up."
+        "text": "The field is encrypted at rest."
       },
       {
         "id": "D",
-        "text": "The field is encrypted at rest."
+        "text": "The field is automatically backed up."
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Mandatory is a data-layer constraint. A mandatory field has to carry a value before the record can be saved, regardless of UI path.",
     "distractor_notes": {
-      "B": "Visibility is controlled by UI policies, ACLs, and form layout.",
-      "C": "Backup behavior isn't a field attribute.",
-      "D": "Encryption is a separate platform feature."
+      "A": "Visibility is controlled by UI policies, ACLs, and form layout.",
+      "C": "Encryption is a separate platform feature.",
+      "D": "Backup behavior isn't a field attribute."
     },
     "references": [
       {
@@ -623,11 +623,11 @@
     "options": [
       {
         "id": "A",
-        "text": "The field shown when the record is referenced."
+        "text": "A field that's always read-only."
       },
       {
         "id": "B",
-        "text": "A field that's always read-only."
+        "text": "A field that's automatically translated into every language."
       },
       {
         "id": "C",
@@ -635,17 +635,17 @@
       },
       {
         "id": "D",
-        "text": "A field that's automatically translated into every language."
+        "text": "The field shown when the record is referenced."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Each table has one Display field — the field shown by default when the record is referenced or surfaced in lists/search. Picking the right Display field is what makes references human-readable.",
     "distractor_notes": {
-      "B": "Read-only is a separate attribute.",
-      "C": "Display resolution is browser-side.",
-      "D": "Translation is a separate i18n feature."
+      "A": "Read-only is a separate attribute.",
+      "B": "Translation is a separate i18n feature.",
+      "C": "Display resolution is browser-side."
     },
     "references": [
       {
@@ -670,11 +670,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Set the field's Reference attribute to point at the sys_user table."
+        "text": "Set the field type to Choice with sys_user values typed manually."
       },
       {
         "id": "B",
-        "text": "Set the field type to Choice with sys_user values typed manually."
+        "text": "Use a Boolean field and document the meaning of true vs false."
       },
       {
         "id": "C",
@@ -682,17 +682,17 @@
       },
       {
         "id": "D",
-        "text": "Use a Boolean field and document the meaning of true vs false."
+        "text": "Set the field's Reference attribute to point at the sys_user table."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Reference fields need a target table. Once you point the field at sys_user, the platform shows the user's display value, and reference qualifiers/lookups all light up naturally.",
     "distractor_notes": {
-      "B": "Typing user lists into a choice goes stale instantly.",
-      "C": "HTML strings lose the relationship.",
-      "D": "Boolean can't represent a user."
+      "A": "Typing user lists into a choice goes stale instantly.",
+      "B": "Boolean can't represent a user.",
+      "C": "HTML strings lose the relationship."
     },
     "references": [
       {
@@ -717,29 +717,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A record that defines a security rule for a table, field."
-      },
-      {
-        "id": "B",
         "text": "A list of users authorized to log in to the instance."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "A list of plugins enabled on the instance."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "A list of attachments on a record."
+      },
+      {
+        "id": "D",
+        "text": "A record that defines a security rule for a table, field."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "ACLs are the platform's contextual security rules. Each one targets a resource (table, field, row, etc.), an operation (read, write, create, delete), and combines roles, conditions, and scripts to allow or deny access.",
     "distractor_notes": {
-      "B": "Logging in is governed by authentication, not ACLs.",
-      "C": "Plugins are a separate concept.",
-      "D": "Attachments aren't ACLs."
+      "A": "Logging in is governed by authentication, not ACLs.",
+      "B": "Plugins are a separate concept.",
+      "C": "Attachments aren't ACLs."
     },
     "references": [
       {
@@ -764,7 +764,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Read, Write, Create, Delete."
+        "text": "Only Delete."
       },
       {
         "id": "B",
@@ -772,7 +772,7 @@
       },
       {
         "id": "C",
-        "text": "Only Delete."
+        "text": "Read, Write, Create, Delete."
       },
       {
         "id": "D",
@@ -780,12 +780,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "ACLs cover all the common record operations — read, write, create, delete — plus specialized ones (execute, edit_task_relations, report_on, etc.). Different operations get different rules.",
     "distractor_notes": {
+      "A": "Same — many ops, not just delete.",
       "B": "ACLs aren't read-only.",
-      "C": "Same — many ops, not just delete.",
       "D": "ACLs apply to every table."
     },
     "references": [
@@ -811,29 +811,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Roles, conditions, and a script."
+        "text": "The user's screen resolution."
       },
       {
         "id": "B",
-        "text": "Only roles."
-      },
-      {
-        "id": "C",
         "text": "Only a script."
       },
       {
+        "id": "C",
+        "text": "Only roles."
+      },
+      {
         "id": "D",
-        "text": "The user's screen resolution."
+        "text": "Roles, conditions, and a script."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "An ACL combines required roles, an optional condition, and an optional script. All three must be satisfied for the ACL to grant access — that's the layered model that makes ACL fine-grained.",
     "distractor_notes": {
-      "B": "Roles alone wouldn't allow row/condition rules.",
-      "C": "Scripts alone would be hard to audit.",
-      "D": "Screen resolution is browser-side and irrelevant."
+      "A": "Screen resolution is browser-side and irrelevant.",
+      "B": "Scripts alone would be hard to audit.",
+      "C": "Roles alone wouldn't allow row/condition rules."
     },
     "references": [
       {
@@ -860,29 +860,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A table read ACL for itil plus a work_notes field ACL."
-      },
-      {
-        "id": "B",
-        "text": "Disable the work_notes field entirely."
-      },
-      {
-        "id": "C",
         "text": "Write a single read ACL on sys_user."
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "A table read ACL for itil plus a work_notes field ACL."
+      },
+      {
+        "id": "C",
         "text": "Set the work_notes field to mandatory."
+      },
+      {
+        "id": "D",
+        "text": "Disable the work_notes field entirely."
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Table ACLs gate the resource; field ACLs gate specific columns within that resource. Layering both is exactly how to grant broad read but tighten visibility on sensitive columns.",
     "distractor_notes": {
-      "B": "Disabling the field breaks every workflow that uses it.",
-      "C": "sys_user is the wrong table — this is about incident access.",
-      "D": "Mandatory affects saves, not reads."
+      "A": "sys_user is the wrong table — this is about incident access.",
+      "C": "Mandatory affects saves, not reads.",
+      "D": "Disabling the field breaks every workflow that uses it."
     },
     "references": [
       {
@@ -912,7 +912,7 @@
       },
       {
         "id": "B",
-        "text": "The platform evaluates ACL rules in random order each time."
+        "text": "Field ACLs always run after the user logs out."
       },
       {
         "id": "C",
@@ -920,7 +920,7 @@
       },
       {
         "id": "D",
-        "text": "Field ACLs always run after the user logs out."
+        "text": "The platform evaluates ACL rules in random order each time."
       }
     ],
     "correct": [
@@ -928,9 +928,9 @@
     ],
     "rationale": "The platform evaluates ACL rules from most specific to most general for a given operation. Field-level rules are evaluated alongside table-level rules; specificity governs the precedence within that scheme.",
     "distractor_notes": {
-      "B": "Evaluation isn't random.",
+      "B": "Logout has nothing to do with ACL evaluation.",
       "C": "Age isn't a factor in precedence.",
-      "D": "Logout has nothing to do with ACL evaluation."
+      "D": "Evaluation isn't random."
     },
     "references": [
       {
@@ -955,15 +955,15 @@
     "options": [
       {
         "id": "A",
-        "text": "A write ACL on resolution_notes checking user = assigned_to."
+        "text": "A UI policy that hides the field for everyone."
       },
       {
         "id": "B",
-        "text": "A new role named 'resolution_writer' assigned only at runtime."
+        "text": "A write ACL on resolution_notes checking user = assigned_to."
       },
       {
         "id": "C",
-        "text": "A UI policy that hides the field for everyone."
+        "text": "A new role named 'resolution_writer' assigned only at runtime."
       },
       {
         "id": "D",
@@ -971,12 +971,12 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Field ACL + row-context condition is exactly the pattern: write on incident.resolution_notes, gated by the current user matching assigned_to. Server-side, auditable, enforced for every interface.",
     "distractor_notes": {
-      "B": "Issuing a one-off role at runtime isn't supported the way described.",
-      "C": "Hiding the field for everyone defeats the use case.",
+      "A": "Hiding the field for everyone defeats the use case.",
+      "C": "Issuing a one-off role at runtime isn't supported the way described.",
       "D": "After-the-fact scanning isn't enforcement."
     },
     "references": [
@@ -1003,29 +1003,29 @@
     "options": [
       {
         "id": "A",
-        "text": "If multiple roles are listed on an ACL, the user must have at least one of them."
-      },
-      {
-        "id": "B",
         "text": "If multiple roles are listed, the user must have all of them (AND semantics)."
       },
       {
+        "id": "B",
+        "text": "Roles are ignored if a script is present."
+      },
+      {
         "id": "C",
-        "text": "Listing multiple roles is unsupported."
+        "text": "If multiple roles are listed on an ACL, the user must have at least one of them."
       },
       {
         "id": "D",
-        "text": "Roles are ignored if a script is present."
+        "text": "Listing multiple roles is unsupported."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Multiple roles on an ACL are evaluated with OR semantics: the user passes the role check if they hold any one of them. AND-style requirements are typically composed via condition or script.",
     "distractor_notes": {
-      "B": "ACLs use OR for the role list.",
-      "C": "Multiple roles are supported.",
-      "D": "Script runs in addition to roles, not instead of them."
+      "A": "ACLs use OR for the role list.",
+      "B": "Script runs in addition to roles, not instead of them.",
+      "D": "Multiple roles are supported."
     },
     "references": [
       {
@@ -1050,15 +1050,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Child tables inherit parent ACLs and can add their own."
-      },
-      {
-        "id": "B",
         "text": "Child tables ignore parent ACLs entirely."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Parent tables inherit ACLs from their children."
+      },
+      {
+        "id": "C",
+        "text": "Child tables inherit parent ACLs and can add their own."
       },
       {
         "id": "D",
@@ -1066,12 +1066,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Child tables inherit parent ACLs. ACLs defined on the child layer on top — that's how a Task ACL applies to Incident, with Incident-specific ACLs available to refine.",
     "distractor_notes": {
-      "B": "Children don't ignore parent ACLs.",
-      "C": "Inheritance flows from parent to child, not the reverse.",
+      "A": "Children don't ignore parent ACLs.",
+      "B": "Inheritance flows from parent to child, not the reverse.",
       "D": "Inheritance is real."
     },
     "references": [
@@ -1097,29 +1097,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The user must satisfy all three checks."
-      },
-      {
-        "id": "B",
-        "text": "Just having the role is enough — condition and script are advisory."
-      },
-      {
-        "id": "C",
         "text": "Just passing the script is enough — role and condition don't matter."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Just matching the condition is enough — role and script don't matter."
+      },
+      {
+        "id": "C",
+        "text": "Just having the role is enough — condition and script are advisory."
+      },
+      {
+        "id": "D",
+        "text": "The user must satisfy all three checks."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "An ACL grants when all three checks pass: the user has one of the listed roles AND the condition is true AND the script returns true. Any of the three failing means the ACL doesn't grant.",
     "distractor_notes": {
-      "B": "Conditions and scripts are not advisory.",
-      "C": "Script alone isn't sufficient.",
-      "D": "Condition alone isn't sufficient."
+      "A": "Script alone isn't sufficient.",
+      "B": "Condition alone isn't sufficient.",
+      "C": "Conditions and scripts are not advisory."
     },
     "references": [
       {
@@ -1145,29 +1145,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Editing security config needs security_admin, not just admin."
+        "text": "Because ACL edits are made on a separate physical server."
       },
       {
         "id": "B",
-        "text": "Because admins forget the difference between roles and groups."
+        "text": "Editing security config needs security_admin, not just admin."
       },
       {
         "id": "C",
-        "text": "Because the platform encrypts ACLs and decrypting them requires a fee."
+        "text": "Because admins forget the difference between roles and groups."
       },
       {
         "id": "D",
-        "text": "Because ACL edits are made on a separate physical server."
+        "text": "Because the platform encrypts ACLs and decrypting them requires a fee."
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Editing the most sensitive security config (ACLs, certain system properties, etc.) requires the security_admin role and an explicit elevation step. It's a deliberate friction to prevent accidental sweeping changes.",
     "distractor_notes": {
-      "B": "Elevation isn't about memory.",
-      "C": "There's no encryption fee.",
-      "D": "It's not a physical server distinction."
+      "A": "It's not a physical server distinction.",
+      "C": "Elevation isn't about memory.",
+      "D": "There's no encryption fee."
     },
     "references": [
       {
@@ -1197,7 +1197,7 @@
       },
       {
         "id": "B",
-        "text": "Reading the user's browser DevTools console."
+        "text": "Running a Performance Analytics indicator."
       },
       {
         "id": "C",
@@ -1205,7 +1205,7 @@
       },
       {
         "id": "D",
-        "text": "Running a Performance Analytics indicator."
+        "text": "Reading the user's browser DevTools console."
       }
     ],
     "correct": [
@@ -1213,9 +1213,9 @@
     ],
     "rationale": "Security Debug surfaces the per-rule pass/fail decisions during ACL evaluation so admins can see exactly which rule allowed or denied a given access — invaluable when something's wrong.",
     "distractor_notes": {
-      "B": "DevTools doesn't see server-side ACL evaluation.",
+      "B": "PA tracks KPIs, not ACL evaluation.",
       "C": "Favicon is irrelevant.",
-      "D": "PA tracks KPIs, not ACL evaluation."
+      "D": "DevTools doesn't see server-side ACL evaluation."
     },
     "references": [
       {
@@ -1240,15 +1240,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Deny — if no ACL grants access, access is denied. ACLs are permit-based."
-      },
-      {
-        "id": "B",
         "text": "Allow — if no ACL is defined, the platform allows everything by default."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Random — the platform flips a coin."
+      },
+      {
+        "id": "C",
+        "text": "Deny — if no ACL grants access, access is denied. ACLs are permit-based."
       },
       {
         "id": "D",
@@ -1256,12 +1256,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "ACLs are permit-based. If no rule grants the operation, the platform denies. That's how the security model defaults to 'safe' — admins must intentionally grant.",
     "distractor_notes": {
-      "B": "Default-allow would be terrible security.",
-      "C": "Not random.",
+      "A": "Default-allow would be terrible security.",
+      "B": "Not random.",
       "D": "Granting ACLs do grant access — the system isn't a deny-only model."
     },
     "references": [
@@ -1287,29 +1287,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The reading user lacks read access on sys_user."
+        "text": "The instance is in read-only mode."
       },
       {
         "id": "B",
-        "text": "The browser cache is stale."
+        "text": "The reading user lacks read access on sys_user."
       },
       {
         "id": "C",
-        "text": "The sys_id has been deleted."
+        "text": "The browser cache is stale."
       },
       {
         "id": "D",
-        "text": "The instance is in read-only mode."
+        "text": "The sys_id has been deleted."
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Reference rendering depends on the user being allowed to read the target record. If the user can't read sys_user (or that specific row), the platform displays a blank/restricted value rather than leak data.",
     "distractor_notes": {
-      "B": "Browser cache wouldn't blank only some references.",
-      "C": "Deleted sys_ids show as broken references, not blanks.",
-      "D": "Read-only mode affects writes."
+      "A": "Read-only mode affects writes.",
+      "C": "Browser cache wouldn't blank only some references.",
+      "D": "Deleted sys_ids show as broken references, not blanks."
     },
     "references": [
       {
@@ -1335,11 +1335,11 @@
     "options": [
       {
         "id": "A",
-        "text": "All fields on incident for that operation."
+        "text": "Only deleted records on incident."
       },
       {
         "id": "B",
-        "text": "Only deleted records on incident."
+        "text": "Only attachments to incident."
       },
       {
         "id": "C",
@@ -1347,17 +1347,17 @@
       },
       {
         "id": "D",
-        "text": "Only attachments to incident."
+        "text": "All fields on incident for that operation."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Wildcard field ACLs (table.*) target all fields on that table for the operation. They're a useful baseline that field-specific ACLs can refine.",
     "distractor_notes": {
-      "B": "Deletion is a separate operation.",
-      "C": "Forms aren't ACL targets per se.",
-      "D": "Attachments have their own ACLs."
+      "A": "Deletion is a separate operation.",
+      "B": "Attachments have their own ACLs.",
+      "C": "Forms aren't ACL targets per se."
     },
     "references": [
       {
@@ -1430,7 +1430,7 @@
     "options": [
       {
         "id": "A",
-        "text": "A rule that enforces conditions on a record."
+        "text": "An ACL that restricts access by IP address."
       },
       {
         "id": "B",
@@ -1438,21 +1438,21 @@
       },
       {
         "id": "C",
-        "text": "A UI policy that's executed only at midnight."
+        "text": "A rule that enforces conditions on a record."
       },
       {
         "id": "D",
-        "text": "An ACL that restricts access by IP address."
+        "text": "A UI policy that's executed only at midnight."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Data Policies enforce conditions at the database/data layer. Unlike UI Policies (which only affect the form), Data Policies apply across all write paths — API, import sets, scripts, integrations.",
     "distractor_notes": {
+      "A": "ACLs and Data Policies are different mechanisms.",
       "B": "Client scripts run in the browser. Data Policies run server-side and apply regardless of UI.",
-      "C": "There's no midnight-only UI policy.",
-      "D": "ACLs and Data Policies are different mechanisms."
+      "D": "There's no midnight-only UI policy."
     },
     "references": [
       {
@@ -1477,29 +1477,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A Data Policy with the field marked Mandatory."
-      },
-      {
-        "id": "B",
-        "text": "A UI Policy with the field marked Mandatory."
-      },
-      {
-        "id": "C",
         "text": "A client script with g_form.setMandatory."
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "A Data Policy with the field marked Mandatory."
+      },
+      {
+        "id": "C",
         "text": "A custom CSS rule."
+      },
+      {
+        "id": "D",
+        "text": "A UI Policy with the field marked Mandatory."
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "UI Policy enforces on the form only. Data Policy enforces across all write paths because it runs at the data layer. If 'every path' is the requirement, Data Policy is the answer.",
     "distractor_notes": {
-      "B": "UI Policies only see the form context.",
-      "C": "g_form runs in the browser; API/import set imports never call it.",
-      "D": "CSS hides things visually; it doesn't enforce data rules."
+      "A": "g_form runs in the browser; API/import set imports never call it.",
+      "C": "CSS hides things visually; it doesn't enforce data rules.",
+      "D": "UI Policies only see the form context."
     },
     "references": [
       {
@@ -1525,29 +1525,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Conversion is allowed sometimes, but enforcement scope differs."
-      },
-      {
-        "id": "B",
-        "text": "Conversion is impossible."
-      },
-      {
-        "id": "C",
         "text": "Conversion always preserves identical behavior in every context."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Conversion requires editing the favicon.svg."
+      },
+      {
+        "id": "C",
+        "text": "Conversion is allowed sometimes, but enforcement scope differs."
+      },
+      {
+        "id": "D",
+        "text": "Conversion is impossible."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "There's an action to translate between Data Policy and UI Policy where it makes sense, but the two enforce in different contexts. Going from UI to Data extends enforcement; going from Data to UI narrows it.",
     "distractor_notes": {
-      "B": "It is possible.",
-      "C": "Behavior is not exactly identical because the scopes differ.",
-      "D": "Favicon is unrelated."
+      "A": "Behavior is not exactly identical because the scopes differ.",
+      "B": "Favicon is unrelated.",
+      "D": "It is possible."
     },
     "references": [
       {
@@ -1572,15 +1572,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Records changes to designated fields."
-      },
-      {
-        "id": "B",
         "text": "Sends an email to the user whenever a field is read."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Encrypts the field at rest."
+      },
+      {
+        "id": "C",
+        "text": "Records changes to designated fields."
       },
       {
         "id": "D",
@@ -1588,12 +1588,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Field auditing captures before/after values, the user, and the timestamp for every change to audited fields. The audit history is what powers the Activity Log's field-change entries.",
     "distractor_notes": {
-      "B": "Audit captures changes (writes), not reads.",
-      "C": "Encryption is a separate feature.",
+      "A": "Audit captures changes (writes), not reads.",
+      "B": "Encryption is a separate feature.",
       "D": "Auditing observes; it doesn't lock."
     },
     "references": [
@@ -1623,7 +1623,7 @@
       },
       {
         "id": "B",
-        "text": "In the user's browser localStorage."
+        "text": "Only by restoring a database backup."
       },
       {
         "id": "C",
@@ -1631,7 +1631,7 @@
       },
       {
         "id": "D",
-        "text": "Only by restoring a database backup."
+        "text": "In the user's browser localStorage."
       }
     ],
     "correct": [
@@ -1639,9 +1639,9 @@
     ],
     "rationale": "Audited field changes are stored in the audit tables and shown in the Activity Log. Filter for that record + assigned_to field to see the prior value, new value, who made the change, and when.",
     "distractor_notes": {
-      "B": "Browser storage is per-user UI state, not change history.",
+      "B": "You don't need a backup — the audit log captures it.",
       "C": "Favicon is unrelated.",
-      "D": "You don't need a backup — the audit log captures it."
+      "D": "Browser storage is per-user UI state, not change history."
     },
     "references": [
       {
@@ -1667,29 +1667,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Standardizing values stored in free-text fields."
-      },
-      {
-        "id": "B",
         "text": "Sorting fields alphabetically on a form."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Compressing attachment data."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "A type of ACL on field reads."
+      },
+      {
+        "id": "D",
+        "text": "Standardizing values stored in free-text fields."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Field Normalization collapses variant spellings of the same thing into a canonical normalized value, which keeps reports and automation honest. It's especially useful on data imported from external systems.",
     "distractor_notes": {
-      "B": "Form sorting isn't normalization.",
-      "C": "Attachment compression isn't normalization.",
-      "D": "Reading isn't normalization."
+      "A": "Form sorting isn't normalization.",
+      "B": "Attachment compression isn't normalization.",
+      "C": "Reading isn't normalization."
     },
     "references": [
       {
@@ -1718,11 +1718,11 @@
       },
       {
         "id": "B",
-        "text": "All fields on every table are encrypted at the application layer by default — no configuration is required."
+        "text": "Encryption is only available on attachments, never on fields."
       },
       {
         "id": "C",
-        "text": "Encryption is only available on attachments, never on fields."
+        "text": "All fields on every table are encrypted at the application layer by default — no configuration is required."
       },
       {
         "id": "D",
@@ -1734,8 +1734,8 @@
     ],
     "rationale": "Field-level encryption protects designated fields at rest. Only users with access to the appropriate encryption context can read the plaintext. It's how sensitive data like PII gets stored without giving the whole admin pool blanket access.",
     "distractor_notes": {
-      "B": "Encryption is configured on chosen fields, not blanket-on by default.",
-      "C": "Field-level encryption supports fields, not just attachments.",
+      "B": "Field-level encryption supports fields, not just attachments.",
+      "C": "Encryption is configured on chosen fields, not blanket-on by default.",
       "D": "Encryption isn't tied to Choice type."
     },
     "references": [
@@ -1762,29 +1762,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Auditing is controlled per table."
+        "text": "Auditing only stores changes made through the REST API."
       },
       {
         "id": "B",
-        "text": "Every field on every table is audited and there's no way to opt out."
+        "text": "Auditing is controlled per table."
       },
       {
         "id": "C",
-        "text": "Auditing is only available for fields named 'status'."
+        "text": "Every field on every table is audited and there's no way to opt out."
       },
       {
         "id": "D",
-        "text": "Auditing only stores changes made through the REST API."
+        "text": "Auditing is only available for fields named 'status'."
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Auditing is configurable at the table/field level. Admins decide which fields are valuable to track, which keeps history relevant and audit volume reasonable.",
     "distractor_notes": {
-      "B": "Universal mandatory auditing isn't the model.",
-      "C": "Auditing has no name-based restriction.",
-      "D": "All write paths produce audit entries when auditing is enabled."
+      "A": "All write paths produce audit entries when auditing is enabled.",
+      "C": "Universal mandatory auditing isn't the model.",
+      "D": "Auditing has no name-based restriction."
     },
     "references": [
       {
@@ -1813,15 +1813,15 @@
       },
       {
         "id": "B",
-        "text": "A UI policy that's hidden on update."
+        "text": "An ACL that disables write to the entire table."
       },
       {
         "id": "C",
-        "text": "A client script that mutes the keyboard."
+        "text": "A UI policy that's hidden on update."
       },
       {
         "id": "D",
-        "text": "An ACL that disables write to the entire table."
+        "text": "A client script that mutes the keyboard."
       }
     ],
     "correct": [
@@ -1829,9 +1829,9 @@
     ],
     "rationale": "Data Policy can scope its read-only enforcement to records that aren't new, applying across form/API/import. UI Policy would only cover the form.",
     "distractor_notes": {
-      "B": "UI Policy enforcement stops at the form.",
-      "C": "Keyboard muting isn't a thing.",
-      "D": "Table-wide write deny is way too broad."
+      "B": "Table-wide write deny is way too broad.",
+      "C": "UI Policy enforcement stops at the form.",
+      "D": "Keyboard muting isn't a thing."
     },
     "references": [
       {
@@ -1860,11 +1860,11 @@
       },
       {
         "id": "B",
-        "text": "Delete every incident not matching the 7 categories."
+        "text": "Rename the field label."
       },
       {
         "id": "C",
-        "text": "Rename the field label."
+        "text": "Delete every incident not matching the 7 categories."
       },
       {
         "id": "D",
@@ -1876,8 +1876,8 @@
     ],
     "rationale": "Normalization is built for exactly this. Map the 35 noisy values to the 7 canonical ones; reports and automation immediately align with the business model.",
     "distractor_notes": {
-      "B": "Deleting incidents loses history.",
-      "C": "Renaming the field doesn't fix the variants.",
+      "B": "Renaming the field doesn't fix the variants.",
+      "C": "Deleting incidents loses history.",
       "D": "Disabling reporting hides the problem."
     },
     "references": [
@@ -1904,7 +1904,7 @@
     "options": [
       {
         "id": "A",
-        "text": "A user reading the record without changing a field."
+        "text": "A field being set on initial record creation."
       },
       {
         "id": "B",
@@ -1916,17 +1916,17 @@
       },
       {
         "id": "D",
-        "text": "A field being set on initial record creation."
+        "text": "A user reading the record without changing a field."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Field audit history tracks writes — changes to values. Pure reads of a record don't generate an audit entry on field history (that's a different concept entirely).",
     "distractor_notes": {
+      "A": "Initial inserts populate field history with the first value.",
       "B": "Field updates are captured.",
-      "C": "Field clears are still writes; they're captured.",
-      "D": "Initial inserts populate field history with the first value."
+      "C": "Field clears are still writes; they're captured."
     },
     "references": [
       {
@@ -1952,7 +1952,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Field-level encryption on SSN with a restricted context."
+        "text": "Move the SSN to a KB article visible only to the group."
       },
       {
         "id": "B",
@@ -1960,21 +1960,21 @@
       },
       {
         "id": "C",
-        "text": "Hide the field with a UI policy."
+        "text": "Field-level encryption on SSN with a restricted context."
       },
       {
         "id": "D",
-        "text": "Move the SSN to a KB article visible only to the group."
+        "text": "Hide the field with a UI policy."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Field-level encryption bound to an encryption context is exactly the pattern. Even users with broad admin can't decrypt without access to the context, which is the point of separating duties on sensitive fields.",
     "distractor_notes": {
+      "A": "Storing SSNs in KB articles is not the secure design.",
       "B": "Notifications observe access; they don't prevent it.",
-      "C": "UI hiding doesn't stop API or scripts from reading.",
-      "D": "Storing SSNs in KB articles is not the secure design."
+      "D": "UI hiding doesn't stop API or scripts from reading."
     },
     "references": [
       {
@@ -2000,11 +2000,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Server-side, before the write is saved."
+        "text": "Only at midnight as a batch job."
       },
       {
         "id": "B",
-        "text": "In the user's browser only."
+        "text": "Server-side, before the write is saved."
       },
       {
         "id": "C",
@@ -2012,17 +2012,17 @@
       },
       {
         "id": "D",
-        "text": "Only at midnight as a batch job."
+        "text": "In the user's browser only."
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Data Policies run server-side, in the same operation as the write. If a condition fails, the write fails. That's why they're effective across every write path.",
     "distractor_notes": {
-      "B": "Client-side is what UI Policy does.",
+      "A": "Not a batch job.",
       "C": "Not a physical data center matter.",
-      "D": "Not a batch job."
+      "D": "Client-side is what UI Policy does."
     },
     "references": [
       {
@@ -2051,11 +2051,11 @@
       },
       {
         "id": "B",
-        "text": "Audit tables stay the same size regardless of activity."
+        "text": "Audit tables shrink automatically when an incident is closed."
       },
       {
         "id": "C",
-        "text": "Audit tables shrink automatically when an incident is closed."
+        "text": "Audit tables stay the same size regardless of activity."
       },
       {
         "id": "D",
@@ -2067,8 +2067,8 @@
     ],
     "rationale": "Audit data accumulates. Choosing which fields to audit is a real design decision — the most useful audit data without ballooning storage and slowing reports.",
     "distractor_notes": {
-      "B": "Audit tables grow with activity.",
-      "C": "Incident closure doesn't truncate audit data.",
+      "B": "Incident closure doesn't truncate audit data.",
+      "C": "Audit tables grow with activity.",
       "D": "Audit is server-side, not in browser storage."
     },
     "references": [
@@ -2095,29 +2095,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Inspect the integration payload."
-      },
-      {
-        "id": "B",
         "text": "Disable all Data Policies on the instance."
       },
       {
+        "id": "B",
+        "text": "Ignore the failures and hope they stop."
+      },
+      {
         "id": "C",
-        "text": "Hide the field with a UI policy."
+        "text": "Inspect the integration payload."
       },
       {
         "id": "D",
-        "text": "Ignore the failures and hope they stop."
+        "text": "Hide the field with a UI policy."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Data Policy is doing its job — enforcing across every write path. The fix is either supply the field in the integration or adjust the policy's condition so the integration doesn't trigger it.",
     "distractor_notes": {
-      "B": "Disabling all Data Policies removes a lot of legitimate guardrails.",
-      "C": "Hiding fields doesn't affect API enforcement.",
-      "D": "Ignoring failures is not a strategy."
+      "A": "Disabling all Data Policies removes a lot of legitimate guardrails.",
+      "B": "Ignoring failures is not a strategy.",
+      "D": "Hiding fields doesn't affect API enforcement."
     },
     "references": [
       {
@@ -2190,29 +2190,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A standard for single sign-on where an Identity Provider."
-      },
-      {
-        "id": "B",
         "text": "A protocol for sending email attachments."
       },
       {
+        "id": "B",
+        "text": "A standard for single sign-on where an Identity Provider."
+      },
+      {
         "id": "C",
-        "text": "A type of inbound web service for creating records."
+        "text": "A query language for tables."
       },
       {
         "id": "D",
-        "text": "A query language for tables."
+        "text": "A type of inbound web service for creating records."
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "SAML 2.0 is an SSO standard. The user authenticates at the IdP, which issues an assertion ServiceNow trusts as proof of identity. The user never types a password into the instance directly.",
     "distractor_notes": {
-      "B": "Email isn't SAML.",
-      "C": "Inbound REST/SOAP creates records.",
-      "D": "Querying uses GlideRecord/REST APIs, not SAML."
+      "A": "Email isn't SAML.",
+      "C": "Querying uses GlideRecord/REST APIs, not SAML.",
+      "D": "Inbound REST/SOAP creates records."
     },
     "references": [
       {
@@ -2238,11 +2238,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Requiring at least two distinct authentication factors."
+        "text": "Requiring the user to log in twice in a row with the same password."
       },
       {
         "id": "B",
-        "text": "Requiring the user to log in twice in a row with the same password."
+        "text": "Requiring at least two distinct authentication factors."
       },
       {
         "id": "C",
@@ -2254,11 +2254,11 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "MFA combines factors from different categories (knowledge, possession, inherence). Even if one factor is stolen, the attacker still needs the other to authenticate.",
     "distractor_notes": {
-      "B": "Same factor twice isn't multi-factor.",
+      "A": "Same factor twice isn't multi-factor.",
       "C": "Multiple browsers aren't a factor.",
       "D": "Multiple passwords is still single-factor (knowledge)."
     },
@@ -2285,29 +2285,29 @@
     "options": [
       {
         "id": "A",
-        "text": "In Zurich, MFA is enforced by default for local logins."
-      },
-      {
-        "id": "B",
-        "text": "MFA is unavailable on Zurich and must be added by a third-party plugin."
-      },
-      {
-        "id": "C",
         "text": "MFA can only be enabled through SAML."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "MFA only protects integration accounts, never interactive users."
+      },
+      {
+        "id": "C",
+        "text": "In Zurich, MFA is enforced by default for local logins."
+      },
+      {
+        "id": "D",
+        "text": "MFA is unavailable on Zurich and must be added by a third-party plugin."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Zurich enforces MFA on local logins by default. Admins can adjust enrollment windows and exempt specific users or groups when needed.",
     "distractor_notes": {
-      "B": "It's not a third-party plugin — MFA is platform-native.",
-      "C": "MFA isn't limited to SAML.",
-      "D": "MFA covers interactive users, not just integration accounts."
+      "A": "MFA isn't limited to SAML.",
+      "B": "MFA covers interactive users, not just integration accounts.",
+      "D": "It's not a third-party plugin — MFA is platform-native."
     },
     "references": [
       {
@@ -2333,29 +2333,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Configure SAML 2.0 between the instance."
-      },
-      {
-        "id": "B",
         "text": "Import every corporate user into sys_user with a separate password."
       },
       {
+        "id": "B",
+        "text": "Disable authentication on the instance."
+      },
+      {
         "id": "C",
-        "text": "Run a scheduled job that emails passwords daily."
+        "text": "Configure SAML 2.0 between the instance."
       },
       {
         "id": "D",
-        "text": "Disable authentication on the instance."
+        "text": "Run a scheduled job that emails passwords daily."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "SAML SSO is the canonical integration. ServiceNow trusts the IdP's assertion, so the user goes through corporate identity (with whatever MFA/policies the IdP enforces) and lands authenticated in the instance.",
     "distractor_notes": {
-      "B": "Importing users with separate passwords means double identity stores.",
-      "C": "Emailing passwords is a security disaster.",
-      "D": "Disabling authentication means an open instance."
+      "A": "Importing users with separate passwords means double identity stores.",
+      "B": "Disabling authentication means an open instance.",
+      "D": "Emailing passwords is a security disaster."
     },
     "references": [
       {
@@ -2382,11 +2382,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Letting users reset their own password through self-service verification."
+        "text": "Storing the user's password in plain text on the user profile."
       },
       {
         "id": "B",
-        "text": "Storing the user's password in plain text on the user profile."
+        "text": "Letting users reset their own password through self-service verification."
       },
       {
         "id": "C",
@@ -2398,11 +2398,11 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Password Reset reduces service desk load by letting users verify themselves and reset on their own. Different verification methods are supported and can be combined.",
     "distractor_notes": {
-      "B": "Passwords are never stored plain text.",
+      "A": "Passwords are never stored plain text.",
       "C": "The platform doesn't expose database admin password ops to customers.",
       "D": "Cert rotation is a different operation."
     },
@@ -2429,7 +2429,7 @@
     "options": [
       {
         "id": "A",
-        "text": "An instance can be configured with multiple authentication methods."
+        "text": "Multi-provider authentication requires a separate physical server."
       },
       {
         "id": "B",
@@ -2437,21 +2437,21 @@
       },
       {
         "id": "C",
-        "text": "Multi-provider authentication requires a separate physical server."
+        "text": "Only local authentication is supported in production."
       },
       {
         "id": "D",
-        "text": "Only local authentication is supported in production."
+        "text": "An instance can be configured with multiple authentication methods."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Instances support multiple authentication methods (Multi-Provider SSO). Admins can offer SAML primary, local fallback for break-glass accounts, integration users via OAuth, and so on.",
     "distractor_notes": {
+      "A": "No physical server requirement.",
       "B": "Multiple providers can coexist by design.",
-      "C": "No physical server requirement.",
-      "D": "Production instances often use SSO + local fallback for emergencies."
+      "C": "Production instances often use SSO + local fallback for emergencies."
     },
     "references": [
       {
@@ -2476,7 +2476,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Delegated access to the instance on a user's behalf."
+        "text": "Sending email notifications."
       },
       {
         "id": "B",
@@ -2484,7 +2484,7 @@
       },
       {
         "id": "C",
-        "text": "Sending email notifications."
+        "text": "Delegated access to the instance on a user's behalf."
       },
       {
         "id": "D",
@@ -2492,12 +2492,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "OAuth gives clients delegated access via short-lived tokens. It's how modern integrations authorize against the instance without storing user passwords or hand-rolling auth.",
     "distractor_notes": {
+      "A": "OAuth isn't email.",
       "B": "OAuth doesn't store passwords plain text.",
-      "C": "OAuth isn't email.",
       "D": "OAuth isn't auditing."
     },
     "references": [
@@ -2524,29 +2524,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Keep a local-auth admin excluded from SAML, secured with MFA."
+        "text": "Store the admin password in a public KB article."
       },
       {
         "id": "B",
-        "text": "Disable SAML permanently."
-      },
-      {
-        "id": "C",
         "text": "Email the admin password to the whole company in case of emergency."
       },
       {
+        "id": "C",
+        "text": "Keep a local-auth admin excluded from SAML, secured with MFA."
+      },
+      {
         "id": "D",
-        "text": "Store the admin password in a public KB article."
+        "text": "Disable SAML permanently."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "A SAML-excluded local admin (sometimes called break-glass) is the standard pattern. Lock it down with strong MFA; use it only when the IdP path is unavailable.",
     "distractor_notes": {
-      "B": "Disabling SAML permanently to handle an outage is overkill.",
-      "C": "Emailing admin passwords to the company is a security catastrophe.",
-      "D": "Public storage of admin credentials is unsafe by any standard."
+      "A": "Public storage of admin credentials is unsafe by any standard.",
+      "B": "Emailing admin passwords to the company is a security catastrophe.",
+      "D": "Disabling SAML permanently to handle an outage is overkill."
     },
     "references": [
       {
@@ -2576,15 +2576,15 @@
       },
       {
         "id": "B",
-        "text": "Password policy is hard-coded and cannot be configured."
-      },
-      {
-        "id": "C",
         "text": "Password policy is enforced only on the day a user is created."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Password policy applies only to SSO users."
+      },
+      {
+        "id": "D",
+        "text": "Password policy is hard-coded and cannot be configured."
       }
     ],
     "correct": [
@@ -2592,9 +2592,9 @@
     ],
     "rationale": "Password policy controls complexity, expiration, history, and similar rules for local accounts. SSO users authenticate through the IdP, which enforces its own policy.",
     "distractor_notes": {
-      "B": "Policy is configurable.",
-      "C": "Policy applies on every password set/change.",
-      "D": "Policy is for local auth; SSO users follow the IdP's policy."
+      "B": "Policy applies on every password set/change.",
+      "C": "Policy is for local auth; SSO users follow the IdP's policy.",
+      "D": "Policy is configurable."
     },
     "references": [
       {
@@ -2619,7 +2619,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Sessions have configurable timeouts and can be invalidated."
+        "text": "Sessions only exist for users with the admin role."
       },
       {
         "id": "B",
@@ -2631,17 +2631,17 @@
       },
       {
         "id": "D",
-        "text": "Sessions only exist for users with the admin role."
+        "text": "Sessions have configurable timeouts and can be invalidated."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Sessions have configurable lifetimes and the platform invalidates them on logout, security-relevant events, or admin action. That control is what limits the blast radius if a session is stolen.",
     "distractor_notes": {
+      "A": "Every authenticated user has a session.",
       "B": "Sessions don't persist forever.",
-      "C": "Keyboards aren't session stores.",
-      "D": "Every authenticated user has a session."
+      "C": "Keyboards aren't session stores."
     },
     "references": [
       {
@@ -2666,7 +2666,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Add an MFA exemption for that user or service-account group."
+        "text": "Email the service account's MFA codes to a shared mailbox."
       },
       {
         "id": "B",
@@ -2674,21 +2674,21 @@
       },
       {
         "id": "C",
-        "text": "Email the service account's MFA codes to a shared mailbox."
+        "text": "Set the service account's password to 'password'."
       },
       {
         "id": "D",
-        "text": "Set the service account's password to 'password'."
+        "text": "Add an MFA exemption for that user or service-account group."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Service accounts shouldn't be prompted interactively for MFA. The right pattern is to scope the MFA policy to exempt that account and restrict the account's allowed login methods to token-based.",
     "distractor_notes": {
+      "A": "Sharing MFA codes by mailbox defeats MFA's protection.",
       "B": "Disabling MFA org-wide loses protection for interactive users.",
-      "C": "Sharing MFA codes by mailbox defeats MFA's protection.",
-      "D": "'password' as a password is comically insecure."
+      "C": "'password' as a password is comically insecure."
     },
     "references": [
       {
@@ -2722,11 +2722,11 @@
       },
       {
         "id": "C",
-        "text": "Inside the favicon.svg."
+        "text": "Only by reading server-side raw HTTP logs."
       },
       {
         "id": "D",
-        "text": "Only by reading server-side raw HTTP logs."
+        "text": "Inside the favicon.svg."
       }
     ],
     "correct": [
@@ -2735,8 +2735,8 @@
     "rationale": "Login events live on the platform's session/login audit tables. Admins can query them, build reports, and trigger alerts.",
     "distractor_notes": {
       "B": "Bookmarks aren't audit logs.",
-      "C": "Favicon is unrelated.",
-      "D": "The platform surfaces login data inside the instance."
+      "C": "The platform surfaces login data inside the instance.",
+      "D": "Favicon is unrelated."
     },
     "references": [
       {
@@ -2762,7 +2762,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The script used basic auth as the user, now blocked by MFA."
+        "text": "Reverse the user's role to fix the script."
       },
       {
         "id": "B",
@@ -2770,7 +2770,7 @@
       },
       {
         "id": "C",
-        "text": "Reverse the user's role to fix the script."
+        "text": "The script used basic auth as the user, now blocked by MFA."
       },
       {
         "id": "D",
@@ -2778,12 +2778,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Basic auth bound to a user account collides with MFA. The right fix is moving the integration to token-based auth (OAuth) and ideally using a dedicated service account — both standard practices anyway.",
     "distractor_notes": {
+      "A": "Roles aren't the cause.",
       "B": "MFA doesn't touch attachment encryption.",
-      "C": "Roles aren't the cause.",
       "D": "Re-importing the user doesn't fix the auth model."
     },
     "references": [
@@ -2810,29 +2810,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A centralized dashboard that surfaces the security posture of the instance."
-      },
-      {
-        "id": "B",
         "text": "A read-only catalog of every user's password."
       },
       {
+        "id": "B",
+        "text": "A centralized dashboard that surfaces the security posture of the instance."
+      },
+      {
         "id": "C",
-        "text": "A scheduled job that emails the admin a daily horoscope."
+        "text": "A standalone product unrelated to the instance."
       },
       {
         "id": "D",
-        "text": "A standalone product unrelated to the instance."
+        "text": "A scheduled job that emails the admin a daily horoscope."
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Instance Security Center is the admin's one-stop view of instance hardening: findings, recommendations, and trends. It's where you go to see whether the instance is configured the way a secure ServiceNow instance should be.",
     "distractor_notes": {
-      "B": "Passwords aren't viewable anywhere — they're hashed.",
-      "C": "ISC is a dashboard, not a daily email.",
-      "D": "It's part of the platform, not a standalone product."
+      "A": "Passwords aren't viewable anywhere — they're hashed.",
+      "C": "It's part of the platform, not a standalone product.",
+      "D": "ISC is a dashboard, not a daily email."
     },
     "references": [
       {
@@ -2857,15 +2857,15 @@
     "options": [
       {
         "id": "A",
-        "text": "They configure platform-level safeguards."
+        "text": "They define which browser extensions a user has installed."
       },
       {
         "id": "B",
-        "text": "They control the screen color of the login page only."
+        "text": "They configure platform-level safeguards."
       },
       {
         "id": "C",
-        "text": "They define which browser extensions a user has installed."
+        "text": "They control the screen color of the login page only."
       },
       {
         "id": "D",
@@ -2873,12 +2873,12 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Hardening properties tune platform behavior to reduce attack surface — things like session timeouts, response headers, password rules, plugin behaviors. They are the levers admins use to align with their organization's security posture.",
     "distractor_notes": {
-      "B": "Hardening is more than cosmetic.",
-      "C": "The instance doesn't manage browser extensions.",
+      "A": "The instance doesn't manage browser extensions.",
+      "C": "Hardening is more than cosmetic.",
       "D": "Hardening is current and actively used."
     },
     "references": [
@@ -2951,11 +2951,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Decline. Grant the most specific roles needed for their work."
+        "text": "Grant admin to everyone on the team; it's the fastest way to unblock them."
       },
       {
         "id": "B",
-        "text": "Grant admin to everyone on the team; it's the fastest way to unblock them."
+        "text": "Disable ACLs on the incident table."
       },
       {
         "id": "C",
@@ -2963,17 +2963,17 @@
       },
       {
         "id": "D",
-        "text": "Disable ACLs on the incident table."
+        "text": "Decline. Grant the most specific roles needed for their work."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Least privilege is the principle. The admin role is the platform super-role — it shouldn't be the way help desk gets day-to-day work done. itil + appropriate groups/ACLs gets the job done without handing over the platform.",
     "distractor_notes": {
-      "B": "Mass admin grants create persistent privilege debt.",
-      "C": "Hiding admin in the UI doesn't remove the access.",
-      "D": "Disabling ACLs destroys the security model."
+      "A": "Mass admin grants create persistent privilege debt.",
+      "B": "Disabling ACLs destroys the security model.",
+      "C": "Hiding admin in the UI doesn't remove the access."
     },
     "references": [
       {
@@ -3003,15 +3003,15 @@
       },
       {
         "id": "B",
-        "text": "Because the browser refuses to load pages without them."
-      },
-      {
-        "id": "C",
         "text": "Because they make the page render faster."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Because they enable autoplay of media."
+      },
+      {
+        "id": "D",
+        "text": "Because the browser refuses to load pages without them."
       }
     ],
     "correct": [
@@ -3019,9 +3019,9 @@
     ],
     "rationale": "These response headers are part of defense in depth — they protect users against entire classes of web attacks even when other defenses also apply.",
     "distractor_notes": {
-      "B": "Browsers load pages without them; the headers add protection.",
-      "C": "Headers don't change rendering speed.",
-      "D": "They have nothing to do with autoplay."
+      "B": "Headers don't change rendering speed.",
+      "C": "They have nothing to do with autoplay.",
+      "D": "Browsers load pages without them; the headers add protection."
     },
     "references": [
       {
@@ -3050,15 +3050,15 @@
       },
       {
         "id": "B",
-        "text": "Ship the broad ACL fast — security can be revisited later."
-      },
-      {
-        "id": "C",
         "text": "Delete the ACL entirely."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Email the change to the whole company."
+      },
+      {
+        "id": "D",
+        "text": "Ship the broad ACL fast — security can be revisited later."
       }
     ],
     "correct": [
@@ -3066,9 +3066,9 @@
     ],
     "rationale": "Broad-fix ACLs leak access far beyond what was needed. The right response is to model the actual requirement (role + condition + script) and grant the minimum that satisfies it — even if it takes longer.",
     "distractor_notes": {
-      "B": "'Security later' rarely happens.",
-      "C": "Deleting the ACL opens or breaks things further.",
-      "D": "Mass-email isn't relevant to the fix."
+      "B": "Deleting the ACL opens or breaks things further.",
+      "C": "Mass-email isn't relevant to the fix.",
+      "D": "'Security later' rarely happens."
     },
     "references": [
       {
@@ -3094,11 +3094,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Review Instance Security Center and fix high-severity items."
+        "text": "Make every user an admin so day-to-day work isn't blocked."
       },
       {
         "id": "B",
-        "text": "Make every user an admin so day-to-day work isn't blocked."
+        "text": "Review Instance Security Center and fix high-severity items."
       },
       {
         "id": "C",
@@ -3110,11 +3110,11 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "ISC plus a documented review cadence is the textbook week-one security posture. Address the high-severity items first, document exceptions, schedule the next review — it's a repeatable, audit-friendly rhythm.",
     "distractor_notes": {
-      "B": "Mass admin is the opposite of secure setup.",
+      "A": "Mass admin is the opposite of secure setup.",
       "C": "Disabling ACLs guts security.",
       "D": "Disabling HTTPS exposes credentials in transit."
     },
@@ -3142,7 +3142,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Each plugin can ship new tables, roles, ACLs, and integrations."
+        "text": "Plugins automatically disable ACLs."
       },
       {
         "id": "B",
@@ -3150,7 +3150,7 @@
       },
       {
         "id": "C",
-        "text": "Plugins automatically disable ACLs."
+        "text": "Each plugin can ship new tables, roles, ACLs, and integrations."
       },
       {
         "id": "D",
@@ -3158,12 +3158,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Plugins add functionality, but with that comes more configuration to maintain, more roles to govern, sometimes new endpoints, and a broader configuration surface. Activate intentionally.",
     "distractor_notes": {
+      "A": "Plugins don't generally disable ACLs.",
       "B": "They can affect security via the surfaces they expose.",
-      "C": "Plugins don't generally disable ACLs.",
       "D": "Encryption isn't plugin-specific."
     },
     "references": [
@@ -3193,15 +3193,15 @@
       },
       {
         "id": "B",
-        "text": "Provide a screenshot of the form."
+        "text": "Say there are no such ACLs and move on."
       },
       {
         "id": "C",
-        "text": "Email the auditor the database backup."
+        "text": "Provide a screenshot of the form."
       },
       {
         "id": "D",
-        "text": "Say there are no such ACLs and move on."
+        "text": "Email the auditor the database backup."
       }
     ],
     "correct": [
@@ -3209,9 +3209,9 @@
     ],
     "rationale": "The supported answer is showing the ACLs and the roles/groups behind them. That's how you prove an access claim end-to-end without leaking any actual PII.",
     "distractor_notes": {
-      "B": "Form screenshots don't prove the access model.",
-      "C": "Emailing backups is a serious data-handling violation.",
-      "D": "Refusing the request fails the audit."
+      "B": "Refusing the request fails the audit.",
+      "C": "Form screenshots don't prove the access model.",
+      "D": "Emailing backups is a serious data-handling violation."
     },
     "references": [
       {
@@ -3237,7 +3237,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Multiple overlapping controls so no single failure exposes it."
+        "text": "Storing every password as plain text in a secure file."
       },
       {
         "id": "B",
@@ -3245,21 +3245,21 @@
       },
       {
         "id": "C",
-        "text": "Hiding fields in the UI to make them inaccessible."
+        "text": "Multiple overlapping controls so no single failure exposes it."
       },
       {
         "id": "D",
-        "text": "Storing every password as plain text in a secure file."
+        "text": "Hiding fields in the UI to make them inaccessible."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Defense in depth means stacked controls. If one layer fails or is misconfigured, another still applies. That's why authentication, ACLs, encryption, audit, and headers all matter — together.",
     "distractor_notes": {
+      "A": "Plain-text passwords contradict everything secure.",
       "B": "A single layer is brittle.",
-      "C": "UI hiding doesn't enforce access.",
-      "D": "Plain-text passwords contradict everything secure."
+      "D": "UI hiding doesn't enforce access."
     },
     "references": [
       {
@@ -3331,29 +3331,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Test on sub-production, capture in an update set, peer-review."
+        "text": "Email the change to the whole company in advance and skip testing."
       },
       {
         "id": "B",
-        "text": "Edit the ACL directly on production at 2pm during peak usage."
-      },
-      {
-        "id": "C",
         "text": "Disable the ACL during the change so nothing breaks."
       },
       {
+        "id": "C",
+        "text": "Test on sub-production, capture in an update set, peer-review."
+      },
+      {
         "id": "D",
-        "text": "Email the change to the whole company in advance and skip testing."
+        "text": "Edit the ACL directly on production at 2pm during peak usage."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Sub-prod first, captured in an update set, peer-reviewed, promoted through change — that's the standard ITSM hygiene for security-sensitive changes, and it's how you avoid a production-day surprise.",
     "distractor_notes": {
-      "B": "Mid-day production edits skip every safeguard.",
-      "C": "Disabling ACLs to make a change creates an exposure window.",
-      "D": "Email isn't a substitute for testing."
+      "A": "Email isn't a substitute for testing.",
+      "B": "Disabling ACLs to make a change creates an exposure window.",
+      "D": "Mid-day production edits skip every safeguard."
     },
     "references": [
       {
@@ -3379,29 +3379,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Security posture drifts as the instance changes."
-      },
-      {
-        "id": "B",
         "text": "Once secure, an instance stays secure forever without further attention."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Security posture is the responsibility of ServiceNow Support, not the customer."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Security posture only matters at launch."
+      },
+      {
+        "id": "D",
+        "text": "Security posture drifts as the instance changes."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Security posture is a living thing. New plugins, new integrations, new roles, new releases — all of it can shift the picture. Ongoing review is the only way to keep the posture aligned with intent.",
     "distractor_notes": {
-      "B": "Drift happens with every change.",
-      "C": "Customers own their configuration and posture.",
-      "D": "Launch is just the beginning."
+      "A": "Drift happens with every change.",
+      "B": "Customers own their configuration and posture.",
+      "C": "Launch is just the beginning."
     },
     "references": [
       {
@@ -3426,7 +3426,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The row-level (table) read ACL on incident"
+        "text": "The default deny ACL on the sys_user table"
       },
       {
         "id": "B",
@@ -3434,11 +3434,11 @@
       },
       {
         "id": "C",
-        "text": "A write ACL on the Caller field"
+        "text": "The row-level (table) read ACL on incident"
       },
       {
         "id": "D",
-        "text": "The default deny ACL on the sys_user table"
+        "text": "A write ACL on the Caller field"
       }
     ],
     "correct": [
@@ -3446,9 +3446,9 @@
     ],
     "rationale": "To see a field's value a user must pass BOTH the row-level ACL and the field-level ACL. Row access is confirmed, so the value is being stripped by the read ACL on the specific field (incident.caller_id). That's the goblin's favorite gotcha: the record opens, but one field stays empty. 🧌",
     "distractor_notes": {
-      "A": "Row access is confirmed — the record opens, so the table read ACL is passing.",
-      "C": "Write ACLs control editing, not whether a value is displayed. A blank read is a read-ACL issue.",
-      "D": "The Caller reference points at sys_user, but a denied reference would still show the value text or a lock — a fully blank field is the incident.caller_id read ACL."
+      "A": "The Caller reference points at sys_user, but a denied reference would still show the value text or a lock — a fully blank field is the incident.caller_id read ACL.",
+      "C": "Row access is confirmed — the record opens, so the table read ACL is passing.",
+      "D": "Write ACLs control editing, not whether a value is displayed. A blank read is a read-ACL issue."
     },
     "references": [
       {
@@ -3474,7 +3474,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The table (row) write ACL"
+        "text": "An execute ACL on the table"
       },
       {
         "id": "B",
@@ -3486,17 +3486,17 @@
       },
       {
         "id": "D",
-        "text": "An execute ACL on the table"
+        "text": "The table (row) write ACL"
       }
     ],
     "correct": [
-      "A",
-      "B"
+      "B",
+      "D"
     ],
     "rationale": "Write access is evaluated across granularity levels: the user must pass the row-level write ACL AND the field-level write ACL. Within a single level multiple matching ACLs are OR'd, but across the record and field levels it's an AND.",
     "distractor_notes": {
-      "C": "Read ACLs govern visibility, not the ability to write a value.",
-      "D": "Execute ACLs protect operations like UI actions and script execution, not field writes."
+      "A": "Execute ACLs protect operations like UI actions and script execution, not field writes.",
+      "C": "Read ACLs govern visibility, not the ability to write a value."
     },
     "references": [
       {
@@ -3522,29 +3522,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Access is denied because no matching ACL grants it"
-      },
-      {
-        "id": "B",
-        "text": "Access is granted because no ACL forbids it"
-      },
-      {
-        "id": "C",
         "text": "Only the record's creator can read it"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "The table inherits read access from the Incident table"
+      },
+      {
+        "id": "C",
+        "text": "Access is granted because no ACL forbids it"
+      },
+      {
+        "id": "D",
+        "text": "Access is denied because no matching ACL grants it"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "ServiceNow's security model is default-deny: if no ACL explicitly grants access to an operation, the operation is denied. New tables need at least one granting ACL (or table inheritance) before non-admins can use them. Admins bypass ACLs, which is why it 'works for you but not them.'",
     "distractor_notes": {
-      "B": "That's a default-allow model — the opposite of ServiceNow's contextual security default.",
-      "C": "There's no implicit creator-only rule; visibility comes from ACLs.",
-      "D": "Tables only inherit ACLs when they extend a parent table; a standalone custom table inherits nothing."
+      "A": "There's no implicit creator-only rule; visibility comes from ACLs.",
+      "B": "Tables only inherit ACLs when they extend a parent table; a standalone custom table inherits nothing.",
+      "C": "That's a default-allow model — the opposite of ServiceNow's contextual security default."
     },
     "references": [
       {
@@ -3574,11 +3574,11 @@
       },
       {
         "id": "B",
-        "text": "It ignores Task ACLs entirely and needs its own complete set"
+        "text": "It can only be secured with row-level ACLs, not field-level"
       },
       {
         "id": "C",
-        "text": "It can only be secured with row-level ACLs, not field-level"
+        "text": "It ignores Task ACLs entirely and needs its own complete set"
       },
       {
         "id": "D",
@@ -3590,8 +3590,8 @@
     ],
     "rationale": "Extended tables inherit the parent's ACLs. You can add more specific ACLs on the child table or its fields to override or tighten what's inherited — most specific wins. This is why extending Task gives you a sensible security baseline for free.",
     "distractor_notes": {
-      "B": "Inheritance is the whole point of extension — the child starts with Task's ACLs.",
-      "C": "Both row- and field-level ACLs work on extended tables.",
+      "B": "Both row- and field-level ACLs work on extended tables.",
+      "C": "Inheritance is the whole point of extension — the child starts with Task's ACLs.",
       "D": "Extension changes schema and inheritance, not public visibility."
     },
     "references": [
@@ -3618,7 +3618,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Data Policy"
+        "text": "Client Script"
       },
       {
         "id": "B",
@@ -3626,21 +3626,21 @@
       },
       {
         "id": "C",
-        "text": "Client Script"
+        "text": "Form layout configuration"
       },
       {
         "id": "D",
-        "text": "Form layout configuration"
+        "text": "Data Policy"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "UI Policies and Client Scripts only run in the form/browser, so imports and web services slip right past them. A Data Policy enforces mandatory and read-only rules at the database level — UI, import sets, and inbound API all included. Same intent, deeper enforcement.",
     "distractor_notes": {
+      "A": "Client Scripts are browser-side and don't fire on server-side imports.",
       "B": "UI Policy runs only on the form, so import sets bypass it — exactly the problem here.",
-      "C": "Client Scripts are browser-side and don't fire on server-side imports.",
-      "D": "Form layout controls what appears on the form, not data validation on import."
+      "C": "Form layout controls what appears on the form, not data validation on import."
     },
     "references": [
       {
@@ -3674,11 +3674,11 @@
       },
       {
         "id": "C",
-        "text": "Data Policies cannot affect the form at all"
+        "text": "Convert the Data Policy into a Business Rule"
       },
       {
         "id": "D",
-        "text": "Convert the Data Policy into a Business Rule"
+        "text": "Data Policies cannot affect the form at all"
       }
     ],
     "correct": [
@@ -3687,8 +3687,8 @@
     "rationale": "A Data Policy has a 'Use as UI Policy on client' option that mirrors its rules onto the form in real time — one definition, enforced both server-side and on-screen. No need to maintain a duplicate UI Policy.",
     "distractor_notes": {
       "B": "That duplicates logic and risks drift; the built-in client option does it for you.",
-      "C": "They can — that's precisely what the client option enables.",
-      "D": "Business Rules run server-side logic but don't give you the on-form mandatory/read-only behavior the way the client option does."
+      "C": "Business Rules run server-side logic but don't give you the on-form mandatory/read-only behavior the way the client option does.",
+      "D": "They can — that's precisely what the client option enables."
     },
     "references": [
       {
@@ -3718,15 +3718,15 @@
       },
       {
         "id": "B",
-        "text": "Add a read ACL to the Priority field"
-      },
-      {
-        "id": "C",
         "text": "Enable a UI Policy on Priority"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Create a Data Policy marking Priority read-only"
+      },
+      {
+        "id": "D",
+        "text": "Add a read ACL to the Priority field"
       }
     ],
     "correct": [
@@ -3734,9 +3734,9 @@
     ],
     "rationale": "Enabling auditing on a field is a dictionary setting (the Audit attribute). Once on, ServiceNow records each change in sys_audit and you can view it through the record's History (List or Calendar). ACLs and policies control access and validation, not change tracking.",
     "distractor_notes": {
-      "B": "A read ACL controls who can see the field, not whether changes are logged.",
-      "C": "UI Policies change form behavior; they don't record an audit trail.",
-      "D": "A Data Policy could make Priority read-only, but it won't log the history compliance needs."
+      "B": "UI Policies change form behavior; they don't record an audit trail.",
+      "C": "A Data Policy could make Priority read-only, but it won't log the history compliance needs.",
+      "D": "A read ACL controls who can see the field, not whether changes are logged."
     },
     "references": [
       {
@@ -3762,7 +3762,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Roles can contain other roles, and the contained roles are inherited"
+        "text": "ACLs copied the itil role onto the user record"
       },
       {
         "id": "B",
@@ -3770,21 +3770,21 @@
       },
       {
         "id": "C",
-        "text": "Roles are additive only at the group level, never the user level"
+        "text": "Roles can contain other roles, and the contained roles are inherited"
       },
       {
         "id": "D",
-        "text": "ACLs copied the itil role onto the user record"
+        "text": "Roles are additive only at the group level, never the user level"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Roles can be nested — a role that 'contains' other roles passes all of them along when granted. itil_admin contains itil, so the manager inherits itil's access automatically. Handy for building tiered access, and worth remembering when access seems broader than expected.",
     "distractor_notes": {
+      "A": "ACLs evaluate access; they don't assign roles to users.",
       "B": "There's no automatic elevation to the all-powerful admin role; that would be a serious security flaw.",
-      "C": "Roles can be assigned to users directly or via groups — both work.",
-      "D": "ACLs evaluate access; they don't assign roles to users."
+      "D": "Roles can be assigned to users directly or via groups — both work."
     },
     "references": [
       {
@@ -3818,11 +3818,11 @@
       },
       {
         "id": "C",
-        "text": "An ACL on the sys_user table"
+        "text": "Field encryption on the password field"
       },
       {
         "id": "D",
-        "text": "Field encryption on the password field"
+        "text": "An ACL on the sys_user table"
       }
     ],
     "correct": [
@@ -3831,8 +3831,8 @@
     "rationale": "MFA adds a second factor (such as a time-based code from an authenticator app) on top of the password, and it can be required for sensitive roles like admin. Strong passwords help, but only MFA delivers the 'something you have' second factor the policy is asking for.",
     "distractor_notes": {
       "B": "Password policy strengthens the first factor but doesn't add a second one.",
-      "C": "An ACL controls record access, not login authentication.",
-      "D": "Encrypting a field protects stored data, not the login flow."
+      "C": "Encrypting a field protects stored data, not the login flow.",
+      "D": "An ACL controls record access, not login authentication."
     },
     "references": [
       {
@@ -3858,7 +3858,7 @@
     "options": [
       {
         "id": "A",
-        "text": "SAML 2.0 single sign-on via the Multiple Provider SSO framework"
+        "text": "Per-user ACLs that check the corporate domain"
       },
       {
         "id": "B",
@@ -3866,21 +3866,21 @@
       },
       {
         "id": "C",
-        "text": "An import set that copies passwords from the IdP nightly"
+        "text": "SAML 2.0 single sign-on via the Multiple Provider SSO framework"
       },
       {
         "id": "D",
-        "text": "Per-user ACLs that check the corporate domain"
+        "text": "An import set that copies passwords from the IdP nightly"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "SAML 2.0 SSO (configured through Multiple Provider SSO) delegates authentication to the corporate identity provider, so users sign in with their existing credentials and ServiceNow trusts the IdP's assertion. No local passwords to manage, and you can add providers as needed.",
     "distractor_notes": {
+      "A": "ACLs authorize access after login; they don't perform authentication against an IdP.",
       "B": "Local password policy keeps authentication inside ServiceNow — the opposite of delegating to the IdP.",
-      "C": "Copying passwords is insecure and unsupported; SSO trusts assertions, it doesn't sync passwords.",
-      "D": "ACLs authorize access after login; they don't perform authentication against an IdP."
+      "D": "Copying passwords is insecure and unsupported; SSO trusts assertions, it doesn't sync passwords."
     },
     "references": [
       {
@@ -3906,29 +3906,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Surfaces a security and hardening dashboard."
-      },
-      {
-        "id": "B",
-        "text": "Lets you act on hardening recommendations."
-      },
-      {
-        "id": "C",
         "text": "It replaces the need for ACLs on tables"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "It is the only way to reset user passwords"
+      },
+      {
+        "id": "C",
+        "text": "Lets you act on hardening recommendations."
+      },
+      {
+        "id": "D",
+        "text": "Surfaces a security and hardening dashboard."
       }
     ],
     "correct": [
-      "A",
-      "B"
+      "C",
+      "D"
     ],
     "rationale": "The Instance Security Center is the hub for security posture: a dashboard of compliance/hardening metrics plus actionable hardening recommendations you can work through over time. It complements ACLs and authentication — it doesn't replace them.",
     "distractor_notes": {
-      "C": "ACLs are still your record-level control; the Security Center reports posture, it doesn't remove the need for access control.",
-      "D": "Password resets are handled through user administration and self-service, not exclusively here."
+      "A": "ACLs are still your record-level control; the Security Center reports posture, it doesn't remove the need for access control.",
+      "B": "Password resets are handled through user administration and self-service, not exclusively here."
     },
     "references": [
       {
@@ -3962,11 +3962,11 @@
       },
       {
         "id": "C",
-        "text": "Making the field read-only with a Data Policy"
+        "text": "Hiding the field from the form layout"
       },
       {
         "id": "D",
-        "text": "Hiding the field from the form layout"
+        "text": "Making the field read-only with a Data Policy"
       }
     ],
     "correct": [
@@ -3975,8 +3975,8 @@
     "rationale": "Field (column-level) encryption stores the value as ciphertext so it's unreadable without the encryption context, protecting data at rest beyond what visibility controls do. ACLs, read-only rules, and form layout all control access or display, but the underlying stored value remains plaintext.",
     "distractor_notes": {
       "B": "A read ACL hides the value from some users, but the stored data is still plaintext in the database.",
-      "C": "Read-only stops edits; it doesn't encrypt the stored value.",
-      "D": "Removing it from the form only hides it visually — the value is unprotected at rest."
+      "C": "Removing it from the form only hides it visually — the value is unprotected at rest.",
+      "D": "Read-only stops edits; it doesn't encrypt the stored value."
     },
     "references": [
       {
@@ -4006,11 +4006,11 @@
       },
       {
         "id": "B",
-        "text": "Add the users to a watch list"
+        "text": "Personalize the form for HR users"
       },
       {
         "id": "C",
-        "text": "Personalize the form for HR users"
+        "text": "Add the users to a watch list"
       },
       {
         "id": "D",
@@ -4022,8 +4022,8 @@
     ],
     "rationale": "Record visibility is controlled by ACLs. A read ACL on the table that requires the hr role (or a matching condition) grants access to HR and denies everyone else by default. Forms and UI policies don't enforce security.",
     "distractor_notes": {
-      "B": "Watch lists send notifications; they don't restrict reads.",
-      "C": "Form personalization changes one user's view, not access control.",
+      "B": "Form personalization changes one user's view, not access control.",
+      "C": "Watch lists send notifications; they don't restrict reads.",
       "D": "UI policies run on forms and can't secure data from imports or APIs."
     },
     "references": [
@@ -4050,7 +4050,7 @@
     "options": [
       {
         "id": "A",
-        "text": "A script returning true or false."
+        "text": "A scheduled job record."
       },
       {
         "id": "B",
@@ -4058,21 +4058,21 @@
       },
       {
         "id": "C",
-        "text": "A scheduled job record."
+        "text": "A transform map row."
       },
       {
         "id": "D",
-        "text": "A transform map row."
+        "text": "A script returning true or false."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "An ACL can combine required roles, a condition, AND a script that returns true/false for fine-grained logic — such as comparing the current user to the record's assigned_to. All applicable parts must pass.",
     "distractor_notes": {
+      "A": "Scheduled jobs run on timers, not per-access checks.",
       "B": "Coalesce matches records on import; it has no role in ACL evaluation.",
-      "C": "Scheduled jobs run on timers, not per-access checks.",
-      "D": "Transform maps move imported data, not access logic."
+      "C": "Transform maps move imported data, not access logic."
     },
     "references": [
       {
@@ -4098,15 +4098,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Pass at least one matching same-level ACL."
-      },
-      {
-        "id": "B",
         "text": "The user must pass both ACLs"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Both ACLs are ignored and access defaults to allow"
+      },
+      {
+        "id": "C",
+        "text": "Pass at least one matching same-level ACL."
       },
       {
         "id": "D",
@@ -4114,12 +4114,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "When multiple ACLs apply at the same granularity level, they are OR'd — passing any one grants access. (Across different levels, like row and field, it's an AND.) That's a frequently tested nuance.",
     "distractor_notes": {
-      "B": "AND logic applies across levels, not among same-level ACLs.",
-      "C": "Unmatched access defaults to deny, not allow.",
+      "A": "AND logic applies across levels, not among same-level ACLs.",
+      "B": "Unmatched access defaults to deny, not allow.",
       "D": "Recency doesn't decide; it's OR among same-level matches."
     },
     "references": [
@@ -4154,11 +4154,11 @@
       },
       {
         "id": "C",
-        "text": "Give every user the admin role"
+        "text": "Disable contextual security globally"
       },
       {
         "id": "D",
-        "text": "Disable contextual security globally"
+        "text": "Give every user the admin role"
       }
     ],
     "correct": [
@@ -4167,8 +4167,8 @@
     "rationale": "ServiceNow evaluates the most specific matching ACL, so adding a precise ACL for your table lets you control its access without touching the broad wildcard. Disabling security or granting admin broadly would make things far less safe.",
     "distractor_notes": {
       "B": "Deleting all ACLs removes protection everywhere — dangerous.",
-      "C": "Granting admin broadly is a severe over-permission.",
-      "D": "Turning off contextual security weakens the whole instance."
+      "C": "Turning off contextual security weakens the whole instance.",
+      "D": "Granting admin broadly is a severe over-permission."
     },
     "references": [
       {
@@ -4198,15 +4198,15 @@
       },
       {
         "id": "B",
-        "text": "A UI Policy"
+        "text": "A favorite"
       },
       {
         "id": "C",
-        "text": "An onLoad client script"
+        "text": "A UI Policy"
       },
       {
         "id": "D",
-        "text": "A favorite"
+        "text": "An onLoad client script"
       }
     ],
     "correct": [
@@ -4214,9 +4214,9 @@
     ],
     "rationale": "Data Policies enforce mandatory/read-only rules at the database level, so every entry channel is covered. UI Policies and client scripts only run on the form.",
     "distractor_notes": {
-      "B": "UI Policy is form-only; imports and APIs bypass it.",
-      "C": "Client scripts run in the browser, not on server imports.",
-      "D": "Favorites are navigation shortcuts."
+      "B": "Favorites are navigation shortcuts.",
+      "C": "UI Policy is form-only; imports and APIs bypass it.",
+      "D": "Client scripts run in the browser, not on server imports."
     },
     "references": [
       {
@@ -4242,7 +4242,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The record History (sys_audit)."
+        "text": "The sys_user table."
       },
       {
         "id": "B",
@@ -4250,21 +4250,21 @@
       },
       {
         "id": "C",
-        "text": "The sys_user table."
+        "text": "The import set table."
       },
       {
         "id": "D",
-        "text": "The import set table."
+        "text": "The record History (sys_audit)."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Audited changes are recorded in sys_audit and surfaced through the record's History (List or Calendar), giving a who/when/old-to-new trail. Update sets and import sets serve different purposes.",
     "distractor_notes": {
+      "A": "sys_user stores user accounts, not change history.",
       "B": "Update set logs track configuration moves, not field history.",
-      "C": "sys_user stores user accounts, not change history.",
-      "D": "Import set tables stage incoming data, not audit trails."
+      "C": "Import set tables stage incoming data, not audit trails."
     },
     "references": [
       {
@@ -4290,29 +4290,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Keep a local login path for admin fallback."
-      },
-      {
-        "id": "B",
         "text": "Delete all local accounts once SSO is on"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Disable MFA for everyone."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Store IdP passwords in a system property"
+      },
+      {
+        "id": "D",
+        "text": "Keep a local login path for admin fallback."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "With SSO, teams keep a local login path (the side-door login) so admins can still get in if the IdP has problems. Removing all local access risks a full lockout when the IdP is down.",
     "distractor_notes": {
-      "B": "Deleting all local accounts risks total lockout during an IdP outage.",
-      "C": "Disabling MFA weakens security and isn't the fallback strategy.",
-      "D": "Storing IdP passwords is insecure and unsupported."
+      "A": "Deleting all local accounts risks total lockout during an IdP outage.",
+      "B": "Disabling MFA weakens security and isn't the fallback strategy.",
+      "C": "Storing IdP passwords is insecure and unsupported."
     },
     "references": [
       {
@@ -4338,11 +4338,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Self-service Password Reset"
+        "text": "A coalesce field map."
       },
       {
         "id": "B",
-        "text": "A coalesce field map."
+        "text": "Self-service Password Reset"
       },
       {
         "id": "C",
@@ -4354,11 +4354,11 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Password Reset lets users verify their identity and reset their own credentials through a defined process, cutting help-desk load. It's the platform feature built for exactly this.",
     "distractor_notes": {
-      "B": "Coalesce matches import records.",
+      "A": "Coalesce matches import records.",
       "C": "UI policies change form behavior, not credentials.",
       "D": "Watch lists handle notifications."
     },
@@ -4390,11 +4390,11 @@
       },
       {
         "id": "B",
-        "text": "A String field."
+        "text": "A True/False field."
       },
       {
         "id": "C",
-        "text": "A True/False field."
+        "text": "A String field."
       },
       {
         "id": "D",
@@ -4406,8 +4406,8 @@
     ],
     "rationale": "A Reference field stores a pointer (sys_id) to a record on another table and validates that the selection exists — ideal for linking to a user. String and Choice can't guarantee a valid user record.",
     "distractor_notes": {
-      "B": "A string accepts any text, with no guarantee it's a real user.",
-      "C": "True/False is a boolean, not a record link.",
+      "B": "True/False is a boolean, not a record link.",
+      "C": "A string accepts any text, with no guarantee it's a real user.",
       "D": "Choice offers a fixed list, not a live reference to user records."
     },
     "references": [
@@ -4434,29 +4434,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Field-level encryption"
-      },
-      {
-        "id": "B",
-        "text": "A read ACL"
-      },
-      {
-        "id": "C",
         "text": "Marking the field read-only"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Removing the field from the form"
+      },
+      {
+        "id": "C",
+        "text": "A read ACL"
+      },
+      {
+        "id": "D",
+        "text": "Field-level encryption"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Only encryption renders the stored value unreadable without the proper encryption context — protecting data at rest even from users who otherwise have access. Access and display controls leave the underlying value in plaintext.",
     "distractor_notes": {
-      "B": "A read ACL hides the value from some users but stores it in plaintext.",
-      "C": "Read-only stops edits; it doesn't encrypt at rest.",
-      "D": "Hiding from the form is cosmetic; the data is still readable in the database."
+      "A": "Read-only stops edits; it doesn't encrypt at rest.",
+      "B": "Hiding from the form is cosmetic; the data is still readable in the database.",
+      "C": "A read ACL hides the value from some users but stores it in plaintext."
     },
     "references": [
       {
@@ -4482,29 +4482,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Use Debug Security Rules to see the failing ACL."
-      },
-      {
-        "id": "B",
-        "text": "Check both row and field ACLs."
-      },
-      {
-        "id": "C",
         "text": "Grant the user the admin role to make it work"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Delete the ACL and rely on default allow"
+      },
+      {
+        "id": "C",
+        "text": "Check both row and field ACLs."
+      },
+      {
+        "id": "D",
+        "text": "Use Debug Security Rules to see the failing ACL."
       }
     ],
     "correct": [
-      "A",
-      "B"
+      "C",
+      "D"
     ],
     "rationale": "Turn on security debugging to see exactly which ACL passes or fails, and remember access requires both the row and field ACLs to pass — so check both levels. Granting admin or deleting ACLs masks the problem and weakens security.",
     "distractor_notes": {
-      "C": "Admin bypasses ACLs, hiding the real issue and over-permissioning.",
-      "D": "There's no default allow; removing ACLs typically denies (or exposes) incorrectly."
+      "A": "Admin bypasses ACLs, hiding the real issue and over-permissioning.",
+      "B": "There's no default allow; removing ACLs typically denies (or exposes) incorrectly."
     },
     "references": [
       {
@@ -4530,29 +4530,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Require MFA for privileged roles."
+        "text": "Turning off password policies"
       },
       {
         "id": "B",
-        "text": "Delegate auth to a trusted IdP (SAML SSO)."
-      },
-      {
-        "id": "C",
         "text": "Sharing one admin account across the team"
       },
       {
+        "id": "C",
+        "text": "Delegate auth to a trusted IdP (SAML SSO)."
+      },
+      {
         "id": "D",
-        "text": "Turning off password policies"
+        "text": "Require MFA for privileged roles."
       }
     ],
     "correct": [
-      "A",
-      "B"
+      "C",
+      "D"
     ],
     "rationale": "MFA adds a second factor for sensitive roles, and SAML SSO centralizes authentication with a trusted IdP (and its controls). Shared accounts and disabled password policies do the opposite.",
     "distractor_notes": {
-      "C": "Shared accounts destroy accountability and are a security risk.",
-      "D": "Disabling password policies weakens the first authentication factor."
+      "A": "Disabling password policies weakens the first authentication factor.",
+      "B": "Shared accounts destroy accountability and are a security risk."
     },
     "references": [
       {

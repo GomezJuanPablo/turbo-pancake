@@ -11,29 +11,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Entry Point Section"
+        "text": "Identification Section"
       },
       {
         "id": "B",
-        "text": "Connection Section"
-      },
-      {
-        "id": "C",
         "text": "Reconciliation Section"
       },
       {
+        "id": "C",
+        "text": "Connection Section"
+      },
+      {
         "id": "D",
-        "text": "Identification Section"
+        "text": "Entry Point Section"
       }
     ],
     "correct": [
-      "B",
-      "D"
+      "A",
+      "C"
     ],
     "rationale": "A pattern's job is two-fold: first prove what the CI is (Identification Section), then find what it talks to (Connection Section). Identification runs first-match-wins to classify and create/update the CI; Connection sections then run to build outbound relationships. Extension sections are optional add-ons layered on top of these two.",
     "distractor_notes": {
-      "A": "An entry point is the starting input that triggers a pattern; it is configured separately on the application service, not a section inside the pattern.",
-      "C": "Reconciliation is an IRE/CMDB concept governing which source may write an attribute — it is not a pattern section."
+      "B": "Reconciliation is an IRE/CMDB concept governing which source may write an attribute — it is not a pattern section.",
+      "D": "An entry point is the starting input that triggers a pattern; it is configured separately on the application service, not a section inside the pattern."
     },
     "references": [
       {
@@ -59,29 +59,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Only the highest-priority section runs; the rest are ignored"
-      },
-      {
-        "id": "B",
-        "text": "Sections run one by one in listed order until the first one succeeds"
-      },
-      {
-        "id": "C",
         "text": "All Identification Sections run and the data from every successful section is merged"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Sections run in random order and the last successful section wins"
+      },
+      {
+        "id": "C",
+        "text": "Sections run one by one in listed order until the first one succeeds"
+      },
+      {
+        "id": "D",
+        "text": "Only the highest-priority section runs; the rest are ignored"
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Identification is first-match-wins. The engine evaluates the sections top to bottom and stops the moment one successfully identifies the CI — there is exactly one right answer for 'what is this CI', so continuing would be wasteful. This is the opposite of Connection sections, which all run to find every dependency.",
     "distractor_notes": {
-      "A": "Sections are tried in order regardless of a single 'priority'; the first that matches concludes the phase.",
-      "C": "Merging every section's data describes Connection behavior, not Identification — identity must resolve to a single CI.",
-      "D": "Order is deterministic (the listed order), not random, and it's first-success, not last."
+      "A": "Merging every section's data describes Connection behavior, not Identification — identity must resolve to a single CI.",
+      "B": "Order is deterministic (the listed order), not random, and it's first-success, not last.",
+      "D": "Sections are tried in order regardless of a single 'priority'; the first that matches concludes the phase."
     },
     "references": [
       {
@@ -163,21 +163,21 @@
       },
       {
         "id": "C",
-        "text": "Run Identification Sections until one succeeds, then run every Connection Section for that pattern"
+        "text": "Run Connection Sections first, then Identification Sections"
       },
       {
         "id": "D",
-        "text": "Run Connection Sections first, then Identification Sections"
+        "text": "Run Identification Sections until one succeeds, then run every Connection Section for that pattern"
       }
     ],
     "correct": [
-      "C"
+      "D"
     ],
     "rationale": "The two phases combine their own rules: Identification is first-match-wins (stop at the first success), and Connection is run-to-completion (run them all). So for every pattern that supports the entry point type, the engine identifies the CI with one successful section, then fires all Connection sections to map dependencies.",
     "distractor_notes": {
       "A": "This reverses both rules — Identification stops at first success and Connection runs them all.",
       "B": "Identification does not run all sections; it stops at the first success.",
-      "D": "Identification must happen before Connection — you can't map a CI's links before knowing what it is."
+      "C": "Identification must happen before Connection — you can't map a CI's links before knowing what it is."
     },
     "references": [
       {
@@ -203,15 +203,15 @@
     "options": [
       {
         "id": "A",
-        "text": "The relationship between a host and its installed software"
-      },
-      {
-        "id": "B",
         "text": "Relationships between members of a cluster"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Outbound connections from the current CI to other CIs"
+      },
+      {
+        "id": "C",
+        "text": "The relationship between a host and its installed software"
       },
       {
         "id": "D",
@@ -219,12 +219,12 @@
       }
     ],
     "correct": [
-      "C"
+      "B"
     ],
     "rationale": "Create Connection is the operation that builds outbound relationships — it tells Service Mapping which downstream CIs the current CI depends on (for example an app server to its database). Those connections are what extend the map past the entry point into the full dependency tree.",
     "distractor_notes": {
-      "A": "Host-to-installed-software is a containment relationship handled elsewhere, not by Create Connection.",
-      "B": "Cluster membership is modeled differently; Create Connection targets outbound dependencies to other CIs.",
+      "A": "Cluster membership is modeled differently; Create Connection targets outbound dependencies to other CIs.",
+      "C": "Host-to-installed-software is a containment relationship handled elsewhere, not by Create Connection.",
       "D": "Host (Hosted on) relationships are produced by identification/horizontal discovery, not the Create Connection step."
     },
     "references": [
@@ -251,29 +251,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Merge Table"
-      },
-      {
-        "id": "B",
-        "text": "Match"
-      },
-      {
-        "id": "C",
         "text": "Set Parameter Value"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Parse File"
+      },
+      {
+        "id": "C",
+        "text": "Match"
+      },
+      {
+        "id": "D",
+        "text": "Merge Table"
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Match evaluates a condition against the working data. If the condition fails, the section terminates immediately — that's how a pattern asserts 'this only proceeds if the data looks like X'. It's the primary gatekeeper that keeps a section from producing a wrong identification or connection.",
     "distractor_notes": {
-      "A": "Merge Table combines table data; it has no built-in conditional termination.",
-      "C": "Set Parameter Value assigns a value; it doesn't evaluate a pass/fail condition that ends a section.",
-      "D": "Parse File extracts data from text; it doesn't terminate the section on a condition."
+      "A": "Set Parameter Value assigns a value; it doesn't evaluate a pass/fail condition that ends a section.",
+      "B": "Parse File extracts data from text; it doesn't terminate the section on a condition.",
+      "D": "Merge Table combines table data; it has no built-in conditional termination."
     },
     "references": [
       {
@@ -303,25 +303,25 @@
       },
       {
         "id": "B",
-        "text": "Raw NDL code in the baseline pattern"
-      },
-      {
-        "id": "C",
         "text": "Steps in an Extension Section"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Steps directly in the baseline Identification Section"
+      },
+      {
+        "id": "D",
+        "text": "Raw NDL code in the baseline pattern"
       }
     ],
     "correct": [
-      "C"
+      "B"
     ],
     "rationale": "Extension Sections exist precisely to customize a baseline pattern safely. They layer additional logic and attribute collection on top of the out-of-the-box Identification logic, so the shipped pattern stays untouched and remains upgrade-safe while your customization persists.",
     "distractor_notes": {
       "A": "An update set is a transport container; it isn't where you add discovery logic.",
-      "B": "Hand-editing NDL in the baseline is unsupported and not upgrade-safe.",
-      "D": "Editing the baseline Identification Section is exactly what breaks on upgrade — the opposite of the goal."
+      "C": "Editing the baseline Identification Section is exactly what breaks on upgrade — the opposite of the goal.",
+      "D": "Hand-editing NDL in the baseline is unsupported and not upgrade-safe."
     },
     "references": [
       {
@@ -347,29 +347,29 @@
     "options": [
       {
         "id": "A",
-        "text": "In Connection Sections of any other pattern"
+        "text": "In the parent CI type's identifier rules"
       },
       {
         "id": "B",
-        "text": "In the Connection Sections of the same pattern"
-      },
-      {
-        "id": "C",
         "text": "In Identification Sections of any other pattern"
       },
       {
+        "id": "C",
+        "text": "In the Connection Sections of the same pattern"
+      },
+      {
         "id": "D",
-        "text": "In the parent CI type's identifier rules"
+        "text": "In Connection Sections of any other pattern"
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Pattern variables are pattern-local. A value captured in the Identification Section (say a config file path) is available later in that same pattern's Connection Sections, which is how identification data feeds the connection logic. It is never shared across different patterns or globally.",
     "distractor_notes": {
-      "A": "Same boundary rule — no sharing into a different pattern's Connection Sections.",
-      "C": "Variables don't cross pattern boundaries; another pattern can't see them.",
-      "D": "Identifier rules are CMDB/IRE constructs, not consumers of pattern-local variables."
+      "A": "Identifier rules are CMDB/IRE constructs, not consumers of pattern-local variables.",
+      "B": "Variables don't cross pattern boundaries; another pattern can't see them.",
+      "D": "Same boundary rule — no sharing into a different pattern's Connection Sections."
     },
     "references": [
       {
@@ -399,25 +399,25 @@
       },
       {
         "id": "B",
-        "text": "No reconciliation rule exists for the CI"
+        "text": "No Connection Section matched the application"
       },
       {
         "id": "C",
-        "text": "No pattern's Identification Section matched the application"
+        "text": "No reconciliation rule exists for the CI"
       },
       {
         "id": "D",
-        "text": "No Connection Section matched the application"
+        "text": "No pattern's Identification Section matched the application"
       }
     ],
     "correct": [
-      "C"
+      "D"
     ],
     "rationale": "A Generic Application means the engine found a running application but no Identification Section in any available pattern recognized it. Without a positive identification it can't be classified into a specific class, so it falls back to Generic. Connection logic only runs after a successful identification, so a connection miss isn't the cause.",
     "distractor_notes": {
       "A": "A bad credential typically surfaces as a credential error icon, not a Generic Application.",
-      "B": "Missing reconciliation rules affect attribute authority, not whether an app is recognized.",
-      "D": "Connection Sections run only after identification succeeds; their failure doesn't produce a Generic classification."
+      "B": "Connection Sections run only after identification succeeds; their failure doesn't produce a Generic classification.",
+      "C": "Missing reconciliation rules affect attribute authority, not whether an app is recognized."
     },
     "references": [
       {
@@ -443,29 +443,29 @@
     "options": [
       {
         "id": "A",
-        "text": "CI Type/Class, Process Classifier, and Reconciliation Rule"
-      },
-      {
-        "id": "B",
         "text": "Discovery Pattern, CI Type/Class, and Process Classifier"
       },
       {
+        "id": "B",
+        "text": "CI Type/Class, Process Classifier, and Reconciliation Rule"
+      },
+      {
         "id": "C",
-        "text": "Process Classifier, Connection Section, and Identification Rule"
+        "text": "Identification Rule, CI Class, and Identification Section only"
       },
       {
         "id": "D",
-        "text": "Identification Rule, CI Class, and Identification Section only"
+        "text": "Process Classifier, Connection Section, and Identification Rule"
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "The shortcut bootstraps everything needed to recognize the formerly-generic app: a new Discovery Pattern (the logic), a new CI Type/Class (where it lands in the CMDB), and a Process Classifier (the process signature that triggers the pattern). From there you flesh out the identification/connection steps.",
     "distractor_notes": {
-      "A": "A reconciliation rule isn't generated by this action — it's a separate CMDB governance artifact.",
-      "C": "Connection sections aren't auto-built here; you add them after the scaffold is created.",
-      "D": "It also creates the pattern and process classifier, not just identification pieces."
+      "B": "A reconciliation rule isn't generated by this action — it's a separate CMDB governance artifact.",
+      "C": "It also creates the pattern and process classifier, not just identification pieces.",
+      "D": "Connection sections aren't auto-built here; you add them after the scaffold is created."
     },
     "references": [
       {
@@ -491,29 +491,29 @@
     "options": [
       {
         "id": "A",
-        "text": "An Application Service"
-      },
-      {
-        "id": "B",
-        "text": "A Process Classifier"
-      },
-      {
-        "id": "C",
         "text": "A CI Type/Table to populate."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "An Identification Rule"
+      },
+      {
+        "id": "C",
+        "text": "A Process Classifier"
+      },
+      {
+        "id": "D",
+        "text": "An Application Service"
       }
     ],
     "correct": [
-      "C"
+      "A"
     ],
     "rationale": "A pattern needs a destination — the CI class/table it will populate. You select that CI Type when creating the pattern, so the table must exist first. Process classifiers and identification rules are typically built alongside or after the pattern, not as a hard prerequisite to creating it.",
     "distractor_notes": {
-      "A": "An application service is the output of mapping, not a prerequisite for a pattern.",
-      "B": "Process classifiers commonly accompany a pattern but aren't required to exist before creating it.",
-      "D": "Identification rules can be authored as part of the work; they aren't a precondition for the pattern's creation."
+      "B": "Identification rules can be authored as part of the work; they aren't a precondition for the pattern's creation.",
+      "C": "Process classifiers commonly accompany a pattern but aren't required to exist before creating it.",
+      "D": "An application service is the output of mapping, not a prerequisite for a pattern."
     },
     "references": [
       {
@@ -539,7 +539,7 @@
     "options": [
       {
         "id": "A",
-        "text": "You did not save the connection section"
+        "text": "You did not publish the pattern"
       },
       {
         "id": "B",
@@ -547,21 +547,21 @@
       },
       {
         "id": "C",
-        "text": "You did not publish the pattern"
+        "text": "You did not save the pattern"
       },
       {
         "id": "D",
-        "text": "You did not save the pattern"
+        "text": "You did not save the connection section"
       }
     ],
     "correct": [
-      "C"
+      "A"
     ],
     "rationale": "A pattern only becomes active to the discovery engine when it is published. Saving persists your edits in the editor, but the runtime keeps using the last published version until you publish again. Forgetting to publish is the classic reason changes 'don't take'.",
     "distractor_notes": {
-      "A": "Saving a section is part of editing; without a publish the engine still won't adopt it.",
       "B": "Exporting just packages the pattern for transport; it has no effect on the active version.",
-      "D": "Saving stores the draft but doesn't promote it to the running engine."
+      "C": "Saving stores the draft but doesn't promote it to the running engine.",
+      "D": "Saving a section is part of editing; without a publish the engine still won't adopt it."
     },
     "references": [
       {
@@ -587,7 +587,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Match"
+        "text": "Create Connection"
       },
       {
         "id": "B",
@@ -599,7 +599,7 @@
       },
       {
         "id": "D",
-        "text": "Create Connection"
+        "text": "Match"
       }
     ],
     "correct": [
@@ -607,9 +607,9 @@
     ],
     "rationale": "Parse File is the operation that extracts data from command output, config files, or log content, and it offers several parsing strategies — including Regular Expression and Delimited Text. You point Parse File at the source text and choose how to carve out the value you need.",
     "distractor_notes": {
-      "A": "Match evaluates a condition; it isn't where you select a parsing strategy.",
+      "A": "Create Connection builds relationships, not text parsing.",
       "B": "Set Variable assigns a value; it doesn't parse source text with strategies.",
-      "D": "Create Connection builds relationships, not text parsing."
+      "D": "Match evaluates a condition; it isn't where you select a parsing strategy."
     },
     "references": [
       {
@@ -635,11 +635,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Delimiter of comma, position 3"
+        "text": "Delimiter of comma, position 2"
       },
       {
         "id": "B",
-        "text": "Delimiter of 'Denver', position 2"
+        "text": "Delimiter of comma, position 3"
       },
       {
         "id": "C",
@@ -647,17 +647,17 @@
       },
       {
         "id": "D",
-        "text": "Delimiter of comma, position 2"
+        "text": "Delimiter of 'Denver', position 2"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Splitting on commas yields three fields: Location (1), Denver (2), CO (3). To grab 'CO' you select position 3. The delimited strategy is just split-then-index, so getting both the separator and the 1-based position right is the whole game.",
     "distractor_notes": {
-      "B": "Splitting on the literal 'Denver' produces odd fragments and won't cleanly isolate 'CO'.",
+      "A": "Position 2 returns 'Denver', not 'CO'.",
       "C": "Splitting on 'Location' leaves ',Denver,CO' — position 2 doesn't give 'CO'.",
-      "D": "Position 2 returns 'Denver', not 'CO'."
+      "D": "Splitting on the literal 'Denver' produces odd fragments and won't cleanly isolate 'CO'."
     },
     "references": [
       {
@@ -683,11 +683,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Version\\s+(\\d+\\.\\d+\\.\\d+)"
+        "text": "Version (\\d+)"
       },
       {
         "id": "B",
-        "text": "Version (\\d+)"
+        "text": "Version\\s+(\\d+\\.\\d+\\.\\d+)"
       },
       {
         "id": "C",
@@ -699,11 +699,11 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Version\\s+ matches the literal word and the whitespace; the capture group (\\d+\\.\\d+\\.\\d+) grabs three dot-separated digit groups — exactly the X.Y.Z shape of 5.2.0. The escaped dots match literal periods rather than any character.",
     "distractor_notes": {
-      "B": "(\\d+) stops at the first non-digit, capturing only '5'.",
+      "A": "(\\d+) stops at the first non-digit, capturing only '5'.",
       "C": "Without dots between the groups this won't line up with '5.2.0'.",
       "D": "(\\.*) matches zero-or-more literal dots and captures nothing useful for a version string."
     },
@@ -731,29 +731,29 @@
     "options": [
       {
         "id": "A",
-        "text": "jdbc:([\\d]+)"
-      },
-      {
-        "id": "B",
         "text": "jdbc:([\\d[1-3]+\\.+])"
       },
       {
+        "id": "B",
+        "text": "jdbc:([\\d\\.+])"
+      },
+      {
         "id": "C",
-        "text": "jdbc:([\\d\\.]+)"
+        "text": "jdbc:([\\d]+)"
       },
       {
         "id": "D",
-        "text": "jdbc:([\\d\\.+])"
+        "text": "jdbc:([\\d\\.]+)"
       }
     ],
     "correct": [
-      "C"
+      "D"
     ],
     "rationale": "After the literal 'jdbc:', the class [\\d\\.] matches any digit or literal dot, and + repeats it across the whole dotted address — capturing 198.51.100.207 in one group. That's the minimal correct way to grab an IPv4 after a fixed prefix.",
     "distractor_notes": {
-      "A": "[\\d]+ stops at the first dot, capturing only '198'.",
-      "B": "Invalid/garbled class syntax; it won't represent digit-and-dot groups.",
-      "D": "Putting + inside the class makes it a literal plus character, not a repeat quantifier."
+      "A": "Invalid/garbled class syntax; it won't represent digit-and-dot groups.",
+      "B": "Putting + inside the class makes it a literal plus character, not a repeat quantifier.",
+      "C": "[\\d]+ stops at the first dot, capturing only '198'."
     },
     "references": [
       {
@@ -779,11 +779,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Match one or more of the characters in the set"
+        "text": "Match between one and three characters from the set"
       },
       {
         "id": "B",
-        "text": "Match between one and three characters from the set"
+        "text": "Match exactly one character from the set"
       },
       {
         "id": "C",
@@ -791,17 +791,17 @@
       },
       {
         "id": "D",
-        "text": "Match exactly one character from the set"
+        "text": "Match one or more of the characters in the set"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "The brackets define a character class — any single character that is a word char (\\w), digit (\\d), literal hyphen, or literal dot. The trailing + means 'one or more', so the group greedily matches a run of those characters (effectively unlimited length).",
     "distractor_notes": {
-      "B": "A {1,3} quantifier would cap it at three; + has no upper bound.",
-      "C": "A {1,10} quantifier would cap at ten; + is unbounded.",
-      "D": "That would be the class with no quantifier; + makes it one-or-more."
+      "A": "A {1,3} quantifier would cap it at three; + has no upper bound.",
+      "B": "That would be the class with no quantifier; + makes it one-or-more.",
+      "C": "A {1,10} quantifier would cap at ten; + is unbounded."
     },
     "references": [
       {
@@ -827,29 +827,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Both Host A and Host B"
+        "text": "Host B (the target)"
       },
       {
         "id": "B",
-        "text": "Host A (the initiator)."
+        "text": "Both Host A and Host B"
       },
       {
         "id": "C",
-        "text": "Neither host"
+        "text": "Host A (the initiator)."
       },
       {
         "id": "D",
-        "text": "Host B (the target)"
+        "text": "Neither host"
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Connections are discovered from the originating side. Host A makes the outbound calls (its config, listening sockets, and outbound sessions reveal that it talks to Host B), so you debug on Host A to capture that evidence. Host B is the receiver and doesn't initiate the relationship you're mapping.",
     "distractor_notes": {
-      "A": "Debugging both adds noise and complicates correlation without adding the needed signal.",
-      "C": "You must debug the originating host to see the outbound connection at all.",
-      "D": "Host B receives the connection; it doesn't hold the outbound evidence you need."
+      "A": "Host B receives the connection; it doesn't hold the outbound evidence you need.",
+      "B": "Debugging both adds noise and complicates correlation without adding the needed signal.",
+      "D": "You must debug the originating host to see the outbound connection at all."
     },
     "references": [
       {
@@ -875,29 +875,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Enable Debug Mode"
-      },
-      {
-        "id": "B",
         "text": "Create a temporary variable named 'skip'"
       },
       {
+        "id": "B",
+        "text": "Enable Debug Mode"
+      },
+      {
         "id": "C",
-        "text": "Set a precondition on the step that evaluates to false"
+        "text": "Select 'Terminate if not found' on the step"
       },
       {
         "id": "D",
-        "text": "Select 'Terminate if not found' on the step"
+        "text": "Set a precondition on the step that evaluates to false"
       }
     ],
     "correct": [
-      "C"
+      "D"
     ],
     "rationale": "A precondition is evaluated before the step runs. If it's false, the step is skipped and execution moves on to the next step — that's the supported way to conditionally bypass a step. It's commonly used to branch logic without removing steps.",
     "distractor_notes": {
-      "A": "Debug Mode only adds logging verbosity; it doesn't change execution flow.",
-      "B": "There's no magic 'skip' variable that bypasses a step on its own.",
-      "D": "'Terminate if not found' ends the whole section, not skips a single step."
+      "A": "There's no magic 'skip' variable that bypasses a step on its own.",
+      "B": "Debug Mode only adds logging verbosity; it doesn't change execution flow.",
+      "C": "'Terminate if not found' ends the whole section, not skips a single step."
     },
     "references": [
       {
@@ -927,25 +927,25 @@
       },
       {
         "id": "B",
-        "text": "No CI Type exists for Tomcat"
-      },
-      {
-        "id": "C",
         "text": "No Connection Section defined for Apache to Tomcat."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "No Identification Rule exists for Tomcat"
+      },
+      {
+        "id": "D",
+        "text": "No CI Type exists for Tomcat"
       }
     ],
     "correct": [
-      "C"
+      "B"
     ],
     "rationale": "Both CIs exist, so identification and credentials are fine. A missing relationship means the pattern that discovered Apache has no Connection Section that looks for the Tomcat dependency — connections must be explicitly defined to appear on the map.",
     "distractor_notes": {
       "A": "An offline process would prevent Tomcat from being discovered; it was discovered.",
-      "B": "No CI Type would mean Tomcat couldn't be classified or shown, yet it appears.",
-      "D": "If Tomcat had no identification rule it wouldn't be discovered at all — but it is."
+      "C": "If Tomcat had no identification rule it wouldn't be discovered at all — but it is.",
+      "D": "No CI Type would mean Tomcat couldn't be classified or shown, yet it appears."
     },
     "references": [
       {
@@ -971,7 +971,7 @@
     "options": [
       {
         "id": "A",
-        "text": "ECC Queue"
+        "text": "Discovery Log"
       },
       {
         "id": "B",
@@ -979,21 +979,21 @@
       },
       {
         "id": "C",
-        "text": "System Log"
+        "text": "ECC Queue"
       },
       {
         "id": "D",
-        "text": "Discovery Log"
+        "text": "System Log"
       }
     ],
     "correct": [
-      "D"
+      "A"
     ],
     "rationale": "The Discovery Log is the step-by-step trace of a mapping run — it shows each pattern evaluated and which identification/connection sections and steps ran, succeeded, or failed. It's the first place you go to understand why a CI was (or wasn't) discovered.",
     "distractor_notes": {
-      "A": "The ECC Queue holds the probe/sensor payloads exchanged with the MID Server, not the section-by-section trace.",
       "B": "The Email Log tracks notifications and is unrelated.",
-      "C": "The System Log is general platform logging, not the pattern execution trace."
+      "C": "The ECC Queue holds the probe/sensor payloads exchanged with the MID Server, not the section-by-section trace.",
+      "D": "The System Log is general platform logging, not the pattern execution trace."
     },
     "references": [
       {
@@ -1019,7 +1019,7 @@
     "options": [
       {
         "id": "A",
-        "text": "A step in an Identification Section"
+        "text": "A library used in an Identification Section"
       },
       {
         "id": "B",
@@ -1027,11 +1027,11 @@
       },
       {
         "id": "C",
-        "text": "A library used in an Identification Section"
+        "text": "A library used in a Connection Section"
       },
       {
         "id": "D",
-        "text": "A library used in a Connection Section"
+        "text": "A step in an Identification Section"
       }
     ],
     "correct": [
@@ -1039,9 +1039,9 @@
     ],
     "rationale": "In the log tree, 'P' marks a pattern, 'I' an identification section, 'C' a connection section, and 'S' a step. A green 'S' nested under a connection ('C') node is therefore a successfully executed step within that Connection Section.",
     "distractor_notes": {
-      "A": "An 'S' under an 'I' node would be an identification step; the question places it under a connection node.",
-      "C": "Libraries aren't represented by the step 'S' marker.",
-      "D": "Same — 'S' denotes a step, not a library."
+      "A": "Libraries aren't represented by the step 'S' marker.",
+      "C": "Same — 'S' denotes a step, not a library.",
+      "D": "An 'S' under an 'I' node would be an identification step; the question places it under a connection node."
     },
     "references": [
       {
@@ -1067,7 +1067,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Identification Rules used by the pattern"
+        "text": "Every CI ever discovered by the pattern"
       },
       {
         "id": "B",
@@ -1075,7 +1075,7 @@
       },
       {
         "id": "C",
-        "text": "Every CI ever discovered by the pattern"
+        "text": "Identification Rules used by the pattern"
       },
       {
         "id": "D",
@@ -1083,13 +1083,13 @@
       }
     ],
     "correct": [
-      "A",
+      "C",
       "D"
     ],
     "rationale": "Exporting 'with CMDB items' bundles the data-model context the pattern needs to work on the target instance: the Identification Rules that decide how its CIs are matched, and the Reconciliation Rules that govern which sources can update those attributes. Without them the imported pattern would misbehave.",
     "distractor_notes": {
-      "B": "MID Server config.xml is host-side configuration, never part of a pattern export.",
-      "C": "It doesn't haul along the whole discovered CI population — that's runtime data, not pattern definition."
+      "A": "It doesn't haul along the whole discovered CI population — that's runtime data, not pattern definition.",
+      "B": "MID Server config.xml is host-side configuration, never part of a pattern export."
     },
     "references": [
       {
@@ -1119,25 +1119,25 @@
       },
       {
         "id": "B",
-        "text": "The ServiceNow Store."
-      },
-      {
-        "id": "C",
         "text": "ServiceNow Docs site"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Now Support (HI)"
+      },
+      {
+        "id": "D",
+        "text": "The ServiceNow Store."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Patterns ship as a separately versioned ServiceNow Store app ('Discovery and Service Mapping Patterns'). That's how you get newly validated patterns without waiting for a platform upgrade — you simply update the Store app.",
     "distractor_notes": {
       "A": "Community is for discussion; vetted patterns come through the Store.",
-      "C": "The docs site explains patterns but isn't the delivery channel for the pattern content itself.",
-      "D": "Now Support handles cases and instance management, not pattern distribution."
+      "B": "The docs site explains patterns but isn't the delivery channel for the pattern content itself.",
+      "C": "Now Support handles cases and instance management, not pattern distribution."
     },
     "references": [
       {
@@ -1163,29 +1163,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Allow null attribute"
-      },
-      {
-        "id": "B",
         "text": "Fallback to parent rules."
       },
       {
+        "id": "B",
+        "text": "Allow null attribute"
+      },
+      {
         "id": "C",
-        "text": "Criterion attributes"
+        "text": "Independent"
       },
       {
         "id": "D",
-        "text": "Independent"
+        "text": "Criterion attributes"
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "'Allow fallback to parent's rules' lets the engine back off to a less specific parent identifier when the specific one fails to match. That's exactly the described behavior — try the precise rule first, then fall back to the broader Application Rule so the CI still resolves.",
     "distractor_notes": {
-      "A": "'Allow null attribute' lets a criterion attribute be empty and still match; it doesn't drive parent fallback.",
-      "C": "Criterion attributes define what is compared, not whether a parent rule is tried next.",
-      "D": "'Independent' marks the identifier as not relying on a parent context — it actually works against fallback."
+      "B": "'Allow null attribute' lets a criterion attribute be empty and still match; it doesn't drive parent fallback.",
+      "C": "'Independent' marks the identifier as not relying on a parent context — it actually works against fallback.",
+      "D": "Criterion attributes define what is compared, not whether a parent rule is tried next."
     },
     "references": [
       {
@@ -1259,7 +1259,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The existing CI is updated in place with no new record"
+        "text": "A duplicate-merge task resolves them into one immediately"
       },
       {
         "id": "B",
@@ -1267,7 +1267,7 @@
       },
       {
         "id": "C",
-        "text": "A duplicate-merge task resolves them into one immediately"
+        "text": "The existing CI is updated in place with no new record"
       },
       {
         "id": "D",
@@ -1279,9 +1279,9 @@
     ],
     "rationale": "When a changing attribute like Version is used as a criterion, the engine no longer matches the old record — the new version produces a different identity, so a second CI is created. This is the cautionary tale for why volatile attributes make poor identifiers.",
     "distractor_notes": {
-      "A": "In-place update would happen only if the identity attributes were stable; Version isn't.",
+      "A": "IRE may later flag duplicates, but the immediate result of the changed criterion is a new CI.",
       "B": "Changing a version doesn't downgrade the class to generic.",
-      "C": "IRE may later flag duplicates, but the immediate result of the changed criterion is a new CI."
+      "C": "In-place update would happen only if the identity attributes were stable; Version isn't."
     },
     "references": [
       {
@@ -1307,11 +1307,11 @@
     "options": [
       {
         "id": "A",
-        "text": "A duplicate error occurs"
+        "text": "The CI is reclassified as a generic Web Server"
       },
       {
         "id": "B",
-        "text": "The CI is reclassified as a generic Web Server"
+        "text": "A duplicate error occurs"
       },
       {
         "id": "C",
@@ -1327,8 +1327,8 @@
     ],
     "rationale": "If a criterion attribute is mandatory for identification and the pattern never collects it, the engine can't satisfy the identifier and raises an identification error. The fix is to either collect the missing attribute in the pattern or remove it from the identifier (or allow null).",
     "distractor_notes": {
-      "A": "A duplicate error is about two records matching, not a missing criterion value.",
-      "B": "A missing attribute doesn't trigger reclassification to generic.",
+      "A": "A missing attribute doesn't trigger reclassification to generic.",
+      "B": "A duplicate error is about two records matching, not a missing criterion value.",
       "C": "Without the required identity data, normal create/update can't proceed."
     },
     "references": [
@@ -1355,11 +1355,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Parse URL"
+        "text": "Get Process"
       },
       {
         "id": "B",
-        "text": "Create Connection"
+        "text": "Parse URL"
       },
       {
         "id": "C",
@@ -1367,17 +1367,17 @@
       },
       {
         "id": "D",
-        "text": "Get Process"
+        "text": "Create Connection"
       }
     ],
     "correct": [
-      "D"
+      "A"
     ],
     "rationale": "Get Process pulls the running process table from the target host, giving the pattern command lines, listening ports, and process names to work with. Those are the raw materials the identification and connection logic parse to recognize an application and find its dependencies.",
     "distractor_notes": {
-      "A": "Parse URL splits a URL into components; unrelated to process listing.",
-      "B": "Create Connection builds a relationship; it doesn't collect process data.",
-      "C": "Match tests a condition; it consumes data, it doesn't gather processes."
+      "B": "Parse URL splits a URL into components; unrelated to process listing.",
+      "C": "Match tests a condition; it consumes data, it doesn't gather processes.",
+      "D": "Create Connection builds a relationship; it doesn't collect process data."
     },
     "references": [
       {
@@ -1455,11 +1455,11 @@
       },
       {
         "id": "B",
-        "text": "Directs Service Mapping to use 198.51.100.66 as the MID Server"
+        "text": "Opens the Command Line Console to send commands to the host 198.51.100.66"
       },
       {
         "id": "C",
-        "text": "Opens the Command Line Console to send commands to the host 198.51.100.66"
+        "text": "Directs Service Mapping to use 198.51.100.66 as the MID Server"
       },
       {
         "id": "D",
@@ -1467,12 +1467,12 @@
       }
     ],
     "correct": [
-      "C"
+      "B"
     ],
     "rationale": "SaCmdManager.do launches the Service Mapping Command Line Console, and the ip= parameter targets the host you want to run commands against. It's a troubleshooting tool to verify connectivity and see exactly what a command returns from a target during pattern development.",
     "distractor_notes": {
       "A": "Commands go to the target host through the MID Server, not against the instance.",
-      "B": "The ip parameter names the target host, not the MID Server.",
+      "C": "The ip parameter names the target host, not the MID Server.",
       "D": "It is a valid, documented Service Mapping console URL."
     },
     "references": [
@@ -1499,29 +1499,29 @@
     "options": [
       {
         "id": "A",
-        "text": "netstat -anp | grep :8080"
-      },
-      {
-        "id": "B",
-        "text": "sudo netstat -anp | grep :8080"
-      },
-      {
-        "id": "C",
         "text": "netstat -an -pid * | grep :8080"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "sudo netstat -an -p TCP | grep :8080"
+      },
+      {
+        "id": "C",
+        "text": "netstat -anp | grep :8080"
+      },
+      {
+        "id": "D",
+        "text": "sudo netstat -anp | grep :8080"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "-a lists all sockets, -n shows numeric addresses/ports, and -p reveals the owning PID/program — but -p requires elevated rights, so a non-root user must prefix sudo. Piping to grep :8080 filters to the port of interest.",
     "distractor_notes": {
-      "A": "Without sudo, a non-root user typically can't see the PID/program name (-p) for others' sockets.",
-      "C": "'-pid *' is not valid netstat syntax.",
-      "D": "'-p TCP' is the wrong syntax for netstat's -p flag on Linux (that's a BSD/Windows-style protocol filter)."
+      "A": "'-pid *' is not valid netstat syntax.",
+      "B": "'-p TCP' is the wrong syntax for netstat's -p flag on Linux (that's a BSD/Windows-style protocol filter).",
+      "C": "Without sudo, a non-root user typically can't see the PID/program name (-p) for others' sockets."
     },
     "references": [
       {
@@ -1547,7 +1547,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Whether a process with PID 8080 exists"
+        "text": "How many processes are listening overall"
       },
       {
         "id": "B",
@@ -1555,11 +1555,11 @@
       },
       {
         "id": "C",
-        "text": "Whether the MID Server is communicating"
+        "text": "Whether a process with PID 8080 exists"
       },
       {
         "id": "D",
-        "text": "How many processes are listening overall"
+        "text": "Whether the MID Server is communicating"
       }
     ],
     "correct": [
@@ -1567,9 +1567,9 @@
     ],
     "rationale": "netstat -an lists sockets numerically and findstr 8080 filters to that port. The LISTENING line confirms a process is bound to 8080 — that's how you verify an app's entry-point port is actually open before debugging why the pattern can't reach it.",
     "distractor_notes": {
-      "A": "8080 here is a port, not a process ID.",
-      "C": "MID Server health is checked elsewhere, not by a port-8080 netstat on the target.",
-      "D": "The filter targets one port; it isn't a count of all listeners."
+      "A": "The filter targets one port; it isn't a count of all listeners.",
+      "C": "8080 here is a port, not a process ID.",
+      "D": "MID Server health is checked elsewhere, not by a port-8080 netstat on the target."
     },
     "references": [
       {
@@ -1595,29 +1595,29 @@
     "options": [
       {
         "id": "A",
-        "text": "It creates a task with the command"
-      },
-      {
-        "id": "B",
         "text": "The target pulls the command from the instance and replies directly"
       },
       {
+        "id": "B",
+        "text": "The instance connects directly to the target and runs the command"
+      },
+      {
         "id": "C",
-        "text": "The MID Server decides which command to run and executes it"
+        "text": "It creates a task with the command"
       },
       {
         "id": "D",
-        "text": "The instance connects directly to the target and runs the command"
+        "text": "The MID Server decides which command to run and executes it"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "The instance authors the command into an ECC Queue task; the MID Server picks it up, runs it against the target using the right credential/protocol, and writes the result back as an XML input payload. The MID Server is the relay, not the brain — the instance decides what to run.",
     "distractor_notes": {
-      "B": "Targets don't pull commands; the MID Server initiates against them.",
-      "C": "The MID Server executes commands but doesn't decide them; the instance/pattern does.",
-      "D": "The instance never connects directly to internal targets — that's the MID Server's job."
+      "A": "Targets don't pull commands; the MID Server initiates against them.",
+      "B": "The instance never connects directly to internal targets — that's the MID Server's job.",
+      "D": "The MID Server executes commands but doesn't decide them; the instance/pattern does."
     },
     "references": [
       {
@@ -1643,11 +1643,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Input, Pending"
+        "text": "Output, Ready"
       },
       {
         "id": "B",
-        "text": "Output, Ready"
+        "text": "Input, Ready"
       },
       {
         "id": "C",
@@ -1655,17 +1655,17 @@
       },
       {
         "id": "D",
-        "text": "Input, Ready"
+        "text": "Input, Pending"
       }
     ],
     "correct": [
-      "D"
+      "B"
     ],
     "rationale": "Direction is from the instance's perspective: Output goes out to the MID Server, Input comes back in. A result returning to the instance is an Input record, and Ready means it's queued for the instance to process. So results land as Input/Ready.",
     "distractor_notes": {
-      "A": "Pending means not yet ready for processing; the returned-and-ready record is Ready.",
-      "B": "Output is instance-to-MID; a returned result is Input, not Output.",
-      "C": "Both wrong attributes — it's neither Output nor Pending for a result to be processed."
+      "A": "Output is instance-to-MID; a returned result is Input, not Output.",
+      "C": "Both wrong attributes — it's neither Output nor Pending for a result to be processed.",
+      "D": "Pending means not yet ready for processing; the returned-and-ready record is Ready."
     },
     "references": [
       {
@@ -1691,11 +1691,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Create Connection"
+        "text": "Create Reference"
       },
       {
         "id": "B",
-        "text": "Get Process"
+        "text": "Create Connection"
       },
       {
         "id": "C",
@@ -1703,17 +1703,17 @@
       },
       {
         "id": "D",
-        "text": "Create Reference"
+        "text": "Get Process"
       }
     ],
     "correct": [
-      "D"
+      "A"
     ],
     "rationale": "Create Reference links a pattern to another pattern or predefined reference so shared logic can be reused, without forging an actual outbound CI-to-CI network connection. It's about composition of pattern logic, not about mapping a runtime dependency.",
     "distractor_notes": {
-      "A": "Create Connection builds the real outbound CI relationship on the map.",
-      "B": "Get Process collects process data; unrelated to referencing logic.",
-      "C": "Parse File extracts data from text; it doesn't reference other patterns."
+      "B": "Create Connection builds the real outbound CI relationship on the map.",
+      "C": "Parse File extracts data from text; it doesn't reference other patterns.",
+      "D": "Get Process collects process data; unrelated to referencing logic."
     },
     "references": [
       {
@@ -1739,11 +1739,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Delimiter '/', position 0"
+        "text": "Delimiter '/', position 1"
       },
       {
         "id": "B",
-        "text": "Delimiter '/', position 1"
+        "text": "Delimiter '/', position 0"
       },
       {
         "id": "C",
@@ -1755,11 +1755,11 @@
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Splitting on '/' gives ['2014', '02', '07-17:49:36']. The first element is '2014'. The pattern designer's delimited strategy uses 1-based positions, so position 1 returns the first token — 2014.",
     "distractor_notes": {
-      "A": "Position 0 isn't how the Pattern Designer delimited strategy is indexed (it's 1-based).",
+      "B": "Position 0 isn't how the Pattern Designer delimited strategy is indexed (it's 1-based).",
       "C": "There's no space before 2014 to split on at that boundary.",
       "D": "Using '2014' as the delimiter removes the very value you want to capture."
     },
@@ -1835,7 +1835,7 @@
     "options": [
       {
         "id": "A",
-        "text": "jdbc:mysql:\\/\\/([\\w\\.]):(\\d+)\\/(\\w+)"
+        "text": ".*\\/\\/([\\w\\.]+):(\\d+)\\/(\\w+)"
       },
       {
         "id": "B",
@@ -1847,17 +1847,17 @@
       },
       {
         "id": "D",
-        "text": ".*\\/\\/([\\w\\.]+):(\\d+)\\/(\\w+)"
+        "text": "jdbc:mysql:\\/\\/([\\w\\.]):(\\d+)\\/(\\w+)"
       }
     ],
     "correct": [
-      "D"
+      "A"
     ],
     "rationale": "After the '//', ([\\w\\.]+) captures the host (localhost), (\\d+) captures the port (3306), and \\/(\\w+) captures the path segment (myDatabase). Three groups, three values — host, port, path.",
     "distractor_notes": {
-      "A": "([\\w\\.]) without + matches a single character, so it can't capture 'localhost'.",
       "B": "The character class '[\\w\\.-_]' is malformed (the '-' inside creates a range), and (\\w+) for the port is loose.",
-      "C": "It hardcodes an IPv4 host and so won't match 'localhost', plus it drops the path group."
+      "C": "It hardcodes an IPv4 host and so won't match 'localhost', plus it drops the path group.",
+      "D": "([\\w\\.]) without + matches a single character, so it can't capture 'localhost'."
     },
     "references": [
       {
@@ -1883,34 +1883,34 @@
     "options": [
       {
         "id": "A",
-        "text": "Building enterprise marketing websites"
-      },
-      {
-        "id": "B",
-        "text": "Windows and Unix administration and command-line scripting"
-      },
-      {
-        "id": "C",
         "text": "Protocols such as HTTP, TCP, SNMP, SOAP, and REST"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "XML, regex, delimited text, and JSON parsing"
       },
       {
-        "id": "E",
+        "id": "C",
+        "text": "Building enterprise marketing websites"
+      },
+      {
+        "id": "D",
         "text": "Graphic design for service map theming"
+      },
+      {
+        "id": "E",
+        "text": "Windows and Unix administration and command-line scripting"
       }
     ],
     "correct": [
+      "A",
       "B",
-      "C",
-      "D"
+      "E"
     ],
     "rationale": "Pattern work is parsing + protocols + OS fluency: you carve values out of command output (XML/regex/delimited/JSON), you reason about how services talk (HTTP/TCP/SNMP/SOAP/REST), and you run and interpret Windows/Unix commands to gather evidence. Those three skill areas cover the daily reality of pattern authoring.",
     "distractor_notes": {
-      "A": "Web development isn't part of building discovery patterns.",
-      "E": "Map visuals are rendered by the platform; design skills aren't a pattern prerequisite."
+      "C": "Web development isn't part of building discovery patterns.",
+      "D": "Map visuals are rendered by the platform; design skills aren't a pattern prerequisite."
     },
     "references": [
       {
@@ -1936,29 +1936,29 @@
     "options": [
       {
         "id": "A",
-        "text": "To schedule when the pattern runs"
+        "text": "To recognize, classify, and create/update the CI."
       },
       {
         "id": "B",
-        "text": "To assign credentials to the host"
-      },
-      {
-        "id": "C",
         "text": "To build outbound connections to downstream CIs"
       },
       {
+        "id": "C",
+        "text": "To assign credentials to the host"
+      },
+      {
         "id": "D",
-        "text": "To recognize, classify, and create/update the CI."
+        "text": "To schedule when the pattern runs"
       }
     ],
     "correct": [
-      "D"
+      "A"
     ],
     "rationale": "Identification's job is 'what is this?' — it gathers attributes, matches them against the CI's identifier, and creates or updates the CI accordingly. Only after the CI is positively identified do connection sections run to map what it depends on.",
     "distractor_notes": {
-      "A": "Scheduling lives on the discovery schedule, not inside a pattern section.",
-      "B": "Credentials are managed in the credential store, not assigned by an identification section.",
-      "C": "Building connections is the Connection Section's role."
+      "B": "Building connections is the Connection Section's role.",
+      "C": "Credentials are managed in the credential store, not assigned by an identification section.",
+      "D": "Scheduling lives on the discovery schedule, not inside a pattern section."
     },
     "references": [
       {
@@ -1988,25 +1988,25 @@
       },
       {
         "id": "B",
-        "text": "A clean single match that updates one CI"
-      },
-      {
-        "id": "C",
         "text": "An ambiguous multi-match to surface for review."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "A signal to delete all matching CIs"
+      },
+      {
+        "id": "D",
+        "text": "A clean single match that updates one CI"
       }
     ],
     "correct": [
-      "C"
+      "B"
     ],
     "rationale": "When incoming data resolves to several CIs, identity is ambiguous. IRE won't guess — it flags the condition (often as a duplicate/remediation item) so a human can confirm which record is correct, protecting the CMDB from silent, wrong updates.",
     "distractor_notes": {
       "A": "Ambiguous identity is exactly the kind of data-quality event that needs attention.",
-      "B": "By definition more than one matched, so it isn't a clean single match.",
-      "D": "Deleting all matches would destroy potentially valid CIs — never the response to ambiguity."
+      "C": "Deleting all matches would destroy potentially valid CIs — never the response to ambiguity.",
+      "D": "By definition more than one matched, so it isn't a clean single match."
     },
     "references": [
       {
@@ -2032,29 +2032,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Boundaries"
-      },
-      {
-        "id": "B",
         "text": "Generic applications"
       },
       {
+        "id": "B",
+        "text": "Boundaries"
+      },
+      {
         "id": "C",
-        "text": "Discovery errors"
+        "text": "Application clusters"
       },
       {
         "id": "D",
-        "text": "Application clusters"
+        "text": "Discovery errors"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Boundary icons mark where a connection exits the current service's scope — an integration point or external dependency. They keep the map readable by showing 'this goes somewhere outside here' without dragging unrelated infrastructure into view.",
     "distractor_notes": {
-      "B": "Generic applications are unidentified apps, a different icon/state.",
-      "C": "Errors have their own status icons (e.g., credential-error markers), not boundaries.",
-      "D": "Cluster members are drawn with their own grouping visuals, not boundary markers."
+      "A": "Generic applications are unidentified apps, a different icon/state.",
+      "C": "Cluster members are drawn with their own grouping visuals, not boundary markers.",
+      "D": "Errors have their own status icons (e.g., credential-error markers), not boundaries."
     },
     "references": [
       {
@@ -2080,11 +2080,11 @@
     "options": [
       {
         "id": "A",
-        "text": "A firewall protecting the service"
+        "text": "The CMDB reconciliation source"
       },
       {
         "id": "B",
-        "text": "The CMDB reconciliation source"
+        "text": "A router interface"
       },
       {
         "id": "C",
@@ -2092,7 +2092,7 @@
       },
       {
         "id": "D",
-        "text": "A router interface"
+        "text": "A firewall protecting the service"
       }
     ],
     "correct": [
@@ -2100,9 +2100,9 @@
     ],
     "rationale": "The inbound arrow at the top of the topmost CI marks the service's entry point — where discovery began and where traffic enters. It anchors the top-down map: everything below flows from that starting interaction.",
     "distractor_notes": {
-      "A": "Firewalls, if modeled, appear as their own CIs, not as the entry-point arrow.",
-      "B": "Reconciliation source is metadata on the CI record, not a map arrow.",
-      "D": "Router interfaces aren't represented by the entry-point indicator."
+      "A": "Reconciliation source is metadata on the CI record, not a map arrow.",
+      "B": "Router interfaces aren't represented by the entry-point indicator.",
+      "D": "Firewalls, if modeled, appear as their own CIs, not as the entry-point arrow."
     },
     "references": [
       {
@@ -2128,29 +2128,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A service boundary node."
-      },
-      {
-        "id": "B",
         "text": "A cluster member node."
       },
       {
+        "id": "B",
+        "text": "A map exclusion entry."
+      },
+      {
         "id": "C",
-        "text": "A hosted child component."
+        "text": "A service boundary node."
       },
       {
         "id": "D",
-        "text": "A map exclusion entry."
+        "text": "A hosted child component."
       }
     ],
     "correct": [
-      "C"
+      "D"
     ],
     "rationale": "An application running on/within another (ticket-monster deployed on the WildFly app server) is drawn as a subordinate component hanging off its host/parent. It depends on and is contained by the parent in the dependency hierarchy.",
     "distractor_notes": {
-      "A": "A boundary marks a connection leaving the map, not a hosted child app.",
-      "B": "Cluster members are sibling nodes in a cluster grouping, not a hosted child.",
-      "D": "An exclusion is a CI deliberately removed from the map, shown differently."
+      "A": "Cluster members are sibling nodes in a cluster grouping, not a hosted child.",
+      "B": "An exclusion is a CI deliberately removed from the map, shown differently.",
+      "C": "A boundary marks a connection leaving the map, not a hosted child app."
     },
     "references": [
       {
@@ -2180,11 +2180,11 @@
       },
       {
         "id": "B",
-        "text": "Merge Table"
+        "text": "Create Connection"
       },
       {
         "id": "C",
-        "text": "Create Connection"
+        "text": "Merge Table"
       },
       {
         "id": "D",
@@ -2197,8 +2197,8 @@
     "rationale": "Filter Table narrows a working table to the rows that meet a condition, so downstream steps operate only on the relevant subset (here, running processes). It's the standard way to prune noise out of collected tabular data.",
     "distractor_notes": {
       "A": "Parse URL splits a URL string; unrelated to table filtering.",
-      "B": "Merge Table joins two tables; it doesn't filter rows by condition.",
-      "C": "Create Connection builds relationships, not row filtering."
+      "B": "Create Connection builds relationships, not row filtering.",
+      "C": "Merge Table joins two tables; it doesn't filter rows by condition."
     },
     "references": [
       {
@@ -2224,7 +2224,7 @@
     "options": [
       {
         "id": "A",
-        "text": "A blue information dot"
+        "text": "A grey boundary marker"
       },
       {
         "id": "B",
@@ -2232,11 +2232,11 @@
       },
       {
         "id": "C",
-        "text": "A grey boundary marker"
+        "text": "A green checkmark"
       },
       {
         "id": "D",
-        "text": "A green checkmark"
+        "text": "A blue information dot"
       }
     ],
     "correct": [
@@ -2244,9 +2244,9 @@
     ],
     "rationale": "Discovery problems such as a failed/invalid credential surface as a warning triangle on the CI, signaling that Service Mapping couldn't authenticate to fully discover it. You click through to the log to see the specific authentication failure.",
     "distractor_notes": {
-      "A": "A blue info dot is informational, not a credential failure.",
-      "C": "A boundary marker shows a connection leaving the map, unrelated to credentials.",
-      "D": "A green checkmark indicates success, not an error."
+      "A": "A boundary marker shows a connection leaving the map, unrelated to credentials.",
+      "C": "A green checkmark indicates success, not an error.",
+      "D": "A blue info dot is informational, not a credential failure."
     },
     "references": [
       {
@@ -2272,29 +2272,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Set Variable"
-      },
-      {
-        "id": "B",
-        "text": "Get Process"
-      },
-      {
-        "id": "C",
         "text": "Create Connection"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Match"
+      },
+      {
+        "id": "C",
+        "text": "Set Variable"
+      },
+      {
+        "id": "D",
+        "text": "Get Process"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Set Variable assigns a value (often the output of a Parse File step) to a named pattern variable so subsequent steps can reference it. It's the glue that carries extracted data forward through identification and connection logic.",
     "distractor_notes": {
-      "B": "Get Process gathers process data; it isn't an assignment operation.",
-      "C": "Create Connection builds a relationship, not a variable assignment.",
-      "D": "Match tests a condition; it doesn't store a value into a variable."
+      "A": "Create Connection builds a relationship, not a variable assignment.",
+      "B": "Match tests a condition; it doesn't store a value into a variable.",
+      "D": "Get Process gathers process data; it isn't an assignment operation."
     },
     "references": [
       {
@@ -2320,29 +2320,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Create Connection"
-      },
-      {
-        "id": "B",
         "text": "Match"
       },
       {
+        "id": "B",
+        "text": "Parse URL"
+      },
+      {
         "id": "C",
-        "text": "Parse File"
+        "text": "Create Connection"
       },
       {
         "id": "D",
-        "text": "Parse URL"
+        "text": "Parse File"
       }
     ],
     "correct": [
-      "D"
+      "B"
     ],
     "rationale": "Parse URL takes a URL string and splits it into scheme, host, port, and path so later steps can use those pieces — for example to derive the host and port of a downstream connection. It's purpose-built for URLs, unlike the general-purpose Parse File.",
     "distractor_notes": {
-      "A": "Create Connection builds a relationship using values you've already extracted.",
-      "B": "Match evaluates a condition; it doesn't decompose a URL.",
-      "C": "Parse File extracts data from arbitrary text/files; Parse URL is the URL-specific helper."
+      "A": "Match evaluates a condition; it doesn't decompose a URL.",
+      "C": "Create Connection builds a relationship using values you've already extracted.",
+      "D": "Parse File extracts data from arbitrary text/files; Parse URL is the URL-specific helper."
     },
     "references": [
       {
@@ -2368,11 +2368,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Match"
+        "text": "Position From End"
       },
       {
         "id": "B",
-        "text": "Regular Expression"
+        "text": "Match"
       },
       {
         "id": "C",
@@ -2380,17 +2380,17 @@
       },
       {
         "id": "D",
-        "text": "Position From End"
+        "text": "Regular Expression"
       }
     ],
     "correct": [
-      "D"
+      "A"
     ],
     "rationale": "Position From End locates data by offset measured backward from the end of the text — handy for fixed-width or trailing fields that are easier to find from the tail than the head. It's one of several Parse File strategies alongside Delimited Text and Regular Expression.",
     "distractor_notes": {
-      "A": "Match is a conditional operation, not a parsing strategy.",
-      "B": "Regular Expression matches patterns anywhere; it isn't offset-from-end.",
-      "C": "Delimited Text splits on a separator and indexes a token, not an end offset."
+      "B": "Match is a conditional operation, not a parsing strategy.",
+      "C": "Delimited Text splits on a separator and indexes a token, not an end offset.",
+      "D": "Regular Expression matches patterns anywhere; it isn't offset-from-end."
     },
     "references": [
       {
@@ -2416,29 +2416,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Create Connection"
-      },
-      {
-        "id": "B",
         "text": "Get Process"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Parse File"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Match"
+      },
+      {
+        "id": "D",
+        "text": "Create Connection"
       }
     ],
     "correct": [
-      "C"
+      "B"
     ],
     "rationale": "First you Parse File to pull the JDBC string (host/port) out of the config, then you feed those values into Create Connection to actually draw the dependency. Parse File is the extraction step that makes the connection possible.",
     "distractor_notes": {
-      "A": "Create Connection uses the extracted host/port to build the link, but it doesn't itself read the file.",
-      "B": "Get Process lists processes; it doesn't read a config file's contents.",
-      "D": "Match gates on a condition; it doesn't extract the connection string."
+      "A": "Get Process lists processes; it doesn't read a config file's contents.",
+      "C": "Match gates on a condition; it doesn't extract the connection string.",
+      "D": "Create Connection uses the extracted host/port to build the link, but it doesn't itself read the file."
     },
     "references": [
       {
@@ -2468,11 +2468,11 @@
       },
       {
         "id": "B",
-        "text": "ID and Connection sections."
+        "text": "Only Connection sections"
       },
       {
         "id": "C",
-        "text": "Only Connection sections"
+        "text": "ID and Connection sections."
       },
       {
         "id": "D",
@@ -2480,12 +2480,12 @@
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Match is a general control operation available in both identification and connection logic. In either section, a failed Match condition terminates that section — letting you assert prerequisites before the section produces a CI or a connection.",
     "distractor_notes": {
       "A": "Match is equally valid in Connection sections to guard connection creation.",
-      "C": "It's also used in Identification to confirm the CI looks right.",
+      "B": "It's also used in Identification to confirm the CI looks right.",
       "D": "Extension sections can use it too, but it is not limited to them."
     },
     "references": [
@@ -2512,11 +2512,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Baseline edits are overwritten on upgrade."
+        "text": "NDL cannot be edited at all"
       },
       {
         "id": "B",
-        "text": "NDL cannot be edited at all"
+        "text": "It disables the MID Server"
       },
       {
         "id": "C",
@@ -2524,17 +2524,17 @@
       },
       {
         "id": "D",
-        "text": "It disables the MID Server"
+        "text": "Baseline edits are overwritten on upgrade."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Baseline patterns are managed content; hand-editing their NDL means an upgrade or Store update can overwrite your changes. The upgrade-safe path is an Extension Section, which layers your logic on top of the untouched baseline.",
     "distractor_notes": {
-      "B": "Patterns are editable in the designer — but baseline edits aren't upgrade-safe.",
-      "C": "Editing doesn't delete the pattern.",
-      "D": "Pattern edits have nothing to do with disabling the MID Server."
+      "A": "Patterns are editable in the designer — but baseline edits aren't upgrade-safe.",
+      "B": "Pattern edits have nothing to do with disabling the MID Server.",
+      "C": "Editing doesn't delete the pattern."
     },
     "references": [
       {
@@ -2568,21 +2568,21 @@
       },
       {
         "id": "C",
-        "text": "Skips failed steps automatically"
+        "text": "Adds step-by-step detail to the log."
       },
       {
         "id": "D",
-        "text": "Adds step-by-step detail to the log."
+        "text": "Skips failed steps automatically"
       }
     ],
     "correct": [
-      "D"
+      "C"
     ],
     "rationale": "Debug Mode is purely diagnostic: it enriches the log so you can see each step's inputs, outputs, and result. It does not change execution logic — it just makes what already happens visible so you can find where a pattern goes wrong.",
     "distractor_notes": {
       "A": "Publishing is a separate action from enabling debug logging.",
       "B": "Debug Mode doesn't reorder steps.",
-      "C": "It doesn't auto-skip failures; that's what preconditions are for."
+      "D": "It doesn't auto-skip failures; that's what preconditions are for."
     },
     "references": [
       {
@@ -2608,29 +2608,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A Process Classifier matches the process's command line or name"
+        "text": "A reconciliation rule selects the pattern"
       },
       {
         "id": "B",
-        "text": "The MID Server randomly assigns a pattern"
-      },
-      {
-        "id": "C",
         "text": "The CMDB Health dashboard schedules it"
       },
       {
+        "id": "C",
+        "text": "A Process Classifier matches the process's command line or name"
+      },
+      {
         "id": "D",
-        "text": "A reconciliation rule selects the pattern"
+        "text": "The MID Server randomly assigns a pattern"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Process Classifiers map a process signature (command line/process name) to the pattern that should handle it. When discovery sees a matching process, the classifier hands it to the right pattern — that's the bridge between 'found a process' and 'run this identification logic'.",
     "distractor_notes": {
-      "B": "Pattern selection is deterministic via classifiers, not random.",
-      "C": "CMDB Health surfaces quality issues; it doesn't dispatch patterns.",
-      "D": "Reconciliation rules govern attribute authority, not pattern selection."
+      "A": "Reconciliation rules govern attribute authority, not pattern selection.",
+      "B": "CMDB Health surfaces quality issues; it doesn't dispatch patterns.",
+      "D": "Pattern selection is deterministic via classifiers, not random."
     },
     "references": [
       {
@@ -2664,21 +2664,21 @@
       },
       {
         "id": "C",
-        "text": "Only the most recently published pattern"
+        "text": "Only patterns that support the entry point's type"
       },
       {
         "id": "D",
-        "text": "Only patterns that support the entry point's type"
+        "text": "Only the most recently published pattern"
       }
     ],
     "correct": [
-      "D"
+      "C"
     ],
     "rationale": "Entry points have a type (e.g., HTTP endpoint, generic host), and only patterns declared to support that type are tried. This keeps discovery efficient and correct — a web-endpoint entry point won't run database-only patterns.",
     "distractor_notes": {
       "A": "Running every pattern would be wasteful and error-prone; type-matching narrows it.",
       "B": "Selection is rule-based, not random.",
-      "C": "Recency doesn't determine eligibility — supported entry point type does."
+      "D": "Recency doesn't determine eligibility — supported entry point type does."
     },
     "references": [
       {
@@ -2704,29 +2704,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A dependency relationship such as Depends on::Used by"
-      },
-      {
-        "id": "B",
         "text": "A Member of::Contains cluster relationship only"
       },
       {
+        "id": "B",
+        "text": "A Hosted on::Runs on relationship only"
+      },
+      {
         "id": "C",
-        "text": "No relationship — it only updates attributes"
+        "text": "A dependency relationship such as Depends on::Used by"
       },
       {
         "id": "D",
-        "text": "A Hosted on::Runs on relationship only"
+        "text": "No relationship — it only updates attributes"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Connection sections build the dependency edges of the service map — typically Depends on/Used by between a consumer CI and the downstream CI it relies on. Those edges are what make impact analysis and the service topology meaningful.",
     "distractor_notes": {
-      "B": "Cluster membership is modeled separately; it isn't the general connection output.",
-      "C": "The whole point of a connection section is to create a relationship, not just attributes.",
-      "D": "Hosted on is a containment relationship usually established during identification/horizontal discovery, not the connection's primary output."
+      "A": "Cluster membership is modeled separately; it isn't the general connection output.",
+      "B": "Hosted on is a containment relationship usually established during identification/horizontal discovery, not the connection's primary output.",
+      "D": "The whole point of a connection section is to create a relationship, not just attributes."
     },
     "references": [
       {
@@ -2752,29 +2752,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A pattern being evaluated"
-      },
-      {
-        "id": "B",
         "text": "A published version number"
       },
       {
+        "id": "B",
+        "text": "A pattern being evaluated"
+      },
+      {
         "id": "C",
-        "text": "A probe sent to the MID Server"
+        "text": "A step inside a section"
       },
       {
         "id": "D",
-        "text": "A step inside a section"
+        "text": "A probe sent to the MID Server"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "The log uses single-letter markers: P = pattern, I = identification section, C = connection section, S = step. Seeing the 'P' lets you trace which pattern the engine entered before drilling into its sections and steps.",
     "distractor_notes": {
-      "B": "'P' is a node type, not a version number.",
-      "C": "Probes/payloads live in the ECC Queue, not as a 'P' node here.",
-      "D": "A step is marked 'S', not 'P'."
+      "A": "'P' is a node type, not a version number.",
+      "C": "A step is marked 'S', not 'P'.",
+      "D": "Probes/payloads live in the ECC Queue, not as a 'P' node here."
     },
     "references": [
       {
@@ -2800,29 +2800,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The step is a library, not a step"
-      },
-      {
-        "id": "B",
         "text": "The step belongs to an Identification Section"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "The step did not complete successfully"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "The step published the pattern"
+      },
+      {
+        "id": "D",
+        "text": "The step is a library, not a step"
       }
     ],
     "correct": [
-      "C"
+      "B"
     ],
     "rationale": "Color conveys outcome in the log: green steps succeeded, while a non-green (orange/red) step flags that it didn't complete as expected. That's your cue to expand it and see why the data or condition failed.",
     "distractor_notes": {
-      "A": "'S' marks a step regardless of color; color is about result, not type.",
-      "B": "Section membership is shown by the parent node (I or C), not the step's color.",
-      "D": "Steps don't publish patterns; color reflects success/failure."
+      "A": "Section membership is shown by the parent node (I or C), not the step's color.",
+      "C": "Steps don't publish patterns; color reflects success/failure.",
+      "D": "'S' marks a step regardless of color; color is about result, not type."
     },
     "references": [
       {
@@ -2848,11 +2848,11 @@
     "options": [
       {
         "id": "A",
-        "text": "(\\d+)"
+        "text": "localhost(\\d+)"
       },
       {
         "id": "B",
-        "text": "localhost(\\d+)"
+        "text": ":(\\d+)\\/"
       },
       {
         "id": "C",
@@ -2860,17 +2860,17 @@
       },
       {
         "id": "D",
-        "text": ":(\\d+)\\/"
+        "text": "(\\d+)"
       }
     ],
     "correct": [
-      "D"
+      "B"
     ],
     "rationale": "The port sits between the colon after the host and the slash before the path. :(\\d+)\\/ anchors on that colon and slash and captures the digits in between — 3306 — without grabbing other numbers in the string.",
     "distractor_notes": {
-      "A": "Bare (\\d+) would also match other digit runs (e.g., parts of the path or a numeric host).",
-      "B": "There's no digit immediately after 'localhost'; a colon separates them.",
-      "C": "(\\w+) is too broad and isn't anchored by the trailing slash to isolate the port."
+      "A": "There's no digit immediately after 'localhost'; a colon separates them.",
+      "C": "(\\w+) is too broad and isn't anchored by the trailing slash to isolate the port.",
+      "D": "Bare (\\d+) would also match other digit runs (e.g., parts of the path or a numeric host)."
     },
     "references": [
       {
@@ -2900,25 +2900,25 @@
       },
       {
         "id": "B",
-        "text": "Boundary connections leaving context."
+        "text": "Reconciliation conflict records."
       },
       {
         "id": "C",
-        "text": "Cluster heartbeat link records."
+        "text": "Boundary connections leaving context."
       },
       {
         "id": "D",
-        "text": "Reconciliation conflict records."
+        "text": "Cluster heartbeat link records."
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Dashed/boundary nodes mark where the map's discovered scope ends — the connection is known to leave toward something outside the current service. They keep the picture clean by acknowledging external dependencies without expanding into unrelated infrastructure.",
     "distractor_notes": {
       "A": "Credential vault is a storage concept, not a map node.",
-      "C": "Cluster links are drawn within a cluster grouping, not as boundary exits.",
-      "D": "Reconciliation conflicts are CMDB data issues, not map edge markers."
+      "B": "Reconciliation conflicts are CMDB data issues, not map edge markers.",
+      "D": "Cluster links are drawn within a cluster grouping, not as boundary exits."
     },
     "references": [
       {
@@ -2944,7 +2944,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Lower the CMDB Health threshold"
+        "text": "Disable IRE during the test"
       },
       {
         "id": "B",
@@ -2956,7 +2956,7 @@
       },
       {
         "id": "D",
-        "text": "Disable IRE during the test"
+        "text": "Lower the CMDB Health threshold"
       }
     ],
     "correct": [
@@ -2964,9 +2964,9 @@
     ],
     "rationale": "Targeted iteration beats blanket rediscovery. Running the pattern in debug against one host and reading the log shows exactly which steps ran, what they returned, and where it failed — fast feedback without touching the rest of the environment.",
     "distractor_notes": {
-      "A": "Health thresholds don't help you test pattern logic.",
+      "A": "Disabling IRE removes the guardrails and corrupts your test results.",
       "B": "Rediscovering a subnet is slow and changes far more than the one pattern you're testing.",
-      "D": "Disabling IRE removes the guardrails and corrupts your test results."
+      "D": "Health thresholds don't help you test pattern logic."
     },
     "references": [
       {
@@ -2992,7 +2992,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Get Registry Key"
+        "text": "Create Connection"
       },
       {
         "id": "B",
@@ -3000,7 +3000,7 @@
       },
       {
         "id": "C",
-        "text": "Create Connection"
+        "text": "Get Registry Key"
       },
       {
         "id": "D",
@@ -3008,12 +3008,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Get Registry Key fetches a value from the Windows registry — useful for reading install paths, versions, or service configuration that an app records there. The returned value feeds identification or connection logic just like process or file data.",
     "distractor_notes": {
+      "A": "Create Connection builds relationships; it doesn't read the registry.",
       "B": "Parse URL works on URL strings, not the registry.",
-      "C": "Create Connection builds relationships; it doesn't read the registry.",
       "D": "Get Process lists processes, not registry values."
     },
     "references": [
@@ -3040,15 +3040,15 @@
     "options": [
       {
         "id": "A",
-        "text": "List specific sections before broader ones."
-      },
-      {
-        "id": "B",
         "text": "Sections run alphabetically by name"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Order has no effect; all sections always run"
+      },
+      {
+        "id": "C",
+        "text": "List specific sections before broader ones."
       },
       {
         "id": "D",
@@ -3056,12 +3056,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Since the first successful section ends identification, you put the most specific logic first. If a broad section matched first, it could classify the CI too generically before the precise section ever ran. Order is a deliberate design lever.",
     "distractor_notes": {
-      "B": "Execution follows the listed order, not alphabetical names.",
-      "C": "Identification stops at the first success, so order absolutely matters.",
+      "A": "Execution follows the listed order, not alphabetical names.",
+      "B": "Identification stops at the first success, so order absolutely matters.",
       "D": "First success wins, not the last."
     },
     "references": [
@@ -3092,15 +3092,15 @@
       },
       {
         "id": "B",
-        "text": "Identification failed for the app server"
+        "text": "Connection Sections stop after the first success, so the second never runs"
       },
       {
         "id": "C",
-        "text": "The MID Server can only create one connection per run"
+        "text": "Identification failed for the app server"
       },
       {
         "id": "D",
-        "text": "Connection Sections stop after the first success, so the second never runs"
+        "text": "The MID Server can only create one connection per run"
       }
     ],
     "correct": [
@@ -3108,9 +3108,9 @@
     ],
     "rationale": "Connection Sections all run, so a missing second link means that section's steps didn't produce a connection — most often the second database's connection string wasn't parsed (different config location/format). The log will show that section's step failing.",
     "distractor_notes": {
-      "B": "If identification failed, the app server itself wouldn't be on the map.",
-      "C": "The MID Server can return many connections in one run; there's no one-per-run limit.",
-      "D": "Connection Sections do NOT stop at first success — that's identification behavior."
+      "B": "Connection Sections do NOT stop at first success — that's identification behavior.",
+      "C": "If identification failed, the app server itself wouldn't be on the map.",
+      "D": "The MID Server can return many connections in one run; there's no one-per-run limit."
     },
     "references": [
       {
@@ -3184,29 +3184,29 @@
     "options": [
       {
         "id": "A",
-        "text": "No — variables never cross sections"
-      },
-      {
-        "id": "B",
         "text": "Only if Debug Mode is enabled"
       },
       {
+        "id": "B",
+        "text": "Only if the variable is published to a global scope"
+      },
+      {
         "id": "C",
-        "text": "Yes — Identification Section variables are available."
+        "text": "No — variables never cross sections"
       },
       {
         "id": "D",
-        "text": "Only if the variable is published to a global scope"
+        "text": "Yes — Identification Section variables are available."
       }
     ],
     "correct": [
-      "C"
+      "D"
     ],
     "rationale": "Within one pattern, identification-stage variables flow forward into that pattern's connection logic. This is by design: identification often captures the paths and endpoints the connection steps then use to find dependencies.",
     "distractor_notes": {
-      "A": "Variables do carry between sections of the same pattern — just not across different patterns.",
-      "B": "Debug Mode only adds logging; it doesn't change variable scope.",
-      "D": "There's no global publish for pattern variables; scope is the pattern itself."
+      "A": "Debug Mode only adds logging; it doesn't change variable scope.",
+      "B": "There's no global publish for pattern variables; scope is the pattern itself.",
+      "C": "Variables do carry between sections of the same pattern — just not across different patterns."
     },
     "references": [
       {
@@ -3232,29 +3232,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The output of a command run on the target"
-      },
-      {
-        "id": "B",
-        "text": "Only the ECC Queue payload headers"
-      },
-      {
-        "id": "C",
         "text": "Only registry keys"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Only static files pre-uploaded to the instance"
+      },
+      {
+        "id": "C",
+        "text": "Only the ECC Queue payload headers"
+      },
+      {
+        "id": "D",
+        "text": "The output of a command run on the target"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Parse File works on any text content the pattern has captured — including command output and config/log text, not just files literally on disk. That flexibility is why it's the workhorse for turning raw command results into usable attributes.",
     "distractor_notes": {
-      "B": "It parses content, not just ECC headers.",
-      "C": "Registry values are read by Get Registry Key; Parse File handles text content broadly.",
-      "D": "It isn't limited to pre-uploaded files; live command output is the common case."
+      "A": "Registry values are read by Get Registry Key; Parse File handles text content broadly.",
+      "B": "It isn't limited to pre-uploaded files; live command output is the common case.",
+      "C": "It parses content, not just ECC headers."
     },
     "references": [
       {
@@ -3280,7 +3280,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Patterns replace the need for identifiers entirely"
+        "text": "The pattern gathers attributes"
       },
       {
         "id": "B",
@@ -3292,17 +3292,17 @@
       },
       {
         "id": "D",
-        "text": "The pattern gathers attributes"
+        "text": "Patterns replace the need for identifiers entirely"
       }
     ],
     "correct": [
-      "D"
+      "A"
     ],
     "rationale": "Division of labor: the pattern's job is to collect the right attributes; the IRE identifier's job is to use those attributes (its criterion attributes) to resolve identity — update the existing CI or insert a new one. Both are needed and they work together.",
     "distractor_notes": {
-      "A": "Patterns don't replace IRE; all data still goes through identification.",
       "B": "It's reversed — the pattern collects, the identifier matches.",
-      "C": "They're distinct constructs — collection vs. identity resolution."
+      "C": "They're distinct constructs — collection vs. identity resolution.",
+      "D": "Patterns don't replace IRE; all data still goes through identification."
     },
     "references": [
       {
@@ -3336,11 +3336,11 @@
       },
       {
         "id": "C",
-        "text": "Deletes CIs that have null attributes"
+        "text": "Forces every criterion attribute to be non-null"
       },
       {
         "id": "D",
-        "text": "Forces every criterion attribute to be non-null"
+        "text": "Deletes CIs that have null attributes"
       }
     ],
     "correct": [
@@ -3349,8 +3349,8 @@
     "rationale": "'Allow null attribute' relaxes matching so a missing criterion value doesn't automatically fail identification. It's used when a source can't always supply every attribute but you still want a reliable match on the ones it does provide.",
     "distractor_notes": {
       "A": "Parent fallback is the separate 'Allow fallback to parent's rules' option.",
-      "C": "It changes matching behavior, not lifecycle/deletion.",
-      "D": "It does the opposite — it permits nulls rather than forbidding them."
+      "C": "It does the opposite — it permits nulls rather than forbidding them.",
+      "D": "It changes matching behavior, not lifecycle/deletion."
     },
     "references": [
       {
@@ -3376,29 +3376,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The CI can only be identified together with a parent CI"
+        "text": "The identifier disables reconciliation"
       },
       {
         "id": "B",
-        "text": "The CI can be identified by its own attributes, without needing a related"
-      },
-      {
-        "id": "C",
         "text": "The identifier ignores all criterion attributes"
       },
       {
+        "id": "C",
+        "text": "The CI can be identified by its own attributes, without needing a related"
+      },
+      {
         "id": "D",
-        "text": "The identifier disables reconciliation"
+        "text": "The CI can only be identified together with a parent CI"
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "An independent identifier resolves a CI on its own attributes (e.g., a server by serial number). The opposite — a dependent identifier — needs a qualifying related CI (e.g., a database identified only in the context of its host).",
     "distractor_notes": {
-      "A": "That describes a dependent identifier, the opposite of independent.",
-      "C": "Independent identifiers still use criterion attributes — they just don't need a parent context.",
-      "D": "Independence is about identity context, not toggling reconciliation."
+      "A": "Independence is about identity context, not toggling reconciliation.",
+      "B": "Independent identifiers still use criterion attributes — they just don't need a parent context.",
+      "D": "That describes a dependent identifier, the opposite of independent."
     },
     "references": [
       {
@@ -3424,15 +3424,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Only after the MID Server is restarted"
-      },
-      {
-        "id": "B",
         "text": "Only after a full instance upgrade"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "On the next discovery run that invokes the pattern"
+      },
+      {
+        "id": "C",
+        "text": "Only after the MID Server is restarted"
       },
       {
         "id": "D",
@@ -3440,12 +3440,12 @@
       }
     ],
     "correct": [
-      "C"
+      "B"
     ],
     "rationale": "Publishing makes the new version active so the next run that triggers the pattern uses it. Discoveries already in progress finish on the version they started with; you don't need a MID Server restart or an upgrade for the change to take effect going forward.",
     "distractor_notes": {
-      "A": "A MID Server restart isn't required to pick up a published pattern.",
-      "B": "Pattern publishing is independent of platform upgrades.",
+      "A": "Pattern publishing is independent of platform upgrades.",
+      "C": "A MID Server restart isn't required to pick up a published pattern.",
       "D": "In-flight runs continue on the version they began with; the change applies to subsequent runs."
     },
     "references": [
@@ -3480,11 +3480,11 @@
       },
       {
         "id": "C",
-        "text": "The CMDB Health dashboard"
+        "text": "An incident record"
       },
       {
         "id": "D",
-        "text": "An incident record"
+        "text": "The CMDB Health dashboard"
       }
     ],
     "correct": [
@@ -3493,8 +3493,8 @@
     "rationale": "Top-down Service Mapping begins at an entry point — the access point like a URL or load balancer — and traverses connections downward to discover each tier. The entry point defines where the map starts.",
     "distractor_notes": {
       "B": "Mapping is directed from the entry point, not a random server.",
-      "C": "The health dashboard measures quality; it isn't a mapping starting point.",
-      "D": "An incident is a ticket, not a mapping entry point."
+      "C": "An incident is a ticket, not a mapping entry point.",
+      "D": "The health dashboard measures quality; it isn't a mapping starting point."
     },
     "references": [
       {
@@ -3520,7 +3520,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Create a pattern from the generic application."
+        "text": "Ignore it; generic applications can't be improved"
       },
       {
         "id": "B",
@@ -3528,7 +3528,7 @@
       },
       {
         "id": "C",
-        "text": "Ignore it; generic applications can't be improved"
+        "text": "Create a pattern from the generic application."
       },
       {
         "id": "D",
@@ -3536,12 +3536,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "When Service Mapping can't identify an app, it records a generic application. You can create a pattern from that generic application so future mapping identifies it specifically and continues traversal.",
     "distractor_notes": {
+      "A": "Generic applications are exactly what you improve by creating patterns.",
       "B": "Deleting the service loses the map; the fix is to build a pattern.",
-      "C": "Generic applications are exactly what you improve by creating patterns.",
       "D": "Disabling the MID Server stops discovery entirely."
     },
     "references": [
@@ -3572,15 +3572,15 @@
       },
       {
         "id": "B",
-        "text": "An identification section"
+        "text": "A UI policy"
       },
       {
         "id": "C",
-        "text": "A reconciliation rule"
+        "text": "An identification section"
       },
       {
         "id": "D",
-        "text": "A UI policy"
+        "text": "A reconciliation rule"
       }
     ],
     "correct": [
@@ -3588,9 +3588,9 @@
     ],
     "rationale": "Connection sections find the outgoing connections from the current CI to the next tier, letting the map traverse further. Identification sections, by contrast, identify and populate the current CI.",
     "distractor_notes": {
-      "B": "Identification sections identify the current CI; they don't find the next connection.",
-      "C": "Reconciliation rules govern attribute authority in the CMDB, not pattern traversal.",
-      "D": "UI policies change form behavior."
+      "B": "UI policies change form behavior.",
+      "C": "Identification sections identify the current CI; they don't find the next connection.",
+      "D": "Reconciliation rules govern attribute authority in the CMDB, not pattern traversal."
     },
     "references": [
       {
@@ -3616,29 +3616,29 @@
     "options": [
       {
         "id": "A",
-        "text": "An identification section"
-      },
-      {
-        "id": "B",
-        "text": "A connection section"
-      },
-      {
-        "id": "C",
         "text": "A data policy"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "A watch list"
+      },
+      {
+        "id": "C",
+        "text": "A connection section"
+      },
+      {
+        "id": "D",
+        "text": "An identification section"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Identification sections identify the current CI and gather its attributes, so the CI is correctly recognized and populated. Connection sections then find what it connects to next.",
     "distractor_notes": {
-      "B": "Connection sections find the next CI, not identify the current one.",
-      "C": "Data policies enforce field rules, not pattern identification.",
-      "D": "Watch lists handle notifications."
+      "A": "Data policies enforce field rules, not pattern identification.",
+      "B": "Watch lists handle notifications.",
+      "C": "Connection sections find the next CI, not identify the current one."
     },
     "references": [
       {
@@ -3664,15 +3664,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Traffic-based connections"
+        "text": "A scheduled report"
       },
       {
         "id": "B",
-        "text": "A reconciliation rule"
+        "text": "Traffic-based connections"
       },
       {
         "id": "C",
-        "text": "A scheduled report"
+        "text": "A reconciliation rule"
       },
       {
         "id": "D",
@@ -3680,12 +3680,12 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Traffic-based connections use observed network traffic (for example, netstat data) to infer connections that pattern steps didn't find, helping complete the map where explicit pattern logic falls short.",
     "distractor_notes": {
-      "B": "Reconciliation rules manage attribute authority, not connection discovery.",
-      "C": "Reports measure data; they don't infer connections.",
+      "A": "Reports measure data; they don't infer connections.",
+      "C": "Reconciliation rules manage attribute authority, not connection discovery.",
       "D": "Coalesce matches import records."
     },
     "references": [
@@ -3712,7 +3712,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Add a manual connection (inclusion)."
+        "text": "Disable IRE"
       },
       {
         "id": "B",
@@ -3720,21 +3720,21 @@
       },
       {
         "id": "C",
-        "text": "Lower the CMDB health threshold"
+        "text": "Add a manual connection (inclusion)."
       },
       {
         "id": "D",
-        "text": "Disable IRE"
+        "text": "Lower the CMDB health threshold"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "When automatic methods miss a real dependency, implementers can add a manual connection (inclusion) so the map reflects reality. It's the documented fallback for hard-to-discover links.",
     "distractor_notes": {
+      "A": "Disabling IRE harms identification, not map completeness.",
       "B": "Restarting won't help if the connection is genuinely undiscoverable automatically.",
-      "C": "Health thresholds don't add map connections.",
-      "D": "Disabling IRE harms identification, not map completeness."
+      "D": "Health thresholds don't add map connections."
     },
     "references": [
       {
@@ -3760,29 +3760,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Debug mode in Pattern Designer"
-      },
-      {
-        "id": "B",
         "text": "The CMDB Health dashboard"
       },
       {
+        "id": "B",
+        "text": "Debug mode in Pattern Designer"
+      },
+      {
         "id": "C",
-        "text": "A UI policy"
+        "text": "A scheduled job"
       },
       {
         "id": "D",
-        "text": "A scheduled job"
+        "text": "A UI policy"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Pattern Designer's debug mode runs the pattern against a host and shows each operation's input/output, so you can pinpoint the failing step. It's the primary troubleshooting tool for pattern logic.",
     "distractor_notes": {
-      "B": "The health dashboard measures CMDB quality, not pattern execution.",
-      "C": "UI policies change form behavior.",
-      "D": "Scheduled jobs run on timers."
+      "A": "The health dashboard measures CMDB quality, not pattern execution.",
+      "C": "Scheduled jobs run on timers.",
+      "D": "UI policies change form behavior."
     },
     "references": [
       {
@@ -3808,11 +3808,11 @@
     "options": [
       {
         "id": "A",
-        "text": "A pattern variable"
+        "text": "A coalesce field"
       },
       {
         "id": "B",
-        "text": "A coalesce field"
+        "text": "A pattern variable"
       },
       {
         "id": "C",
@@ -3824,11 +3824,11 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Pattern variables hold values captured during pattern execution (such as a port or path) so later operations can reference them. They're how data flows between steps in a pattern.",
     "distractor_notes": {
-      "B": "Coalesce matches import records.",
+      "A": "Coalesce matches import records.",
       "C": "Watch lists handle notifications.",
       "D": "A system property is global config, not per-execution pattern data."
     },
@@ -3856,29 +3856,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Use an extension section to add your logic"
-      },
-      {
-        "id": "B",
-        "text": "Edit the base pattern's core steps directly"
-      },
-      {
-        "id": "C",
         "text": "Copy the whole pattern and abandon updates"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Disable the pattern"
+      },
+      {
+        "id": "C",
+        "text": "Use an extension section to add your logic"
+      },
+      {
+        "id": "D",
+        "text": "Edit the base pattern's core steps directly"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Extension sections let you add custom logic to a provided pattern while keeping it upgrade-safe, so you still benefit from vendor pattern updates. Editing core steps risks losing changes on update.",
     "distractor_notes": {
-      "B": "Editing core steps directly is fragile and can be overwritten by updates.",
-      "C": "Cloning and abandoning updates loses future improvements.",
-      "D": "Disabling the pattern removes the mapping entirely."
+      "A": "Cloning and abandoning updates loses future improvements.",
+      "B": "Disabling the pattern removes the mapping entirely.",
+      "D": "Editing core steps directly is fragile and can be overwritten by updates."
     },
     "references": [
       {
@@ -3904,29 +3904,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A service-centric dependency map."
-      },
-      {
-        "id": "B",
         "text": "They produce identical results"
       },
       {
+        "id": "B",
+        "text": "Discovery cannot populate the CMDB"
+      },
+      {
         "id": "C",
-        "text": "Service Mapping only finds printers"
+        "text": "A service-centric dependency map."
       },
       {
         "id": "D",
-        "text": "Discovery cannot populate the CMDB"
+        "text": "Service Mapping only finds printers"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Service Mapping is top-down and service-centric, tracing dependencies from an entry point to build a map of one service. Horizontal Discovery broadly inventories infrastructure. They complement each other.",
     "distractor_notes": {
-      "B": "They have different goals and outputs.",
-      "C": "Service Mapping maps services, not just printers.",
-      "D": "Discovery is a primary way to populate the CMDB."
+      "A": "They have different goals and outputs.",
+      "B": "Discovery is a primary way to populate the CMDB.",
+      "D": "Service Mapping maps services, not just printers."
     },
     "references": [
       {
@@ -3952,11 +3952,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Identification sections handle the current CI."
+        "text": "Connection sections find the next CIs."
       },
       {
         "id": "B",
-        "text": "Connection sections find the next CIs."
+        "text": "Both sections encrypt the CMDB"
       },
       {
         "id": "C",
@@ -3964,17 +3964,17 @@
       },
       {
         "id": "D",
-        "text": "Both sections encrypt the CMDB"
+        "text": "Identification sections handle the current CI."
       }
     ],
     "correct": [
       "A",
-      "B"
+      "D"
     ],
     "rationale": "Identification sections handle the current CI; connection sections traverse to the next. Together they drive the top-down map. Neither sends SLA emails or encrypts data.",
     "distractor_notes": {
-      "C": "SLA emails are part of service-level management.",
-      "D": "Encryption is a data-security feature, not pattern logic."
+      "B": "Encryption is a data-security feature, not pattern logic.",
+      "C": "SLA emails are part of service-level management."
     },
     "references": [
       {
@@ -4000,29 +4000,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Traffic-based connections"
-      },
-      {
-        "id": "B",
-        "text": "Manual connections (inclusions)"
-      },
-      {
-        "id": "C",
         "text": "Lowering CMDB health thresholds"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Disabling the MID Server"
+      },
+      {
+        "id": "C",
+        "text": "Traffic-based connections"
+      },
+      {
+        "id": "D",
+        "text": "Manual connections (inclusions)"
       }
     ],
     "correct": [
-      "A",
-      "B"
+      "C",
+      "D"
     ],
     "rationale": "Traffic-based connections infer links from observed traffic, and manual connections let you add known dependencies explicitly. Lowering thresholds or disabling the MID Server doesn't add real connections.",
     "distractor_notes": {
-      "C": "Health thresholds don't create map connections.",
-      "D": "Disabling the MID Server stops discovery."
+      "A": "Health thresholds don't create map connections.",
+      "B": "Disabling the MID Server stops discovery."
     },
     "references": [
       {

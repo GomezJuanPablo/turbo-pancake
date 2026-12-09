@@ -7,11 +7,11 @@
     "subdomain": "Application Scope",
     "difficulty": "recall",
     "type": "single_select",
-    "stem": "What is the primary purpose of Application Scope in ServiceNow?",
+    "stem": "When you create a custom application, what is the primary purpose of its Application Scope?",
     "options": [
       {
         "id": "A",
-        "text": "To control whether records appear in global search results."
+        "text": "To limit how many users can install a custom application."
       },
       {
         "id": "B",
@@ -19,7 +19,7 @@
       },
       {
         "id": "C",
-        "text": "To limit how many users can install a custom application."
+        "text": "To control whether records appear in global search results."
       },
       {
         "id": "D",
@@ -31,8 +31,8 @@
     ],
     "rationale": "Application Scope is a namespace boundary. It isolates the application's tables, scripts, UI, and other artifacts so they can't be casually modified by code or admins working outside the scope, and so the app can be packaged and moved as a unit.",
     "distractor_notes": {
-      "A": "Search visibility is controlled by ACLs and search configuration, not by Application Scope.",
-      "C": "Scope doesn't govern install/user counts — that's licensing and roles.",
+      "A": "Scope doesn't govern install/user counts — that's licensing and roles.",
+      "C": "Search visibility is controlled by ACLs and search configuration, not by Application Scope.",
       "D": "Time zones are user/system properties, not scope features."
     },
     "references": [
@@ -59,11 +59,11 @@
     "options": [
       {
         "id": "A",
-        "text": "The update succeeds — Global scope can always edit any scope's artifacts."
+        "text": "The update is blocked by default scope protection."
       },
       {
         "id": "B",
-        "text": "The update is blocked by default scope protection."
+        "text": "The update succeeds — Global scope can always edit any scope's artifacts."
       },
       {
         "id": "C",
@@ -75,11 +75,11 @@
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "By default, artifacts in a custom scope are protected from edits made from outside that scope. The developer needs to switch the active application context to sn_my_app before editing the Business Rule, or the owning app must explicitly allow access from other scopes.",
     "distractor_notes": {
-      "A": "Global isn't a superuser scope — scope protection applies to it like any other scope.",
+      "B": "Global isn't a superuser scope — scope protection applies to it like any other scope.",
       "C": "There's no silent-log behavior. The platform either allows or blocks the change.",
       "D": "Artifacts don't move scopes by themselves. Scope assignment is set at creation and changed deliberately."
     },
@@ -155,29 +155,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The team is fluent in Python and not in JavaScript."
-      },
-      {
-        "id": "B",
         "text": "The workflow needs approvals, SLAs, a self-service portal."
       },
       {
+        "id": "B",
+        "text": "The team is fluent in Python and not in JavaScript."
+      },
+      {
         "id": "C",
-        "text": "The expected user count is fewer than ten people."
+        "text": "The team prefers to avoid the Now Platform UI."
       },
       {
         "id": "D",
-        "text": "The team prefers to avoid the Now Platform UI."
+        "text": "The expected user count is fewer than ten people."
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "ServiceNow is a strong fit when the core needs (workflow, approvals, SLAs, portal, reporting) are already built into the platform and the app benefits from data that's already there. You reuse rather than rebuild, and you inherit security, audit, and lifecycle features.",
     "distractor_notes": {
-      "A": "Server-side scripting on ServiceNow is JavaScript-flavored. Language preference is a real concern, but it doesn't favor ServiceNow.",
-      "C": "A tiny user base doesn't favor building on ServiceNow — if anything, it argues for something simpler.",
-      "D": "Disliking the platform UI is a reason to NOT build on ServiceNow, not a reason to choose it."
+      "B": "Server-side scripting on ServiceNow is JavaScript-flavored. Language preference is a real concern, but it doesn't favor ServiceNow.",
+      "C": "Disliking the platform UI is a reason to NOT build on ServiceNow, not a reason to choose it.",
+      "D": "A tiny user base doesn't favor building on ServiceNow — if anything, it argues for something simpler."
     },
     "references": [
       {
@@ -203,15 +203,15 @@
     "options": [
       {
         "id": "A",
-        "text": "The custom table copies the fields of Task at the moment of creation but is otherwise independent."
+        "text": "The custom table is rendered visually larger on forms."
       },
       {
         "id": "B",
-        "text": "The custom table inherits Task's fields, business rules."
+        "text": "The custom table copies the fields of Task at the moment of creation but is otherwise independent."
       },
       {
         "id": "C",
-        "text": "The custom table is rendered visually larger on forms."
+        "text": "The custom table inherits Task's fields, business rules."
       },
       {
         "id": "D",
@@ -219,12 +219,12 @@
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Table extension establishes a parent-child class relationship. The child inherits fields and platform behavior from the parent, and child records appear in queries against the parent. That's why extending Task gives you assignments, work notes, state, and other plumbing for free.",
     "distractor_notes": {
-      "A": "Extension is a live inheritance relationship, not a one-time copy.",
-      "C": "Extension has nothing to do with form size.",
+      "A": "Extension has nothing to do with form size.",
+      "B": "Extension is a live inheritance relationship, not a one-time copy.",
       "D": "Access is governed by ACLs, not by table extension."
     },
     "references": [
@@ -251,7 +251,7 @@
     "options": [
       {
         "id": "A",
-        "text": "User [sys_user] — because the request belongs to a user."
+        "text": "Configuration Item [cmdb_ci] — because the laptop is a CI."
       },
       {
         "id": "B",
@@ -259,7 +259,7 @@
       },
       {
         "id": "C",
-        "text": "Configuration Item [cmdb_ci] — because the laptop is a CI."
+        "text": "User [sys_user] — because the request belongs to a user."
       },
       {
         "id": "D",
@@ -271,8 +271,8 @@
     ],
     "rationale": "Task is the canonical base for work-tracking records in ServiceNow. Extending Task gives you assignment, state, work notes, SLA support, and approval plumbing without rebuilding any of it.",
     "distractor_notes": {
-      "A": "sys_user is the people table — extending it would model a kind of person, not a kind of request.",
-      "C": "cmdb_ci models the asset itself, not work being done with it. The laptop may be a CI referenced from the request, but the request isn't a CI.",
+      "A": "cmdb_ci models the asset itself, not work being done with it. The laptop may be a CI referenced from the request, but the request isn't a CI.",
+      "C": "sys_user is the people table — extending it would model a kind of person, not a kind of request.",
       "D": "kb_knowledge models articles, not requests."
     },
     "references": [
@@ -303,29 +303,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Only after the table has been created and at least one record exists."
+        "text": "Only during instance upgrade windows."
       },
       {
         "id": "B",
-        "text": "Only at the moment of table creation."
-      },
-      {
-        "id": "C",
         "text": "Any time, by editing the table's parent field."
       },
       {
+        "id": "C",
+        "text": "Only after the table has been created and at least one record exists."
+      },
+      {
         "id": "D",
-        "text": "Only during instance upgrade windows."
+        "text": "Only at the moment of table creation."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Table extension is set at creation. After a table exists, you cannot re-parent it — the inheritance relationship is part of how the table is built. Plan the data model before you click Create.",
     "distractor_notes": {
-      "A": "Records have nothing to do with whether extension can be added.",
-      "C": "The parent table is not a freely editable field — extension is locked in at creation.",
-      "D": "Upgrade windows don't change what fields you can edit on a custom table."
+      "A": "Upgrade windows don't change what fields you can edit on a custom table.",
+      "B": "The parent table is not a freely editable field — extension is locked in at creation.",
+      "C": "Records have nothing to do with whether extension can be added."
     },
     "references": [
       {
@@ -351,11 +351,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Modules contain Application Menus."
+        "text": "Application Menus are only visible to admins; Modules are visible to everyone."
       },
       {
         "id": "B",
-        "text": "An Application Menu groups one or more Modules."
+        "text": "Modules contain Application Menus."
       },
       {
         "id": "C",
@@ -363,17 +363,17 @@
       },
       {
         "id": "D",
-        "text": "Application Menus are only visible to admins; Modules are visible to everyone."
+        "text": "An Application Menu groups one or more Modules."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "An Application Menu is the collapsible header (the app's name) in the navigator. Modules are the indented entries beneath it. Click a Module to open the page it points to — typically a list of records or a form, but it can also link to a URL, report, or another resource.",
     "distractor_notes": {
-      "A": "It's the other way around — menus contain modules, not the reverse.",
-      "C": "They're distinct record types with distinct purposes.",
-      "D": "Visibility is governed by roles on each menu and module independently, not by which is which."
+      "A": "Visibility is governed by roles on each menu and module independently, not by which is which.",
+      "B": "It's the other way around — menus contain modules, not the reverse.",
+      "C": "They're distinct record types with distinct purposes."
     },
     "references": [
       {
@@ -399,29 +399,29 @@
     "options": [
       {
         "id": "A",
-        "text": "URL (from Arguments:) pointing to an external site."
-      },
-      {
-        "id": "B",
-        "text": "List of Records, table = loaner request, filter state=open."
-      },
-      {
-        "id": "C",
         "text": "Single Record — modules of this type always open the same single record."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Separator — separators run filtered queries on the current table."
+      },
+      {
+        "id": "C",
+        "text": "URL (from Arguments:) pointing to an external site."
+      },
+      {
+        "id": "D",
+        "text": "List of Records, table = loaner request, filter state=open."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "The List of Records module type opens a filtered list view of a specified table. The filter is supplied via the module's Arguments (or Filter) field, which is a standard encoded query like state=open.",
     "distractor_notes": {
-      "A": "URL modules open an external link — they don't show a table list.",
-      "C": "Single Record opens one fixed record by sys_id, not a filtered list.",
-      "D": "Separators are visual dividers in the navigator. They don't run queries."
+      "A": "Single Record opens one fixed record by sys_id, not a filtered list.",
+      "B": "Separators are visual dividers in the navigator. They don't run queries.",
+      "C": "URL modules open an external link — they don't show a table list."
     },
     "references": [
       {
@@ -447,29 +447,29 @@
     "options": [
       {
         "id": "A",
-        "text": "It stores user preferences for each installed application."
-      },
-      {
-        "id": "B",
-        "text": "It defines the application's metadata."
-      },
-      {
-        "id": "C",
         "text": "It is a runtime cache of recently executed scripts."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "It is only created when the application is published to the ServiceNow Store."
+      },
+      {
+        "id": "C",
+        "text": "It defines the application's metadata."
+      },
+      {
+        "id": "D",
+        "text": "It stores user preferences for each installed application."
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "The Custom Application record (sys_app) is the manifest for the application. It holds the scope, name, version, dependencies, and links to all artifacts. It's how the platform knows which tables, scripts, and UI elements belong to the app for the purposes of deployment, update sets, and store packaging.",
     "distractor_notes": {
-      "A": "User preferences are stored on different platform tables, not on sys_app.",
-      "C": "There's no 'recently executed scripts' cache exposed as a record.",
-      "D": "The sys_app record is created when the application is created, well before any store interaction."
+      "A": "There's no 'recently executed scripts' cache exposed as a record.",
+      "B": "The sys_app record is created when the application is created, well before any store interaction.",
+      "D": "User preferences are stored on different platform tables, not on sys_app."
     },
     "references": [
       {
@@ -495,29 +495,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Export the app to Xcode and Android Studio and rebuild it for each platform."
-      },
-      {
-        "id": "B",
-        "text": "Design mobile experiences using Mobile App Builder / Studio inside the platform."
-      },
-      {
-        "id": "C",
         "text": "Email the app's URL to users so they can open it in a mobile browser."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Mobile is only available for ServiceNow-built apps; custom apps cannot have a mobile experience."
+      },
+      {
+        "id": "C",
+        "text": "Export the app to Xcode and Android Studio and rebuild it for each platform."
+      },
+      {
+        "id": "D",
+        "text": "Design mobile experiences using Mobile App Builder / Studio inside the platform."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Mobile App Builder (integrated into ServiceNow Studio in Zurich) lets developers configure mobile screens declaratively. The Now Mobile app on iOS and Android renders those configurations — no native code required, and updates ship the moment they're published.",
     "distractor_notes": {
-      "A": "ServiceNow apps don't get exported and rebuilt in Xcode. The Now Mobile shell renders configured experiences dynamically.",
-      "C": "Emailing a URL falls back to the responsive web UI — that's not the same as a true mobile experience.",
-      "D": "Custom apps absolutely can have mobile experiences — that's a core CAD use case."
+      "A": "Emailing a URL falls back to the responsive web UI — that's not the same as a true mobile experience.",
+      "B": "Custom apps absolutely can have mobile experiences — that's a core CAD use case.",
+      "C": "ServiceNow apps don't get exported and rebuilt in Xcode. The Now Mobile shell renders configured experiences dynamically."
     },
     "references": [
       {
@@ -543,15 +543,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Studio (the classic IDE) — because all custom apps must be built there."
-      },
-      {
-        "id": "B",
         "text": "App Engine Studio — a guided low-code/no-code experience."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "System Definition → Scripts Background — the recommended starting point for new apps."
+      },
+      {
+        "id": "C",
+        "text": "Studio (the classic IDE) — because all custom apps must be built there."
       },
       {
         "id": "D",
@@ -559,12 +559,12 @@
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "App Engine Studio is ServiceNow's low-code app builder. It walks a citizen developer through tables, UI, automation, and roles without requiring deep scripting knowledge. Pro-code developers can still drop into Studio for advanced work.",
     "distractor_notes": {
-      "A": "Studio (the classic IDE) is for pro-code developers. Citizen developers shouldn't start there.",
-      "C": "Scripts Background is a quick-execute window for ad-hoc scripts, not an app-building tool.",
+      "B": "Scripts Background is a quick-execute window for ad-hoc scripts, not an app-building tool.",
+      "C": "Studio (the classic IDE) is for pro-code developers. Citizen developers shouldn't start there.",
       "D": "Performance Analytics is for KPI and trend analysis, not app development."
     },
     "references": [
@@ -591,29 +591,29 @@
     "options": [
       {
         "id": "A",
-        "text": "It locks an application so it can't be edited during business hours."
-      },
-      {
-        "id": "B",
         "text": "Captures customizations so they can move between instances."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "It schedules automatic backups of the database."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "It is a database table that stores user passwords."
+      },
+      {
+        "id": "D",
+        "text": "It locks an application so it can't be edited during business hours."
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Update Sets are the platform's mechanism for capturing changes (records, scripts, configurations) on one instance and migrating them to another. That's how customizations flow from dev to test to prod without manual recreation.",
     "distractor_notes": {
-      "A": "Update Sets don't lock anything. They're a record of changes, not a write-locking mechanism.",
-      "C": "Backups are managed separately by ServiceNow operations, not via Update Sets.",
-      "D": "Update Sets have nothing to do with credentials."
+      "B": "Backups are managed separately by ServiceNow operations, not via Update Sets.",
+      "C": "Update Sets have nothing to do with credentials.",
+      "D": "Update Sets don't lock anything. They're a record of changes, not a write-locking mechanism."
     },
     "references": [
       {
@@ -639,29 +639,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Nothing can be done — changes in Default are permanently lost."
-      },
-      {
-        "id": "B",
-        "text": "Create a new Update Set, then on each modified record use 'Add to Update Set'."
-      },
-      {
-        "id": "C",
         "text": "Re-import the Dev database into Test directly, bypassing Update Sets."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Customizations in Default are automatically promoted — no action needed."
+      },
+      {
+        "id": "C",
+        "text": "Nothing can be done — changes in Default are permanently lost."
+      },
+      {
+        "id": "D",
+        "text": "Create a new Update Set, then on each modified record use 'Add to Update Set'."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Changes that landed in Default aren't lost, but Default itself shouldn't be transported. The fix is to create a real Update Set and move the relevant captured records into it (or rebuild the changes there), then complete and export.",
     "distractor_notes": {
-      "A": "The changes are recorded — they're just in the wrong set. Not lost, just inconvenient.",
-      "C": "Direct database imports between instances aren't a supported developer workflow on the Now Platform.",
-      "D": "Default is explicitly not transportable. Nothing is auto-promoted."
+      "A": "Direct database imports between instances aren't a supported developer workflow on the Now Platform.",
+      "B": "Default is explicitly not transportable. Nothing is auto-promoted.",
+      "C": "The changes are recorded — they're just in the wrong set. Not lost, just inconvenient."
     },
     "references": [
       {
@@ -691,29 +691,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Complete on source → Retrieve on target → Preview on target → Commit on target."
-      },
-      {
-        "id": "B",
         "text": "Commit on source → Retrieve on target → Complete on target."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Preview on source → Complete on target → Commit on source."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Retrieve on source → Commit on target → Preview on source."
+      },
+      {
+        "id": "D",
+        "text": "Complete on source → Retrieve on target → Preview on target → Commit on target."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "The pipeline is: mark Complete on the source so it stops accepting changes, Retrieve it on the target (which loads it as a Remote Update Set), Preview to see what it will change and resolve any errors, then Commit to apply.",
     "distractor_notes": {
-      "B": "Commit happens on the target, not the source. The source uses Complete.",
-      "C": "Preview is a target-side step, after retrieving. The order doesn't make sense as written.",
-      "D": "Retrieve is target-side; this sequence is jumbled."
+      "A": "Commit happens on the target, not the source. The source uses Complete.",
+      "B": "Preview is a target-side step, after retrieving. The order doesn't make sense as written.",
+      "C": "Retrieve is target-side; this sequence is jumbled."
     },
     "references": [
       {
@@ -743,29 +743,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Grant the admin role to every user of sn_loaner — that bypasses scope restrictions."
-      },
-      {
-        "id": "B",
         "text": "Configure a cross-scope access privilege."
       },
       {
+        "id": "B",
+        "text": "Duplicate the cmdb_ci_computer table into sn_loaner so the app doesn't need cross-scope access."
+      },
+      {
         "id": "C",
-        "text": "Move sn_loaner into the Global scope so it no longer has cross-scope restrictions."
+        "text": "Grant the admin role to every user of sn_loaner — that bypasses scope restrictions."
       },
       {
         "id": "D",
-        "text": "Duplicate the cmdb_ci_computer table into sn_loaner so the app doesn't need cross-scope access."
+        "text": "Move sn_loaner into the Global scope so it no longer has cross-scope restrictions."
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Cross-scope access privileges are the supported mechanism for narrowing access to exactly what an app needs from another scope. You allow the specific read on the specific resource and leave everything else denied.",
     "distractor_notes": {
-      "A": "Handing out admin is wildly more privilege than required. The whole point of scope is to avoid this.",
-      "C": "Moving to Global gives up scope protection entirely. It also doesn't actually grant any access — Global has its own restrictions for other scopes' artifacts.",
-      "D": "Duplicating the CMDB into a custom scope creates a parallel, stale dataset. That's a maintenance disaster, not a design choice."
+      "B": "Duplicating the CMDB into a custom scope creates a parallel, stale dataset. That's a maintenance disaster, not a design choice.",
+      "C": "Handing out admin is wildly more privilege than required. The whole point of scope is to avoid this.",
+      "D": "Moving to Global gives up scope protection entirely. It also doesn't actually grant any access — Global has its own restrictions for other scopes' artifacts."
     },
     "references": [
       {
@@ -792,7 +792,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Extend Task — every record in the system should extend Task."
+        "text": "Don't create a table — store vendors as choice list values."
       },
       {
         "id": "B",
@@ -800,11 +800,11 @@
       },
       {
         "id": "C",
-        "text": "Extend Knowledge Base — vendors are documentation."
+        "text": "Extend Task — every record in the system should extend Task."
       },
       {
         "id": "D",
-        "text": "Don't create a table — store vendors as choice list values."
+        "text": "Extend Knowledge Base — vendors are documentation."
       }
     ],
     "correct": [
@@ -812,9 +812,9 @@
     ],
     "rationale": "Vendor isn't work. It's a master-data entity that other tables reference. A new base (no-parent) table is the right shape, and the other tables get a Reference field pointing to the Vendor table.",
     "distractor_notes": {
-      "A": "Task is for work-tracking records. Vendors aren't tasks — extending Task would give them assignment, state, and SLA fields that don't apply.",
-      "C": "Knowledge is for articles, not for entities like vendors.",
-      "D": "Choice lists are for small, slow-changing enumerations (priority, state). Vendors have many attributes and grow over time — a real table is required."
+      "A": "Choice lists are for small, slow-changing enumerations (priority, state). Vendors have many attributes and grow over time — a real table is required.",
+      "C": "Task is for work-tracking records. Vendors aren't tasks — extending Task would give them assignment, state, and SLA fields that don't apply.",
+      "D": "Knowledge is for articles, not for entities like vendors."
     },
     "references": [
       {
@@ -845,29 +845,29 @@
     "options": [
       {
         "id": "A",
-        "text": "String field"
+        "text": "URL field"
       },
       {
         "id": "B",
-        "text": "Choice field"
-      },
-      {
-        "id": "C",
         "text": "Reference field"
       },
       {
+        "id": "C",
+        "text": "Choice field"
+      },
+      {
         "id": "D",
-        "text": "URL field"
+        "text": "String field"
       }
     ],
     "correct": [
-      "C"
+      "B"
     ],
     "rationale": "Reference fields create a foreign-key link to another table's records. A Reference to sys_user lets the form show the user's name, supports type-ahead lookup, and follows referential integrity if the user is deleted.",
     "distractor_notes": {
-      "A": "A String stores plain text — no link to a user record, no integrity, no lookup.",
-      "B": "Choice fields are for short closed lists of options, not for tens of thousands of users.",
-      "D": "URL is for storing web addresses, not user references."
+      "A": "URL is for storing web addresses, not user references.",
+      "C": "Choice fields are for short closed lists of options, not for tens of thousands of users.",
+      "D": "A String stores plain text — no link to a user record, no integrity, no lookup."
     },
     "references": [
       {
@@ -893,29 +893,29 @@
     "options": [
       {
         "id": "A",
-        "text": "ServiceNow ignores role restrictions on Modules — they're for menus only."
+        "text": "The instance is in maintenance mode and ignores roles temporarily."
       },
       {
         "id": "B",
-        "text": "The user's browser is cached; clearing cache will fix it."
+        "text": "ServiceNow ignores role restrictions on Modules — they're for menus only."
       },
       {
         "id": "C",
-        "text": "The role was set on the Module's Application Menu."
+        "text": "The user's browser is cached; clearing cache will fix it."
       },
       {
         "id": "D",
-        "text": "The instance is in maintenance mode and ignores roles temporarily."
+        "text": "The role was set on the Module's Application Menu."
       }
     ],
     "correct": [
-      "C"
+      "D"
     ],
     "rationale": "Both Application Menus and Modules can carry role restrictions, and they're enforced independently. If a developer sets the role in the wrong place — or only on the menu, not the module — visibility will not behave as expected. Confirm the role is set on the specific record being controlled.",
     "distractor_notes": {
-      "A": "Role restrictions absolutely apply to Modules.",
-      "B": "Browser cache won't make a role show a module to a user who doesn't have the role. Server-side checks render the menu.",
-      "D": "Maintenance mode doesn't ignore roles. This isn't a thing."
+      "A": "Maintenance mode doesn't ignore roles. This isn't a thing.",
+      "B": "Role restrictions absolutely apply to Modules.",
+      "C": "Browser cache won't make a role show a module to a user who doesn't have the role. Server-side checks render the menu."
     },
     "references": [
       {
@@ -946,7 +946,7 @@
       },
       {
         "id": "B",
-        "text": "Anyone with admin role can edit, regardless of scope."
+        "text": "The table contents are encrypted at rest."
       },
       {
         "id": "C",
@@ -954,7 +954,7 @@
       },
       {
         "id": "D",
-        "text": "The table contents are encrypted at rest."
+        "text": "Anyone with admin role can edit, regardless of scope."
       }
     ],
     "correct": [
@@ -962,9 +962,9 @@
     ],
     "rationale": "'This application scope' is the most restrictive Application Access setting for a table. It locks routine access to scripts running in the owning scope. Other scopes have to be granted explicit cross-scope privileges.",
     "distractor_notes": {
-      "B": "Admin role doesn't bypass scope rules. Scope is a separate axis from role.",
+      "B": "Encryption is configured elsewhere and is independent of scope settings.",
       "C": "Mobile visibility has nothing to do with Application Access.",
-      "D": "Encryption is configured elsewhere and is independent of scope settings."
+      "D": "Admin role doesn't bypass scope rules. Scope is a separate axis from role."
     },
     "references": [
       {
@@ -990,29 +990,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Nothing — version changes are purely cosmetic."
+        "text": "Restart the instance to clear the cache."
       },
       {
         "id": "B",
-        "text": "Publish the app (to an Update Set or store) for install."
+        "text": "Nothing — version changes are purely cosmetic."
       },
       {
         "id": "C",
-        "text": "Delete the Update Sets associated with the previous version."
+        "text": "Publish the app (to an Update Set or store) for install."
       },
       {
         "id": "D",
-        "text": "Restart the instance to clear the cache."
+        "text": "Delete the Update Sets associated with the previous version."
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Bumping the version is the metadata change; the deployable artifact comes from publishing. Publishing to an Update Set captures the app and its components so the new version can be retrieved and committed on the target instance.",
     "distractor_notes": {
-      "A": "Version numbers drive install/upgrade behavior on the target — they're not cosmetic.",
-      "C": "Deleting old Update Sets erases history without producing the new artifact. Don't do this.",
-      "D": "Customers don't restart shared instances. Cache flushing is rarely the answer."
+      "A": "Customers don't restart shared instances. Cache flushing is rarely the answer.",
+      "B": "Version numbers drive install/upgrade behavior on the target — they're not cosmetic.",
+      "D": "Deleting old Update Sets erases history without producing the new artifact. Don't do this."
     },
     "references": [
       {
@@ -1046,25 +1046,25 @@
       },
       {
         "id": "B",
-        "text": "Single Record"
-      },
-      {
-        "id": "C",
         "text": "URL (from Arguments:)"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Database Reorganize"
+      },
+      {
+        "id": "D",
+        "text": "Single Record"
       }
     ],
     "correct": [
-      "D"
+      "C"
     ],
     "rationale": "Modules support a fixed catalogue of Link Types: List of Records, New Record, Single Record, URL (from Arguments), Separator, HTML Editor, Map Page, Survey, Timeline Page, Homepage, and others. 'Database Reorganize' is not a Module type — it's not a thing.",
     "distractor_notes": {
       "A": "List of Records is a standard module type.",
-      "B": "Single Record is a standard module type.",
-      "C": "URL (from Arguments) is a standard module type, used for external links."
+      "B": "URL (from Arguments) is a standard module type, used for external links.",
+      "D": "Single Record is a standard module type."
     },
     "references": [
       {
@@ -1089,29 +1089,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Build it on ServiceNow — anything can be built on the Now Platform."
-      },
-      {
-        "id": "B",
         "text": "Decline the use case for ServiceNow."
       },
       {
+        "id": "B",
+        "text": "Build it on ServiceNow — anything can be built on the Now Platform."
+      },
+      {
         "id": "C",
-        "text": "Build it as a Service Portal — Service Portal is designed for high-traffic anonymous public marketing."
+        "text": "Move the entire ServiceNow instance behind a CDN."
       },
       {
         "id": "D",
-        "text": "Move the entire ServiceNow instance behind a CDN."
+        "text": "Build it as a Service Portal — Service Portal is designed for high-traffic anonymous public marketing."
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Knowing what NOT to build on the platform is a real CAD skill. Public marketing sites are outside the typical use case for ServiceNow. Keep the platform for workflow, data, and authenticated experiences — and integrate with marketing tools rather than replicate them.",
     "distractor_notes": {
-      "A": "'Anything can be built' is technically possible but not a reasonable design recommendation.",
-      "C": "Service Portal serves authenticated workflows well. It's not built for public marketing SEO and design demands.",
-      "D": "A CDN in front of the instance doesn't change the fact that the workload is wrong for the platform."
+      "B": "'Anything can be built' is technically possible but not a reasonable design recommendation.",
+      "C": "A CDN in front of the instance doesn't change the fact that the workload is wrong for the platform.",
+      "D": "Service Portal serves authenticated workflows well. It's not built for public marketing SEO and design demands."
     },
     "references": [
       {
@@ -1141,25 +1141,25 @@
       },
       {
         "id": "B",
-        "text": "On sn_inventory, grant sn_loaner cross-scope access."
+        "text": "Run the call from a Scripts Background window — that ignores scope rules."
       },
       {
         "id": "C",
-        "text": "Disable application scope on the instance."
+        "text": "On sn_inventory, grant sn_loaner cross-scope access."
       },
       {
         "id": "D",
-        "text": "Run the call from a Scripts Background window — that ignores scope rules."
+        "text": "Disable application scope on the instance."
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Cross-scope access privilege records on the resource-owning scope are how you grant the caller (sn_loaner) permission to use a specific artifact (LaptopUtils). The owning app stays the source of truth for what it shares.",
     "distractor_notes": {
       "A": "Moving an artifact out of its scope to dodge security checks is the wrong instinct. Use the privilege model.",
-      "C": "Application scope can't be disabled — it's foundational to the platform.",
-      "D": "Scripts Background also enforces scope rules. There is no scope-ignoring backdoor."
+      "B": "Scripts Background also enforces scope rules. There is no scope-ignoring backdoor.",
+      "D": "Application scope can't be disabled — it's foundational to the platform."
     },
     "references": [
       {
@@ -1185,29 +1185,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Edit the table's parent field to remove the Task parent."
+        "text": "Switch the instance into 'restructure mode' to allow re-parenting."
       },
       {
         "id": "B",
-        "text": "Table extension is set at creation and cannot be changed."
-      },
-      {
-        "id": "C",
         "text": "Delete every record and try again — extension automatically resets when the table is empty."
       },
       {
+        "id": "C",
+        "text": "Table extension is set at creation and cannot be changed."
+      },
+      {
         "id": "D",
-        "text": "Switch the instance into 'restructure mode' to allow re-parenting."
+        "text": "Edit the table's parent field to remove the Task parent."
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Once a table is created with a parent, that lineage is permanent on the platform. The repair is a data migration to a correctly-shaped new table, then deprecate the old one. Painful, but the platform's mechanism is intentional — it prevents subtle data-integrity bugs from re-parenting.",
     "distractor_notes": {
-      "A": "The parent isn't a freely editable field. Extension is locked at creation.",
-      "C": "Deletion doesn't reset extension. The table definition still carries the parent.",
-      "D": "No such mode exists. Plan the data model up front so this doesn't happen."
+      "A": "No such mode exists. Plan the data model up front so this doesn't happen.",
+      "B": "Deletion doesn't reset extension. The table definition still carries the parent.",
+      "D": "The parent isn't a freely editable field. Extension is locked at creation."
     },
     "references": [
       {
@@ -1242,7 +1242,7 @@
       },
       {
         "id": "B",
-        "text": "Records flagged with unresolved errors may be skipped or applied incorrectly."
+        "text": "ServiceNow Support will be automatically paged."
       },
       {
         "id": "C",
@@ -1250,17 +1250,17 @@
       },
       {
         "id": "D",
-        "text": "ServiceNow Support will be automatically paged."
+        "text": "Records flagged with unresolved errors may be skipped or applied incorrectly."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Preview errors are the platform's way of warning that a remote change can't be cleanly applied (e.g., conflict with a local customization, missing dependency). Committing past them risks subtle, partial, or incorrect application of the set. Resolve errors first.",
     "distractor_notes": {
       "A": "Preview errors are not advisory — they affect what gets applied.",
-      "C": "Instances don't refuse to start over an Update Set commit.",
-      "D": "Support pagers don't fire from commit errors."
+      "B": "Support pagers don't fire from commit errors.",
+      "C": "Instances don't refuse to start over an Update Set commit."
     },
     "references": [
       {
@@ -1287,29 +1287,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Global scope artifacts are NOT prefixed with a scope identifier."
+        "text": "Records in Global cannot be referenced from custom scopes."
       },
       {
         "id": "B",
-        "text": "The Global scope cannot contain Business Rules."
-      },
-      {
-        "id": "C",
         "text": "Global scope is identical to admin role."
       },
       {
+        "id": "C",
+        "text": "The Global scope cannot contain Business Rules."
+      },
+      {
         "id": "D",
-        "text": "Records in Global cannot be referenced from custom scopes."
+        "text": "Global scope artifacts are NOT prefixed with a scope identifier."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Global is the default scope that pre-existed Application Scope. Baseline platform artifacts live there, and Global-scope records don't carry the x_<vendor>_<app>_ prefix that custom scopes get.",
     "distractor_notes": {
-      "B": "Global absolutely contains Business Rules. It's where most of the platform's baseline rules live.",
-      "C": "Scope is a namespace; admin is a role. They're independent.",
-      "D": "Custom scopes routinely reference Global tables (sys_user, task, cmdb_ci) — Global is the most-referenced scope on the platform."
+      "A": "Custom scopes routinely reference Global tables (sys_user, task, cmdb_ci) — Global is the most-referenced scope on the platform.",
+      "B": "Scope is a namespace; admin is a role. They're independent.",
+      "C": "Global absolutely contains Business Rules. It's where most of the platform's baseline rules live."
     },
     "references": [
       {
@@ -1335,11 +1335,11 @@
     "options": [
       {
         "id": "A",
-        "text": "The Dictionary (sys_dictionary) table."
+        "text": "The Choice (sys_choice) table."
       },
       {
         "id": "B",
-        "text": "The Choice (sys_choice) table."
+        "text": "The Dictionary (sys_dictionary) table."
       },
       {
         "id": "C",
@@ -1351,11 +1351,11 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "The Dictionary table is the platform's metadata catalogue. Every field on every table has a sys_dictionary record describing its shape. This is how the platform renders forms, runs queries, and enforces typing.",
     "distractor_notes": {
-      "B": "sys_choice stores the option values for choice-type fields. It's downstream of dictionary entries.",
+      "A": "sys_choice stores the option values for choice-type fields. It's downstream of dictionary entries.",
       "C": "sys_security_acl stores access control rules, not field metadata.",
       "D": "sys_user holds user accounts. It's a table, not a metadata catalogue."
     },
@@ -1383,11 +1383,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Reference (to a new States table) — most flexible."
+        "text": "Choice — a small fixed set stored in sys_choice."
       },
       {
         "id": "B",
-        "text": "Choice — a small fixed set stored in sys_choice."
+        "text": "Reference (to a new States table) — most flexible."
       },
       {
         "id": "C",
@@ -1399,11 +1399,11 @@
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Choice is the right shape for a fixed, small set of options that change rarely. It enforces valid values, supports translated labels, and works seamlessly with state-related platform features.",
     "distractor_notes": {
-      "A": "A Reference table is overkill for a five-value enum — and harder to localize and harder for workflow tooling to consume.",
+      "B": "A Reference table is overkill for a five-value enum — and harder to localize and harder for workflow tooling to consume.",
       "C": "String allows free-text entry — typos, casing differences, and untranslatable values. Don't use String for closed enums.",
       "D": "URL is the wrong type."
     },
@@ -1435,25 +1435,25 @@
       },
       {
         "id": "B",
-        "text": "The prefix used in the application's scope identifier."
+        "text": "The license key for paid apps."
       },
       {
         "id": "C",
-        "text": "The order in which the application appears in the navigator."
+        "text": "The prefix used in the application's scope identifier."
       },
       {
         "id": "D",
-        "text": "The license key for paid apps."
+        "text": "The order in which the application appears in the navigator."
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Vendor Prefix is the namespace anchor. Combined with the app's short name, it produces the scope identifier (x_<vendor>_<app>_) that prefixes every artifact the app creates. Choosing a stable vendor prefix early avoids painful renames later.",
     "distractor_notes": {
       "A": "Has nothing to do with vendor records on data tables.",
-      "C": "Navigator order is controlled by Application Menu order, not by the vendor prefix.",
-      "D": "Licensing is separate from scope identification."
+      "B": "Licensing is separate from scope identification.",
+      "D": "Navigator order is controlled by Application Menu order, not by the vendor prefix."
     },
     "references": [
       {
@@ -1483,15 +1483,15 @@
       },
       {
         "id": "B",
-        "text": "An admin's ability to bypass all field validations."
-      },
-      {
-        "id": "C",
         "text": "A way to translate field labels at runtime."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "A property that disables the Dictionary entirely."
+      },
+      {
+        "id": "D",
+        "text": "An admin's ability to bypass all field validations."
       }
     ],
     "correct": [
@@ -1499,9 +1499,9 @@
     ],
     "rationale": "Dictionary Overrides let a child table specialize attributes (mandatory, default value, etc.) of an inherited field without touching the parent. That's how, for example, a custom Task child can require a field that's optional on Task itself.",
     "distractor_notes": {
-      "B": "There's no admin 'skip validation' switch — validations are enforced by the platform.",
-      "C": "Translation lives in language and choice records, not dictionary overrides.",
-      "D": "The Dictionary can't be disabled — it's the platform's metadata backbone."
+      "B": "Translation lives in language and choice records, not dictionary overrides.",
+      "C": "The Dictionary can't be disabled — it's the platform's metadata backbone.",
+      "D": "There's no admin 'skip validation' switch — validations are enforced by the platform."
     },
     "references": [
       {
@@ -1527,7 +1527,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Whether the module is Active and whether the user's role matches both the Module and."
+        "text": "Whether the development instance is older than 30 days."
       },
       {
         "id": "B",
@@ -1535,21 +1535,21 @@
       },
       {
         "id": "C",
-        "text": "Whether the user installed the ServiceNow mobile app."
+        "text": "Whether the module is Active and whether the user's role matches both the Module and."
       },
       {
         "id": "D",
-        "text": "Whether the development instance is older than 30 days."
+        "text": "Whether the user installed the ServiceNow mobile app."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Two common causes: the Module wasn't marked Active, or the visibility role doesn't match what the user actually has (and remember, both the menu and the module can carry role restrictions). Confirm Active = true and that the role on both records is satisfied.",
     "distractor_notes": {
+      "A": "Instance age has nothing to do with module visibility.",
       "B": "There's no per-module activation fee.",
-      "C": "Modules are visible in the desktop Application Navigator regardless of mobile install.",
-      "D": "Instance age has nothing to do with module visibility."
+      "D": "Modules are visible in the desktop Application Navigator regardless of mobile install."
     },
     "references": [
       {
@@ -1579,11 +1579,11 @@
       },
       {
         "id": "B",
-        "text": "Store the accessories as a comma-separated string on the Loaner Request record."
+        "text": "Create a Loaner Accessory child table with a Reference field pointing back to the Loaner Request."
       },
       {
         "id": "C",
-        "text": "Create a Loaner Accessory child table with a Reference field pointing back to the Loaner Request."
+        "text": "Store the accessories as a comma-separated string on the Loaner Request record."
       },
       {
         "id": "D",
@@ -1591,12 +1591,12 @@
       }
     ],
     "correct": [
-      "C"
+      "B"
     ],
     "rationale": "One-to-many relationships are modeled with a related table that holds a Reference back to the parent. The parent form shows them via a Related List. That's how you preserve each accessory's attributes, allow zero-to-many cardinality, and keep the data normalized.",
     "distractor_notes": {
       "A": "Fixed-width column patterns (accessory_1..10) cap cardinality and make queries painful.",
-      "B": "Comma-separated strings throw away structure — you can't filter, report, or attach attributes per accessory.",
+      "C": "Comma-separated strings throw away structure — you can't filter, report, or attach attributes per accessory.",
       "D": "Duplicating the parent breaks the meaning of the record and creates referential confusion."
     },
     "references": [
@@ -1628,29 +1628,29 @@
     "options": [
       {
         "id": "A",
-        "text": "It tracks the open work items assigned to the app's developer."
-      },
-      {
-        "id": "B",
-        "text": "Records other apps or plugins this app requires."
-      },
-      {
-        "id": "C",
         "text": "It logs every user who has opened the app."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "It contains the app's billing history."
+      },
+      {
+        "id": "C",
+        "text": "It tracks the open work items assigned to the app's developer."
+      },
+      {
+        "id": "D",
+        "text": "Records other apps or plugins this app requires."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Dependencies declare which other apps/plugins the app needs at install time. The platform uses this to refuse install (or warn) when the target instance is missing a dependency, and to install missing plugins as part of the app's installation.",
     "distractor_notes": {
-      "A": "App dependencies are about software, not assignments.",
-      "C": "Usage logs are stored elsewhere on the platform.",
-      "D": "Billing is not part of the sys_app record."
+      "A": "Usage logs are stored elsewhere on the platform.",
+      "B": "Billing is not part of the sys_app record.",
+      "C": "App dependencies are about software, not assignments."
     },
     "references": [
       {
@@ -1680,7 +1680,7 @@
       },
       {
         "id": "B",
-        "text": "Open the Custom Application record."
+        "text": "Filter the sys_user table by application."
       },
       {
         "id": "C",
@@ -1688,17 +1688,17 @@
       },
       {
         "id": "D",
-        "text": "Filter the sys_user table by application."
+        "text": "Open the Custom Application record."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "The sys_app record is the app's manifest. Open it and you get a structured view of every artifact (and every dependency) the app contains. That's the canonical inventory.",
     "distractor_notes": {
       "A": "Global text search is too broad and won't reliably surface every artifact.",
-      "C": "Audit logs show changes, not the current artifact inventory.",
-      "D": "sys_user is the people table — irrelevant to app inventory."
+      "B": "sys_user is the people table — irrelevant to app inventory.",
+      "C": "Audit logs show changes, not the current artifact inventory."
     },
     "references": [
       {
@@ -1724,11 +1724,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Build it as specified — performance concerns are the platform team's problem."
+        "text": "Build it on the global scope so it's faster."
       },
       {
         "id": "B",
-        "text": "Push back: 5-second telemetry will hurt instance performance."
+        "text": "Build it as specified — performance concerns are the platform team's problem."
       },
       {
         "id": "C",
@@ -1736,17 +1736,17 @@
       },
       {
         "id": "D",
-        "text": "Build it on the global scope so it's faster."
+        "text": "Push back: 5-second telemetry will hurt instance performance."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "High-frequency telemetry is not a Now-Platform-shaped workload. A CAD-level developer should recognize the mismatch and propose a split architecture: heavy ingest goes to a purpose-built store; ServiceNow holds aggregates, alerts, and workflow.",
     "distractor_notes": {
-      "A": "Shipping bad shape and blaming the platform team is not a defensible engineering decision.",
-      "C": "Disabling Business Rules and ACLs to chase throughput dismantles the platform's safety net. Don't.",
-      "D": "Scope doesn't change DB performance characteristics; this is a misconception."
+      "A": "Scope doesn't change DB performance characteristics; this is a misconception.",
+      "B": "Shipping bad shape and blaming the platform team is not a defensible engineering decision.",
+      "C": "Disabling Business Rules and ACLs to chase throughput dismantles the platform's safety net. Don't."
     },
     "references": [
       {
@@ -1773,15 +1773,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Extend the Task table."
-      },
-      {
-        "id": "B",
         "text": "A standalone table, no parent."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Extend the Knowledge table."
+      },
+      {
+        "id": "C",
+        "text": "Extend the Task table."
       },
       {
         "id": "D",
@@ -1789,12 +1789,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Work-type records extend Task to inherit number, state, assignment, and work notes, staying consistent with ITSM patterns. A standalone table would re-create all of that by hand.",
     "distractor_notes": {
-      "B": "A standalone table loses the inherited task fields and behavior.",
-      "C": "Knowledge is for articles, not work records.",
+      "A": "A standalone table loses the inherited task fields and behavior.",
+      "B": "Knowledge is for articles, not work records.",
       "D": "Choice values can't represent individual work records."
     },
     "references": [
@@ -1821,29 +1821,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Scope protects cross-scope changes."
+        "text": "Scoped apps hold no records."
       },
       {
         "id": "B",
-        "text": "They lack the itil role."
-      },
-      {
-        "id": "C",
         "text": "The instance is read-only."
       },
       {
+        "id": "C",
+        "text": "Scope protects cross-scope changes."
+      },
+      {
         "id": "D",
-        "text": "Scoped apps hold no records."
+        "text": "They lack the itil role."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Application scope isolates and protects each app's artifacts; cross-scope changes are restricted by default and governed by the target app's settings. It prevents accidental edits across apps.",
     "distractor_notes": {
-      "B": "This is a scope boundary, not a role issue.",
-      "C": "The instance isn't read-only here.",
-      "D": "Scoped apps do contain records; they're just protected."
+      "A": "Scoped apps do contain records; they're just protected.",
+      "B": "The instance isn't read-only here.",
+      "D": "This is a scope boundary, not a role issue."
     },
     "references": [
       {
@@ -1877,11 +1877,11 @@
       },
       {
         "id": "C",
-        "text": "String."
+        "text": "True/False."
       },
       {
         "id": "D",
-        "text": "True/False."
+        "text": "String."
       }
     ],
     "correct": [
@@ -1890,8 +1890,8 @@
     "rationale": "A Choice field stores a fixed small set of values (stored as integers with labels in sys_choice) shown as a dropdown. Reference points at records; String is free text.",
     "distractor_notes": {
       "B": "Reference links to records on another table, not a fixed list.",
-      "C": "String accepts any text, with no fixed set.",
-      "D": "True/False is a boolean, not a multi-value list."
+      "C": "True/False is a boolean, not a multi-value list.",
+      "D": "String accepts any text, with no fixed set."
     },
     "references": [
       {

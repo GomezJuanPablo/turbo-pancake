@@ -10,28 +10,28 @@
     "options": [
       {
         "id": "A",
-        "text": "Completeness"
-      },
-      {
-        "id": "B",
         "text": "Correctness"
       },
       {
+        "id": "B",
+        "text": "Staleness"
+      },
+      {
         "id": "C",
-        "text": "Compliance"
+        "text": "Completeness"
       },
       {
         "id": "D",
-        "text": "Staleness"
+        "text": "Compliance"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "distractor_notes": {
-      "B": "Correctness measures accuracy, such as duplicates and stale data, not whether fields are populated.",
-      "C": "Compliance measures conformance to CSDM standards.",
-      "D": "Staleness is a signal of data not being refreshed, a correctness concern."
+      "A": "Correctness measures accuracy, such as duplicates and stale data, not whether fields are populated.",
+      "B": "Staleness is a signal of data not being refreshed, a correctness concern.",
+      "D": "Compliance measures conformance to CSDM standards."
     },
     "rationale": "Completeness scores whether the attributes and relationships a CI is expected to have are actually populated.",
     "references": [
@@ -60,11 +60,11 @@
       },
       {
         "id": "C",
-        "text": "Compliance"
+        "text": "Coverage"
       },
       {
         "id": "D",
-        "text": "Coverage"
+        "text": "Compliance"
       }
     ],
     "correct": [
@@ -72,8 +72,8 @@
     ],
     "distractor_notes": {
       "B": "Completeness is about populated fields and relationships, not accuracy.",
-      "C": "Compliance is about CSDM conformance.",
-      "D": "Coverage is not one of the three core health KPIs."
+      "C": "Coverage is not one of the three core health KPIs.",
+      "D": "Compliance is about CSDM conformance."
     },
     "rationale": "Correctness measures the accuracy of CI data, so duplicates and stale records reduce the correctness score.",
     "references": [
@@ -94,28 +94,28 @@
     "options": [
       {
         "id": "A",
-        "text": "Compliance"
-      },
-      {
-        "id": "B",
-        "text": "Completeness"
-      },
-      {
-        "id": "C",
         "text": "Correctness"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Currency"
+      },
+      {
+        "id": "C",
+        "text": "Compliance"
+      },
+      {
+        "id": "D",
+        "text": "Completeness"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "distractor_notes": {
-      "B": "Completeness is about populated data.",
-      "C": "Correctness is about accuracy.",
-      "D": "Currency is not a defined CMDB Health KPI."
+      "A": "Correctness is about accuracy.",
+      "B": "Currency is not a defined CMDB Health KPI.",
+      "D": "Completeness is about populated data."
     },
     "rationale": "Compliance measures how well CIs follow the recommended CSDM classes and relationship structures.",
     "references": [
@@ -136,28 +136,28 @@
     "options": [
       {
         "id": "A",
-        "text": "Correctness, fixed with de-duplication tasks"
-      },
-      {
-        "id": "B",
-        "text": "Completeness, fixed by adding fields"
-      },
-      {
-        "id": "C",
         "text": "Compliance, fixed by reclassifying"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Staleness, fixed by waiting"
+      },
+      {
+        "id": "C",
+        "text": "Correctness, fixed with de-duplication tasks"
+      },
+      {
+        "id": "D",
+        "text": "Completeness, fixed by adding fields"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "distractor_notes": {
-      "B": "Adding fields addresses completeness, not duplicate records.",
-      "C": "Reclassifying changes class, it does not merge duplicates.",
-      "D": "Time does not resolve duplicate CIs."
+      "A": "Reclassifying changes class, it does not merge duplicates.",
+      "B": "Time does not resolve duplicate CIs.",
+      "D": "Adding fields addresses completeness, not duplicate records."
     },
     "rationale": "Duplicate CIs are a correctness problem; de-duplication tasks identify and merge or remove them.",
     "references": [
@@ -178,28 +178,28 @@
     "options": [
       {
         "id": "A",
-        "text": "Whether an incoming CI already exists"
-      },
-      {
-        "id": "B",
         "text": "Which source may update an attribute"
       },
       {
+        "id": "B",
+        "text": "The dashboard's layout"
+      },
+      {
         "id": "C",
-        "text": "The CI's install status value"
+        "text": "Whether an incoming CI already exists"
       },
       {
         "id": "D",
-        "text": "The dashboard's layout"
+        "text": "The CI's install status value"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "distractor_notes": {
-      "B": "That is the job of a reconciliation rule, not an identification rule.",
-      "C": "Install status is a field value, not set by identification rules.",
-      "D": "Dashboards are unrelated to IRE."
+      "A": "That is the job of a reconciliation rule, not an identification rule.",
+      "B": "Dashboards are unrelated to IRE.",
+      "D": "Install status is a field value, not set by identification rules."
     },
     "rationale": "Identification rules match incoming data against existing CIs to decide whether to update an existing CI or insert a new one.",
     "references": [
@@ -220,28 +220,28 @@
     "options": [
       {
         "id": "A",
-        "text": "Which data source may update an attribute"
-      },
-      {
-        "id": "B",
-        "text": "Whether two CIs are duplicates"
-      },
-      {
-        "id": "C",
         "text": "A table's number prefix"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "A form's field order"
+      },
+      {
+        "id": "C",
+        "text": "Which data source may update an attribute"
+      },
+      {
+        "id": "D",
+        "text": "Whether two CIs are duplicates"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "distractor_notes": {
-      "B": "Duplicate detection is identification, not reconciliation.",
-      "C": "Number prefixes are set in Number Maintenance.",
-      "D": "Field order is a form layout concern."
+      "A": "Number prefixes are set in Number Maintenance.",
+      "B": "Field order is a form layout concern.",
+      "D": "Duplicate detection is identification, not reconciliation."
     },
     "rationale": "Reconciliation rules govern which data source is authoritative to write a given attribute, preventing lower-priority sources from overwriting it.",
     "references": [
@@ -262,28 +262,28 @@
     "options": [
       {
         "id": "A",
-        "text": "Datasource precedence and reconciliation rules"
-      },
-      {
-        "id": "B",
         "text": "The most recent manual form edit"
       },
       {
+        "id": "B",
+        "text": "Alphabetical order of the sources"
+      },
+      {
         "id": "C",
-        "text": "The CI owner's role level"
+        "text": "Datasource precedence and reconciliation rules"
       },
       {
         "id": "D",
-        "text": "Alphabetical order of the sources"
+        "text": "The CI owner's role level"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "distractor_notes": {
-      "B": "Manual edits do not automatically win across sources in IRE.",
-      "C": "Roles do not determine attribute precedence.",
-      "D": "Sources are not ranked alphabetically."
+      "A": "Manual edits do not automatically win across sources in IRE.",
+      "B": "Sources are not ranked alphabetically.",
+      "D": "Roles do not determine attribute precedence."
     },
     "rationale": "Reconciliation rules and datasource precedence determine which source's value is authoritative when sources conflict.",
     "references": [
@@ -304,7 +304,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Data Certification"
+        "text": "A UI Policy"
       },
       {
         "id": "B",
@@ -312,20 +312,20 @@
       },
       {
         "id": "C",
-        "text": "A UI Policy"
+        "text": "Number Maintenance"
       },
       {
         "id": "D",
-        "text": "Number Maintenance"
+        "text": "Data Certification"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "distractor_notes": {
+      "A": "UI Policies control form fields.",
       "B": "Query Builder finds CIs but does not run attestation.",
-      "C": "UI Policies control form fields.",
-      "D": "Number Maintenance defines record numbering."
+      "C": "Number Maintenance defines record numbering."
     },
     "rationale": "Data Certification schedules reviews where owners confirm or correct CI data, with follow-on remediation for failures.",
     "references": [
@@ -346,7 +346,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The CMDB Data Manager"
+        "text": "A catalog item"
       },
       {
         "id": "B",
@@ -354,7 +354,7 @@
       },
       {
         "id": "C",
-        "text": "A catalog item"
+        "text": "The CMDB Data Manager"
       },
       {
         "id": "D",
@@ -362,11 +362,11 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "distractor_notes": {
+      "A": "A catalog item requests services.",
       "B": "A MID Server executes discovery and integrations; it is not an owner role.",
-      "C": "A catalog item requests services.",
       "D": "A schedule runs jobs, it is not accountable for quality."
     },
     "rationale": "The CMDB Data Manager role owns CMDB data quality and governance across the platform.",
@@ -388,7 +388,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Required attributes or relationships are unpopulated"
+        "text": "The class name is long"
       },
       {
         "id": "B",
@@ -396,20 +396,20 @@
       },
       {
         "id": "C",
-        "text": "The active theme is wrong"
+        "text": "Required attributes or relationships are unpopulated"
       },
       {
         "id": "D",
-        "text": "The class name is long"
+        "text": "The active theme is wrong"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "distractor_notes": {
+      "A": "Class name length does not affect data completeness.",
       "B": "Role counts do not affect completeness scores.",
-      "C": "Themes are cosmetic and unrelated.",
-      "D": "Class name length does not affect data completeness."
+      "D": "Themes are cosmetic and unrelated."
     },
     "rationale": "Low completeness means CIs in that class are missing attributes or relationships the model expects to be populated.",
     "references": [
@@ -430,15 +430,15 @@
     "options": [
       {
         "id": "A",
-        "text": "A reconciliation rule for that attribute"
-      },
-      {
-        "id": "B",
         "text": "A UI Policy on the form"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "A new form view"
+      },
+      {
+        "id": "C",
+        "text": "A reconciliation rule for that attribute"
       },
       {
         "id": "D",
@@ -446,11 +446,11 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "distractor_notes": {
-      "B": "UI Policies affect the form, not which source writes data.",
-      "C": "Form views change layout, not write precedence.",
+      "A": "UI Policies affect the form, not which source writes data.",
+      "B": "Form views change layout, not write precedence.",
       "D": "Number Maintenance is about record numbering."
     },
     "rationale": "A reconciliation rule restricts which data source may update a specific attribute, blocking unauthorized sources.",
@@ -472,28 +472,28 @@
     "options": [
       {
         "id": "A",
-        "text": "A console to manage CMDB health, data, and remediation"
+        "text": "A hardware purchasing catalog"
       },
       {
         "id": "B",
-        "text": "A page to design forms"
-      },
-      {
-        "id": "C",
         "text": "A theme switcher"
       },
       {
+        "id": "C",
+        "text": "A console to manage CMDB health, data, and remediation"
+      },
+      {
         "id": "D",
-        "text": "A hardware purchasing catalog"
+        "text": "A page to design forms"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "distractor_notes": {
-      "B": "Form design is done in the Form Designer.",
-      "C": "Themes are unrelated to CMDB management.",
-      "D": "CMDB Workspace does not purchase hardware."
+      "A": "CMDB Workspace does not purchase hardware.",
+      "B": "Themes are unrelated to CMDB management.",
+      "D": "Form design is done in the Form Designer."
     },
     "rationale": "CMDB Workspace is an administrative console for monitoring health, managing data, and driving remediation.",
     "references": [
@@ -514,11 +514,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Rediscover or refresh the CIs on a schedule"
+        "text": "Add more sections to the form"
       },
       {
         "id": "B",
-        "text": "Add more sections to the form"
+        "text": "Grant admin to all users"
       },
       {
         "id": "C",
@@ -526,16 +526,16 @@
       },
       {
         "id": "D",
-        "text": "Grant admin to all users"
+        "text": "Rediscover or refresh the CIs on a schedule"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "distractor_notes": {
-      "B": "Form sections do not refresh data.",
-      "C": "Renaming a class does not update CI data.",
-      "D": "Granting admin broadly is a security risk and does not refresh CIs."
+      "A": "Form sections do not refresh data.",
+      "B": "Granting admin broadly is a security risk and does not refresh CIs.",
+      "C": "Renaming a class does not update CI data."
     },
     "rationale": "Staleness is resolved by rediscovering or refreshing CIs so their data reflects current reality.",
     "references": [
@@ -556,28 +556,28 @@
     "options": [
       {
         "id": "A",
-        "text": "CMDB Query Builder"
-      },
-      {
-        "id": "B",
         "text": "Number Maintenance"
       },
       {
+        "id": "B",
+        "text": "Update Sets"
+      },
+      {
         "id": "C",
-        "text": "Form Designer"
+        "text": "CMDB Query Builder"
       },
       {
         "id": "D",
-        "text": "Update Sets"
+        "text": "Form Designer"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "distractor_notes": {
-      "B": "Number Maintenance defines record numbering.",
-      "C": "Form Designer arranges form fields.",
-      "D": "Update Sets move configuration between instances."
+      "A": "Number Maintenance defines record numbering.",
+      "B": "Update Sets move configuration between instances.",
+      "D": "Form Designer arranges form fields."
     },
     "rationale": "CMDB Query Builder lets you visually query CIs and traverse their relationships across classes.",
     "references": [
@@ -598,28 +598,28 @@
     "options": [
       {
         "id": "A",
-        "text": "A CI and its related CIs, graphically"
-      },
-      {
-        "id": "B",
-        "text": "A list of assigned roles"
-      },
-      {
-        "id": "C",
         "text": "The import schedule"
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "A CI and its related CIs, graphically"
+      },
+      {
+        "id": "C",
         "text": "The theme palette"
+      },
+      {
+        "id": "D",
+        "text": "A list of assigned roles"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "distractor_notes": {
-      "B": "Roles are managed in user administration.",
-      "C": "Schedules are set on data sources or jobs.",
-      "D": "Themes are cosmetic."
+      "A": "Schedules are set on data sources or jobs.",
+      "C": "Themes are cosmetic.",
+      "D": "Roles are managed in user administration."
     },
     "rationale": "A dependency or business service map graphically shows a CI and the CIs related to it.",
     "references": [
@@ -640,28 +640,28 @@
     "options": [
       {
         "id": "A",
-        "text": "A CMDB group"
-      },
-      {
-        "id": "B",
-        "text": "A new table"
-      },
-      {
-        "id": "C",
         "text": "A UI Action"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "A data source"
+      },
+      {
+        "id": "C",
+        "text": "A CMDB group"
+      },
+      {
+        "id": "D",
+        "text": "A new table"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "distractor_notes": {
-      "B": "A new table is unnecessary and does not scope metrics.",
-      "C": "UI Actions add buttons, not CI scoping.",
-      "D": "Data sources define import origins."
+      "A": "UI Actions add buttons, not CI scoping.",
+      "B": "Data sources define import origins.",
+      "D": "A new table is unnecessary and does not scope metrics."
     },
     "rationale": "A CMDB group is a reusable set of CIs you can target with health metrics, certification, and remediation.",
     "references": [
@@ -682,28 +682,28 @@
     "options": [
       {
         "id": "A",
-        "text": "The 'Depends on' side relies on the 'Used by' side"
+        "text": "Both rely equally and identically"
       },
       {
         "id": "B",
-        "text": "Neither side relies on the other"
-      },
-      {
-        "id": "C",
         "text": "The 'Used by' side relies on the 'Depends on' side"
       },
       {
+        "id": "C",
+        "text": "Neither side relies on the other"
+      },
+      {
         "id": "D",
-        "text": "Both rely equally and identically"
+        "text": "The 'Depends on' side relies on the 'Used by' side"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "distractor_notes": {
-      "B": "The relationship explicitly encodes a dependency.",
-      "C": "This reverses the meaning of the relationship.",
-      "D": "The relationship is directional, not symmetric."
+      "A": "The relationship is directional, not symmetric.",
+      "B": "This reverses the meaning of the relationship.",
+      "C": "The relationship explicitly encodes a dependency."
     },
     "rationale": "In Depends on :: Used by, the 'Depends on' CI requires the 'Used by' CI to function.",
     "references": [
@@ -724,28 +724,28 @@
     "options": [
       {
         "id": "A",
-        "text": "De-duplication tasks"
-      },
-      {
-        "id": "B",
         "text": "A form layout change"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Number Maintenance"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "A theme change"
+      },
+      {
+        "id": "D",
+        "text": "De-duplication tasks"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "distractor_notes": {
-      "B": "Form layout does not affect duplicate data.",
-      "C": "Numbering is unrelated to duplicates.",
-      "D": "Themes are cosmetic."
+      "A": "Form layout does not affect duplicate data.",
+      "B": "Numbering is unrelated to duplicates.",
+      "C": "Themes are cosmetic."
     },
     "rationale": "De-duplication tasks detect candidate duplicates and let you merge or remove them.",
     "references": [
@@ -766,28 +766,28 @@
     "options": [
       {
         "id": "A",
-        "text": "A dynamic CMDB group"
-      },
-      {
-        "id": "B",
         "text": "A one-time list export"
       },
       {
+        "id": "B",
+        "text": "A UI Policy"
+      },
+      {
         "id": "C",
-        "text": "A static report snapshot"
+        "text": "A dynamic CMDB group"
       },
       {
         "id": "D",
-        "text": "A UI Policy"
+        "text": "A static report snapshot"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "distractor_notes": {
-      "B": "An export is a point-in-time copy that does not update.",
-      "C": "A snapshot does not refresh membership.",
-      "D": "UI Policies control form fields."
+      "A": "An export is a point-in-time copy that does not update.",
+      "B": "UI Policies control form fields.",
+      "D": "A snapshot does not refresh membership."
     },
     "rationale": "A dynamic CMDB group derives its membership from a filter, so it updates as CIs change.",
     "references": [
@@ -808,15 +808,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Completeness, correctness, and compliance scores"
-      },
-      {
-        "id": "B",
         "text": "Catalog order volumes"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "MID Server logs"
+      },
+      {
+        "id": "C",
+        "text": "Completeness, correctness, and compliance scores"
       },
       {
         "id": "D",
@@ -824,11 +824,11 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "distractor_notes": {
-      "B": "Order volumes are a service catalog metric.",
-      "C": "MID Server logs are operational logs.",
+      "A": "Order volumes are a service catalog metric.",
+      "B": "MID Server logs are operational logs.",
       "D": "Themes are cosmetic."
     },
     "rationale": "The CMDB Health dashboard summarizes the completeness, correctness, and compliance of CMDB data.",
@@ -850,28 +850,28 @@
     "options": [
       {
         "id": "A",
-        "text": "Classification"
+        "text": "Identification"
       },
       {
         "id": "B",
-        "text": "Scanning"
-      },
-      {
-        "id": "C",
         "text": "Exploration"
       },
       {
+        "id": "C",
+        "text": "Classification"
+      },
+      {
         "id": "D",
-        "text": "Identification"
+        "text": "Scanning"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "distractor_notes": {
-      "B": "Scanning detects that a device is present and reachable.",
-      "C": "Exploration gathers detailed attributes after identification.",
-      "D": "Identification matches to an existing CI or creates one."
+      "A": "Identification matches to an existing CI or creates one.",
+      "B": "Exploration gathers detailed attributes after identification.",
+      "D": "Scanning detects that a device is present and reachable."
     },
     "rationale": "Discovery runs scanning, classification, identification, then exploration; classification determines the device or CI type.",
     "references": [
@@ -892,28 +892,28 @@
     "options": [
       {
         "id": "A",
-        "text": "Exploration"
-      },
-      {
-        "id": "B",
-        "text": "Scanning"
-      },
-      {
-        "id": "C",
         "text": "Classification"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Identification"
+      },
+      {
+        "id": "C",
+        "text": "Exploration"
+      },
+      {
+        "id": "D",
+        "text": "Scanning"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "distractor_notes": {
-      "B": "Scanning only detects active devices.",
-      "C": "Classification determines the type.",
-      "D": "Identification matches or creates the CI."
+      "A": "Classification determines the type.",
+      "B": "Identification matches or creates the CI.",
+      "D": "Scanning only detects active devices."
     },
     "rationale": "Exploration is the final Discovery phase, collecting detailed attributes and relationships for the identified CI.",
     "references": [
@@ -942,11 +942,11 @@
       },
       {
         "id": "C",
-        "text": "A UI Policy"
+        "text": "The service catalog"
       },
       {
         "id": "D",
-        "text": "The service catalog"
+        "text": "A UI Policy"
       }
     ],
     "correct": [
@@ -954,8 +954,8 @@
     ],
     "distractor_notes": {
       "B": "The browser renders the UI, it does not run discovery.",
-      "C": "UI Policies control form fields.",
-      "D": "The catalog requests services."
+      "C": "The catalog requests services.",
+      "D": "UI Policies control form fields."
     },
     "rationale": "The MID Server runs on the local network and executes Discovery probes and integration work on behalf of the instance.",
     "references": [
@@ -980,11 +980,11 @@
       },
       {
         "id": "B",
-        "text": "Manual data entry"
+        "text": "A UI Action"
       },
       {
         "id": "C",
-        "text": "A UI Action"
+        "text": "Manual data entry"
       },
       {
         "id": "D",
@@ -995,8 +995,8 @@
       "A"
     ],
     "distractor_notes": {
-      "B": "Manual entry does not scale and is error-prone.",
-      "C": "UI Actions add buttons, not integrations.",
+      "B": "UI Actions add buttons, not integrations.",
+      "C": "Manual entry does not scale and is error-prone.",
       "D": "Themes are cosmetic."
     },
     "rationale": "Service Graph Connectors are prebuilt, IRE-based integrations for loading third-party CI data into the CMDB.",
@@ -1018,28 +1018,28 @@
     "options": [
       {
         "id": "A",
-        "text": "The import set table"
-      },
-      {
-        "id": "B",
-        "text": "The target table"
-      },
-      {
-        "id": "C",
         "text": "The transform map"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "The data source"
+      },
+      {
+        "id": "C",
+        "text": "The import set table"
+      },
+      {
+        "id": "D",
+        "text": "The target table"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "distractor_notes": {
-      "B": "The target table is the final destination.",
-      "C": "The transform map maps staged rows to the target.",
-      "D": "The data source defines where data comes from."
+      "A": "The transform map maps staged rows to the target.",
+      "B": "The data source defines where data comes from.",
+      "D": "The target table is the final destination."
     },
     "rationale": "The import set table is a staging area that holds raw incoming rows until a transform map loads them.",
     "references": [
@@ -1060,28 +1060,28 @@
     "options": [
       {
         "id": "A",
-        "text": "IRE identification rules"
-      },
-      {
-        "id": "B",
         "text": "A larger MID Server"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "A new theme"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "More user roles"
+      },
+      {
+        "id": "D",
+        "text": "IRE identification rules"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "distractor_notes": {
-      "B": "MID Server size affects throughput, not matching.",
-      "C": "Themes are cosmetic.",
-      "D": "Roles control access, not identification."
+      "A": "MID Server size affects throughput, not matching.",
+      "B": "Themes are cosmetic.",
+      "C": "Roles control access, not identification."
     },
     "rationale": "IRE identification rules match incoming data to existing CIs so updates occur instead of duplicate inserts.",
     "references": [
@@ -1106,24 +1106,24 @@
       },
       {
         "id": "B",
-        "text": "Form Designer"
-      },
-      {
-        "id": "C",
         "text": "Number Maintenance"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Update Sets"
+      },
+      {
+        "id": "D",
+        "text": "Form Designer"
       }
     ],
     "correct": [
       "A"
     ],
     "distractor_notes": {
-      "B": "Form Designer builds form layouts.",
-      "C": "Number Maintenance defines numbering.",
-      "D": "Update Sets move configuration."
+      "B": "Number Maintenance defines numbering.",
+      "C": "Update Sets move configuration.",
+      "D": "Form Designer builds form layouts."
     },
     "rationale": "IntegrationHub ETL maps source data to CMDB classes and loads it through IRE for identification and reconciliation.",
     "references": [
@@ -1148,11 +1148,11 @@
       },
       {
         "id": "B",
-        "text": "task"
+        "text": "sys_user"
       },
       {
         "id": "C",
-        "text": "sys_user"
+        "text": "task"
       },
       {
         "id": "D",
@@ -1163,8 +1163,8 @@
       "A"
     ],
     "distractor_notes": {
-      "B": "task is the base for tasks like incidents, not CIs.",
-      "C": "sys_user stores users.",
+      "B": "sys_user stores users.",
+      "C": "task is the base for tasks like incidents, not CIs.",
       "D": "cmdb_rel_ci stores relationships, not CIs."
     },
     "rationale": "cmdb_ci is the root CI table; all specific CI classes extend it.",
@@ -1190,7 +1190,7 @@
       },
       {
         "id": "B",
-        "text": "cmdb_ci"
+        "text": "cmdb_ci_service"
       },
       {
         "id": "C",
@@ -1198,16 +1198,16 @@
       },
       {
         "id": "D",
-        "text": "cmdb_ci_service"
+        "text": "cmdb_ci"
       }
     ],
     "correct": [
       "A"
     ],
     "distractor_notes": {
-      "B": "cmdb_ci stores the CIs themselves.",
+      "B": "cmdb_ci_service stores service CIs.",
       "C": "sys_relationship defines relationship types, not CI links.",
-      "D": "cmdb_ci_service stores service CIs."
+      "D": "cmdb_ci stores the CIs themselves."
     },
     "rationale": "CI-to-CI relationships are stored in cmdb_rel_ci, linking a parent and child CI with a relationship type.",
     "references": [
@@ -1228,28 +1228,28 @@
     "options": [
       {
         "id": "A",
-        "text": "Reclassification"
-      },
-      {
-        "id": "B",
         "text": "Coalescing"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Transformation"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Certification"
+      },
+      {
+        "id": "D",
+        "text": "Reclassification"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "distractor_notes": {
-      "B": "Coalescing matches import rows to records.",
-      "C": "Transformation maps imported fields.",
-      "D": "Certification attests data accuracy."
+      "A": "Coalescing matches import rows to records.",
+      "B": "Transformation maps imported fields.",
+      "C": "Certification attests data accuracy."
     },
     "rationale": "Moving a CI to a different class (more specific, less specific, or a different branch) is reclassification.",
     "references": [
@@ -1270,28 +1270,28 @@
     "options": [
       {
         "id": "A",
-        "text": "CI Class Manager"
-      },
-      {
-        "id": "B",
         "text": "Form Designer"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Update Sets"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "MID Server"
+      },
+      {
+        "id": "D",
+        "text": "CI Class Manager"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "distractor_notes": {
-      "B": "Form Designer arranges form fields.",
-      "C": "Update Sets move configuration between instances.",
-      "D": "The MID Server executes discovery."
+      "A": "Form Designer arranges form fields.",
+      "B": "Update Sets move configuration between instances.",
+      "C": "The MID Server executes discovery."
     },
     "rationale": "CI Class Manager is the single place to view the class hierarchy and manage attributes, identification, and relationship rules.",
     "references": [
@@ -1312,28 +1312,28 @@
     "options": [
       {
         "id": "A",
-        "text": "Multisource CMDB"
-      },
-      {
-        "id": "B",
         "text": "A UI Policy"
       },
       {
+        "id": "B",
+        "text": "Multisource CMDB"
+      },
+      {
         "id": "C",
-        "text": "A theme"
+        "text": "Number Maintenance"
       },
       {
         "id": "D",
-        "text": "Number Maintenance"
+        "text": "A theme"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "distractor_notes": {
-      "B": "UI Policies control form fields.",
-      "C": "Themes are cosmetic.",
-      "D": "Number Maintenance defines numbering."
+      "A": "UI Policies control form fields.",
+      "C": "Number Maintenance defines numbering.",
+      "D": "Themes are cosmetic."
     },
     "rationale": "Multisource CMDB tracks attribute values per data source, so you can see which source provided each value.",
     "references": [
@@ -1354,28 +1354,28 @@
     "options": [
       {
         "id": "A",
-        "text": "Foundation"
-      },
-      {
-        "id": "B",
         "text": "Design"
       },
       {
+        "id": "B",
+        "text": "Sell/Consume"
+      },
+      {
         "id": "C",
-        "text": "Operate"
+        "text": "Foundation"
       },
       {
         "id": "D",
-        "text": "Sell/Consume"
+        "text": "Operate"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "distractor_notes": {
-      "B": "Design captures business and application services.",
-      "C": "Operate uses the model for events and incidents.",
-      "D": "Sell/Consume covers service offerings."
+      "A": "Design captures business and application services.",
+      "B": "Sell/Consume covers service offerings.",
+      "D": "Operate uses the model for events and incidents."
     },
     "rationale": "The Foundation domain holds the core reference data (companies, locations, users, groups) the other domains build on.",
     "references": [
@@ -1400,7 +1400,7 @@
       },
       {
         "id": "B",
-        "text": "cmdb_ci"
+        "text": "cmdb_rel_ci"
       },
       {
         "id": "C",
@@ -1408,16 +1408,16 @@
       },
       {
         "id": "D",
-        "text": "cmdb_rel_ci"
+        "text": "cmdb_ci"
       }
     ],
     "correct": [
       "A"
     ],
     "distractor_notes": {
-      "B": "cmdb_ci is the base CI table.",
+      "B": "cmdb_rel_ci stores relationships.",
       "C": "service_offering stores service offerings.",
-      "D": "cmdb_rel_ci stores relationships."
+      "D": "cmdb_ci is the base CI table."
     },
     "rationale": "Business applications are stored in the cmdb_ci_business_app table within the CSDM Design domain.",
     "references": [
@@ -1438,11 +1438,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Application service"
+        "text": "Service offering"
       },
       {
         "id": "B",
-        "text": "Service offering"
+        "text": "Application service"
       },
       {
         "id": "C",
@@ -1454,10 +1454,10 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "distractor_notes": {
-      "B": "A service offering is a committed level of a service, not the running instance.",
+      "A": "A service offering is a committed level of a service, not the running instance.",
       "C": "A location is foundation data.",
       "D": "A company is foundation data."
     },
@@ -1480,28 +1480,28 @@
     "options": [
       {
         "id": "A",
-        "text": "Design"
+        "text": "Ingest"
       },
       {
         "id": "B",
-        "text": "Foundation"
+        "text": "Design"
       },
       {
         "id": "C",
-        "text": "Operate"
+        "text": "Foundation"
       },
       {
         "id": "D",
-        "text": "Ingest"
+        "text": "Operate"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "distractor_notes": {
-      "B": "Foundation is core reference data.",
-      "C": "Operate is operational use of the model.",
-      "D": "Ingest is not a CSDM domain."
+      "A": "Ingest is not a CSDM domain.",
+      "C": "Foundation is core reference data.",
+      "D": "Operate is operational use of the model."
     },
     "rationale": "The Design domain captures business and application services as the service blueprint, before technical mapping.",
     "references": [

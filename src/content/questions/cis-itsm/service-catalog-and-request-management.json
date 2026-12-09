@@ -11,11 +11,11 @@
     "options": [
       {
         "id": "A",
-        "text": "A catalog item that creates task-based records."
+        "text": "A workflow activity that approves requests"
       },
       {
         "id": "B",
-        "text": "A workflow activity that approves requests"
+        "text": "A CMDB identification rule"
       },
       {
         "id": "C",
@@ -23,17 +23,17 @@
       },
       {
         "id": "D",
-        "text": "A CMDB identification rule"
+        "text": "A catalog item that creates task-based records."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "A record producer is a catalog item with a friendly form that creates a task-based record — like an incident — instead of going through a regular task form. Same catalog look and feel, different output.",
     "distractor_notes": {
-      "B": "Approvals are workflow/flow activities, not record producers.",
-      "C": "A list of requested items is a report or list view.",
-      "D": "Identification rules are CMDB / Data Foundations configuration."
+      "A": "Approvals are workflow/flow activities, not record producers.",
+      "B": "Identification rules are CMDB / Data Foundations configuration.",
+      "C": "A list of requested items is a report or list view."
     },
     "references": [
       {
@@ -58,7 +58,7 @@
     "options": [
       {
         "id": "A",
-        "text": "They generate a task-based record"
+        "text": "They can only be submitted through two-step checkout"
       },
       {
         "id": "B",
@@ -66,26 +66,26 @@
       },
       {
         "id": "C",
-        "text": "They should be used only to create task-based records"
+        "text": "They generate a task-based record"
       },
       {
         "id": "D",
-        "text": "They are the recommended way to create requested item (RITM) records"
+        "text": "They should be used only to create task-based records"
       },
       {
         "id": "E",
-        "text": "They can only be submitted through two-step checkout"
+        "text": "They are the recommended way to create requested item (RITM) records"
       }
     ],
     "correct": [
-      "A",
       "B",
-      "C"
+      "C",
+      "D"
     ],
     "rationale": "Record producers look like catalog items but output a task record such as an incident, and they should be reserved for task-based records. To create requested items the right way — so workflows fire as expected — use catalog items, not record producers.",
     "distractor_notes": {
-      "D": "Requested items should be created from catalog items, not record producers.",
-      "E": "Checkout style is unrelated to record producers; they submit directly."
+      "A": "Checkout style is unrelated to record producers; they submit directly.",
+      "E": "Requested items should be created from catalog items, not record producers."
     },
     "references": [
       {
@@ -114,7 +114,7 @@
       },
       {
         "id": "B",
-        "text": "Reconcile duplicate CIs in the CMDB"
+        "text": "Assess the root cause of a problem"
       },
       {
         "id": "C",
@@ -122,7 +122,7 @@
       },
       {
         "id": "D",
-        "text": "Assess the root cause of a problem"
+        "text": "Reconcile duplicate CIs in the CMDB"
       }
     ],
     "correct": [
@@ -130,9 +130,9 @@
     ],
     "rationale": "Catalog items are the orderable offerings in the catalog — defining one means creating, editing, or copying the item end users request.",
     "distractor_notes": {
-      "B": "CI reconciliation is a CMDB / IRE activity.",
+      "B": "Root cause analysis is Problem Management.",
       "C": "Blackout windows are a Change Management scheduling concept.",
-      "D": "Root cause analysis is Problem Management."
+      "D": "CI reconciliation is a CMDB / IRE activity."
     },
     "references": [
       {
@@ -157,29 +157,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A guided experience for editing a catalog item."
+        "text": "The CAB workbench"
       },
       {
         "id": "B",
-        "text": "A tool for building CMDB dependency maps"
-      },
-      {
-        "id": "C",
         "text": "A dashboard of incident SLAs"
       },
       {
+        "id": "C",
+        "text": "A tool for building CMDB dependency maps"
+      },
+      {
         "id": "D",
-        "text": "The CAB workbench"
+        "text": "A guided experience for editing a catalog item."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Catalog Builder is the guided, visual way to build catalog items and record producers — with restrictions — so creating and maintaining the catalog can be safely delegated to non-developers.",
     "distractor_notes": {
-      "B": "Dependency maps are a CMDB feature.",
-      "C": "Incident SLA dashboards belong to Incident/SLM.",
-      "D": "The CAB workbench is a Change Management tool."
+      "A": "The CAB workbench is a Change Management tool.",
+      "B": "Incident SLA dashboards belong to Incident/SLM.",
+      "C": "Dependency maps are a CMDB feature."
     },
     "references": [
       {
@@ -204,11 +204,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Pre-set values/restrictions for item attributes."
+        "text": "Define change approval policies"
       },
       {
         "id": "B",
-        "text": "Automatically resolve related incidents"
+        "text": "Pre-set values/restrictions for item attributes."
       },
       {
         "id": "C",
@@ -216,17 +216,17 @@
       },
       {
         "id": "D",
-        "text": "Define change approval policies"
+        "text": "Automatically resolve related incidents"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "A catalog item template sets defaults and guardrails — catalogs, categories, allowed variable types, portal settings — so delegated editors create items within the lines you define.",
     "distractor_notes": {
-      "B": "Resolving incidents is Incident Management.",
+      "A": "Approval policies belong to Change Management.",
       "C": "CMDB baselines are a Data Foundations concept.",
-      "D": "Approval policies belong to Change Management."
+      "D": "Resolving incidents is Incident Management."
     },
     "references": [
       {
@@ -252,7 +252,7 @@
     "options": [
       {
         "id": "A",
-        "text": "To order related catalog items together."
+        "text": "To reconcile CIs in the CMDB"
       },
       {
         "id": "B",
@@ -260,21 +260,21 @@
       },
       {
         "id": "C",
-        "text": "To reconcile CIs in the CMDB"
+        "text": "To define an incident's priority"
       },
       {
         "id": "D",
-        "text": "To define an incident's priority"
+        "text": "To order related catalog items together."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "An order guide bundles related items into one guided ordering flow — handy for things like onboarding, where a single request should produce a laptop, phone, and account setup together.",
     "distractor_notes": {
+      "A": "CI reconciliation is a CMDB activity.",
       "B": "Conflict detection is a Change Management feature.",
-      "C": "CI reconciliation is a CMDB activity.",
-      "D": "Incident priority comes from impact and urgency."
+      "C": "Incident priority comes from impact and urgency."
     },
     "references": [
       {
@@ -303,7 +303,7 @@
       },
       {
         "id": "B",
-        "text": "It deletes the order guide after submission"
+        "text": "It disables all approvals"
       },
       {
         "id": "C",
@@ -311,7 +311,7 @@
       },
       {
         "id": "D",
-        "text": "It disables all approvals"
+        "text": "It deletes the order guide after submission"
       }
     ],
     "correct": [
@@ -319,9 +319,9 @@
     ],
     "rationale": "Cascading saves the requester from re-typing: shared answers given once on the order-guide form flow down to the matching variables on each catalog item being ordered.",
     "distractor_notes": {
-      "B": "Cascading copies values; it doesn't delete the guide.",
+      "B": "Cascading has nothing to do with approvals.",
       "C": "Order guides produce requested items, not incidents.",
-      "D": "Cascading has nothing to do with approvals."
+      "D": "Cascading copies values; it doesn't delete the guide."
     },
     "references": [
       {
@@ -351,7 +351,7 @@
       },
       {
         "id": "B",
-        "text": "By raising a change request"
+        "text": "By editing the incident state model"
       },
       {
         "id": "C",
@@ -359,7 +359,7 @@
       },
       {
         "id": "D",
-        "text": "By editing the incident state model"
+        "text": "By raising a change request"
       }
     ],
     "correct": [
@@ -367,9 +367,9 @@
     ],
     "rationale": "Order guide rules add items conditionally — for example, include a monitor only if the requester selects a desktop — so the bundle adapts to each requester.",
     "distractor_notes": {
-      "B": "Change requests modify CIs; they don't build an order guide.",
+      "B": "Incident state models are Incident Management configuration.",
       "C": "Discovery populates the CMDB, unrelated to order guide composition.",
-      "D": "Incident state models are Incident Management configuration."
+      "D": "Change requests modify CIs; they don't build an order guide."
     },
     "references": [
       {
@@ -395,11 +395,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Reusable variables for many items."
+        "text": "A list of CMDB classes"
       },
       {
         "id": "B",
-        "text": "A list of CMDB classes"
+        "text": "A type of incident category"
       },
       {
         "id": "C",
@@ -407,17 +407,17 @@
       },
       {
         "id": "D",
-        "text": "A type of incident category"
+        "text": "Reusable variables for many items."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "A variable set is a bundle of variables you build once and reuse across many items and order guides — change it in one place and every item that uses it benefits.",
     "distractor_notes": {
-      "B": "CMDB classes are Data Foundations structures.",
-      "C": "CAB meetings are Change Management.",
-      "D": "Incident categories are an Incident Management field."
+      "A": "CMDB classes are Data Foundations structures.",
+      "B": "Incident categories are an Incident Management field.",
+      "C": "CAB meetings are Change Management."
     },
     "references": [
       {
@@ -443,7 +443,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Catalog client scripts, data lookups, ref qualifiers."
+        "text": "Problem tasks and known errors"
       },
       {
         "id": "B",
@@ -455,17 +455,17 @@
       },
       {
         "id": "D",
-        "text": "Problem tasks and known errors"
+        "text": "Catalog client scripts, data lookups, ref qualifiers."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Advanced item behavior comes from catalog client scripts, data lookup rules, and advanced reference qualifiers — the tools that make a catalog form dynamic and validated.",
     "distractor_notes": {
+      "A": "Problem tasks and known errors are Problem Management.",
       "B": "Identification and reconciliation rules are CMDB / Data Foundations.",
-      "C": "Blackout and maintenance schedules are Change Management.",
-      "D": "Problem tasks and known errors are Problem Management."
+      "C": "Blackout and maintenance schedules are Change Management."
     },
     "references": [
       {
@@ -491,7 +491,7 @@
     "options": [
       {
         "id": "A",
-        "text": "To define client-side behavior or validation."
+        "text": "To populate the CMDB from Discovery"
       },
       {
         "id": "B",
@@ -499,21 +499,21 @@
       },
       {
         "id": "C",
-        "text": "To populate the CMDB from Discovery"
+        "text": "To calculate problem priority"
       },
       {
         "id": "D",
-        "text": "To calculate problem priority"
+        "text": "To define client-side behavior or validation."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Catalog client scripts run in the browser to make the item form react — showing/hiding fields, setting values, or validating input as the requester fills it out.",
     "distractor_notes": {
+      "A": "Discovery populates the CMDB server-side, unrelated to catalog client scripts.",
       "B": "Change assignment is handled by change assignment rules.",
-      "C": "Discovery populates the CMDB server-side, unrelated to catalog client scripts.",
-      "D": "Problem priority is set in Problem Management."
+      "C": "Problem priority is set in Problem Management."
     },
     "references": [
       {
@@ -539,7 +539,7 @@
     "options": [
       {
         "id": "A",
-        "text": "To store items/guides together for checkout."
+        "text": "To hold draft knowledge articles"
       },
       {
         "id": "B",
@@ -547,21 +547,21 @@
       },
       {
         "id": "C",
-        "text": "To hold draft knowledge articles"
+        "text": "To queue change approvals"
       },
       {
         "id": "D",
-        "text": "To queue change approvals"
+        "text": "To store items/guides together for checkout."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "The cart collects the items a requester wants so they can review and check them out together, just like online shopping.",
     "distractor_notes": {
+      "A": "Draft articles are managed in Knowledge Management.",
       "B": "CMDB relationships live in the CMDB.",
-      "C": "Draft articles are managed in Knowledge Management.",
-      "D": "Change approvals are queued by Change Management."
+      "C": "Change approvals are queued by Change Management."
     },
     "references": [
       {
@@ -587,29 +587,29 @@
     "options": [
       {
         "id": "A",
-        "text": "It defaults to one-step checkout, and also allows a two-step checkout model"
+        "text": "Checkout is only available in the mobile app"
       },
       {
         "id": "B",
-        "text": "It defaults to two-step checkout with no alternative"
-      },
-      {
-        "id": "C",
         "text": "It has no checkout; items are auto-ordered on view"
       },
       {
+        "id": "C",
+        "text": "It defaults to one-step checkout, and also allows a two-step checkout model"
+      },
+      {
         "id": "D",
-        "text": "Checkout is only available in the mobile app"
+        "text": "It defaults to two-step checkout with no alternative"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Out of the box the catalog uses one-step checkout, but you can switch on a two-step model when you need an extra review/confirmation stage before the request is submitted.",
     "distractor_notes": {
-      "B": "One-step is the default; two-step is optional, not mandatory.",
-      "C": "Items aren't auto-ordered; a checkout step always submits the request.",
-      "D": "Checkout works on desktop and portal, not just mobile."
+      "A": "Checkout works on desktop and portal, not just mobile.",
+      "B": "Items aren't auto-ordered; a checkout step always submits the request.",
+      "D": "One-step is the default; two-step is optional, not mandatory."
     },
     "references": [
       {
@@ -639,15 +639,15 @@
       },
       {
         "id": "B",
-        "text": "itil_admin"
+        "text": "sn_change_cab.cab_manager"
       },
       {
         "id": "C",
-        "text": "knowledge_guest"
+        "text": "itil_admin"
       },
       {
         "id": "D",
-        "text": "sn_change_cab.cab_manager"
+        "text": "knowledge_guest"
       }
     ],
     "correct": [
@@ -655,9 +655,9 @@
     ],
     "rationale": "The catalog_admin role owns catalog configuration, including turning on two-step checkout and controlling how the delivery address is populated.",
     "distractor_notes": {
-      "B": "itil_admin governs incident/task processes, not catalog checkout configuration.",
-      "C": "knowledge_guest is a knowledge consumer role.",
-      "D": "The CAB manager role governs Change Advisory Board meetings."
+      "B": "The CAB manager role governs Change Advisory Board meetings.",
+      "C": "itil_admin governs incident/task processes, not catalog checkout configuration.",
+      "D": "knowledge_guest is a knowledge consumer role."
     },
     "references": [
       {
@@ -683,29 +683,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Configure the catalog cart layout."
+        "text": "Set incident auto-close timing"
       },
       {
         "id": "B",
-        "text": "Define CMDB identification rules"
-      },
-      {
-        "id": "C",
         "text": "Schedule CAB meetings"
       },
       {
+        "id": "C",
+        "text": "Define CMDB identification rules"
+      },
+      {
         "id": "D",
-        "text": "Set incident auto-close timing"
+        "text": "Configure the catalog cart layout."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Cart layout configuration lets catalog admins shape how the cart looks and behaves when users place their requests.",
     "distractor_notes": {
-      "B": "Identification rules are CMDB configuration.",
-      "C": "CAB scheduling is Change Management.",
-      "D": "Auto-close timing is an Incident Management property."
+      "A": "Auto-close timing is an Incident Management property.",
+      "B": "CAB scheduling is Change Management.",
+      "C": "Identification rules are CMDB configuration."
     },
     "references": [
       {
@@ -731,15 +731,15 @@
     "options": [
       {
         "id": "A",
-        "text": "To add items/producers to review later."
+        "text": "To approve requested items"
       },
       {
         "id": "B",
-        "text": "To permanently delete catalog items"
+        "text": "To add items/producers to review later."
       },
       {
         "id": "C",
-        "text": "To approve requested items"
+        "text": "To permanently delete catalog items"
       },
       {
         "id": "D",
@@ -747,12 +747,12 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "The wish list is a hold-for-later spot — add items or record producers now and come back to review them when you're ready, without ordering immediately.",
     "distractor_notes": {
-      "B": "The wish list saves items; it doesn't delete catalog content.",
-      "C": "Approvals happen in the request workflow, not the wish list.",
+      "A": "Approvals happen in the request workflow, not the wish list.",
+      "C": "The wish list saves items; it doesn't delete catalog content.",
       "D": "Discovery is unrelated to the wish list."
     },
     "references": [
@@ -778,7 +778,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Yes — an item can be in multiple catalogs/categories."
+        "text": "Only record producers can be in multiple categories"
       },
       {
         "id": "B",
@@ -786,21 +786,21 @@
       },
       {
         "id": "C",
-        "text": "Only record producers can be in multiple categories"
+        "text": "Only if the item has no variables"
       },
       {
         "id": "D",
-        "text": "Only if the item has no variables"
+        "text": "Yes — an item can be in multiple catalogs/categories."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Items aren't locked to one place — you can surface the same catalog item across multiple catalogs and categories so requesters find it wherever they look.",
     "distractor_notes": {
+      "A": "This applies to catalog items generally, not just record producers.",
       "B": "Items are not limited to a single category.",
-      "C": "This applies to catalog items generally, not just record producers.",
-      "D": "Having variables has no bearing on multi-category placement."
+      "C": "Having variables has no bearing on multi-category placement."
     },
     "references": [
       {
@@ -826,29 +826,29 @@
     "options": [
       {
         "id": "A",
-        "text": "User criteria on items and categories."
-      },
-      {
-        "id": "B",
-        "text": "Change approval policies"
-      },
-      {
-        "id": "C",
         "text": "CMDB reconciliation rules"
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "User criteria on items and categories."
+      },
+      {
+        "id": "C",
         "text": "Incident priority lookup rules"
+      },
+      {
+        "id": "D",
+        "text": "Change approval policies"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "User criteria define the 'available for' and 'not available for' audiences on items and categories — the mechanism that decides who sees what in the catalog.",
     "distractor_notes": {
-      "B": "Approval policies govern change approvals, not catalog visibility.",
-      "C": "Reconciliation rules are CMDB configuration.",
-      "D": "Priority lookup rules set incident priority."
+      "A": "Reconciliation rules are CMDB configuration.",
+      "C": "Priority lookup rules set incident priority.",
+      "D": "Approval policies govern change approvals, not catalog visibility."
     },
     "references": [
       {
@@ -874,15 +874,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Organize commonly requested items."
+        "text": "Calculate change risk"
       },
       {
         "id": "B",
-        "text": "Schedule change maintenance windows"
+        "text": "Organize commonly requested items."
       },
       {
         "id": "C",
-        "text": "Calculate change risk"
+        "text": "Schedule change maintenance windows"
       },
       {
         "id": "D",
@@ -890,12 +890,12 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Dynamic categories surface what people request most — commonly requested items and relevant knowledge articles — typically on the catalog homepage, so popular content is easy to reach.",
     "distractor_notes": {
-      "B": "Maintenance windows are Change Management.",
-      "C": "Change risk is calculated via the risk lookup.",
+      "A": "Change risk is calculated via the risk lookup.",
+      "C": "Maintenance windows are Change Management.",
       "D": "Problem state transitions are Problem Management."
     },
     "references": [
@@ -922,7 +922,7 @@
     "options": [
       {
         "id": "A",
-        "text": "They group items so users can browse to them."
+        "text": "They schedule CAB meetings"
       },
       {
         "id": "B",
@@ -930,21 +930,21 @@
       },
       {
         "id": "C",
-        "text": "They store CMDB relationships"
+        "text": "They group items so users can browse to them."
       },
       {
         "id": "D",
-        "text": "They schedule CAB meetings"
+        "text": "They store CMDB relationships"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Categories are the catalog's folders — they group related items so users can navigate to and find what they need.",
     "distractor_notes": {
+      "A": "CAB scheduling is Change Management.",
       "B": "The priority matrix is an Incident Management construct.",
-      "C": "CMDB relationships are stored in the CMDB.",
-      "D": "CAB scheduling is Change Management."
+      "D": "CMDB relationships are stored in the CMDB."
     },
     "references": [
       {
@@ -969,29 +969,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A fulfillment mechanism tied to catalog items."
-      },
-      {
-        "id": "B",
         "text": "A way to reconcile CIs in the CMDB"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "A method to calculate change risk"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "A report of incident reopen rates"
+      },
+      {
+        "id": "D",
+        "text": "A fulfillment mechanism tied to catalog items."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Execution plans are a fulfillment scaffold associated with catalog items — they spell out the tasks required to deliver the item.",
     "distractor_notes": {
-      "B": "CI reconciliation is a CMDB activity.",
-      "C": "Change risk uses the risk lookup.",
-      "D": "Reopen rate is an Incident Management metric."
+      "A": "CI reconciliation is a CMDB activity.",
+      "B": "Change risk uses the risk lookup.",
+      "C": "Reopen rate is an Incident Management metric."
     },
     "references": [
       {
@@ -1017,29 +1017,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Task templates for fulfillment groups."
+        "text": "A catalog of known errors"
       },
       {
         "id": "B",
-        "text": "A list of CMDB identification rules"
-      },
-      {
-        "id": "C",
         "text": "A set of change blackout windows"
       },
       {
+        "id": "C",
+        "text": "Task templates for fulfillment groups."
+      },
+      {
         "id": "D",
-        "text": "A catalog of known errors"
+        "text": "A list of CMDB identification rules"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "An execution plan is made of task templates; each template defines a unit of work assigned to a particular fulfillment group, so the right team handles each step.",
     "distractor_notes": {
-      "B": "Identification rules are CMDB configuration.",
-      "C": "Blackout windows are Change Management.",
-      "D": "Known errors are Problem Management."
+      "A": "Known errors are Problem Management.",
+      "B": "Blackout windows are Change Management.",
+      "D": "Identification rules are CMDB configuration."
     },
     "references": [
       {
@@ -1069,15 +1069,15 @@
       },
       {
         "id": "B",
-        "text": "The original requester"
-      },
-      {
-        "id": "C",
         "text": "The CMDB owner"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "The CAB manager"
+      },
+      {
+        "id": "D",
+        "text": "The original requester"
       }
     ],
     "correct": [
@@ -1085,9 +1085,9 @@
     ],
     "rationale": "Each execution plan task is routed to a fulfillment group — the team responsible for that step of delivering the requested item.",
     "distractor_notes": {
-      "B": "The requester receives the item; they don't fulfill the tasks.",
-      "C": "The CMDB owner manages CI data, not catalog fulfillment tasks.",
-      "D": "The CAB manager runs change reviews."
+      "B": "The CMDB owner manages CI data, not catalog fulfillment tasks.",
+      "C": "The CAB manager runs change reviews.",
+      "D": "The requester receives the item; they don't fulfill the tasks."
     },
     "references": [
       {
@@ -1113,7 +1113,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Submit self-service requests with workflows."
+        "text": "Reconcile duplicate CIs"
       },
       {
         "id": "B",
@@ -1121,21 +1121,21 @@
       },
       {
         "id": "C",
-        "text": "Identify the root cause of incidents"
+        "text": "Submit self-service requests with workflows."
       },
       {
         "id": "D",
-        "text": "Reconcile duplicate CIs"
+        "text": "Identify the root cause of incidents"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Request Management is the self-service front door: employees ask for services, products, or information, and the platform streamlines fulfillment while improving visibility for users and agents alike.",
     "distractor_notes": {
+      "A": "CI reconciliation is a CMDB activity.",
       "B": "Restoring failed services is Incident Management.",
-      "C": "Root cause analysis is Problem Management.",
-      "D": "CI reconciliation is a CMDB activity."
+      "D": "Root cause analysis is Problem Management."
     },
     "references": [
       {
@@ -1160,11 +1160,11 @@
     "options": [
       {
         "id": "A",
-        "text": "They are requested and fulfilled based on defined flows"
+        "text": "They are fulfilled only by manual email"
       },
       {
         "id": "B",
-        "text": "They are fulfilled only by manual email"
+        "text": "They are requested and fulfilled based on defined flows"
       },
       {
         "id": "C",
@@ -1176,11 +1176,11 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Request Management drives fulfillment through defined flows — the automation behind a catalog item carries the request from submission to delivery.",
     "distractor_notes": {
-      "B": "Fulfillment is automated via flows, not manual email.",
+      "A": "Fulfillment is automated via flows, not manual email.",
       "C": "Reconciling the CMDB is unrelated to fulfilling a request.",
       "D": "Closing a problem doesn't fulfill a catalog request."
     },
@@ -1259,11 +1259,11 @@
       },
       {
         "id": "B",
-        "text": "Edit the CMDB class hierarchy"
+        "text": "Define change blackout windows"
       },
       {
         "id": "C",
-        "text": "Define change blackout windows"
+        "text": "Edit the CMDB class hierarchy"
       },
       {
         "id": "D",
@@ -1275,8 +1275,8 @@
     ],
     "rationale": "Configuring Request Management sets agents up to juggle incidents, catalog requests, and catalog tasks efficiently from one place.",
     "distractor_notes": {
-      "B": "The CMDB class hierarchy is Data Foundations.",
-      "C": "Blackout windows are Change Management.",
+      "B": "Blackout windows are Change Management.",
+      "C": "The CMDB class hierarchy is Data Foundations.",
       "D": "Knowledge taxonomies are Knowledge Management."
     },
     "references": [
@@ -1302,11 +1302,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Join the catalog flow to the incident."
+        "text": "To bypass all approvals here."
       },
       {
         "id": "B",
-        "text": "To delete the incident record."
+        "text": "Join the catalog flow to the incident."
       },
       {
         "id": "C",
@@ -1314,17 +1314,17 @@
       },
       {
         "id": "D",
-        "text": "To bypass all approvals here."
+        "text": "To delete the incident record."
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Creating a catalog request from an incident links the two, so a request that arises while working an incident is tracked alongside it — and vice versa.",
     "distractor_notes": {
-      "B": "Creating a related request doesn't delete the incident.",
+      "A": "Approvals still apply to the request as configured.",
       "C": "CMDB reconciliation is unrelated.",
-      "D": "Approvals still apply to the request as configured."
+      "D": "Creating a related request doesn't delete the incident."
     },
     "references": [
       {
@@ -1398,11 +1398,11 @@
     "options": [
       {
         "id": "A",
-        "text": "An order guide, cascading variables."
+        "text": "A change request record."
       },
       {
         "id": "B",
-        "text": "A single record producer item."
+        "text": "An order guide, cascading variables."
       },
       {
         "id": "C",
@@ -1410,17 +1410,17 @@
       },
       {
         "id": "D",
-        "text": "A change request record."
+        "text": "A single record producer item."
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "An order guide bundles the related items into one guided flow, and cascading variables push shared answers (like start date) into each item — exactly the onboarding pattern.",
     "distractor_notes": {
-      "B": "A record producer creates a single task record, not a multi-item ordered bundle.",
+      "A": "A change request modifies CIs; it isn't how a manager orders onboarding items.",
       "C": "A knowledge article is reference content, not an ordering flow.",
-      "D": "A change request modifies CIs; it isn't how a manager orders onboarding items."
+      "D": "A record producer creates a single task record, not a multi-item ordered bundle."
     },
     "references": [
       {
@@ -1450,15 +1450,15 @@
       },
       {
         "id": "B",
-        "text": "Detecting change scheduling conflicts"
-      },
-      {
-        "id": "C",
         "text": "Reconciling CIs in the CMDB"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Assessing a problem"
+      },
+      {
+        "id": "D",
+        "text": "Detecting change scheduling conflicts"
       }
     ],
     "correct": [
@@ -1466,9 +1466,9 @@
     ],
     "rationale": "The Catalog Item form is where you set up the item's defining fields and attributes — name, catalog/category, workflow, variables, and so on.",
     "distractor_notes": {
-      "B": "Conflict detection is a Change Management feature.",
-      "C": "CI reconciliation is a CMDB activity.",
-      "D": "Assessing a problem is Problem Management."
+      "B": "CI reconciliation is a CMDB activity.",
+      "C": "Assessing a problem is Problem Management.",
+      "D": "Conflict detection is a Change Management feature."
     },
     "references": [
       {
@@ -1498,15 +1498,15 @@
       },
       {
         "id": "B",
-        "text": "CMDB identification rules"
-      },
-      {
-        "id": "C",
         "text": "Change blackout windows"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Problem state transitions"
+      },
+      {
+        "id": "D",
+        "text": "CMDB identification rules"
       }
     ],
     "correct": [
@@ -1514,9 +1514,9 @@
     ],
     "rationale": "Catalog workflow activities do the fulfillment work — run scripts, send notifications, request approvals — and each activity can succeed or fail, branching the flow accordingly.",
     "distractor_notes": {
-      "B": "Identification rules are CMDB configuration.",
-      "C": "Blackout windows are Change Management.",
-      "D": "Problem state transitions belong to Problem Management."
+      "B": "Blackout windows are Change Management.",
+      "C": "Problem state transitions belong to Problem Management.",
+      "D": "Identification rules are CMDB configuration."
     },
     "references": [
       {
@@ -1542,29 +1542,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Steps in Catalog Builder."
+        "text": "Set the incident priority."
       },
       {
         "id": "B",
-        "text": "Detect duplicate CIs here."
-      },
-      {
-        "id": "C",
         "text": "Schedule the CAB meetings."
       },
       {
+        "id": "C",
+        "text": "Detect duplicate CIs here."
+      },
+      {
         "id": "D",
-        "text": "Set the incident priority."
+        "text": "Steps in Catalog Builder."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "A service fulfillment flow lets you lay out the fulfillment steps right inside Catalog Builder as you create the item — a modern, flow-based alternative to legacy workflows.",
     "distractor_notes": {
-      "B": "Duplicate detection is a CMDB activity.",
-      "C": "CAB scheduling is Change Management.",
-      "D": "Incident priority comes from impact and urgency."
+      "A": "Incident priority comes from impact and urgency.",
+      "B": "CAB scheduling is Change Management.",
+      "C": "Duplicate detection is a CMDB activity."
     },
     "references": [
       {
@@ -1590,29 +1590,29 @@
     "options": [
       {
         "id": "A",
-        "text": "It completes required items before their dependents."
-      },
-      {
-        "id": "B",
-        "text": "It deletes the order guide after submission"
-      },
-      {
-        "id": "C",
         "text": "It converts the order guide into an incident"
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "It completes required items before their dependents."
+      },
+      {
+        "id": "C",
         "text": "It disables cascading variables"
+      },
+      {
+        "id": "D",
+        "text": "It deletes the order guide after submission"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "A sequence enforces dependency order — dependent items wait until their prerequisites are fulfilled — so you don't have to manually police what gets done first.",
     "distractor_notes": {
-      "B": "A sequence orders fulfillment; it doesn't delete the guide.",
-      "C": "Order guides produce requested items, not incidents.",
-      "D": "Sequences and cascading are independent features."
+      "A": "Order guides produce requested items, not incidents.",
+      "C": "Sequences and cascading are independent features.",
+      "D": "A sequence orders fulfillment; it doesn't delete the guide."
     },
     "references": [
       {
@@ -1638,29 +1638,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Default values for the fields."
-      },
-      {
-        "id": "B",
-        "text": "To reconcile CIs in the CMDB"
-      },
-      {
-        "id": "C",
         "text": "To define an SLA"
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "Default values for the fields."
+      },
+      {
+        "id": "C",
         "text": "To create a known error"
+      },
+      {
+        "id": "D",
+        "text": "To reconcile CIs in the CMDB"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Item variable assignments pre-populate defaults in the order guide context, so requesters only deal with the values that actually need their input.",
     "distractor_notes": {
-      "B": "CI reconciliation is a CMDB activity.",
-      "C": "SLAs are defined in Service Level Management.",
-      "D": "Known errors are Problem Management."
+      "A": "SLAs are defined in Service Level Management.",
+      "C": "Known errors are Problem Management.",
+      "D": "CI reconciliation is a CMDB activity."
     },
     "references": [
       {
@@ -1686,34 +1686,34 @@
     "options": [
       {
         "id": "A",
-        "text": "Attachment"
-      },
-      {
-        "id": "B",
-        "text": "Check box"
-      },
-      {
-        "id": "C",
-        "text": "Break"
-      },
-      {
-        "id": "D",
         "text": "Execution plan"
       },
       {
-        "id": "E",
+        "id": "B",
+        "text": "Break"
+      },
+      {
+        "id": "C",
         "text": "User criteria"
+      },
+      {
+        "id": "D",
+        "text": "Check box"
+      },
+      {
+        "id": "E",
+        "text": "Attachment"
       }
     ],
     "correct": [
-      "A",
       "B",
-      "C"
+      "D",
+      "E"
     ],
     "rationale": "Attachment, Check box, and Break are catalog variable types (an upload field, a toggle, and a layout divider). Execution plans are a fulfillment construct and user criteria control access — neither is a variable type.",
     "distractor_notes": {
-      "D": "An execution plan is a fulfillment mechanism, not a variable type.",
-      "E": "User criteria control who can see items/categories; they aren't variables."
+      "A": "An execution plan is a fulfillment mechanism, not a variable type.",
+      "C": "User criteria control who can see items/categories; they aren't variables."
     },
     "references": [
       {
@@ -1739,29 +1739,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Upload an attachment for a question of the item"
-      },
-      {
-        "id": "B",
         "text": "Approve the request"
       },
       {
+        "id": "B",
+        "text": "Upload an attachment for a question of the item"
+      },
+      {
         "id": "C",
-        "text": "Reassign the request to another group"
+        "text": "Define the fulfillment workflow"
       },
       {
         "id": "D",
-        "text": "Define the fulfillment workflow"
+        "text": "Reassign the request to another group"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "The attachment variable adds an upload control to the item form, letting the requester attach a file in response to a question.",
     "distractor_notes": {
-      "B": "Approvals are handled by the workflow/flow, not a variable.",
-      "C": "Reassignment is an agent action, not a variable behavior.",
-      "D": "The fulfillment workflow is configured separately from variables."
+      "A": "Approvals are handled by the workflow/flow, not a variable.",
+      "C": "The fulfillment workflow is configured separately from variables.",
+      "D": "Reassignment is an agent action, not a variable behavior."
     },
     "references": [
       {
@@ -1795,11 +1795,11 @@
       },
       {
         "id": "C",
-        "text": "The fulfillment group assigned to the task"
+        "text": "The item's price"
       },
       {
         "id": "D",
-        "text": "The item's price"
+        "text": "The fulfillment group assigned to the task"
       }
     ],
     "correct": [
@@ -1808,8 +1808,8 @@
     "rationale": "Variable width is a layout setting — it sets how much of the screen width a variable occupies on the item page, helping you build tidy multi-column forms.",
     "distractor_notes": {
       "B": "Approvals are set in the workflow, not by width.",
-      "C": "Fulfillment groups come from the workflow/execution plan.",
-      "D": "Price is a separate item attribute."
+      "C": "Price is a separate item attribute.",
+      "D": "Fulfillment groups come from the workflow/execution plan."
     },
     "references": [
       {
@@ -1835,29 +1835,29 @@
     "options": [
       {
         "id": "A",
-        "text": "So audit history records the changes."
-      },
-      {
-        "id": "B",
-        "text": "To delete the variables automatically"
-      },
-      {
-        "id": "C",
         "text": "To grant the catalog_admin role"
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "So audit history records the changes."
+      },
+      {
+        "id": "C",
         "text": "To bypass approvals"
+      },
+      {
+        "id": "D",
+        "text": "To delete the variables automatically"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Auditing variables turns on change tracking, so the audit history captures every change to those variables — useful for traceability and troubleshooting.",
     "distractor_notes": {
-      "B": "Auditing records changes; it doesn't delete variables.",
-      "C": "Auditing doesn't grant roles.",
-      "D": "Auditing has nothing to do with approvals."
+      "A": "Auditing doesn't grant roles.",
+      "C": "Auditing has nothing to do with approvals.",
+      "D": "Auditing records changes; it doesn't delete variables."
     },
     "references": [
       {
@@ -1883,15 +1883,15 @@
     "options": [
       {
         "id": "A",
-        "text": "By matching the keyword against certain item fields."
+        "text": "By searching only closed incidents"
       },
       {
         "id": "B",
-        "text": "By scanning the CMDB for matching CIs"
+        "text": "By matching the keyword against certain item fields."
       },
       {
         "id": "C",
-        "text": "By searching only closed incidents"
+        "text": "By scanning the CMDB for matching CIs"
       },
       {
         "id": "D",
@@ -1899,12 +1899,12 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Catalog keyword search matches against specific fields of the catalog item table, so a requester's search surfaces the relevant items.",
     "distractor_notes": {
-      "B": "It searches catalog items, not CMDB CIs.",
-      "C": "It doesn't search incidents.",
+      "A": "It doesn't search incidents.",
+      "C": "It searches catalog items, not CMDB CIs.",
       "D": "Change request numbers are unrelated to catalog search."
     },
     "references": [
@@ -1930,29 +1930,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The catalog hierarchy"
-      },
-      {
-        "id": "B",
-        "text": "The CMDB class hierarchy"
-      },
-      {
-        "id": "C",
         "text": "The incident state model"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "The change schedule"
+      },
+      {
+        "id": "C",
+        "text": "The catalog hierarchy"
+      },
+      {
+        "id": "D",
+        "text": "The CMDB class hierarchy"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Users can browse by the catalog hierarchy in addition to categories, giving them another way to find items in the right context.",
     "distractor_notes": {
-      "B": "The CMDB class hierarchy organizes CIs, not catalog browsing.",
-      "C": "The incident state model is Incident Management.",
-      "D": "The change schedule is Change Management."
+      "A": "The incident state model is Incident Management.",
+      "B": "The change schedule is Change Management.",
+      "D": "The CMDB class hierarchy organizes CIs, not catalog browsing."
     },
     "references": [
       {
@@ -1978,29 +1978,29 @@
     "options": [
       {
         "id": "A",
-        "text": "View and request items from all catalogs."
-      },
-      {
-        "id": "B",
         "text": "Users see no catalog items at all"
       },
       {
+        "id": "B",
+        "text": "View and request items from all catalogs."
+      },
+      {
         "id": "C",
-        "text": "The catalog is disabled"
+        "text": "All requests are auto-approved"
       },
       {
         "id": "D",
-        "text": "All requests are auto-approved"
+        "text": "The catalog is disabled"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "If you don't restrict to specific catalogs, the app falls back to showing everything — users can view and request from all catalogs (the app uses Service Catalog by default).",
     "distractor_notes": {
-      "B": "No selection means all catalogs, not none.",
-      "C": "The catalog isn't disabled by leaving the selection empty.",
-      "D": "Approvals are unaffected by catalog selection."
+      "A": "No selection means all catalogs, not none.",
+      "C": "Approvals are unaffected by catalog selection.",
+      "D": "The catalog isn't disabled by leaving the selection empty."
     },
     "references": [
       {
@@ -2026,7 +2026,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Previews for one/two-step carts."
+        "text": "The problem state model"
       },
       {
         "id": "B",
@@ -2034,21 +2034,21 @@
       },
       {
         "id": "C",
-        "text": "The change risk lookup"
+        "text": "Previews for one/two-step carts."
       },
       {
         "id": "D",
-        "text": "The problem state model"
+        "text": "The change risk lookup"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Preview screen configuration covers the cart previews for one-step and two-step checkout, the wish list, and Classic Mobile — letting you tailor what the requester sees before submitting.",
     "distractor_notes": {
+      "A": "The problem state model is Problem Management.",
       "B": "Reconciliation schedules are CMDB configuration.",
-      "C": "The risk lookup is Change Management.",
-      "D": "The problem state model is Problem Management."
+      "D": "The risk lookup is Change Management."
     },
     "references": [
       {
@@ -2074,7 +2074,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Cart status for desktop and mobile."
+        "text": "Change blackout windows"
       },
       {
         "id": "B",
@@ -2082,21 +2082,21 @@
       },
       {
         "id": "C",
-        "text": "Change blackout windows"
+        "text": "Incident priority lookup rules"
       },
       {
         "id": "D",
-        "text": "Incident priority lookup rules"
+        "text": "Cart status for desktop and mobile."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Status screens show requesters where their order stands — you configure these for desktop and Classic Mobile orders.",
     "distractor_notes": {
+      "A": "Blackout windows are Change Management.",
       "B": "The class hierarchy is a CMDB structure.",
-      "C": "Blackout windows are Change Management.",
-      "D": "Priority lookup rules are Incident Management."
+      "C": "Priority lookup rules are Incident Management."
     },
     "references": [
       {
@@ -2121,11 +2121,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Use an alternate description field."
+        "text": "To reconcile CIs in the CMDB"
       },
       {
         "id": "B",
-        "text": "To reconcile CIs in the CMDB"
+        "text": "To assess a problem"
       },
       {
         "id": "C",
@@ -2133,17 +2133,17 @@
       },
       {
         "id": "D",
-        "text": "To assess a problem"
+        "text": "Use an alternate description field."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "The checkout form is customizable — for example, you can swap in an alternate description field or display the request item number for each line so requesters have clearer references.",
     "distractor_notes": {
-      "B": "CI reconciliation is a CMDB activity.",
-      "C": "CAB scheduling is Change Management.",
-      "D": "Assessing a problem is Problem Management."
+      "A": "CI reconciliation is a CMDB activity.",
+      "B": "Assessing a problem is Problem Management.",
+      "C": "CAB scheduling is Change Management."
     },
     "references": [
       {
@@ -2169,29 +2169,29 @@
     "options": [
       {
         "id": "A",
-        "text": "glide.sc.req_for.roles"
-      },
-      {
-        "id": "B",
         "text": "glide.ui.autoclose.time"
       },
       {
+        "id": "B",
+        "text": "glide.sc.req_for.roles"
+      },
+      {
         "id": "C",
-        "text": "change.conflict.useprogressworker"
+        "text": "glide.knowman.search"
       },
       {
         "id": "D",
-        "text": "glide.knowman.search"
+        "text": "change.conflict.useprogressworker"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "The glide.sc.req_for.roles property controls who can order on behalf of others; when no roles are specified, it defines the default behavior for the 'requested for' capability.",
     "distractor_notes": {
-      "B": "glide.ui.autoclose.time governs incident auto-close timing.",
-      "C": "change.conflict.useprogressworker tunes change conflict detection.",
-      "D": "glide.knowman.search relates to knowledge search."
+      "A": "glide.ui.autoclose.time governs incident auto-close timing.",
+      "C": "glide.knowman.search relates to knowledge search.",
+      "D": "change.conflict.useprogressworker tunes change conflict detection."
     },
     "references": [
       {
@@ -2221,7 +2221,7 @@
       },
       {
         "id": "B",
-        "text": "Exactly 1 user"
+        "text": "Unlimited users"
       },
       {
         "id": "C",
@@ -2229,7 +2229,7 @@
       },
       {
         "id": "D",
-        "text": "Unlimited users"
+        "text": "Exactly 1 user"
       }
     ],
     "correct": [
@@ -2237,9 +2237,9 @@
     ],
     "rationale": "A request can be cloned for up to 10 users on the notification list — handy for ordering the same thing for a small group at once.",
     "distractor_notes": {
-      "B": "Cloning supports multiple users, not just one.",
+      "B": "There's a defined cap of 10, not unlimited.",
       "C": "The documented limit is 10, not 100.",
-      "D": "There's a defined cap of 10, not unlimited."
+      "D": "Cloning supports multiple users, not just one."
     },
     "references": [
       {
@@ -2273,11 +2273,11 @@
       },
       {
         "id": "C",
-        "text": "Approve change requests"
+        "text": "Define the SLAs here."
       },
       {
         "id": "D",
-        "text": "Define the SLAs here."
+        "text": "Approve change requests"
       }
     ],
     "correct": [
@@ -2286,8 +2286,8 @@
     "rationale": "The Employee Center cart works like any shopping cart — collect items or order guides in one place and check them out together.",
     "distractor_notes": {
       "B": "CI reconciliation is a CMDB activity.",
-      "C": "Change approvals are handled in Change Management.",
-      "D": "SLAs are defined in Service Level Management."
+      "C": "SLAs are defined in Service Level Management.",
+      "D": "Change approvals are handled in Change Management."
     },
     "references": [
       {
@@ -2313,29 +2313,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Shows under its Employee Center topic."
+        "text": "To calculate change risk"
       },
       {
         "id": "B",
-        "text": "To delete the catalog item"
-      },
-      {
-        "id": "C",
         "text": "To convert it into an incident"
       },
       {
+        "id": "C",
+        "text": "Shows under its Employee Center topic."
+      },
+      {
         "id": "D",
-        "text": "To calculate change risk"
+        "text": "To delete the catalog item"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Associating items (and articles or quick links) with taxonomy topics surfaces them as content under the matching topics and child topics in Employee Center, so users find them where they browse.",
     "distractor_notes": {
-      "B": "Association surfaces the item; it doesn't delete it.",
-      "C": "Catalog items aren't converted into incidents.",
-      "D": "Change risk is a Change Management calculation."
+      "A": "Change risk is a Change Management calculation.",
+      "B": "Catalog items aren't converted into incidents.",
+      "D": "Association surfaces the item; it doesn't delete it."
     },
     "references": [
       {
@@ -2361,11 +2361,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Cart, item, and order-guide widgets."
+        "text": "The CMDB identification engine"
       },
       {
         "id": "B",
-        "text": "The CMDB identification engine"
+        "text": "Problem categories"
       },
       {
         "id": "C",
@@ -2373,17 +2373,17 @@
       },
       {
         "id": "D",
-        "text": "Problem categories"
+        "text": "Cart, item, and order-guide widgets."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "These widgets control the catalog experience in the portal — the cart, catalog item pages, and order guides can each be configured via their widgets.",
     "distractor_notes": {
-      "B": "The identification engine is a CMDB component.",
-      "C": "Maintenance schedules are Change Management.",
-      "D": "Problem categories are Problem Management."
+      "A": "The identification engine is a CMDB component.",
+      "B": "Problem categories are Problem Management.",
+      "C": "Maintenance schedules are Change Management."
     },
     "references": [
       {
@@ -2409,7 +2409,7 @@
     "options": [
       {
         "id": "A",
-        "text": "A universal request for consistency."
+        "text": "Auto-closing incidents"
       },
       {
         "id": "B",
@@ -2421,17 +2421,17 @@
       },
       {
         "id": "D",
-        "text": "Auto-closing incidents"
+        "text": "A universal request for consistency."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "The integration lets a submission from a catalog item or record producer create a universal request, giving employees and agents a consistent ticketing experience and easier inter-department transfers.",
     "distractor_notes": {
+      "A": "Auto-close is an Incident Management behavior.",
       "B": "CI reconciliation is a CMDB activity.",
-      "C": "Change success scores are Change Management.",
-      "D": "Auto-close is an Incident Management behavior."
+      "C": "Change success scores are Change Management."
     },
     "references": [
       {
@@ -2461,15 +2461,15 @@
       },
       {
         "id": "B",
-        "text": "Edit each item's CMDB class individually"
-      },
-      {
-        "id": "C",
         "text": "Disable the service catalog"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Convert every item into an order guide"
+      },
+      {
+        "id": "D",
+        "text": "Edit each item's CMDB class individually"
       }
     ],
     "correct": [
@@ -2477,9 +2477,9 @@
     ],
     "rationale": "Rather than flipping each item one by one, you can configure all catalog items or all record producers at once for universal request creation, cutting implementation effort.",
     "distractor_notes": {
-      "B": "CMDB classes are unrelated to UR configuration.",
-      "C": "Disabling the catalog defeats the purpose.",
-      "D": "Converting items to order guides doesn't enable UR."
+      "B": "Disabling the catalog defeats the purpose.",
+      "C": "Converting items to order guides doesn't enable UR.",
+      "D": "CMDB classes are unrelated to UR configuration."
     },
     "references": [
       {
@@ -2505,29 +2505,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Create and assign the request."
-      },
-      {
-        "id": "B",
-        "text": "Delete the universal request"
-      },
-      {
-        "id": "C",
         "text": "Close all related incidents"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Reconcile the CMDB"
+      },
+      {
+        "id": "C",
+        "text": "Create and assign the request."
+      },
+      {
+        "id": "D",
+        "text": "Delete the universal request"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "The routing agent spins a request off a universal request and routes it to the right assignment group; the request manager then handles the requested items and drives fulfillment.",
     "distractor_notes": {
-      "B": "Creating a request doesn't delete the universal request.",
-      "C": "Closing incidents isn't part of this routing step.",
-      "D": "CMDB reconciliation is unrelated."
+      "A": "Closing incidents isn't part of this routing step.",
+      "B": "CMDB reconciliation is unrelated.",
+      "D": "Creating a request doesn't delete the universal request."
     },
     "references": [
       {
@@ -2553,29 +2553,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Improve UX and track item progress."
-      },
-      {
-        "id": "B",
-        "text": "To delete requested items"
-      },
-      {
-        "id": "C",
         "text": "To calculate change risk"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "To author knowledge articles"
+      },
+      {
+        "id": "C",
+        "text": "To delete requested items"
+      },
+      {
+        "id": "D",
+        "text": "Improve UX and track item progress."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "State mapping keeps the universal request in sync with the requested item, giving users a clearer, consistent picture of progress as the item moves through its states.",
     "distractor_notes": {
-      "B": "Mapping aligns states; it doesn't delete items.",
-      "C": "Change risk is a Change Management calculation.",
-      "D": "Article authoring is Knowledge Management."
+      "A": "Change risk is a Change Management calculation.",
+      "B": "Article authoring is Knowledge Management.",
+      "C": "Mapping aligns states; it doesn't delete items."
     },
     "references": [
       {
@@ -2601,29 +2601,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Move the request to another department."
-      },
-      {
-        "id": "B",
         "text": "Deleting the request permanently"
       },
       {
+        "id": "B",
+        "text": "Move the request to another department."
+      },
+      {
         "id": "C",
-        "text": "Converting it into a problem"
+        "text": "Bypassing all approvals"
       },
       {
         "id": "D",
-        "text": "Bypassing all approvals"
+        "text": "Converting it into a problem"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "When a request belongs with a different team, you can transfer it to another department — either with or without resolving the current portion — so the right group can fulfill it.",
     "distractor_notes": {
-      "B": "Transferring moves the request; it doesn't delete it.",
-      "C": "Requests aren't converted into problems.",
-      "D": "Transfer doesn't bypass approvals."
+      "A": "Transferring moves the request; it doesn't delete it.",
+      "C": "Transfer doesn't bypass approvals.",
+      "D": "Requests aren't converted into problems."
     },
     "references": [
       {
@@ -2653,15 +2653,15 @@
       },
       {
         "id": "B",
-        "text": "Random assignment"
+        "text": "Change blackout windows"
       },
       {
         "id": "C",
-        "text": "CMDB discovery schedules"
+        "text": "Random assignment"
       },
       {
         "id": "D",
-        "text": "Change blackout windows"
+        "text": "CMDB discovery schedules"
       }
     ],
     "correct": [
@@ -2669,9 +2669,9 @@
     ],
     "rationale": "Request Management runs on defined flows — the configured automation behind each item carries it from request to fulfillment.",
     "distractor_notes": {
-      "B": "Fulfillment is flow-driven, not random.",
-      "C": "Discovery schedules populate the CMDB.",
-      "D": "Blackout windows are Change Management."
+      "B": "Blackout windows are Change Management.",
+      "C": "Fulfillment is flow-driven, not random.",
+      "D": "Discovery schedules populate the CMDB."
     },
     "references": [
       {
@@ -2696,29 +2696,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Installed with the ITSM Request Management plugin."
+        "text": "They are defined in the change risk lookup"
       },
       {
         "id": "B",
-        "text": "They are created automatically for every user on login"
-      },
-      {
-        "id": "C",
         "text": "They come from the CMDB identification engine"
       },
       {
+        "id": "C",
+        "text": "They are created automatically for every user on login"
+      },
+      {
         "id": "D",
-        "text": "They are defined in the change risk lookup"
+        "text": "Installed with the ITSM Request Management plugin."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Request Management's roles arrive with the ITSM Roles - Request Management plugin, giving finer control over what agents, technicians, and managers can do in the request process.",
     "distractor_notes": {
-      "B": "Roles aren't auto-assigned to every user on login.",
-      "C": "The identification engine is a CMDB component, not a role source.",
-      "D": "The risk lookup is Change Management."
+      "A": "The risk lookup is Change Management.",
+      "B": "The identification engine is a CMDB component, not a role source.",
+      "C": "Roles aren't auto-assigned to every user on login."
     },
     "references": [
       {
@@ -2744,7 +2744,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Requesting items for another user."
+        "text": "A known error article"
       },
       {
         "id": "B",
@@ -2752,21 +2752,21 @@
       },
       {
         "id": "C",
-        "text": "A record producer"
+        "text": "Requesting items for another user."
       },
       {
         "id": "D",
-        "text": "A known error article"
+        "text": "A record producer"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Ordering for someone else is exactly the 'requested for' / order-on-behalf capability, controlled by glide.sc.req_for.roles — so a manager can request items for a new hire.",
     "distractor_notes": {
+      "A": "A known error article documents a problem's cause and workaround.",
       "B": "Cascading copies variable values within an order guide; it isn't about ordering for another user.",
-      "C": "A record producer creates a task record, not an order on someone's behalf.",
-      "D": "A known error article documents a problem's cause and workaround."
+      "D": "A record producer creates a task record, not an order on someone's behalf."
     },
     "references": [
       {
@@ -2796,7 +2796,7 @@
       },
       {
         "id": "B",
-        "text": "A user criteria record here."
+        "text": "A reusable variable set."
       },
       {
         "id": "C",
@@ -2804,7 +2804,7 @@
       },
       {
         "id": "D",
-        "text": "A reusable variable set."
+        "text": "A user criteria record here."
       }
     ],
     "correct": [
@@ -2812,9 +2812,9 @@
     ],
     "rationale": "A step-based service fulfillment flow lets you define the fulfillment steps directly in Catalog Builder — the modern, flow-based path instead of an execution plan or legacy workflow.",
     "distractor_notes": {
-      "B": "User criteria control visibility/access, not fulfillment steps.",
+      "B": "A variable set is reusable fields, not a fulfillment definition.",
       "C": "Dynamic categories organize items for browsing.",
-      "D": "A variable set is reusable fields, not a fulfillment definition."
+      "D": "User criteria control visibility/access, not fulfillment steps."
     },
     "references": [
       {
@@ -2840,11 +2840,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Transfer the request to another department to fulfill."
+        "text": "Close it as resolved without action"
       },
       {
         "id": "B",
-        "text": "Delete the request and tell the user to resubmit"
+        "text": "Transfer the request to another department to fulfill."
       },
       {
         "id": "C",
@@ -2852,17 +2852,17 @@
       },
       {
         "id": "D",
-        "text": "Close it as resolved without action"
+        "text": "Delete the request and tell the user to resubmit"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Transferring the request to the correct department routes it to the team that can fulfill it while preserving the record and history — far better than deleting or closing it.",
     "distractor_notes": {
-      "B": "Deleting and resubmitting loses history and frustrates the user.",
+      "A": "Closing without action leaves the user's need unmet.",
       "C": "A misrouted request isn't a problem record.",
-      "D": "Closing without action leaves the user's need unmet."
+      "D": "Deleting and resubmitting loses history and frustrates the user."
     },
     "references": [
       {
@@ -2888,29 +2888,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A record producer."
-      },
-      {
-        "id": "B",
         "text": "A standard catalog item."
       },
       {
+        "id": "B",
+        "text": "A record producer."
+      },
+      {
         "id": "C",
-        "text": "An order guide."
+        "text": "A variable set."
       },
       {
         "id": "D",
-        "text": "A variable set."
+        "text": "An order guide."
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "A record producer is a catalog interface that creates a record on a target table (like Incident) from a guided form. Standard items generate requests/RITMs instead.",
     "distractor_notes": {
-      "B": "A standard item produces a request/RITM, not a direct record.",
-      "C": "Order guides bundle multiple items together.",
-      "D": "A variable set is a reusable group of variables."
+      "A": "A standard item produces a request/RITM, not a direct record.",
+      "C": "A variable set is a reusable group of variables.",
+      "D": "Order guides bundle multiple items together."
     },
     "references": [
       {
@@ -2936,15 +2936,15 @@
     "options": [
       {
         "id": "A",
-        "text": "An order guide."
-      },
-      {
-        "id": "B",
         "text": "A single catalog item."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "A record producer."
+      },
+      {
+        "id": "C",
+        "text": "An order guide."
       },
       {
         "id": "D",
@@ -2952,12 +2952,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Order guides walk a requester through ordering multiple related items together and can pass shared answers between them — ideal for onboarding bundles.",
     "distractor_notes": {
-      "B": "One item covers one thing, not a multi-item bundle.",
-      "C": "A record producer creates one record on a table.",
+      "A": "One item covers one thing, not a multi-item bundle.",
+      "B": "A record producer creates one record on a table.",
       "D": "A knowledge base stores articles, not orderable bundles."
     },
     "references": [
@@ -2984,29 +2984,29 @@
     "options": [
       {
         "id": "A",
-        "text": "User criteria on the item."
-      },
-      {
-        "id": "B",
         "text": "A coalesce field map."
       },
       {
+        "id": "B",
+        "text": "User criteria on the item."
+      },
+      {
         "id": "C",
-        "text": "A record watch list."
+        "text": "The list editor tool."
       },
       {
         "id": "D",
-        "text": "The list editor tool."
+        "text": "A record watch list."
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Catalog visibility is governed by user criteria — define who can or cannot see and order an item based on role, group, or other attributes.",
     "distractor_notes": {
-      "B": "Coalesce is an import-matching concept.",
-      "C": "Watch lists handle notifications.",
-      "D": "The list editor edits field values."
+      "A": "Coalesce is an import-matching concept.",
+      "C": "The list editor edits field values.",
+      "D": "Watch lists handle notifications."
     },
     "references": [
       {

@@ -11,29 +11,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Fix"
-      },
-      {
-        "id": "B",
         "text": "Completed"
       },
       {
+        "id": "B",
+        "text": "Fix"
+      },
+      {
         "id": "C",
-        "text": "Approve"
+        "text": "Map"
       },
       {
         "id": "D",
-        "text": "Map"
+        "text": "Approve"
       }
     ],
     "correct": [
-      "D"
+      "C"
     ],
     "rationale": "Candidates Service Mapping wants you to turn into real maps queue under the Map tile. From there you review each suggestion (often derived from a load balancer's pool) and kick off mapping for the ones you want.",
     "distractor_notes": {
-      "A": "The Fix tile surfaces maps with problems to remediate, not new candidates.",
-      "B": "Completed shows finished maps, not pending candidates.",
-      "C": "There isn't an 'Approve' tile in this flow for candidates."
+      "A": "Completed shows finished maps, not pending candidates.",
+      "B": "The Fix tile surfaces maps with problems to remediate, not new candidates.",
+      "D": "There isn't an 'Approve' tile in this flow for candidates."
     },
     "references": [
       {
@@ -63,11 +63,11 @@
       },
       {
         "id": "B",
-        "text": "Tag catalogs"
+        "text": "Tag-based service families"
       },
       {
         "id": "C",
-        "text": "Tag-based service families"
+        "text": "Tag catalogs"
       },
       {
         "id": "D",
@@ -80,8 +80,8 @@
     "rationale": "Tag-based mapping starts by defining the tag values inside tag categories. Those categorized values are what Service Mapping matches against to group resources into services — so the categories are the foundation you build first.",
     "distractor_notes": {
       "A": "'Tag libraries' isn't the defining location for tag values in this flow.",
-      "B": "'Tag catalogs' isn't the construct used to hold tag values here.",
-      "C": "Service families are a downstream grouping, not where raw tag values are defined."
+      "B": "Service families are a downstream grouping, not where raw tag values are defined.",
+      "C": "'Tag catalogs' isn't the construct used to hold tag values here."
     },
     "references": [
       {
@@ -107,29 +107,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Cloud/dynamic environments with frequent changes."
-      },
-      {
-        "id": "B",
-        "text": "A single, small, rarely changing application"
-      },
-      {
-        "id": "C",
         "text": "Environments with no metadata or tags at all"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "A static set of mainframe CIs"
+      },
+      {
+        "id": "C",
+        "text": "A single, small, rarely changing application"
+      },
+      {
+        "id": "D",
+        "text": "Cloud/dynamic environments with frequent changes."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Tags shine when membership is fluid: in cloud/dynamic estates resources come and go and get renamed, so associating them by tag (rather than fixed topology) keeps the map current automatically as the fleet changes.",
     "distractor_notes": {
-      "B": "A tiny stable service is better served by Manual Services — tags add needless dynamism.",
-      "C": "Tag-based mapping needs tags; with none it has nothing to match on.",
-      "D": "Static, unchanging CIs don't benefit from tag-driven flexibility."
+      "A": "Tag-based mapping needs tags; with none it has nothing to match on.",
+      "B": "Static, unchanging CIs don't benefit from tag-driven flexibility.",
+      "C": "A tiny stable service is better served by Manual Services — tags add needless dynamism."
     },
     "references": [
       {
@@ -203,29 +203,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Manual Services"
+        "text": "Top-Down Mapping"
       },
       {
         "id": "B",
-        "text": "Dynamic CI Group"
-      },
-      {
-        "id": "C",
         "text": "Tag-Based Mapping"
       },
       {
+        "id": "C",
+        "text": "Dynamic CI Group"
+      },
+      {
         "id": "D",
-        "text": "Top-Down Mapping"
+        "text": "Manual Services"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "A small, stable service benefits from a fixed, explicit definition. Manual Services let you hand-define the components once; because they don't depend on continual rediscovery or tag upkeep, the mapping stays reliable and immune to discovery hiccups.",
     "distractor_notes": {
-      "B": "Dynamic CI groups suit evolving populations, not an immutable small service.",
-      "C": "Tag-based adds dynamism that a stable service doesn't need and must be maintained.",
-      "D": "Top-down's topological discovery is overkill for a single small, unchanging service."
+      "A": "Top-down's topological discovery is overkill for a single small, unchanging service.",
+      "B": "Tag-based adds dynamism that a stable service doesn't need and must be maintained.",
+      "C": "Dynamic CI groups suit evolving populations, not an immutable small service."
     },
     "references": [
       {
@@ -251,11 +251,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Tag-Based Mapping"
+        "text": "Dynamic CI Group"
       },
       {
         "id": "B",
-        "text": "Dynamic CI Group"
+        "text": "Tag-Based Mapping"
       },
       {
         "id": "C",
@@ -271,8 +271,8 @@
     ],
     "rationale": "Top-down mapping is the pattern-driven approach: starting from an entry point, patterns identify each CI and discover the process-to-process connections that build the dependency tree. It's the core engine behind a true, automatically maintained service map.",
     "distractor_notes": {
-      "A": "Tag-based classifies via tags; it doesn't parse patterns to find process links.",
-      "B": "Dynamic CI groups use membership queries, not pattern process discovery.",
+      "A": "Dynamic CI groups use membership queries, not pattern process discovery.",
+      "B": "Tag-based classifies via tags; it doesn't parse patterns to find process links.",
       "D": "Manual services are hand-built with no pattern-based discovery."
     },
     "references": [
@@ -303,7 +303,7 @@
       },
       {
         "id": "B",
-        "text": "Software releases"
+        "text": "Problem knowledge articles"
       },
       {
         "id": "C",
@@ -311,7 +311,7 @@
       },
       {
         "id": "D",
-        "text": "Problem knowledge articles"
+        "text": "Software releases"
       }
     ],
     "correct": [
@@ -320,8 +320,8 @@
     ],
     "rationale": "Inside Agent Workspace, the service context surfaces operational signals on each CI — open incidents and active alerts (from Event Management/monitoring). That lets an operator triage impact without hopping to other modules.",
     "distractor_notes": {
-      "B": "Software releases aren't the operational signals surfaced in this view.",
-      "D": "Problem KB articles aren't what the CI service context exposes here."
+      "B": "Problem KB articles aren't what the CI service context exposes here.",
+      "D": "Software releases aren't the operational signals surfaced in this view."
     },
     "references": [
       {
@@ -347,15 +347,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Details"
-      },
-      {
-        "id": "B",
         "text": "Group"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Force"
+      },
+      {
+        "id": "C",
+        "text": "Details"
       },
       {
         "id": "D",
@@ -363,12 +363,12 @@
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "The Group control reorganizes the Dependency View to surface the services a CI participates in, aggregating related items so you can see which services depend on it. The other buttons change layout or show attributes without revealing related services.",
     "distractor_notes": {
-      "A": "Details opens the attribute pane for the selected CI.",
-      "C": "Force applies a layout algorithm; it doesn't group related services.",
+      "B": "Force applies a layout algorithm; it doesn't group related services.",
+      "C": "Details opens the attribute pane for the selected CI.",
       "D": "Vertical just reorients the layout; it doesn't expose related services."
     },
     "references": [
@@ -395,29 +395,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Applications, Licenses, and IP Addresses"
-      },
-      {
-        "id": "B",
         "text": "Cloud Services, Applications, and CI Relationships"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Hardware, Licenses, and CI Relationships"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Hardware, Installed Software, and Network Gear only"
+      },
+      {
+        "id": "D",
+        "text": "Applications, Licenses, and IP Addresses"
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Service Mapping is top-down and dependency-focused: it discovers the applications and cloud services that compose a business service and — critically — the relationships between them. Those relationships are its key differentiator versus pure inventory discovery.",
     "distractor_notes": {
-      "A": "Licenses and bare IPs aren't the focus of service-level mapping.",
-      "C": "Licenses aren't a Service Mapping output; applications and cloud services are.",
-      "D": "That's an inventory/horizontal-discovery framing; Service Mapping centers on services and relationships."
+      "B": "Licenses aren't a Service Mapping output; applications and cloud services are.",
+      "C": "That's an inventory/horizontal-discovery framing; Service Mapping centers on services and relationships.",
+      "D": "Licenses and bare IPs aren't the focus of service-level mapping."
     },
     "references": [
       {
@@ -443,11 +443,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Map"
+        "text": "Completed"
       },
       {
         "id": "B",
-        "text": "Fix"
+        "text": "Map"
       },
       {
         "id": "C",
@@ -455,17 +455,17 @@
       },
       {
         "id": "D",
-        "text": "Completed"
+        "text": "Fix"
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "The Fix tile collects maps with issues — credential errors, broken connections, generic apps — so an operator can work the remediation queue. Map holds candidates to discover; Completed holds healthy finished maps.",
     "distractor_notes": {
-      "A": "Map is for new/candidate services to discover, not problems.",
-      "C": "Schedule isn't a status tile for remediation.",
-      "D": "Completed shows successfully mapped services."
+      "A": "Completed shows successfully mapped services.",
+      "B": "Map is for new/candidate services to discover, not problems.",
+      "C": "Schedule isn't a status tile for remediation."
     },
     "references": [
       {
@@ -491,7 +491,7 @@
     "options": [
       {
         "id": "A",
-        "text": "No Service Mapping license; uses list/CMDB queries."
+        "text": "It builds process-to-process connections automatically"
       },
       {
         "id": "B",
@@ -499,7 +499,7 @@
       },
       {
         "id": "C",
-        "text": "It builds process-to-process connections automatically"
+        "text": "No Service Mapping license; uses list/CMDB queries."
       },
       {
         "id": "D",
@@ -507,12 +507,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Dynamic CI Groups are a CMDB query construct — no Service Mapping license needed — and you visualize them instantly through list filters or saved queries. The trade-off is they don't perform pattern-based dependency discovery.",
     "distractor_notes": {
+      "A": "Process-to-process discovery is top-down mapping's job, not a dynamic group's.",
       "B": "Dynamic groups don't produce a discovered dependency tree.",
-      "C": "Process-to-process discovery is top-down mapping's job, not a dynamic group's.",
       "D": "They live in the CMDB; they don't replace it."
     },
     "references": [
@@ -539,11 +539,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Its components are defined by an admin, not discovered."
+        "text": "It is rediscovered automatically on every schedule"
       },
       {
         "id": "B",
-        "text": "It is rediscovered automatically on every schedule"
+        "text": "It builds connections using process classifiers"
       },
       {
         "id": "C",
@@ -551,17 +551,17 @@
       },
       {
         "id": "D",
-        "text": "It builds connections using process classifiers"
+        "text": "Its components are defined by an admin, not discovered."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Manual Services are hand-authored: the admin specifies the CIs and relationships directly. There's no pattern discovery involved, which is why they're best for small, stable services where a fixed definition is more reliable than continual rediscovery.",
     "distractor_notes": {
-      "B": "Manual services aren't pattern-rediscovered; they're maintained by hand.",
-      "C": "Tag categories belong to tag-based mapping, not manual services.",
-      "D": "Process classifiers drive pattern-based discovery, not manual definitions."
+      "A": "Manual services aren't pattern-rediscovered; they're maintained by hand.",
+      "B": "Process classifiers drive pattern-based discovery, not manual definitions.",
+      "C": "Tag categories belong to tag-based mapping, not manual services."
     },
     "references": [
       {
@@ -587,11 +587,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Disable the load balancer"
+        "text": "Review candidates and map the keepers."
       },
       {
         "id": "B",
-        "text": "Review candidates and map the keepers."
+        "text": "Disable the load balancer"
       },
       {
         "id": "C",
@@ -603,11 +603,11 @@
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Candidates are suggestions, not finished maps. The admin reviews them on the Map tile, tweaks names/scope, and starts mapping for the real services — turning the load balancer's pools into proper, maintained service maps.",
     "distractor_notes": {
-      "A": "Disabling the LB would harm production, not map services.",
+      "B": "Disabling the LB would harm production, not map services.",
       "C": "Deleting them throws away useful suggestions.",
       "D": "Candidates aren't incidents; they're proposed services."
     },
@@ -635,29 +635,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Because it doesn't store relationships"
-      },
-      {
-        "id": "B",
         "text": "Because it ignores new CIs entirely"
       },
       {
+        "id": "B",
+        "text": "Because it doesn't store relationships"
+      },
+      {
         "id": "C",
-        "text": "Scheduled rediscovery keeps the map current."
+        "text": "Because it never changes once created"
       },
       {
         "id": "D",
-        "text": "Because it never changes once created"
+        "text": "Scheduled rediscovery keeps the map current."
       }
     ],
     "correct": [
-      "C"
+      "D"
     ],
     "rationale": "Pattern-discovered maps refresh themselves on a schedule, so adds, removals, and version changes flow into the map without hand-editing. A manual map has to be updated by a person every time the environment shifts.",
     "distractor_notes": {
-      "A": "It does store relationships; that's the whole point of the map.",
-      "B": "Rediscovery picks up new CIs rather than ignoring them.",
-      "D": "Environments change constantly — that's exactly why automatic rediscovery helps."
+      "A": "Rediscovery picks up new CIs rather than ignoring them.",
+      "B": "It does store relationships; that's the whole point of the map.",
+      "C": "Environments change constantly — that's exactly why automatic rediscovery helps."
     },
     "references": [
       {
@@ -687,25 +687,25 @@
       },
       {
         "id": "B",
-        "text": "It generates connection suggestions with confidence scores."
-      },
-      {
-        "id": "C",
         "text": "It displays the readiness status of prerequisites"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "It activates and manages discovery probes"
+      },
+      {
+        "id": "D",
+        "text": "It generates connection suggestions with confidence scores."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Predictive Intelligence analyzes discovery data to propose likely connections and assign a confidence score to each, so administrators can quickly accept or dismiss suggested dependencies. It augments mapping with ML, rather than running probes or dashboards.",
     "distractor_notes": {
       "A": "Job performance monitoring is a Performance Analytics concern.",
-      "C": "Readiness status is shown on dashboards; PI informs suggestions, not status display.",
-      "D": "Probe management belongs to the Discovery engine."
+      "B": "Readiness status is shown on dashboards; PI informs suggestions, not status display.",
+      "C": "Probe management belongs to the Discovery engine."
     },
     "references": [
       {
@@ -731,15 +731,15 @@
     "options": [
       {
         "id": "A",
-        "text": "The readiness state of all prerequisites"
+        "text": "The probability that a given server hosts the application"
       },
       {
         "id": "B",
-        "text": "Probability a connection belongs to the service."
+        "text": "The readiness state of all prerequisites"
       },
       {
         "id": "C",
-        "text": "The probability that a given server hosts the application"
+        "text": "Probability a connection belongs to the service."
       },
       {
         "id": "D",
@@ -747,12 +747,12 @@
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Confidence quantifies how sure the engine is that an observed connection truly belongs to the service — derived from signal count, protocol validation, and topology consistency. Higher confidence means the mapping is more likely correct and can be trusted with less manual review.",
     "distractor_notes": {
-      "A": "Prerequisite readiness is shown separately as a state, not as confidence.",
-      "C": "Confidence is about connection membership in the service, not host-hosting probability.",
+      "A": "Confidence is about connection membership in the service, not host-hosting probability.",
+      "B": "Prerequisite readiness is shown separately as a state, not as confidence.",
       "D": "Job frequency is unrelated to mapping confidence."
     },
     "references": [
@@ -779,29 +779,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The application services most affected by ML-related mapping issues"
-      },
-      {
-        "id": "B",
-        "text": "The training percentage of application fingerprints"
-      },
-      {
-        "id": "C",
         "text": "A summary of all active scheduled jobs"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "The readiness status of all application services"
+      },
+      {
+        "id": "C",
+        "text": "The application services most affected by ML-related mapping issues"
+      },
+      {
+        "id": "D",
+        "text": "The training percentage of application fingerprints"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "The report ranks the services experiencing the biggest impact from ML-detected mapping issues, so operators can prioritize the most critical remediation first. Fingerprint training and job summaries live in other views.",
     "distractor_notes": {
-      "B": "Fingerprint training status is shown in fingerprint-specific views.",
-      "C": "Scheduled-job summaries are on the jobs dashboard.",
-      "D": "Holistic readiness status is a different dashboard view."
+      "A": "Scheduled-job summaries are on the jobs dashboard.",
+      "B": "Holistic readiness status is a different dashboard view.",
+      "D": "Fingerprint training status is shown in fingerprint-specific views."
     },
     "references": [
       {
@@ -831,11 +831,11 @@
       },
       {
         "id": "B",
-        "text": "It assigns credentials to hosts"
+        "text": "It sets reconciliation precedence"
       },
       {
         "id": "C",
-        "text": "It sets reconciliation precedence"
+        "text": "It assigns credentials to hosts"
       },
       {
         "id": "D",
@@ -847,8 +847,8 @@
     ],
     "rationale": "A confidence score lets you triage suggestions: high-confidence connections can be auto-accepted, while lower-confidence ones get human review. It turns ML output into actionable, risk-graded decisions rather than blind automation.",
     "distractor_notes": {
-      "B": "Credential assignment is separate from confidence scoring.",
-      "C": "Reconciliation precedence is a CMDB setting, unrelated to PI confidence.",
+      "B": "Reconciliation precedence is a CMDB setting, unrelated to PI confidence.",
+      "C": "Credential assignment is separate from confidence scoring.",
       "D": "Scheduling is handled by discovery schedules, not confidence scores."
     },
     "references": [
@@ -875,11 +875,11 @@
     "options": [
       {
         "id": "A",
-        "text": "It blocks traffic that doesn't match a pattern"
+        "text": "It replaces credentials with traffic capture"
       },
       {
         "id": "B",
-        "text": "It reroutes production traffic through the MID Server"
+        "text": "It blocks traffic that doesn't match a pattern"
       },
       {
         "id": "C",
@@ -887,7 +887,7 @@
       },
       {
         "id": "D",
-        "text": "It replaces credentials with traffic capture"
+        "text": "It reroutes production traffic through the MID Server"
       }
     ],
     "correct": [
@@ -895,9 +895,9 @@
     ],
     "rationale": "Traffic-based connection discovery studies flow data to see who actually talks to whom, surfacing candidate connections that pure pattern discovery might miss. The ML layer then scores and suggests those dependencies for confirmation.",
     "distractor_notes": {
-      "A": "Service Mapping observes traffic; it doesn't block it.",
-      "B": "It doesn't reroute production traffic.",
-      "D": "Traffic analysis complements, but doesn't replace, credentialed discovery."
+      "A": "Traffic analysis complements, but doesn't replace, credentialed discovery.",
+      "B": "Service Mapping observes traffic; it doesn't block it.",
+      "D": "It doesn't reroute production traffic."
     },
     "references": [
       {
@@ -923,15 +923,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Encrypting the MID Server traffic"
-      },
-      {
-        "id": "B",
         "text": "Replacing the CMDB identifier rules"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Characterize an app's connections."
+      },
+      {
+        "id": "C",
+        "text": "Encrypting the MID Server traffic"
       },
       {
         "id": "D",
@@ -939,12 +939,12 @@
       }
     ],
     "correct": [
-      "C"
+      "B"
     ],
     "rationale": "Fingerprints capture an application's identifying characteristics so the ML engine can recognize it and evaluate its likely relationships with other CIs. They feed the learning/scoring that produces connection suggestions.",
     "distractor_notes": {
-      "A": "Encryption is handled by TLS, not fingerprints.",
-      "B": "Fingerprints support ML evaluation; they don't replace IRE identifiers.",
+      "A": "Fingerprints support ML evaluation; they don't replace IRE identifiers.",
+      "C": "Encryption is handled by TLS, not fingerprints.",
       "D": "Scheduling is a discovery-schedule function."
     },
     "references": [
@@ -971,29 +971,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The MID Server upgrade schedule"
+        "text": "Readiness of prerequisites for accurate mapping."
       },
       {
         "id": "B",
-        "text": "The reconciliation precedence table"
-      },
-      {
-        "id": "C",
         "text": "The list of open incidents company-wide"
       },
       {
+        "id": "C",
+        "text": "The reconciliation precedence table"
+      },
+      {
         "id": "D",
-        "text": "Readiness of prerequisites for accurate mapping."
+        "text": "The MID Server upgrade schedule"
       }
     ],
     "correct": [
-      "D"
+      "A"
     ],
     "rationale": "The dashboard shows whether the prerequisites for reliable mapping are in place (readiness state) alongside confidence figures, helping teams see what still needs attention before trusting a map. Incident lists and MID schedules live elsewhere.",
     "distractor_notes": {
-      "A": "MID Server upgrade scheduling is a MID Server concern.",
-      "B": "Reconciliation precedence is a CMDB I&R configuration.",
-      "C": "Company-wide incident lists aren't this dashboard's purpose."
+      "B": "Company-wide incident lists aren't this dashboard's purpose.",
+      "C": "Reconciliation precedence is a CMDB I&R configuration.",
+      "D": "MID Server upgrade scheduling is a MID Server concern."
     },
     "references": [
       {
@@ -1019,29 +1019,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Helping prioritize which mappings to trust automatically"
-      },
-      {
-        "id": "B",
-        "text": "Suggesting likely connections between CIs"
-      },
-      {
-        "id": "C",
         "text": "Executing discovery probes against target hosts"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Assigning a confidence score to suggested connections"
+      },
+      {
+        "id": "C",
+        "text": "Helping prioritize which mappings to trust automatically"
+      },
+      {
+        "id": "D",
+        "text": "Suggesting likely connections between CIs"
       }
     ],
     "correct": [
-      "C"
+      "A"
     ],
     "rationale": "Running probes against hosts is the Discovery engine/MID Server's job. Predictive Intelligence works on already-collected data — proposing connections, scoring confidence, and helping triage what to trust. It analyzes; it doesn't probe.",
     "distractor_notes": {
-      "A": "Prioritizing trust based on confidence is a PI benefit.",
-      "B": "Suggesting connections is a core PI function.",
-      "D": "Confidence scoring is exactly what PI provides."
+      "B": "Confidence scoring is exactly what PI provides.",
+      "C": "Prioritizing trust based on confidence is a PI benefit.",
+      "D": "Suggesting connections is a core PI function."
     },
     "references": [
       {
@@ -1071,15 +1071,15 @@
       },
       {
         "id": "B",
-        "text": "A reconciliation rule"
-      },
-      {
-        "id": "C",
         "text": "A coalesce field"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "A UI policy"
+      },
+      {
+        "id": "D",
+        "text": "A reconciliation rule"
       }
     ],
     "correct": [
@@ -1087,9 +1087,9 @@
     ],
     "rationale": "ML-powered Service Mapping uses Predictive Intelligence to suggest connections that discovery missed, based on patterns learned from existing maps — helping close gaps that pattern and traffic methods didn't catch.",
     "distractor_notes": {
-      "B": "Reconciliation rules govern attribute authority, not connection prediction.",
-      "C": "Coalesce matches import records.",
-      "D": "UI policies change form behavior."
+      "B": "Coalesce matches import records.",
+      "C": "UI policies change form behavior.",
+      "D": "Reconciliation rules govern attribute authority, not connection prediction."
     },
     "references": [
       {
@@ -1115,29 +1115,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Review and accept/reject the suggested connections"
+        "text": "Disable the MID Server"
       },
       {
         "id": "B",
-        "text": "Automatically trust every suggestion without review"
-      },
-      {
-        "id": "C",
         "text": "Delete the application service"
       },
       {
+        "id": "C",
+        "text": "Review and accept/reject the suggested connections"
+      },
+      {
         "id": "D",
-        "text": "Disable the MID Server"
+        "text": "Automatically trust every suggestion without review"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "ML connection suggestions are presented for human review — you accept the correct ones and reject the rest — so the map improves without blindly trusting predictions.",
     "distractor_notes": {
-      "B": "Blindly accepting predictions can introduce wrong connections.",
-      "C": "Deleting the service discards the map.",
-      "D": "Disabling the MID Server stops discovery."
+      "A": "Disabling the MID Server stops discovery.",
+      "B": "Deleting the service discards the map.",
+      "D": "Blindly accepting predictions can introduce wrong connections."
     },
     "references": [
       {
@@ -1163,29 +1163,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Patterns from existing mapped services."
-      },
-      {
-        "id": "B",
-        "text": "The instance's branding settings"
-      },
-      {
-        "id": "C",
         "text": "The Service Catalog categories"
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "Patterns from existing mapped services."
+      },
+      {
+        "id": "C",
         "text": "Email templates"
+      },
+      {
+        "id": "D",
+        "text": "The instance's branding settings"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Predictive Intelligence for Service Mapping learns from existing maps to recognize likely connections, so a healthy base of well-mapped services improves the quality of its suggestions.",
     "distractor_notes": {
-      "B": "Branding is cosmetic and irrelevant to ML training.",
-      "C": "Catalog categories organize catalog items, not map learning.",
-      "D": "Email templates are unrelated to ML."
+      "A": "Catalog categories organize catalog items, not map learning.",
+      "C": "Email templates are unrelated to ML.",
+      "D": "Branding is cosmetic and irrelevant to ML training."
     },
     "references": [
       {
@@ -1211,15 +1211,15 @@
     "options": [
       {
         "id": "A",
-        "text": "The Top 10 Service Issues report"
+        "text": "A scheduled branding job"
       },
       {
         "id": "B",
-        "text": "The CMDB Health completeness export"
+        "text": "The Top 10 Service Issues report"
       },
       {
         "id": "C",
-        "text": "A scheduled branding job"
+        "text": "The CMDB Health completeness export"
       },
       {
         "id": "D",
@@ -1227,12 +1227,12 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "The Top 10 Service Issues report surfaces the services with the most issues, letting teams prioritize the highest-impact remediation first.",
     "distractor_notes": {
-      "B": "CMDB Health completeness is broader CMDB quality, not the ML service-issue ranking.",
-      "C": "Branding jobs are cosmetic.",
+      "A": "Branding jobs are cosmetic.",
+      "C": "CMDB Health completeness is broader CMDB quality, not the ML service-issue ranking.",
       "D": "The ECC Queue shows MID Server messages, not a service-issue ranking."
     },
     "references": [
@@ -1263,7 +1263,7 @@
       },
       {
         "id": "B",
-        "text": "A larger MID Server heap only"
+        "text": "A coalesce field"
       },
       {
         "id": "C",
@@ -1271,7 +1271,7 @@
       },
       {
         "id": "D",
-        "text": "A coalesce field"
+        "text": "A larger MID Server heap only"
       }
     ],
     "correct": [
@@ -1279,9 +1279,9 @@
     ],
     "rationale": "Advanced ML-powered capabilities are part of the Service Mapping Plus entitlement, so customers should confirm they have the right edition to use them.",
     "distractor_notes": {
-      "B": "MID Server sizing helps performance but doesn't unlock ML features.",
+      "B": "Coalesce matches import records.",
       "C": "Watch lists are unrelated.",
-      "D": "Coalesce matches import records."
+      "D": "MID Server sizing helps performance but doesn't unlock ML features."
     },
     "references": [
       {
@@ -1307,15 +1307,15 @@
     "options": [
       {
         "id": "A",
-        "text": "More complete maps with less manual work."
+        "text": "Discovery no longer needs credentials"
       },
       {
         "id": "B",
-        "text": "The CMDB is encrypted automatically"
+        "text": "More complete maps with less manual work."
       },
       {
         "id": "C",
-        "text": "Discovery no longer needs credentials"
+        "text": "The CMDB is encrypted automatically"
       },
       {
         "id": "D",
@@ -1323,12 +1323,12 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Accepting good ML suggestions fills gaps that discovery missed, yielding more complete maps and reducing the manual work of hunting down connections.",
     "distractor_notes": {
-      "B": "ML suggestions don't encrypt the CMDB.",
-      "C": "Discovery still needs credentials to access targets.",
+      "A": "Discovery still needs credentials to access targets.",
+      "C": "ML suggestions don't encrypt the CMDB.",
       "D": "Patterns remain; ML complements them."
     },
     "references": [
@@ -1355,29 +1355,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A complement that fills gaps, not a replacement."
-      },
-      {
-        "id": "B",
         "text": "As a full replacement for all patterns"
       },
       {
+        "id": "B",
+        "text": "A complement that fills gaps, not a replacement."
+      },
+      {
         "id": "C",
-        "text": "As a way to avoid having any credentials"
+        "text": "As a reconciliation mechanism"
       },
       {
         "id": "D",
-        "text": "As a reconciliation mechanism"
+        "text": "As a way to avoid having any credentials"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "ML augments pattern-based discovery by suggesting connections it missed; patterns still do the primary, deterministic mapping. They work together.",
     "distractor_notes": {
-      "B": "ML doesn't replace deterministic patterns.",
-      "C": "Credentials are still required for discovery.",
-      "D": "Reconciliation is a separate CMDB concept."
+      "A": "ML doesn't replace deterministic patterns.",
+      "C": "Reconciliation is a separate CMDB concept.",
+      "D": "Credentials are still required for discovery."
     },
     "references": [
       {
@@ -1407,15 +1407,15 @@
       },
       {
         "id": "B",
-        "text": "The instance time zone is wrong"
-      },
-      {
-        "id": "C",
         "text": "The branding logo isn't set"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "There are too many watch lists"
+      },
+      {
+        "id": "D",
+        "text": "The instance time zone is wrong"
       }
     ],
     "correct": [
@@ -1423,9 +1423,9 @@
     ],
     "rationale": "ML quality depends on learning from existing maps; with few maps, the model has little to learn from, so suggestions improve as more services are mapped successfully.",
     "distractor_notes": {
-      "B": "Time zone affects scheduling/display, not ML quality.",
-      "C": "Branding is cosmetic.",
-      "D": "Watch lists are unrelated to ML training."
+      "B": "Branding is cosmetic.",
+      "C": "Watch lists are unrelated to ML training.",
+      "D": "Time zone affects scheduling/display, not ML quality."
     },
     "references": [
       {
@@ -1499,7 +1499,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Prioritize the worst services."
+        "text": "Set the email properties."
       },
       {
         "id": "B",
@@ -1511,17 +1511,17 @@
       },
       {
         "id": "D",
-        "text": "Set the email properties."
+        "text": "Prioritize the worst services."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "It ranks services by issue volume so teams fix the highest-impact problems first.",
     "distractor_notes": {
+      "A": "Email properties are unrelated.",
       "B": "Hardware ordering is a catalog/asset task.",
-      "C": "SSO is authentication configuration.",
-      "D": "Email properties are unrelated."
+      "C": "SSO is authentication configuration."
     },
     "references": [
       {
@@ -1547,19 +1547,19 @@
     "options": [
       {
         "id": "A",
-        "text": "It suggests connections discovery missed."
-      },
-      {
-        "id": "B",
         "text": "Suggestions are reviewed first."
       },
       {
+        "id": "B",
+        "text": "It suggests connections discovery missed."
+      },
+      {
         "id": "C",
-        "text": "It removes the need for credentials"
+        "text": "It replaces the CMDB"
       },
       {
         "id": "D",
-        "text": "It replaces the CMDB"
+        "text": "It removes the need for credentials"
       }
     ],
     "correct": [
@@ -1568,8 +1568,8 @@
     ],
     "rationale": "ML proposes missed connections and those suggestions are reviewed before acceptance. It doesn't remove credential requirements or replace the CMDB.",
     "distractor_notes": {
-      "C": "Discovery still needs credentials.",
-      "D": "The CMDB remains the system of record."
+      "C": "The CMDB remains the system of record.",
+      "D": "Discovery still needs credentials."
     },
     "references": [
       {
@@ -1595,15 +1595,15 @@
     "options": [
       {
         "id": "A",
-        "text": "More mapped services to learn."
+        "text": "Turning off Discovery here."
       },
       {
         "id": "B",
-        "text": "Accept correct suggestions."
+        "text": "More mapped services to learn."
       },
       {
         "id": "C",
-        "text": "Turning off Discovery here."
+        "text": "Accept correct suggestions."
       },
       {
         "id": "D",
@@ -1611,12 +1611,12 @@
       }
     ],
     "correct": [
-      "A",
-      "B"
+      "B",
+      "C"
     ],
     "rationale": "More good maps give the model more to learn from, and careful review reinforces correct outcomes. Turning off Discovery or deleting maps reduces the data ML depends on.",
     "distractor_notes": {
-      "C": "Discovery provides the deterministic base maps ML builds on.",
+      "A": "Discovery provides the deterministic base maps ML builds on.",
       "D": "Deleting maps removes the learning data."
     },
     "references": [

@@ -11,29 +11,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Active Content Loader — preloads forms in the user's browser."
-      },
-      {
-        "id": "B",
-        "text": "Access Control List rule."
-      },
-      {
-        "id": "C",
         "text": "Audit Change Log — tracks every record change."
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "Active Content Loader — preloads forms in the user's browser."
+      },
+      {
+        "id": "C",
         "text": "Application Catalog Lookup — searches the App Store."
+      },
+      {
+        "id": "D",
+        "text": "Access Control List rule."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "ACLs are the platform's fine-grained authorization layer. Each ACL rule answers: 'Can THIS user perform THIS operation on THIS resource?' They're how you restrict access at the table, field, or row level — not just by role.",
     "distractor_notes": {
-      "A": "Made up — not a platform feature.",
-      "C": "Audit logging is separate (sys_audit table).",
-      "D": "App Store search is unrelated to ACLs."
+      "A": "Audit logging is separate (sys_audit table).",
+      "B": "Made up — not a platform feature.",
+      "C": "App Store search is unrelated to ACLs."
     },
     "references": [
       {
@@ -59,29 +59,29 @@
     "options": [
       {
         "id": "A",
-        "text": "read"
-      },
-      {
-        "id": "B",
-        "text": "write"
-      },
-      {
-        "id": "C",
         "text": "create"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "rename"
+      },
+      {
+        "id": "C",
+        "text": "read"
+      },
+      {
+        "id": "D",
+        "text": "write"
       }
     ],
     "correct": [
-      "D"
+      "B"
     ],
     "rationale": "ACL operations are read, write, create, delete (and a few specialty types like report_on, execute, edit_task_relations for specific records). 'rename' is not an ACL operation — field/table renames happen via the Dictionary, not via ACLs.",
     "distractor_notes": {
-      "A": "read is the operation for viewing.",
-      "B": "write is the operation for updates.",
-      "C": "create is the operation for inserts."
+      "A": "create is the operation for inserts.",
+      "C": "read is the operation for viewing.",
+      "D": "write is the operation for updates."
     },
     "references": [
       {
@@ -106,29 +106,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Only the entire table."
-      },
-      {
-        "id": "B",
-        "text": "Table, field, and row level."
-      },
-      {
-        "id": "C",
         "text": "Only at the field level."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Only at instance level."
+      },
+      {
+        "id": "C",
+        "text": "Only the entire table."
+      },
+      {
+        "id": "D",
+        "text": "Table, field, and row level."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "ACLs target table (table.None), field (table.field), and can include row-level conditions that restrict which records the rule applies to. That layered model is what makes ACL design rich — and complex.",
     "distractor_notes": {
-      "A": "Field-level ACLs exist and are heavily used.",
-      "C": "Table-level ACLs are foundational and widely used.",
-      "D": "There's no single instance-wide ACL — ACLs are per-resource."
+      "A": "Table-level ACLs are foundational and widely used.",
+      "B": "There's no single instance-wide ACL — ACLs are per-resource.",
+      "C": "Field-level ACLs exist and are heavily used."
     },
     "references": [
       {
@@ -154,11 +154,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Any one of (condition, role, script) must pass — the others are ignored."
+        "text": "All three must pass — condition, role, and script."
       },
       {
         "id": "B",
-        "text": "All three must pass — condition, role, and script."
+        "text": "Any one of (condition, role, script) must pass — the others are ignored."
       },
       {
         "id": "C",
@@ -170,11 +170,11 @@
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Within one ACL rule, Condition AND Role AND Script must all pass. An empty field is treated as 'no constraint' (always passes). Knowing this is foundational — and it's where most ACL bugs come from when developers expect OR behavior.",
     "distractor_notes": {
-      "A": "ACL fields are ANDed, not ORed.",
+      "B": "ACL fields are ANDed, not ORed.",
       "C": "Condition and script absolutely matter.",
       "D": "Roles absolutely matter."
     },
@@ -202,29 +202,29 @@
     "options": [
       {
         "id": "A",
-        "text": "All of them — all rules are ANDed across the resource."
-      },
-      {
-        "id": "B",
-        "text": "Any one — multiple ACLs are ORed; one grant allows it."
-      },
-      {
-        "id": "C",
         "text": "Only the rule with the most specific match."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Only the most recently created rule."
+      },
+      {
+        "id": "C",
+        "text": "Any one — multiple ACLs are ORed; one grant allows it."
+      },
+      {
+        "id": "D",
+        "text": "All of them — all rules are ANDed across the resource."
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Across rules for the same operation+resource, ACLs are ORed — if any rule grants, access is granted. (Within a single rule, the condition/role/script are ANDed.) This 'AND inside, OR across' model is the single most important ACL concept to internalize.",
     "distractor_notes": {
-      "A": "Cross-rule AND would make adding any new ACL impossible — that's not how it works.",
-      "C": "There's no 'most-specific-wins' rule; multiple rules contribute via OR.",
-      "D": "Recency doesn't determine which rule wins."
+      "A": "There's no 'most-specific-wins' rule; multiple rules contribute via OR.",
+      "B": "Recency doesn't determine which rule wins.",
+      "D": "Cross-rule AND would make adding any new ACL impossible — that's not how it works."
     },
     "references": [
       {
@@ -251,7 +251,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Only the most-specific rule on the field is consulted; everything else is ignored."
+        "text": "ACLs do not inherit; each child table must redefine all rules."
       },
       {
         "id": "B",
@@ -259,11 +259,11 @@
       },
       {
         "id": "C",
-        "text": "Only ACLs on the root parent table are consulted."
+        "text": "Only the most-specific rule on the field is consulted; everything else is ignored."
       },
       {
         "id": "D",
-        "text": "ACLs do not inherit; each child table must redefine all rules."
+        "text": "Only ACLs on the root parent table are consulted."
       }
     ],
     "correct": [
@@ -271,9 +271,9 @@
     ],
     "rationale": "ACL evaluation walks from specific to general: field-level rule, then table-level rule, then up the parent-table chain. Inheritance means a child table picks up rules from its parents — handy, but also a source of confusion if you forget what's inherited.",
     "distractor_notes": {
-      "A": "Multiple levels are consulted in sequence.",
-      "C": "Child-level rules are consulted before parent-level rules.",
-      "D": "ACLs do inherit. That's the whole point of the table-extension chain."
+      "A": "ACLs do inherit. That's the whole point of the table-extension chain.",
+      "C": "Multiple levels are consulted in sequence.",
+      "D": "Child-level rules are consulted before parent-level rules."
     },
     "references": [
       {
@@ -299,15 +299,15 @@
     "options": [
       {
         "id": "A",
-        "text": "ACLs are working as intended; the test user simply doesn't have permission."
+        "text": "The instance is offline."
       },
       {
         "id": "B",
-        "text": "There may be a separate table-level write ACL."
+        "text": "ACLs are working as intended; the test user simply doesn't have permission."
       },
       {
         "id": "C",
-        "text": "The instance is offline."
+        "text": "There may be a separate table-level write ACL."
       },
       {
         "id": "D",
@@ -315,12 +315,12 @@
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Field writes require both a field-level write ACL AND the table-level write ACL to grant access. Granting on the field but being denied on the table = no write. ACL Debug is the canonical way to see exactly which rule blocked the operation.",
     "distractor_notes": {
-      "A": "If they have the role, the rule should grant — something else is blocking. Don't assume the obvious.",
-      "C": "Instance-wide outages don't look like 'I can't write this one field'.",
+      "A": "Instance-wide outages don't look like 'I can't write this one field'.",
+      "B": "If they have the role, the rule should grant — something else is blocking. Don't assume the obvious.",
       "D": "Admin role is not required for ordinary writes."
     },
     "references": [
@@ -352,11 +352,11 @@
     "options": [
       {
         "id": "A",
-        "text": "The itil role."
+        "text": "The security_admin role."
       },
       {
         "id": "B",
-        "text": "The security_admin role."
+        "text": "The knowledge_manager role."
       },
       {
         "id": "C",
@@ -364,17 +364,17 @@
       },
       {
         "id": "D",
-        "text": "The knowledge_manager role."
+        "text": "The itil role."
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Editing ACLs requires the security_admin role, which is gated behind explicit role elevation (the user must click Elevate Roles → security_admin). That extra friction prevents accidentally changing the platform's security posture.",
     "distractor_notes": {
-      "A": "itil grants ITIL workflow access, not ACL admin.",
+      "B": "knowledge_manager grants KB admin, not ACL admin.",
       "C": "asset grants asset-management access, not ACL admin.",
-      "D": "knowledge_manager grants KB admin, not ACL admin."
+      "D": "itil grants ITIL workflow access, not ACL admin."
     },
     "references": [
       {
@@ -408,11 +408,11 @@
       },
       {
         "id": "C",
-        "text": "Disable ACLs on the table for development."
+        "text": "Wait until production for ACLs."
       },
       {
         "id": "D",
-        "text": "Wait until production for ACLs."
+        "text": "Disable ACLs on the table for development."
       }
     ],
     "correct": [
@@ -421,8 +421,8 @@
     "rationale": "Auto-create application access generates the baseline role and ACLs in one step. Most apps tune from there — but starting from a working baseline beats hand-rolling every rule.",
     "distractor_notes": {
       "A": "Hand-crafting from scratch is slow and error-prone.",
-      "C": "Disabling ACLs during development creates a misleading dev experience and is a habit best avoided.",
-      "D": "ACLs without dev coverage means you'll discover security gaps in production. Not great."
+      "C": "ACLs without dev coverage means you'll discover security gaps in production. Not great.",
+      "D": "Disabling ACLs during development creates a misleading dev experience and is a habit best avoided."
     },
     "references": [
       {
@@ -496,29 +496,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Set answer = true to allow, false to deny."
-      },
-      {
-        "id": "B",
-        "text": "Return the string 'OK' from the script."
-      },
-      {
-        "id": "C",
         "text": "Throw an exception to allow."
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "Set answer = true to allow, false to deny."
+      },
+      {
+        "id": "C",
         "text": "Set window.allow = true."
+      },
+      {
+        "id": "D",
+        "text": "Return the string 'OK' from the script."
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "ACL scripts communicate their decision via the special variable answer. true = grant (subject to the rule's other AND conditions), false = deny. This is one of the platform's defining ACL idioms.",
     "distractor_notes": {
-      "B": "Strings aren't how the verdict is communicated.",
-      "C": "Exceptions don't grant access — they fault.",
-      "D": "window.* is client-side; ACL scripts are server-side."
+      "A": "Exceptions don't grant access — they fault.",
+      "C": "window.* is client-side; ACL scripts are server-side.",
+      "D": "Strings aren't how the verdict is communicated."
     },
     "references": [
       {
@@ -544,29 +544,29 @@
     "options": [
       {
         "id": "A",
-        "text": "ACLs are caching and need 24 hours to refresh."
+        "text": "ACLs are advisory; the platform doesn't enforce them."
       },
       {
         "id": "B",
-        "text": "Another ACL on the same operation+resource is granting access."
-      },
-      {
-        "id": "C",
         "text": "The user is a hacker."
       },
       {
+        "id": "C",
+        "text": "Another ACL on the same operation+resource is granting access."
+      },
+      {
         "id": "D",
-        "text": "ACLs are advisory; the platform doesn't enforce them."
+        "text": "ACLs are caching and need 24 hours to refresh."
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "OR-across-rules is the silent killer of 'I added a deny ACL and it didn't work.' One deny doesn't override another grant — every rule that applies is evaluated, and any grant wins. ACL Debug shows which rule actually granted access for a given operation.",
     "distractor_notes": {
-      "A": "There's no 24-hour ACL cache propagation.",
-      "C": "Don't reach for malicious explanations when 'OR-across-rules' is on the table.",
-      "D": "ACLs are absolutely enforced."
+      "A": "ACLs are absolutely enforced.",
+      "B": "Don't reach for malicious explanations when 'OR-across-rules' is on the table.",
+      "D": "There's no 24-hour ACL cache propagation."
     },
     "references": [
       {
@@ -597,7 +597,7 @@
     "options": [
       {
         "id": "A",
-        "text": "An ACL restricting records by data."
+        "text": "Encrypted field storage."
       },
       {
         "id": "B",
@@ -605,21 +605,21 @@
       },
       {
         "id": "C",
-        "text": "A login screen for non-admins."
+        "text": "An ACL restricting records by data."
       },
       {
         "id": "D",
-        "text": "Encrypted field storage."
+        "text": "A login screen for non-admins."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Contextual security uses ACL Conditions (and/or scripts) to restrict access at the row level — based on the record's own values (assigned_to, caller_id, state, etc.) and the current user. That's how you do 'managers see their team only' or 'only the requester sees their request.'",
     "distractor_notes": {
+      "A": "Encryption is a separate platform feature.",
       "B": "Scheduled jobs and contextual security are unrelated.",
-      "C": "Login is governed elsewhere.",
-      "D": "Encryption is a separate platform feature."
+      "D": "Login is governed elsewhere."
     },
     "references": [
       {
@@ -697,25 +697,25 @@
       },
       {
         "id": "B",
-        "text": "Create a read ACL on x_acme_loaner_request.None with a Condition."
+        "text": "Set the table's Application Access to 'This application scope'."
       },
       {
         "id": "C",
-        "text": "Hide the table from the navigator."
+        "text": "Create a read ACL on x_acme_loaner_request.None with a Condition."
       },
       {
         "id": "D",
-        "text": "Set the table's Application Access to 'This application scope'."
+        "text": "Hide the table from the navigator."
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Row-level read restrictions are an ACL condition (or script) job. Constrain by record-vs-user comparison (requester = current user) and pair with broader role-gated rules for the people who should see everything. Remember OR-across-rules: those broader rules grant additional reads as needed.",
     "distractor_notes": {
       "A": "Deleting hidden records is destructive — you'd lose data the wrong users 'shouldn't see' from everyone.",
-      "C": "Navigator hiding isn't security — anyone with the table URL gets in.",
-      "D": "Scope settings govern cross-scope access, not per-user row visibility."
+      "B": "Scope settings govern cross-scope access, not per-user row visibility.",
+      "D": "Navigator hiding isn't security — anyone with the table URL gets in."
     },
     "references": [
       {
@@ -745,29 +745,29 @@
     "options": [
       {
         "id": "A",
-        "text": "gs.getUserID()"
-      },
-      {
-        "id": "B",
-        "text": "current.user"
-      },
-      {
-        "id": "C",
         "text": "g_form.getValue('user')"
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "gs.getUserID()"
+      },
+      {
+        "id": "C",
         "text": "window.user"
+      },
+      {
+        "id": "D",
+        "text": "current.user"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "gs.getUserID() returns the current session user's sys_id from a server-side context. gs.getUser() returns the user object (with helpers like hasRole). Both are the right shape for server-side; the client-side equivalents (g_form, g_user) don't apply here.",
     "distractor_notes": {
-      "B": "current refers to the record being processed, not the user.",
-      "C": "g_form is client-side.",
-      "D": "window is browser-side."
+      "A": "g_form is client-side.",
+      "C": "window is browser-side.",
+      "D": "current refers to the record being processed, not the user."
     },
     "references": [
       {
@@ -793,7 +793,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Anyone can perform the operation."
+        "text": "Only allowed on weekends."
       },
       {
         "id": "B",
@@ -805,7 +805,7 @@
       },
       {
         "id": "D",
-        "text": "Only allowed on weekends."
+        "text": "Anyone can perform the operation."
       }
     ],
     "correct": [
@@ -813,9 +813,9 @@
     ],
     "rationale": "The script ORs two conditions: manager role OR is-the-requester. answer = true if either holds. Pair this script with the rule's role and condition fields (remember — within a rule everything ANDs together, so the script is one of the components).",
     "distractor_notes": {
-      "A": "The OR has real constraints — random users without the role and not the requester are denied.",
+      "A": "No date/time logic is present.",
       "C": "Nothing in the script encodes 'only the developer'.",
-      "D": "No date/time logic is present."
+      "D": "The OR has real constraints — random users without the role and not the requester are denied."
     },
     "references": [
       {
@@ -842,29 +842,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Admin has no special role behavior — they're treated like any other user."
-      },
-      {
-        "id": "B",
         "text": "Admin implicitly satisfies every role check on ACLs."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Admin can only read records they created."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Admin cannot use the platform without elevation."
+      },
+      {
+        "id": "D",
+        "text": "Admin has no special role behavior — they're treated like any other user."
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Admin is the trump card — it satisfies any role check. That makes testing tricky: a rule can look broken to non-admins but fine to you as admin. Always test ACL changes by impersonating a real end user.",
     "distractor_notes": {
-      "A": "Admin absolutely has special handling.",
-      "C": "Admin can read essentially everything.",
-      "D": "Admin doesn't require elevation for normal use; elevation is for security_admin specifically."
+      "B": "Admin can read essentially everything.",
+      "C": "Admin doesn't require elevation for normal use; elevation is for security_admin specifically.",
+      "D": "Admin absolutely has special handling."
     },
     "references": [
       {
@@ -890,11 +890,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Create a test user with the role and log out and back in."
+        "text": "Impersonate the test user."
       },
       {
         "id": "B",
-        "text": "Impersonate the test user."
+        "text": "Disable ACLs temporarily."
       },
       {
         "id": "C",
@@ -902,17 +902,17 @@
       },
       {
         "id": "D",
-        "text": "Disable ACLs temporarily."
+        "text": "Create a test user with the role and log out and back in."
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Impersonate User is the canonical 'see-the-platform-as-them' tool. The admin remains logged in but the session adopts the target user's roles and ACL evaluations. It's the right tool — and the friction of impersonating is itself audit-logged.",
     "distractor_notes": {
-      "A": "Logging out works but is slow; impersonation is the supported workflow.",
+      "B": "Disabling ACLs to 'test' defeats the test.",
       "C": "Guessing isn't testing.",
-      "D": "Disabling ACLs to 'test' defeats the test."
+      "D": "Logging out works but is slow; impersonation is the supported workflow."
     },
     "references": [
       {
@@ -942,29 +942,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The query returns 0 rows and silently logs nothing."
-      },
-      {
-        "id": "B",
-        "text": "It runs with system privileges by default."
-      },
-      {
-        "id": "C",
         "text": "The query always raises an exception."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "The records are returned but their field values are nulled out."
+      },
+      {
+        "id": "C",
+        "text": "It runs with system privileges by default."
+      },
+      {
+        "id": "D",
+        "text": "The query returns 0 rows and silently logs nothing."
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Business Rule scripts execute server-side and don't have read ACLs applied on their internal GlideRecord queries the way a user's UI request does. That's deliberate — server logic often needs to see records the calling user can't. The flip side: developers must be careful not to leak data the user shouldn't see.",
     "distractor_notes": {
-      "A": "It doesn't silently filter to 0 — server-side scripts run with elevated visibility.",
-      "C": "No exception is raised.",
-      "D": "Records aren't filtered with nulled fields."
+      "A": "No exception is raised.",
+      "B": "Records aren't filtered with nulled fields.",
+      "D": "It doesn't silently filter to 0 — server-side scripts run with elevated visibility."
     },
     "references": [
       {
@@ -994,11 +994,11 @@
       },
       {
         "id": "B",
-        "text": "No — UI Policy only hides it on the form; add a read ACL."
+        "text": "Yes — hidden fields are dropped from the API response automatically."
       },
       {
         "id": "C",
-        "text": "Yes — hidden fields are dropped from the API response automatically."
+        "text": "No — UI Policy only hides it on the form; add a read ACL."
       },
       {
         "id": "D",
@@ -1006,12 +1006,12 @@
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "UI Policy is presentation logic, not security. Field-level read ACLs are how you actually prevent disclosure across UI, list, API, and export. Visibility tweaks without an ACL leak data through other channels.",
     "distractor_notes": {
       "A": "UI Policies are client-side. Server doesn't filter responses based on them.",
-      "C": "Hidden fields are NOT automatically dropped from the API.",
+      "B": "Hidden fields are NOT automatically dropped from the API.",
       "D": "UI Policies work fine — they just aren't security."
     },
     "references": [
@@ -1047,7 +1047,7 @@
       },
       {
         "id": "B",
-        "text": "A baseline application role."
+        "text": "A copy of the entire base instance's ACL set."
       },
       {
         "id": "C",
@@ -1055,17 +1055,17 @@
       },
       {
         "id": "D",
-        "text": "A copy of the entire base instance's ACL set."
+        "text": "A baseline application role."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Auto-generated app access scaffolds a role and the four standard table-level ACLs gated on that role. It's a starting point — most apps refine from there.",
     "distractor_notes": {
       "A": "The platform does scaffold; the developer doesn't start from zero.",
-      "C": "Auto-generation is about access, not cleanup jobs.",
-      "D": "It doesn't duplicate the instance's ACLs."
+      "B": "It doesn't duplicate the instance's ACLs.",
+      "C": "Auto-generation is about access, not cleanup jobs."
     },
     "references": [
       {
@@ -1138,29 +1138,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Restart the whole instance."
-      },
-      {
-        "id": "B",
         "text": "Enable Debug Security Rules and impersonate."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Delete the user's record and recreate it."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Add the admin role to the user."
+      },
+      {
+        "id": "D",
+        "text": "Restart the whole instance."
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "ACL Debug shows exactly which rules were consulted, which passed, which failed, and what the final verdict was. It is the single most useful tool for diagnosing access problems. Adding admin would fix the symptom but corrupt the security model.",
     "distractor_notes": {
-      "A": "Restarting instances isn't a developer-controllable action and isn't the right diagnostic.",
-      "C": "Don't delete user records to fix access problems.",
-      "D": "Granting admin is a 'turn off the alarm' fix that creates a security regression."
+      "B": "Don't delete user records to fix access problems.",
+      "C": "Granting admin is a 'turn off the alarm' fix that creates a security regression.",
+      "D": "Restarting instances isn't a developer-controllable action and isn't the right diagnostic."
     },
     "references": [
       {
@@ -1190,7 +1190,7 @@
       },
       {
         "id": "B",
-        "text": "ServiceNow provides encryption options."
+        "text": "Encryption is only available on the Service Portal."
       },
       {
         "id": "C",
@@ -1198,17 +1198,17 @@
       },
       {
         "id": "D",
-        "text": "Encryption is only available on the Service Portal."
+        "text": "ServiceNow provides encryption options."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Field encryption is configured per field/table using the platform's encryption options. It's deliberate, not blanket — you encrypt the sensitive things and pay the performance/complexity cost only where it's worth it.",
     "distractor_notes": {
       "A": "Field-level encryption isn't on for every field by default.",
-      "C": "Customers configure encryption themselves.",
-      "D": "Encryption is platform-wide, not Service-Portal-only."
+      "B": "Encryption is platform-wide, not Service-Portal-only.",
+      "C": "Customers configure encryption themselves."
     },
     "references": [
       {
@@ -1241,11 +1241,11 @@
       },
       {
         "id": "C",
-        "text": "Authentication is configured per app."
+        "text": "ACLs replace authentication if used."
       },
       {
         "id": "D",
-        "text": "ACLs replace authentication if used."
+        "text": "Authentication is configured per app."
       }
     ],
     "correct": [
@@ -1254,8 +1254,8 @@
     "rationale": "Two distinct concerns: authn (who you are) and authz (what you can do). Authn is instance-wide configuration; ACLs are application-level access logic. CAD developers focus mostly on ACLs.",
     "distractor_notes": {
       "A": "They're related but distinct.",
-      "C": "Authentication is generally instance-wide, not per-app.",
-      "D": "ACLs don't replace authn — they need a logged-in user to evaluate."
+      "C": "ACLs don't replace authn — they need a logged-in user to evaluate.",
+      "D": "Authentication is generally instance-wide, not per-app."
     },
     "references": [
       {
@@ -1281,11 +1281,11 @@
     "options": [
       {
         "id": "A",
-        "text": "MFA is a CAD-only feature that authenticates application requests."
+        "text": "MFA is a platform authentication enhancement requiring a second factor."
       },
       {
         "id": "B",
-        "text": "MFA is a platform authentication enhancement requiring a second factor."
+        "text": "MFA is a CAD-only feature that authenticates application requests."
       },
       {
         "id": "C",
@@ -1297,11 +1297,11 @@
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "MFA is an authentication-layer hardening. Zurich expanded MFA factor policy support (including FIDO2) and enables MFA by default for new customers' internal local/LDAP login. From an app developer's view, MFA happens before your code ever runs.",
     "distractor_notes": {
-      "A": "MFA is instance-wide, not CAD-specific.",
+      "B": "MFA is instance-wide, not CAD-specific.",
       "C": "MFA and ACLs solve different problems.",
       "D": "MFA is per-user/session, not per-record."
     },
@@ -1328,11 +1328,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Set 'Roles' on the Application Menu and its Modules."
+        "text": "Write a Business Rule that deletes the menu entries each morning."
       },
       {
         "id": "B",
-        "text": "Write a Business Rule that deletes the menu entries each morning."
+        "text": "Modules can't be role-restricted."
       },
       {
         "id": "C",
@@ -1340,17 +1340,17 @@
       },
       {
         "id": "D",
-        "text": "Modules can't be role-restricted."
+        "text": "Set 'Roles' on the Application Menu and its Modules."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Application Menu and Module records each have a Roles field. Set it, and only users with at least one of those roles see the entry in the navigator. Pair with ACLs on the underlying tables for full enforcement (the navigator restriction is presentation; the table ACL is enforcement).",
     "distractor_notes": {
-      "B": "Deleting records is destructive and not how visibility works.",
-      "C": "User profile fields don't control menu visibility.",
-      "D": "Modules absolutely accept role restrictions."
+      "A": "Deleting records is destructive and not how visibility works.",
+      "B": "Modules absolutely accept role restrictions.",
+      "C": "User profile fields don't control menu visibility."
     },
     "references": [
       {
@@ -1376,29 +1376,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Make the field 'read-only' in the Dictionary so nobody can write it."
+        "text": "Encrypt the whole field."
       },
       {
         "id": "B",
-        "text": "A write ACL on manager_notes requiring the manager role."
-      },
-      {
-        "id": "C",
         "text": "Use a UI Policy to set read-only based on role."
       },
       {
+        "id": "C",
+        "text": "Make the field 'read-only' in the Dictionary so nobody can write it."
+      },
+      {
         "id": "D",
-        "text": "Encrypt the whole field."
+        "text": "A write ACL on manager_notes requiring the manager role."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Field-level write ACL is the right primitive. Read is governed by separate ACLs (typically table-level), write is locked behind the manager role. UI Policies are presentation, not security.",
     "distractor_notes": {
-      "A": "Dictionary read-only locks it for everyone — including managers.",
-      "C": "UI Policy is client-side and bypassable.",
-      "D": "Encryption protects data at rest, not write access."
+      "A": "Encryption protects data at rest, not write access.",
+      "B": "UI Policy is client-side and bypassable.",
+      "C": "Dictionary read-only locks it for everyone — including managers."
     },
     "references": [
       {
@@ -1424,15 +1424,15 @@
     "options": [
       {
         "id": "A",
-        "text": "It's a UI convenience with no security implication."
+        "text": "It's purely a billing mechanism."
       },
       {
         "id": "B",
-        "text": "Minimal grants stop apps traversing each other."
+        "text": "It's a UI convenience with no security implication."
       },
       {
         "id": "C",
-        "text": "It's purely a billing mechanism."
+        "text": "Minimal grants stop apps traversing each other."
       },
       {
         "id": "D",
@@ -1440,12 +1440,12 @@
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Cross-scope privileges are containment. They limit blast radius — an exploit in one app can't pivot into others without explicit privilege records. That's a core defense-in-depth feature, not just plumbing.",
     "distractor_notes": {
-      "A": "It's a real security control.",
-      "C": "Not a billing mechanism.",
+      "A": "Not a billing mechanism.",
+      "B": "It's a real security control.",
       "D": "Not transport-level encryption."
     },
     "references": [
@@ -1472,11 +1472,11 @@
     "options": [
       {
         "id": "A",
-        "text": "The platform randomly grants access."
+        "text": "Task has read ACLs that allow itil to read."
       },
       {
         "id": "B",
-        "text": "Task has read ACLs that allow itil to read."
+        "text": "Task is in the same scope as x_acme_loaner_request."
       },
       {
         "id": "C",
@@ -1484,17 +1484,17 @@
       },
       {
         "id": "D",
-        "text": "Task is in the same scope as x_acme_loaner_request."
+        "text": "The platform randomly grants access."
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Inheritance from Task brings Task's ACLs with it. That's a feature for ITIL-shaped apps and a footgun for apps that wanted strict isolation. The fix is either tighter rules on the child table or rethinking the parent choice.",
     "distractor_notes": {
-      "A": "Access isn't random — it's inherited.",
+      "B": "Scope is independent of table extension.",
       "C": "itil doesn't see every table.",
-      "D": "Scope is independent of table extension."
+      "D": "Access isn't random — it's inherited."
     },
     "references": [
       {
@@ -1521,29 +1521,29 @@
     "options": [
       {
         "id": "A",
-        "text": "There's no difference."
-      },
-      {
-        "id": "B",
-        "text": "record ACLs control access to table rows/fields."
-      },
-      {
-        "id": "C",
         "text": "record ACLs run server-side; processor ACLs run client-side."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "processor ACLs are deprecated and no longer used."
+      },
+      {
+        "id": "C",
+        "text": "record ACLs control access to table rows/fields."
+      },
+      {
+        "id": "D",
+        "text": "There's no difference."
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "The Type field on an ACL sets what kind of resource it protects. record is the standard CRUD case. processor is for protecting custom URL endpoints (UI Pages, Scripts) that aren't table-based. Most apps stick to record ACLs.",
     "distractor_notes": {
-      "A": "They protect different resources.",
-      "C": "Both run server-side.",
-      "D": "processor ACLs are still part of the platform."
+      "A": "Both run server-side.",
+      "B": "processor ACLs are still part of the platform.",
+      "D": "They protect different resources."
     },
     "references": [
       {
@@ -1569,29 +1569,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Manually duplicate every ACL and re-grant it to the new role."
-      },
-      {
-        "id": "B",
-        "text": "Define super_manager and contain the manager role in it."
-      },
-      {
-        "id": "C",
         "text": "Tell users to log in with two accounts."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Use only one role for the entire app."
+      },
+      {
+        "id": "C",
+        "text": "Define super_manager and contain the manager role in it."
+      },
+      {
+        "id": "D",
+        "text": "Manually duplicate every ACL and re-grant it to the new role."
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Role nesting (Contains roles) is exactly this pattern. super_manager 'contains' manager and inherits its access; add new ACLs on super_manager for the extras. This avoids ACL duplication and keeps the role model clear.",
     "distractor_notes": {
-      "A": "ACL duplication breeds drift and bugs.",
-      "C": "Multi-account workarounds are not a real solution.",
-      "D": "One role for everyone removes least-privilege."
+      "A": "Multi-account workarounds are not a real solution.",
+      "B": "One role for everyone removes least-privilege.",
+      "D": "ACL duplication breeds drift and bugs."
     },
     "references": [
       {
@@ -1617,7 +1617,7 @@
     "options": [
       {
         "id": "A",
-        "text": "sys_audit records audited fields."
+        "text": "The browser's history."
       },
       {
         "id": "B",
@@ -1625,7 +1625,7 @@
       },
       {
         "id": "C",
-        "text": "The browser's history."
+        "text": "sys_audit records audited fields."
       },
       {
         "id": "D",
@@ -1633,12 +1633,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Field auditing writes change records to sys_audit. Forms surface that history via Activity / Audit history. It's the platform's record-keeping for accountability, separate from ACLs.",
     "distractor_notes": {
+      "A": "Browser history is per-user device data, not platform auditing.",
       "B": "ACL debug shows access decisions, not change history.",
-      "C": "Browser history is per-user device data, not platform auditing.",
       "D": "Auditing is core to the platform."
     },
     "references": [
@@ -1664,29 +1664,29 @@
     "options": [
       {
         "id": "A",
-        "text": "End users have a typo in their browser."
-      },
-      {
-        "id": "B",
         "text": "Cross-scope privilege rules must allow the call."
       },
       {
+        "id": "B",
+        "text": "End users have a typo in their browser."
+      },
+      {
         "id": "C",
-        "text": "Restart the instance."
+        "text": "Admin role disables Script Includes."
       },
       {
         "id": "D",
-        "text": "Admin role disables Script Includes."
+        "text": "Restart the instance."
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Cross-scope calls require explicit privileges. Admins routinely bypass these checks (intentional admin behavior), which hides the bug during admin testing. Either grant a cross-scope privilege or keep the helper in the same scope.",
     "distractor_notes": {
-      "A": "Browser typos don't selectively affect non-admins.",
-      "C": "Restart isn't the diagnostic.",
-      "D": "Admin doesn't disable Script Includes."
+      "B": "Browser typos don't selectively affect non-admins.",
+      "C": "Admin doesn't disable Script Includes.",
+      "D": "Restart isn't the diagnostic."
     },
     "references": [
       {
@@ -1717,25 +1717,25 @@
       },
       {
         "id": "B",
-        "text": "Least privilege: minimal roles, deny by default, encrypt."
+        "text": "Hide admin features by adding CSS to hide buttons."
       },
       {
         "id": "C",
-        "text": "Disable ACLs in production for the first 30 days to gather usage data."
+        "text": "Least privilege: minimal roles, deny by default, encrypt."
       },
       {
         "id": "D",
-        "text": "Hide admin features by adding CSS to hide buttons."
+        "text": "Disable ACLs in production for the first 30 days to gather usage data."
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Least privilege, deny-by-default, real-user testing, encryption where warranted — these are the foundations. None of the other options are defensible; each is an anti-pattern that sounds tempting and is dangerous.",
     "distractor_notes": {
       "A": "Granting admin to everyone destroys least privilege.",
-      "C": "Disabling ACLs in production is a security disaster.",
-      "D": "CSS-hiding admin buttons doesn't restrict access — it just hides the doorbell."
+      "B": "CSS-hiding admin buttons doesn't restrict access — it just hides the doorbell.",
+      "D": "Disabling ACLs in production is a security disaster."
     },
     "references": [
       {
@@ -1760,29 +1760,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Data Policies and UI Policies are synonyms."
-      },
-      {
-        "id": "B",
-        "text": "Data Policies enforce field-level rules."
-      },
-      {
-        "id": "C",
         "text": "Data Policies are client-side; UI Policies are server-side."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Data Policies only apply to imported data."
+      },
+      {
+        "id": "C",
+        "text": "Data Policies enforce field-level rules."
+      },
+      {
+        "id": "D",
+        "text": "Data Policies and UI Policies are synonyms."
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Data Policy = server-side enforcement. UI Policy = client-side presentation. When you need a rule to hold across UI, API, imports, and integrations, Data Policy is the right tool. UI Policy improves UX but is bypassable.",
     "distractor_notes": {
-      "A": "They are distinct.",
-      "C": "Reversed — UI is client, Data is server.",
-      "D": "Data Policies apply to every save path, not just imports."
+      "A": "Reversed — UI is client, Data is server.",
+      "B": "Data Policies apply to every save path, not just imports.",
+      "D": "They are distinct."
     },
     "references": [
       {
@@ -1808,29 +1808,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A UI Policy with mandatory = true."
+        "text": "An ACL with a deny script."
       },
       {
         "id": "B",
-        "text": "A Data Policy marking requester Mandatory."
-      },
-      {
-        "id": "C",
         "text": "A Client Script onSubmit."
       },
       {
+        "id": "C",
+        "text": "A UI Policy with mandatory = true."
+      },
+      {
         "id": "D",
-        "text": "An ACL with a deny script."
+        "text": "A Data Policy marking requester Mandatory."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Data Policy is the right primitive for 'always required regardless of channel'. UI Policy and Client Scripts only fire on the form; ACLs gate access but aren't typically used for mandatoriness.",
     "distractor_notes": {
-      "A": "UI Policy only enforces on the form.",
-      "C": "Client Script onSubmit is client-side and bypassed by non-form writes.",
-      "D": "ACLs grant/deny — they don't enforce 'must be filled in'."
+      "A": "ACLs grant/deny — they don't enforce 'must be filled in'.",
+      "B": "Client Script onSubmit is client-side and bypassed by non-form writes.",
+      "C": "UI Policy only enforces on the form."
     },
     "references": [
       {
@@ -1860,11 +1860,11 @@
       },
       {
         "id": "B",
-        "text": "An equivalent UI Policy is created to enforce it on the form."
+        "text": "Existing records are auto-deleted if they don't match."
       },
       {
         "id": "C",
-        "text": "Existing records are auto-deleted if they don't match."
+        "text": "An equivalent UI Policy is created to enforce it on the form."
       },
       {
         "id": "D",
@@ -1872,12 +1872,12 @@
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "Data Policies can spawn a matching UI Policy so forms behave consistently with the server-side rule, and the rule can apply to existing records when they're touched. Records aren't auto-deleted; you'll see the constraint enforced as records are accessed/modified.",
     "distractor_notes": {
       "A": "The option is functional.",
-      "C": "No auto-deletion.",
+      "B": "No auto-deletion.",
       "D": "Not encryption."
     },
     "references": [
@@ -1904,29 +1904,29 @@
     "options": [
       {
         "id": "A",
-        "text": "SAML 2.0 is a record-locking mechanism."
+        "text": "SAML is an encryption algorithm."
       },
       {
         "id": "B",
-        "text": "An XML-based federated single sign-on (SSO) protocol."
-      },
-      {
-        "id": "C",
         "text": "SAML is only used for outbound integrations."
       },
       {
+        "id": "C",
+        "text": "An XML-based federated single sign-on (SSO) protocol."
+      },
+      {
         "id": "D",
-        "text": "SAML is an encryption algorithm."
+        "text": "SAML 2.0 is a record-locking mechanism."
       }
     ],
     "correct": [
-      "B"
+      "C"
     ],
     "rationale": "SAML 2.0 is federated SSO. ServiceNow as a Service Provider trusts an external Identity Provider; users get redirected to the IdP, authenticate there, and come back with an assertion that the instance accepts. Standard enterprise pattern.",
     "distractor_notes": {
-      "A": "Not record locking.",
-      "C": "SAML is for inbound authentication, not outbound integrations.",
-      "D": "SAML is a protocol, not an encryption algorithm."
+      "A": "SAML is a protocol, not an encryption algorithm.",
+      "B": "SAML is for inbound authentication, not outbound integrations.",
+      "D": "Not record locking."
     },
     "references": [
       {
@@ -1956,15 +1956,15 @@
       },
       {
         "id": "B",
-        "text": "The sys_role_user table."
+        "text": "The sys_audit_role table."
       },
       {
         "id": "C",
-        "text": "The sys_grants table."
+        "text": "The sys_role_user table."
       },
       {
         "id": "D",
-        "text": "The sys_audit_role table."
+        "text": "The sys_grants table."
       }
     ],
     "correct": [
@@ -1972,9 +1972,9 @@
     ],
     "rationale": "sys_user_role is the user-to-role mapping table. It records direct grants and inheritance via group membership and contained roles. Querying it is how you answer 'who has role X?' programmatically.",
     "distractor_notes": {
-      "B": "Not the platform table name.",
+      "B": "Auditing lives elsewhere (sys_audit).",
       "C": "Not the platform table name.",
-      "D": "Auditing lives elsewhere (sys_audit)."
+      "D": "Not the platform table name."
     },
     "references": [
       {
@@ -1996,33 +1996,33 @@
     "subdomain": "Security Center",
     "difficulty": "recall",
     "type": "single_select",
-    "stem": "What is the Instance Security Center?",
+    "stem": "As a developer hardening an application's instance, what is the Instance Security Center?",
     "options": [
       {
         "id": "A",
-        "text": "A third-party ad-blocker."
-      },
-      {
-        "id": "B",
         "text": "A security-posture dashboard."
       },
       {
+        "id": "B",
+        "text": "A third-party ad-blocker."
+      },
+      {
         "id": "C",
-        "text": "A login screen for guests."
+        "text": "A built-in user role."
       },
       {
         "id": "D",
-        "text": "A built-in user role."
+        "text": "A login screen for guests."
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Instance Security Center is the admin's at-a-glance security posture tool. App developers don't typically configure it but should know it exists, since instance-level hardening recommendations sometimes affect what apps can do.",
     "distractor_notes": {
-      "A": "Not a third-party plugin.",
-      "C": "Not a login screen.",
-      "D": "Not a role."
+      "B": "Not a third-party plugin.",
+      "C": "Not a role.",
+      "D": "Not a login screen."
     },
     "references": [
       {
@@ -2048,29 +2048,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Disable all ACLs on the affected tables."
-      },
-      {
-        "id": "B",
-        "text": "Use the platform's public-access patterns: grant the 'public' role."
-      },
-      {
-        "id": "C",
         "text": "Email the records to anonymous users."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Anonymous users cannot view anything on ServiceNow."
+      },
+      {
+        "id": "C",
+        "text": "Disable all ACLs on the affected tables."
+      },
+      {
+        "id": "D",
+        "text": "Use the platform's public-access patterns: grant the 'public' role."
       }
     ],
     "correct": [
-      "B"
+      "D"
     ],
     "rationale": "Public-facing requires narrow grants, not blanket disabling. Add ACL rules that explicitly permit reads on specific tables/fields for the 'public' role (or equivalent). Keep the surface area minimal — anything reachable anonymously is internet-reachable.",
     "distractor_notes": {
-      "A": "Disabling ACLs is a security disaster on a public page.",
-      "C": "Email isn't a substitute for proper public access.",
-      "D": "Anonymous access exists; it's just controlled carefully."
+      "A": "Email isn't a substitute for proper public access.",
+      "B": "Anonymous access exists; it's just controlled carefully.",
+      "C": "Disabling ACLs is a security disaster on a public page."
     },
     "references": [
       {
@@ -2097,11 +2097,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Make every method public; cross-scope is all-or-nothing."
+        "text": "Design the Script Include so the only methods exposed via the prototype."
       },
       {
         "id": "B",
-        "text": "Design the Script Include so the only methods exposed via the prototype."
+        "text": "Make every method public; cross-scope is all-or-nothing."
       },
       {
         "id": "C",
@@ -2113,11 +2113,11 @@
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
     "rationale": "Method-level scoping is enforced through a combination of class design (only expose what should be exposed) and explicit cross-scope privilege records. There's no all-or-nothing fall-through — careful design plus narrow grants is the model.",
     "distractor_notes": {
-      "A": "Cross-scope is not all-or-nothing.",
+      "B": "Cross-scope is not all-or-nothing.",
       "C": "Moving to global gives up scope protection without solving the design problem.",
       "D": "Scope protection can't be disabled."
     },
@@ -2145,7 +2145,7 @@
     "options": [
       {
         "id": "A",
-        "text": "It denies everyone, because nothing is specified."
+        "text": "It grants admin only."
       },
       {
         "id": "B",
@@ -2153,11 +2153,11 @@
       },
       {
         "id": "C",
-        "text": "The platform refuses to save it."
+        "text": "It denies everyone, because nothing is specified."
       },
       {
         "id": "D",
-        "text": "It grants admin only."
+        "text": "The platform refuses to save it."
       }
     ],
     "correct": [
@@ -2165,9 +2165,9 @@
     ],
     "rationale": "Empty constraint = no constraint = always grants. That's why audit your auto-generated ACLs — and why narrowing rules to specific roles or conditions matters. A 'forgot to set roles' ACL is the most common accidental security regression.",
     "distractor_notes": {
-      "A": "Empty fields don't deny — they don't constrain.",
-      "C": "The platform will save it.",
-      "D": "Empty roles isn't equivalent to admin-only — it's everyone."
+      "A": "Empty roles isn't equivalent to admin-only — it's everyone.",
+      "C": "Empty fields don't deny — they don't constrain.",
+      "D": "The platform will save it."
     },
     "references": [
       {
@@ -2193,7 +2193,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Push to prod and let users report any issues."
+        "text": "Disable ACLs and re-enable them after deploy."
       },
       {
         "id": "B",
@@ -2201,11 +2201,11 @@
       },
       {
         "id": "C",
-        "text": "Disable ACLs and re-enable them after deploy."
+        "text": "Ask end users to test in prod after deploy."
       },
       {
         "id": "D",
-        "text": "Ask end users to test in prod after deploy."
+        "text": "Push to prod and let users report any issues."
       }
     ],
     "correct": [
@@ -2213,9 +2213,9 @@
     ],
     "rationale": "Review Update Set diffs, test as real users on a representative environment, use ACL Debug. That's the responsible deployment workflow for anything touching authorization.",
     "distractor_notes": {
-      "A": "Letting users find security regressions in prod is a serious failure mode.",
-      "C": "Disabling ACLs during deploy is dangerous.",
-      "D": "Pre-production testing is the right model."
+      "A": "Disabling ACLs during deploy is dangerous.",
+      "C": "Pre-production testing is the right model.",
+      "D": "Letting users find security regressions in prod is a serious failure mode."
     },
     "references": [
       {
@@ -2242,7 +2242,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Set the field's Dictionary 'read-only' attribute to true."
+        "text": "Tell users not to edit it."
       },
       {
         "id": "B",
@@ -2254,17 +2254,17 @@
       },
       {
         "id": "D",
-        "text": "Tell users not to edit it."
+        "text": "Set the field's Dictionary 'read-only' attribute to true."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Dictionary read-only is the platform-enforced 'this field cannot be written, period' setting. It applies to UI, API, and any write path. UI Policy and Client Script only cover the form.",
     "distractor_notes": {
+      "A": "Hope isn't a control.",
       "B": "Form-only enforcement.",
-      "C": "Form-only enforcement, and easy to bypass.",
-      "D": "Hope isn't a control."
+      "C": "Form-only enforcement, and easy to bypass."
     },
     "references": [
       {
@@ -2290,11 +2290,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Leave it — users haven't reported issues."
+        "text": "Tighten the delete ACL: change it to require an admin."
       },
       {
         "id": "B",
-        "text": "Tighten the delete ACL: change it to require an admin."
+        "text": "Add an extra ACL alongside without changing the existing one."
       },
       {
         "id": "C",
@@ -2302,17 +2302,17 @@
       },
       {
         "id": "D",
-        "text": "Add an extra ACL alongside without changing the existing one."
+        "text": "Leave it — users haven't reported issues."
       }
     ],
     "correct": [
-      "B"
+      "A"
     ],
-    "rationale": "Tighten the rule, test as a non-admin, ship via Update Set. That's the textbook hardening workflow. Adding a second rule alongside (D) doesn't help because ACLs OR across rules — the over-permissive original would still grant.",
+    "rationale": "Tighten the rule, test as a non-admin, ship via Update Set. That's the textbook hardening workflow. Adding a second rule alongside (B) doesn't help because ACLs OR across rules — the over-permissive original would still grant.",
     "distractor_notes": {
-      "A": "No reports doesn't mean no risk.",
+      "B": "Adding alongside doesn't restrict — OR-across-rules means the original still grants.",
       "C": "Deleting all auto-generated rules breaks the app's working access model.",
-      "D": "Adding alongside doesn't restrict — OR-across-rules means the original still grants."
+      "D": "No reports doesn't mean no risk."
     },
     "references": [
       {
@@ -2343,7 +2343,7 @@
     "options": [
       {
         "id": "A",
-        "text": "A field read ACL requiring the hr role."
+        "text": "Removing it from the form layout."
       },
       {
         "id": "B",
@@ -2351,21 +2351,21 @@
       },
       {
         "id": "C",
-        "text": "Removing it from the form layout."
+        "text": "A client script that clears it."
       },
       {
         "id": "D",
-        "text": "A client script that clears it."
+        "text": "A field read ACL requiring the hr role."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "A field-level read ACL requiring the hr role makes the platform refuse to return the value to anyone else, across forms, lists, and the API. Hiding it on the form is cosmetic — the value is still reachable.",
     "distractor_notes": {
+      "A": "Form layout changes are cosmetic, not security.",
       "B": "UI Policy hides the field on the form only; the value is still readable via list/API.",
-      "C": "Form layout changes are cosmetic, not security.",
-      "D": "A client script can't secure server-side data access."
+      "C": "A client script can't secure server-side data access."
     },
     "references": [
       {
@@ -2391,29 +2391,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The row (table) read ACL."
+        "text": "An execute ACL on the table."
       },
       {
         "id": "B",
-        "text": "The field read ACL."
-      },
-      {
-        "id": "C",
         "text": "Any write ACL on the field."
       },
       {
+        "id": "C",
+        "text": "The row (table) read ACL."
+      },
+      {
         "id": "D",
-        "text": "An execute ACL on the table."
+        "text": "The field read ACL."
       }
     ],
     "correct": [
-      "A",
-      "B"
+      "C",
+      "D"
     ],
     "rationale": "Reading a field value requires passing both the row-level and field-level read ACLs — an AND across granularity levels. Write and execute ACLs govern different operations.",
     "distractor_notes": {
-      "C": "Write ACLs govern editing, not reading.",
-      "D": "Execute ACLs protect operations like UI actions, not field reads."
+      "A": "Execute ACLs protect operations like UI actions, not field reads.",
+      "B": "Write ACLs govern editing, not reading."
     },
     "references": [
       {
@@ -2439,29 +2439,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Set answer = true to allow."
+        "text": "Set window.allow = true."
       },
       {
         "id": "B",
-        "text": "Return the string 'allow'."
-      },
-      {
-        "id": "C",
         "text": "Throw an exception to allow."
       },
       {
+        "id": "C",
+        "text": "Set answer = true to allow."
+      },
+      {
         "id": "D",
-        "text": "Set window.allow = true."
+        "text": "Return the string 'allow'."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "An ACL script decides access by setting the answer variable to true (allow) or false (deny). The condition, roles, and script all applicable must pass for access.",
     "distractor_notes": {
-      "B": "ACL scripts use the answer variable, not a returned string.",
-      "C": "Throwing an exception doesn't grant access.",
-      "D": "window is client-side; ACLs run server-side."
+      "A": "window is client-side; ACLs run server-side.",
+      "B": "Throwing an exception doesn't grant access.",
+      "D": "ACL scripts use the answer variable, not a returned string."
     },
     "references": [
       {
@@ -2487,11 +2487,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Add a granting read ACL."
+        "text": "Delete the table's dictionary."
       },
       {
         "id": "B",
-        "text": "Disable contextual security."
+        "text": "Add a granting read ACL."
       },
       {
         "id": "C",
@@ -2499,17 +2499,17 @@
       },
       {
         "id": "D",
-        "text": "Delete the table's dictionary."
+        "text": "Disable contextual security."
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "The platform is default-deny: a new table needs at least one granting ACL (or inheritance) before non-admins can use it. Disabling security or granting admin is unsafe.",
     "distractor_notes": {
-      "B": "Disabling contextual security weakens the whole instance.",
+      "A": "Deleting the dictionary removes the table, not the fix.",
       "C": "Granting admin broadly is a severe over-permission.",
-      "D": "Deleting the dictionary removes the table, not the fix."
+      "D": "Disabling contextual security weakens the whole instance."
     },
     "references": [
       {
@@ -2535,29 +2535,29 @@
     "options": [
       {
         "id": "A",
-        "text": "security_admin."
-      },
-      {
-        "id": "B",
-        "text": "itil."
-      },
-      {
-        "id": "C",
         "text": "approver_user."
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "security_admin."
+      },
+      {
+        "id": "C",
         "text": "catalog_admin."
+      },
+      {
+        "id": "D",
+        "text": "itil."
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Editing access controls under high security requires elevating to security_admin for the session — an extra safeguard. The other roles don't grant ACL editing.",
     "distractor_notes": {
-      "B": "itil supports ITSM work, not ACL administration.",
-      "C": "approver_user handles approvals.",
-      "D": "catalog_admin manages the catalog."
+      "A": "approver_user handles approvals.",
+      "C": "catalog_admin manages the catalog.",
+      "D": "itil supports ITSM work, not ACL administration."
     },
     "references": [
       {
@@ -2583,15 +2583,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Grant least privilege."
+        "text": "Give all users admin."
       },
       {
         "id": "B",
-        "text": "Deny by default, grant explicitly."
+        "text": "Grant least privilege."
       },
       {
         "id": "C",
-        "text": "Give all users admin."
+        "text": "Deny by default, grant explicitly."
       },
       {
         "id": "D",
@@ -2599,12 +2599,12 @@
       }
     ],
     "correct": [
-      "A",
-      "B"
+      "B",
+      "C"
     ],
     "rationale": "Least privilege and default-deny are core security practices: users get only what they need, and access is granted explicitly. Broad admin or disabled ACLs are dangerous.",
     "distractor_notes": {
-      "C": "Universal admin removes all access control.",
+      "A": "Universal admin removes all access control.",
       "D": "Disabling ACLs exposes every record."
     },
     "references": [

@@ -11,29 +11,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A systematic approach to control the lifecycle of all changes"
-      },
-      {
-        "id": "B",
-        "text": "A way to restore service as fast as possible after an outage"
-      },
-      {
-        "id": "C",
         "text": "A method to find the root cause of recurring incidents"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "A catalog for ordering hardware and software"
+      },
+      {
+        "id": "C",
+        "text": "A way to restore service as fast as possible after an outage"
+      },
+      {
+        "id": "D",
+        "text": "A systematic approach to control the lifecycle of all changes"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Change Management is the controlled on-ramp for modifying services: a systematic lifecycle that lets useful changes happen while keeping disruption to a minimum.",
     "distractor_notes": {
-      "B": "Restoring service fast is Incident Management.",
-      "C": "Root cause hunting is Problem Management.",
-      "D": "Ordering items is Request Management / Service Catalog."
+      "A": "Root cause hunting is Problem Management.",
+      "B": "Ordering items is Request Management / Service Catalog.",
+      "C": "Restoring service fast is Incident Management."
     },
     "references": [
       {
@@ -59,7 +59,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Standard, emergency, and normal"
+        "text": "Pre-approved, post-approved, and rejected"
       },
       {
         "id": "B",
@@ -67,7 +67,7 @@
       },
       {
         "id": "C",
-        "text": "Pre-approved, post-approved, and rejected"
+        "text": "Standard, emergency, and normal"
       },
       {
         "id": "D",
@@ -75,12 +75,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "ServiceNow follows ITIL's three change types: standard, emergency, and normal. Each carries its own process expectations.",
     "distractor_notes": {
+      "A": "Approval status isn't how the types are named.",
       "B": "Major/minor/cosmetic isn't the ServiceNow change-type set.",
-      "C": "Approval status isn't how the types are named.",
       "D": "Incident, problem, and request are separate ITSM processes, not change types."
     },
     "references": [
@@ -106,29 +106,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Which state model and change process applies."
+        "text": "The instance's release version"
       },
       {
         "id": "B",
-        "text": "The CMDB class of the affected CI"
+        "text": "Which state model and change process applies."
       },
       {
         "id": "C",
-        "text": "The caller's notification preferences"
+        "text": "The CMDB class of the affected CI"
       },
       {
         "id": "D",
-        "text": "The instance's release version"
+        "text": "The caller's notification preferences"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Choosing the change type isn't cosmetic — it selects the state model and the process the change must travel through, from approvals to scheduling.",
     "distractor_notes": {
-      "B": "The CI's class comes from the CMDB, independent of change type.",
-      "C": "Notification preferences are user settings, not driven by change type.",
-      "D": "The release version is a platform attribute, unrelated to change type."
+      "A": "The release version is a platform attribute, unrelated to change type.",
+      "C": "The CI's class comes from the CMDB, independent of change type.",
+      "D": "Notification preferences are user settings, not driven by change type."
     },
     "references": [
       {
@@ -154,29 +154,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A pre-authorized, low-risk, repeatable change."
-      },
-      {
-        "id": "B",
         "text": "A high-priority change that bypasses normal approvals to resolve an outage"
       },
       {
+        "id": "B",
+        "text": "A change that always requires CAB authorization"
+      },
+      {
         "id": "C",
-        "text": "Any change that is neither standard nor emergency"
+        "text": "A pre-authorized, low-risk, repeatable change."
       },
       {
         "id": "D",
-        "text": "A change that always requires CAB authorization"
+        "text": "Any change that is neither standard nor emergency"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Standard changes are the routine, proven, low-risk ones — pre-authorized and following a set procedure, so they don't need fresh approvals each time.",
     "distractor_notes": {
-      "B": "That describes an emergency change.",
-      "C": "That describes a normal change.",
-      "D": "Standard changes are pre-approved and specifically skip CAB authorization."
+      "A": "That describes an emergency change.",
+      "B": "Standard changes are pre-approved and specifically skip CAB authorization.",
+      "D": "That describes a normal change."
     },
     "references": [
       {
@@ -201,11 +201,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Group/peer approval and CAB authorization"
+        "text": "The closure of the change"
       },
       {
         "id": "B",
-        "text": "The creation of the change record"
+        "text": "Group/peer approval and CAB authorization"
       },
       {
         "id": "C",
@@ -213,17 +213,17 @@
       },
       {
         "id": "D",
-        "text": "The closure of the change"
+        "text": "The creation of the change record"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Pre-approval is the whole point of a standard change: it streamlines the flow by skipping group/peer approval and CAB authorization, since the change is already vetted.",
     "distractor_notes": {
-      "B": "You still create the change record — it's the approvals that are streamlined.",
+      "A": "Closure still occurs at the end of the change.",
       "C": "Implementation tasks still happen; the change still has to be done.",
-      "D": "Closure still occurs at the end of the change."
+      "D": "You still create the change record — it's the approvals that are streamlined."
     },
     "references": [
       {
@@ -253,7 +253,7 @@
       },
       {
         "id": "B",
-        "text": "Standard change — it needs no record because it is pre-approved"
+        "text": "It is not a change at all; it should be logged only as an incident"
       },
       {
         "id": "C",
@@ -261,7 +261,7 @@
       },
       {
         "id": "D",
-        "text": "It is not a change at all; it should be logged only as an incident"
+        "text": "Standard change — it needs no record because it is pre-approved"
       }
     ],
     "correct": [
@@ -269,9 +269,9 @@
     ],
     "rationale": "An urgent fix like a security patch is an emergency change. Speed matters, so it skips group and peer review and jumps straight to Authorize for the CAB approval group.",
     "distractor_notes": {
-      "B": "Standard changes are pre-approved but still create a record; an urgent unproven patch isn't a standard change anyway.",
+      "B": "Deploying a patch is a change; the incident may be what triggered it, but the patch itself is a change.",
       "C": "Waiting for two full approval levels defeats the urgency of an emergency.",
-      "D": "Deploying a patch is a change; the incident may be what triggered it, but the patch itself is a change."
+      "D": "Standard changes are pre-approved but still create a record; an urgent unproven patch isn't a standard change anyway."
     },
     "references": [
       {
@@ -297,29 +297,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A prescriptive process with assessments and authorizations"
-      },
-      {
-        "id": "B",
-        "text": "No approvals at all"
-      },
-      {
-        "id": "C",
         "text": "Only the caller's confirmation"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Immediate implementation that bypasses all review"
+      },
+      {
+        "id": "C",
+        "text": "A prescriptive process with assessments and authorizations"
+      },
+      {
+        "id": "D",
+        "text": "No approvals at all"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Normal changes go the full distance: assessments and multiple authorizations — peer/technical, change management, and CAB — to keep disruption low before they're implemented, reviewed, and closed.",
     "distractor_notes": {
-      "B": "No approvals describes a standard change, which is pre-approved.",
-      "C": "Caller confirmation isn't the authorization mechanism for a normal change.",
-      "D": "Bypassing review is an emergency-change trait, not normal."
+      "A": "Caller confirmation isn't the authorization mechanism for a normal change.",
+      "B": "Bypassing review is an emergency-change trait, not normal.",
+      "D": "No approvals describes a standard change, which is pre-approved."
     },
     "references": [
       {
@@ -349,11 +349,11 @@
       },
       {
         "id": "B",
-        "text": "Only changes that resolve major incidents"
+        "text": "Only pre-approved catalog-based changes"
       },
       {
         "id": "C",
-        "text": "Only pre-approved catalog-based changes"
+        "text": "Only changes that resolve major incidents"
       },
       {
         "id": "D",
@@ -365,8 +365,8 @@
     ],
     "rationale": "Normal is the catch-all: if a change isn't a pre-approved standard change or an urgent emergency change, it's a normal change and follows the full prescriptive process.",
     "distractor_notes": {
-      "B": "Resolving major incidents urgently points to an emergency change.",
-      "C": "Pre-approved catalog-based changes are standard changes.",
+      "B": "Pre-approved catalog-based changes are standard changes.",
+      "C": "Resolving major incidents urgently points to an emergency change.",
       "D": "Whether CIs are touched doesn't define the normal type."
     },
     "references": [
@@ -397,15 +397,15 @@
       },
       {
         "id": "B",
-        "text": "To document an unplanned service outage"
-      },
-      {
-        "id": "C",
         "text": "To request access to a knowledge base"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "To record a customer's satisfaction score"
+      },
+      {
+        "id": "D",
+        "text": "To document an unplanned service outage"
       }
     ],
     "correct": [
@@ -413,9 +413,9 @@
     ],
     "rationale": "A change request wraps a controlled process around modifying approved, supported CIs — so changes happen deliberately rather than ad hoc.",
     "distractor_notes": {
-      "B": "An unplanned outage is an incident.",
-      "C": "Knowledge access isn't what a change request is for.",
-      "D": "Satisfaction scores relate to incidents/requests, not change creation."
+      "B": "Knowledge access isn't what a change request is for.",
+      "C": "Satisfaction scores relate to incidents/requests, not change creation.",
+      "D": "An unplanned outage is an incident."
     },
     "references": [
       {
@@ -445,11 +445,11 @@
       },
       {
         "id": "B",
-        "text": "As individual incidents"
+        "text": "As CMDB identification rules"
       },
       {
         "id": "C",
-        "text": "As CMDB identification rules"
+        "text": "As individual incidents"
       },
       {
         "id": "D",
@@ -461,8 +461,8 @@
     ],
     "rationale": "Approved standard changes live as templates in a standard change catalog, which makes requesting them quick and lets the Change team control exactly what's authorized as standard.",
     "distractor_notes": {
-      "B": "Incidents track disruptions, not reusable standard changes.",
-      "C": "Identification rules are CMDB configuration.",
+      "B": "Identification rules are CMDB configuration.",
+      "C": "Incidents track disruptions, not reusable standard changes.",
       "D": "Problem tasks belong to Problem Management."
     },
     "references": [
@@ -489,15 +489,15 @@
     "options": [
       {
         "id": "A",
-        "text": "By creating it from a standard change template."
-      },
-      {
-        "id": "B",
         "text": "By submitting it for full CAB authorization first"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "By converting an incident into a change"
+      },
+      {
+        "id": "C",
+        "text": "By creating it from a standard change template."
       },
       {
         "id": "D",
@@ -505,12 +505,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Standard changes are raised straight from published catalog templates — the template carries the pre-approved details, so the requester just fills in specifics.",
     "distractor_notes": {
-      "B": "Standard changes are pre-approved and don't go to CAB authorization.",
-      "C": "Promoting an incident creates a change, but the streamlined standard-change path is the catalog template.",
+      "A": "Standard changes are pre-approved and don't go to CAB authorization.",
+      "B": "Promoting an incident creates a change, but the streamlined standard-change path is the catalog template.",
       "D": "Editing the CMDB schema has nothing to do with raising a standard change."
     },
     "references": [
@@ -537,29 +537,29 @@
     "options": [
       {
         "id": "A",
-        "text": "To standardize the creation of change requests"
-      },
-      {
-        "id": "B",
-        "text": "To delete change records in bulk"
-      },
-      {
-        "id": "C",
         "text": "To calculate the CMDB health score"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "To assign incidents to groups"
+      },
+      {
+        "id": "C",
+        "text": "To delete change records in bulk"
+      },
+      {
+        "id": "D",
+        "text": "To standardize the creation of change requests"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Change templates make change creation consistent by basing new requests on defined change models — less re-keying, fewer mistakes, more repeatability.",
     "distractor_notes": {
-      "B": "Templates create standardized changes; they don't bulk-delete records.",
-      "C": "CMDB health is a Data Foundations metric.",
-      "D": "Incident assignment is handled by incident assignment rules."
+      "A": "CMDB health is a Data Foundations metric.",
+      "B": "Incident assignment is handled by incident assignment rules.",
+      "C": "Templates create standardized changes; they don't bulk-delete records."
     },
     "references": [
       {
@@ -585,7 +585,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Attached files are copied to the change request."
+        "text": "The files are uploaded to the CMDB"
       },
       {
         "id": "B",
@@ -597,17 +597,17 @@
       },
       {
         "id": "D",
-        "text": "The files are uploaded to the CMDB"
+        "text": "Attached files are copied to the change request."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Attachments on a standard change template carry over: the change request created from the template gets a copy of those files, so supporting docs travel with the change.",
     "distractor_notes": {
+      "A": "Attachments aren't pushed into the CMDB.",
       "B": "The template keeps its files; copies go to the new change.",
-      "C": "There's no automatic email to the CAB manager.",
-      "D": "Attachments aren't pushed into the CMDB."
+      "C": "There's no automatic email to the CAB manager."
     },
     "references": [
       {
@@ -633,7 +633,7 @@
     "options": [
       {
         "id": "A",
-        "text": "A piece of work related to a change request"
+        "text": "A CMDB relationship between two CIs"
       },
       {
         "id": "B",
@@ -645,17 +645,17 @@
       },
       {
         "id": "D",
-        "text": "A CMDB relationship between two CIs"
+        "text": "A piece of work related to a change request"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Change tasks break a change into the actual work — plan it, implement it, test it, review it — so the steps can be tracked and assigned individually under the parent change.",
     "distractor_notes": {
+      "A": "CI relationships live in the CMDB, not as change tasks.",
       "B": "A catalog item is a request offering, not a change task.",
-      "C": "Documenting root cause is a Problem Management activity.",
-      "D": "CI relationships live in the CMDB, not as change tasks."
+      "C": "Documenting root cause is a Problem Management activity."
     },
     "references": [
       {
@@ -681,7 +681,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Define change request assignment rules"
+        "text": "Create a known error article"
       },
       {
         "id": "B",
@@ -689,7 +689,7 @@
       },
       {
         "id": "C",
-        "text": "Create a known error article"
+        "text": "Define change request assignment rules"
       },
       {
         "id": "D",
@@ -697,12 +697,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Assignment rules automate the routing of change requests to the right group or person, so changes don't sit unassigned waiting for manual triage.",
     "distractor_notes": {
+      "A": "Known errors belong to Problem Management.",
       "B": "Conflict detection finds scheduling clashes; it doesn't assign work.",
-      "C": "Known errors belong to Problem Management.",
       "D": "Auto-close relates to incidents, not change assignment."
     },
     "references": [
@@ -733,7 +733,7 @@
       },
       {
         "id": "B",
-        "text": "Delete the CI from the CMDB"
+        "text": "Reset the CI's discovery source"
       },
       {
         "id": "C",
@@ -741,7 +741,7 @@
       },
       {
         "id": "D",
-        "text": "Reset the CI's discovery source"
+        "text": "Delete the CI from the CMDB"
       }
     ],
     "correct": [
@@ -749,9 +749,9 @@
     ],
     "rationale": "Starting from CIs lets you spin up a change directly from a list of them, or attach selected CIs to a change — handy when you already know which items the change will touch.",
     "distractor_notes": {
-      "B": "Creating a change doesn't delete the CI.",
+      "B": "Discovery source isn't reset by creating a change from a CI.",
       "C": "CIs aren't converted into incidents.",
-      "D": "Discovery source isn't reset by creating a change from a CI."
+      "D": "Creating a change doesn't delete the CI."
     },
     "references": [
       {
@@ -781,15 +781,15 @@
       },
       {
         "id": "B",
-        "text": "Only by editing the CMDB schema"
+        "text": "Only by the original caller"
       },
       {
         "id": "C",
-        "text": "Only through a MID Server"
+        "text": "Only by editing the CMDB schema"
       },
       {
         "id": "D",
-        "text": "Only by the original caller"
+        "text": "Only through a MID Server"
       }
     ],
     "correct": [
@@ -797,9 +797,9 @@
     ],
     "rationale": "You attach affected CIs and services using the related lists on the change form, and you can also pull them in visually from the dependency views map.",
     "distractor_notes": {
-      "B": "You don't need to alter the CMDB schema to associate CIs with a change.",
-      "C": "A MID Server is discovery infrastructure, not how you associate CIs on a change.",
-      "D": "Any appropriately permitted user can associate CIs, not only the caller."
+      "B": "Any appropriately permitted user can associate CIs, not only the caller.",
+      "C": "You don't need to alter the CMDB schema to associate CIs with a change.",
+      "D": "A MID Server is discovery infrastructure, not how you associate CIs on a change."
     },
     "references": [
       {
@@ -825,7 +825,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Assess risk and impact and review detected conflicts."
+        "text": "Delete all related change tasks"
       },
       {
         "id": "B",
@@ -833,7 +833,7 @@
       },
       {
         "id": "C",
-        "text": "Delete all related change tasks"
+        "text": "Assess risk and impact and review detected conflicts."
       },
       {
         "id": "D",
@@ -841,12 +841,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Before you commit to a window, you assess the change's risk and impact and review any detected conflicts — the homework that keeps a change from causing more harm than good.",
     "distractor_notes": {
+      "A": "Deleting tasks isn't part of risk/impact analysis.",
       "B": "Changes aren't promoted to major incidents.",
-      "C": "Deleting tasks isn't part of risk/impact analysis.",
       "D": "Converting to a problem is unrelated to assessing change risk."
     },
     "references": [
@@ -873,7 +873,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The success probability value and the impact value"
+        "text": "The CMDB discovery schedule"
       },
       {
         "id": "B",
@@ -885,17 +885,17 @@
       },
       {
         "id": "D",
-        "text": "The CMDB discovery schedule"
+        "text": "The success probability value and the impact value"
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "The risk lookup table maps the calculated risk from the change's success probability and its impact — combining how likely it is to succeed with how much it would affect if it didn't.",
     "distractor_notes": {
+      "A": "The discovery schedule is unrelated to risk scoring.",
       "B": "Caller location/language doesn't feed the risk calculation.",
-      "C": "Attached articles don't determine risk.",
-      "D": "The discovery schedule is unrelated to risk scoring."
+      "C": "Attached articles don't determine risk."
     },
     "references": [
       {
@@ -921,15 +921,15 @@
     "options": [
       {
         "id": "A",
-        "text": "How likely the change is to complete without issues."
-      },
-      {
-        "id": "B",
         "text": "The number of CIs in the CMDB"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "The caller's satisfaction with the service desk"
+      },
+      {
+        "id": "C",
+        "text": "How likely the change is to complete without issues."
       },
       {
         "id": "D",
@@ -937,12 +937,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "The change success score taps a team's historical performance to estimate how likely they are to land the change cleanly — useful signal when weighing risk.",
     "distractor_notes": {
-      "B": "CI counts come from the CMDB, not the success score.",
-      "C": "Satisfaction surveys relate to incidents/requests.",
+      "A": "CI counts come from the CMDB, not the success score.",
+      "B": "Satisfaction surveys relate to incidents/requests.",
       "D": "Auto-close is an incident behavior, unrelated to change success scoring."
     },
     "references": [
@@ -969,29 +969,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The CIs and dates, with blackout schedules."
+        "text": "The change's category alone"
       },
       {
         "id": "B",
-        "text": "The caller's time zone only"
+        "text": "The CIs and dates, with blackout schedules."
       },
       {
         "id": "C",
-        "text": "The number of approvals on the change"
+        "text": "The caller's time zone only"
       },
       {
         "id": "D",
-        "text": "The change's category alone"
+        "text": "The number of approvals on the change"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Conflict detection looks at which CIs are involved and the planned start/end window, then cross-checks blackout and maintenance schedules and other active changes to flag clashes.",
     "distractor_notes": {
-      "B": "Time zone alone doesn't drive conflict detection.",
-      "C": "Approval count isn't a conflict input.",
-      "D": "Category alone doesn't determine scheduling conflicts."
+      "A": "Category alone doesn't determine scheduling conflicts.",
+      "C": "Time zone alone doesn't drive conflict detection.",
+      "D": "Approval count isn't a conflict input."
     },
     "references": [
       {
@@ -1070,29 +1070,29 @@
     "options": [
       {
         "id": "A",
-        "text": "A graphical conflict view with the Scheduling Assistant."
-      },
-      {
-        "id": "B",
-        "text": "A list of CMDB identification rules, resolved with the IRE"
-      },
-      {
-        "id": "C",
         "text": "A record of caller satisfaction, resolved with a survey"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "A library of knowledge articles, resolved with KCS"
+      },
+      {
+        "id": "C",
+        "text": "A list of CMDB identification rules, resolved with the IRE"
+      },
+      {
+        "id": "D",
+        "text": "A graphical conflict view with the Scheduling Assistant."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "The conflict calendar paints the scheduling conflicts visually — active changes, blackout schedules, and out-of-maintenance windows — and the Scheduling Assistant helps you shuffle the change to a clean slot.",
     "distractor_notes": {
-      "B": "Identification rules and the IRE are CMDB / Data Foundations topics.",
-      "C": "Satisfaction surveys aren't what the conflict calendar shows.",
-      "D": "Knowledge articles and KCS are Knowledge Management."
+      "A": "Satisfaction surveys aren't what the conflict calendar shows.",
+      "B": "Knowledge articles and KCS are Knowledge Management.",
+      "C": "Identification rules and the IRE are CMDB / Data Foundations topics."
     },
     "references": [
       {
@@ -1118,29 +1118,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Run conflict detection and review the conflicts."
-      },
-      {
-        "id": "B",
-        "text": "Delete the maintenance schedule"
-      },
-      {
-        "id": "C",
         "text": "Promote the change to a major incident"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Set the change to On Hold with reason Awaiting Caller"
+      },
+      {
+        "id": "C",
+        "text": "Delete the maintenance schedule"
+      },
+      {
+        "id": "D",
+        "text": "Run conflict detection and review the conflicts."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "You don't have to wait for the automatic run — you can trigger conflict detection manually for the change and review whatever conflicts come back, then adjust the schedule.",
     "distractor_notes": {
-      "B": "Deleting the maintenance schedule removes a guardrail rather than checking for clashes.",
-      "C": "Changes aren't promoted to major incidents.",
-      "D": "Awaiting Caller is an incident On Hold reason, not a change action."
+      "A": "Changes aren't promoted to major incidents.",
+      "B": "Awaiting Caller is an incident On Hold reason, not a change action.",
+      "C": "Deleting the maintenance schedule removes a guardrail rather than checking for clashes."
     },
     "references": [
       {
@@ -1167,11 +1167,11 @@
     "options": [
       {
         "id": "A",
-        "text": "When a CI or change can be implemented."
+        "text": "The root cause of an incident"
       },
       {
         "id": "B",
-        "text": "The root cause of an incident"
+        "text": "When a CI or change can be implemented."
       },
       {
         "id": "C",
@@ -1183,11 +1183,11 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Maintenance schedules mark the windows when it's acceptable to implement a CI or change — work outside those windows is what conflict detection flags.",
     "distractor_notes": {
-      "B": "Root cause is Problem Management.",
+      "A": "Root cause is Problem Management.",
       "C": "The CMDB class hierarchy is Data Foundations.",
       "D": "Notification channels are user/notification settings."
     },
@@ -1215,7 +1215,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Conflict detection flags it; reschedule to a valid window."
+        "text": "Delete the CI from the change so no conflict is detected"
       },
       {
         "id": "B",
@@ -1227,17 +1227,17 @@
       },
       {
         "id": "D",
-        "text": "Delete the CI from the change so no conflict is detected"
+        "text": "Conflict detection flags it; reschedule to a valid window."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Conflict detection catches the blackout overlap; the right move is to reschedule into a valid maintenance window rather than push through a freeze. Normal changes are meant to land outside blackout windows and inside maintenance windows.",
     "distractor_notes": {
+      "A": "Stripping the CI hides the conflict instead of resolving the real scheduling risk.",
       "B": "Blackout windows absolutely apply to normal changes.",
-      "C": "Reclassifying to dodge scheduling rules is gaming the process, not a fix.",
-      "D": "Stripping the CI hides the conflict instead of resolving the real scheduling risk."
+      "C": "Reclassifying to dodge scheduling rules is gaming the process, not a fix."
     },
     "references": [
       {
@@ -1312,29 +1312,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Schedule, plan, and manage CAB meetings"
-      },
-      {
-        "id": "B",
-        "text": "Run CMDB discovery"
-      },
-      {
-        "id": "C",
         "text": "Resolve incidents on behalf of agents"
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "Schedule, plan, and manage CAB meetings"
+      },
+      {
+        "id": "C",
         "text": "Author knowledge articles"
+      },
+      {
+        "id": "D",
+        "text": "Run CMDB discovery"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "The CAB workbench is the CAB manager's command center for scheduling, planning, and managing CAB meetings — agendas, attendees, and the change schedule all in one place.",
     "distractor_notes": {
-      "B": "Discovery is run by ITOM Discovery, not the CAB workbench.",
-      "C": "Resolving incidents is an Incident Management activity.",
-      "D": "Authoring articles is Knowledge Management."
+      "A": "Resolving incidents is an Incident Management activity.",
+      "C": "Authoring articles is Knowledge Management.",
+      "D": "Discovery is run by ITOM Discovery, not the CAB workbench."
     },
     "references": [
       {
@@ -1360,29 +1360,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Recurring invite for CAB attributes."
+        "text": "An incident SLA definition"
       },
       {
         "id": "B",
-        "text": "A single change request record"
-      },
-      {
-        "id": "C",
         "text": "A CMDB identification rule"
       },
       {
+        "id": "C",
+        "text": "A single change request record"
+      },
+      {
         "id": "D",
-        "text": "An incident SLA definition"
+        "text": "Recurring invite for CAB attributes."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Think of a CAB definition as a recurring meeting invite: it sets the attributes that every CAB meeting spun up from that definition will inherit. Creating one requires the CAB manager role.",
     "distractor_notes": {
-      "B": "A CAB definition generates meetings; it isn't a single change record.",
-      "C": "Identification rules are CMDB configuration.",
-      "D": "SLA definitions set response/resolution targets, unrelated to CAB meetings."
+      "A": "SLA definitions set response/resolution targets, unrelated to CAB meetings.",
+      "B": "Identification rules are CMDB configuration.",
+      "C": "A CAB definition generates meetings; it isn't a single change record."
     },
     "references": [
       {
@@ -1408,11 +1408,11 @@
     "options": [
       {
         "id": "A",
-        "text": "They use approval definitions to generate approvals."
+        "text": "They auto-close resolved incidents"
       },
       {
         "id": "B",
-        "text": "They detect scheduling conflicts between changes"
+        "text": "They use approval definitions to generate approvals."
       },
       {
         "id": "C",
@@ -1420,17 +1420,17 @@
       },
       {
         "id": "D",
-        "text": "They auto-close resolved incidents"
+        "text": "They detect scheduling conflicts between changes"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Change approval policies hold approval definitions that generate the right approvals for a change based on your business rules — codifying who must sign off and when.",
     "distractor_notes": {
-      "B": "Detecting scheduling clashes is conflict detection's job.",
+      "A": "Auto-closing incidents is an Incident Management behavior.",
       "C": "CMDB health is a Data Foundations metric.",
-      "D": "Auto-closing incidents is an Incident Management behavior."
+      "D": "Detecting scheduling clashes is conflict detection's job."
     },
     "references": [
       {
@@ -1460,11 +1460,11 @@
       },
       {
         "id": "B",
-        "text": "Restore failed services without approvals"
+        "text": "Identify the root cause of recurring incidents"
       },
       {
         "id": "C",
-        "text": "Identify the root cause of recurring incidents"
+        "text": "Restore failed services without approvals"
       },
       {
         "id": "D",
@@ -1476,8 +1476,8 @@
     ],
     "rationale": "Change models let managers shape fit-for-purpose change processes — custom activities and flows for particular use cases — extending the standard ITIL types rather than forcing one rigid flow.",
     "distractor_notes": {
-      "B": "Restoring failed services without approvals is closer to an emergency-change action, not what change models are.",
-      "C": "Root cause is Problem Management.",
+      "B": "Root cause is Problem Management.",
+      "C": "Restoring failed services without approvals is closer to an emergency-change action, not what change models are.",
       "D": "Generating the CMDB baseline is a Data Foundations activity."
     },
     "references": [
@@ -1503,34 +1503,34 @@
     "options": [
       {
         "id": "A",
-        "text": "Fit-for-purpose state models"
-      },
-      {
-        "id": "B",
         "text": "State transitions"
       },
       {
-        "id": "C",
-        "text": "State transition conditions"
+        "id": "B",
+        "text": "The incident priority matrix"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "CMDB identification rules"
       },
       {
+        "id": "D",
+        "text": "State transition conditions"
+      },
+      {
         "id": "E",
-        "text": "The incident priority matrix"
+        "text": "Fit-for-purpose state models"
       }
     ],
     "correct": [
       "A",
-      "B",
-      "C"
+      "D",
+      "E"
     ],
     "rationale": "Change models let you define fit-for-purpose state models, the transitions between those states, and the conditions that gate each transition. Identification rules and the incident priority matrix belong to other areas entirely.",
     "distractor_notes": {
-      "D": "Identification rules are CMDB / Data Foundations configuration, not part of change models.",
-      "E": "The incident priority matrix is defined by priority lookup rules in Incident Management."
+      "B": "The incident priority matrix is defined by priority lookup rules in Incident Management.",
+      "C": "Identification rules are CMDB / Data Foundations configuration, not part of change models."
     },
     "references": [
       {
@@ -1556,29 +1556,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Your process's states and transitions."
+        "text": "To run discovery on a CI"
       },
       {
         "id": "B",
-        "text": "To delete all standard changes"
-      },
-      {
-        "id": "C",
         "text": "To assign incidents to groups"
       },
       {
+        "id": "C",
+        "text": "Your process's states and transitions."
+      },
+      {
         "id": "D",
-        "text": "To run discovery on a CI"
+        "text": "To delete all standard changes"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Creating a change model is how you bake your organization's specific change process into states and transitions, so changes of that type follow the flow you actually use.",
     "distractor_notes": {
-      "B": "Creating a model doesn't delete standard changes.",
-      "C": "Incident assignment is an Incident Management activity.",
-      "D": "Running discovery is an ITOM activity."
+      "A": "Running discovery is an ITOM activity.",
+      "B": "Incident assignment is an Incident Management activity.",
+      "D": "Creating a model doesn't delete standard changes."
     },
     "references": [
       {
@@ -1604,29 +1604,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Define a change model's states and transitions."
-      },
-      {
-        "id": "B",
-        "text": "Set the CMDB class hierarchy"
-      },
-      {
-        "id": "C",
         "text": "Configure the global search sources"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Define incident on-hold reasons"
+      },
+      {
+        "id": "C",
+        "text": "Define a change model's states and transitions."
+      },
+      {
+        "id": "D",
+        "text": "Set the CMDB class hierarchy"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Configuring change model states is where you lay out the states a change passes through and how it moves between them — the skeleton of the model's flow.",
     "distractor_notes": {
-      "B": "The CMDB class hierarchy is Data Foundations configuration.",
-      "C": "Global search sources are a platform UI setting.",
-      "D": "On-hold reasons belong to the incident state model."
+      "A": "Global search sources are a platform UI setting.",
+      "B": "On-hold reasons belong to the incident state model.",
+      "D": "The CMDB class hierarchy is Data Foundations configuration."
     },
     "references": [
       {
@@ -1656,15 +1656,15 @@
       },
       {
         "id": "B",
-        "text": "To delete the change model"
-      },
-      {
-        "id": "C",
         "text": "To grant all users the admin role"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "To recalculate CMDB health"
+      },
+      {
+        "id": "D",
+        "text": "To delete the change model"
       }
     ],
     "correct": [
@@ -1672,9 +1672,9 @@
     ],
     "rationale": "Attaching a process with defined conditions to model states is what actually drives the transitions — it lets the change move from one state to the next when the conditions are met.",
     "distractor_notes": {
-      "B": "Attaching a process configures transitions; it doesn't delete the model.",
-      "C": "It doesn't grant roles.",
-      "D": "CMDB health is unrelated to change model transitions."
+      "B": "It doesn't grant roles.",
+      "C": "CMDB health is unrelated to change model transitions.",
+      "D": "Attaching a process configures transitions; it doesn't delete the model."
     },
     "references": [
       {
@@ -1700,29 +1700,29 @@
     "options": [
       {
         "id": "A",
-        "text": "To enable Change models when creating a change."
+        "text": "To set up the MID Server"
       },
       {
         "id": "B",
-        "text": "To define the company's holiday schedule"
+        "text": "To enable Change models when creating a change."
       },
       {
         "id": "C",
-        "text": "To configure incident SLAs"
+        "text": "To define the company's holiday schedule"
       },
       {
         "id": "D",
-        "text": "To set up the MID Server"
+        "text": "To configure incident SLAs"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "The Change Models properties switch on access to the change models capabilities so they're available when you create a change request.",
     "distractor_notes": {
-      "B": "Holiday schedules are a platform schedule setting, not change model properties.",
-      "C": "Incident SLAs are configured in SLA definitions.",
-      "D": "MID Server setup is discovery infrastructure."
+      "A": "MID Server setup is discovery infrastructure.",
+      "C": "Holiday schedules are a platform schedule setting, not change model properties.",
+      "D": "Incident SLAs are configured in SLA definitions."
     },
     "references": [
       {
@@ -1748,15 +1748,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Reusable base change-model actions."
+        "text": "The CMDB identification engine"
       },
       {
         "id": "B",
-        "text": "A list of all closed incidents"
+        "text": "Reusable base change-model actions."
       },
       {
         "id": "C",
-        "text": "The CMDB identification engine"
+        "text": "A list of all closed incidents"
       },
       {
         "id": "D",
@@ -1764,12 +1764,12 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Change flows are the prebuilt plumbing: a library of reusable actions plus full end-to-end implementations of the base change models you can use or adapt.",
     "distractor_notes": {
-      "B": "Closed incident lists are an Incident Management view.",
-      "C": "The identification engine (IRE) is a CMDB / Data Foundations component.",
+      "A": "The identification engine (IRE) is a CMDB / Data Foundations component.",
+      "C": "Closed incident lists are an Incident Management view.",
       "D": "Knowledge taxonomy is Knowledge Management."
     },
     "references": [
@@ -1796,29 +1796,29 @@
     "options": [
       {
         "id": "A",
-        "text": "New base-system flows replace the old workflows."
+        "text": "Flows only work for incidents, not changes"
       },
       {
         "id": "B",
-        "text": "Flows are forbidden and only workflows may be used"
+        "text": "New base-system flows replace the old workflows."
       },
       {
         "id": "C",
-        "text": "Workflows are deleted automatically on upgrade"
+        "text": "Flows are forbidden and only workflows may be used"
       },
       {
         "id": "D",
-        "text": "Flows only work for incidents, not changes"
+        "text": "Workflows are deleted automatically on upgrade"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "From Yokohama onward, base-system flows replace the old workflows for Change Management. You're not forced off custom workflows, but new requirements should be built as flows.",
     "distractor_notes": {
-      "B": "Flows are the recommended direction, not forbidden.",
-      "C": "Existing workflows aren't auto-deleted; you can continue using them.",
-      "D": "These flows are specifically for Change Management."
+      "A": "These flows are specifically for Change Management.",
+      "C": "Flows are the recommended direction, not forbidden.",
+      "D": "Existing workflows aren't auto-deleted; you can continue using them."
     },
     "references": [
       {
@@ -1844,7 +1844,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Workflow Studio"
+        "text": "The Service Catalog designer"
       },
       {
         "id": "B",
@@ -1852,7 +1852,7 @@
       },
       {
         "id": "C",
-        "text": "The Service Catalog designer"
+        "text": "Workflow Studio"
       },
       {
         "id": "D",
@@ -1860,12 +1860,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Flows are built and managed in Workflow Studio, the single interface that offers natural-language descriptions, runtime information, and consolidated configuration.",
     "distractor_notes": {
+      "A": "The catalog designer builds request items.",
       "B": "The CMDB Workspace is for Data Foundations work.",
-      "C": "The catalog designer builds request items.",
       "D": "The Knowledge editor authors articles."
     },
     "references": [
@@ -1940,11 +1940,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Script includes and workflows"
+        "text": "CMDB identification rules"
       },
       {
         "id": "B",
-        "text": "CMDB identification rules"
+        "text": "Script includes and workflows"
       },
       {
         "id": "C",
@@ -1956,11 +1956,11 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Standing up a new change type isn't just a label — it involves managing the supporting script includes and workflows that drive that type's behavior.",
     "distractor_notes": {
-      "B": "Identification rules are CMDB configuration.",
+      "A": "Identification rules are CMDB configuration.",
       "C": "Service Graph Connectors are ingestion tooling.",
       "D": "Knowledge categories belong to Knowledge Management."
     },
@@ -1988,11 +1988,11 @@
     "options": [
       {
         "id": "A",
-        "text": "View and manage a CAB meeting and its agenda."
+        "text": "Resolve incidents for the service desk"
       },
       {
         "id": "B",
-        "text": "Resolve incidents for the service desk"
+        "text": "Author and publish knowledge articles"
       },
       {
         "id": "C",
@@ -2000,17 +2000,17 @@
       },
       {
         "id": "D",
-        "text": "Author and publish knowledge articles"
+        "text": "View and manage a CAB meeting and its agenda."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "The CAB workbench gives the CAB manager control over the meeting and its agenda items — viewing and managing the details that make the meeting run.",
     "distractor_notes": {
-      "B": "Resolving incidents is Incident Management.",
-      "C": "Editing the CMDB schema is Data Foundations.",
-      "D": "Authoring articles is Knowledge Management."
+      "A": "Resolving incidents is Incident Management.",
+      "B": "Authoring articles is Knowledge Management.",
+      "C": "Editing the CMDB schema is Data Foundations."
     },
     "references": [
       {
@@ -2036,29 +2036,29 @@
     "options": [
       {
         "id": "A",
-        "text": "View agenda and schedule, and approve a change."
-      },
-      {
-        "id": "B",
-        "text": "Delete the CAB definition"
-      },
-      {
-        "id": "C",
         "text": "Reassign the instance to a new release"
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Edit other users' roles"
+      },
+      {
+        "id": "C",
+        "text": "View agenda and schedule, and approve a change."
+      },
+      {
+        "id": "D",
+        "text": "Delete the CAB definition"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Attendees see the agenda items and the change schedule in the workbench, and if you hold approver rights you can approve a change request right from the meeting.",
     "distractor_notes": {
-      "B": "Deleting CAB definitions is a CAB manager configuration task, not a general attendee action.",
-      "C": "Release upgrades are a platform operation.",
-      "D": "Editing roles is an admin task unrelated to attending a CAB."
+      "A": "Release upgrades are a platform operation.",
+      "B": "Editing roles is an admin task unrelated to attending a CAB.",
+      "D": "Deleting CAB definitions is a CAB manager configuration task, not a general attendee action."
     },
     "references": [
       {
@@ -2092,11 +2092,11 @@
       },
       {
         "id": "C",
-        "text": "A new incident state model"
+        "text": "A standard change without a record"
       },
       {
         "id": "D",
-        "text": "A standard change without a record"
+        "text": "A new incident state model"
       }
     ],
     "correct": [
@@ -2105,8 +2105,8 @@
     "rationale": "When a one-off is needed, you can create a single CAB meeting occurrence rather than relying solely on the recurring meetings generated by a CAB definition.",
     "distractor_notes": {
       "B": "Duplicating the CMDB is unrelated and not a thing you do for a CAB.",
-      "C": "Incident state models are Incident Management configuration.",
-      "D": "Standard changes still create records."
+      "C": "Standard changes still create records.",
+      "D": "Incident state models are Incident Management configuration."
     },
     "references": [
       {
@@ -2132,11 +2132,11 @@
     "options": [
       {
         "id": "A",
-        "text": "To customize the agenda and improve the meeting."
+        "text": "To delete change requests in bulk"
       },
       {
         "id": "B",
-        "text": "To delete change requests in bulk"
+        "text": "To run conflict detection"
       },
       {
         "id": "C",
@@ -2144,17 +2144,17 @@
       },
       {
         "id": "D",
-        "text": "To run conflict detection"
+        "text": "To customize the agenda and improve the meeting."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Adding agenda items lets you tailor what the CAB covers, keeping the meeting focused and effective rather than generic.",
     "distractor_notes": {
-      "B": "Agenda items don't bulk-delete changes.",
-      "C": "Risk scores come from the risk lookup, not agenda items.",
-      "D": "Conflict detection is a separate scheduling function."
+      "A": "Agenda items don't bulk-delete changes.",
+      "B": "Conflict detection is a separate scheduling function.",
+      "C": "Risk scores come from the risk lookup, not agenda items."
     },
     "references": [
       {
@@ -2184,11 +2184,11 @@
       },
       {
         "id": "B",
-        "text": "To build CMDB dependency maps"
+        "text": "To author knowledge articles"
       },
       {
         "id": "C",
-        "text": "To author knowledge articles"
+        "text": "To build CMDB dependency maps"
       },
       {
         "id": "D",
@@ -2200,8 +2200,8 @@
     ],
     "rationale": "The decision builder is where you express, via conditions, which approvals a change should generate — codifying your approval logic into a policy.",
     "distractor_notes": {
-      "B": "Dependency maps are a CMDB visualization.",
-      "C": "Article authoring is Knowledge Management.",
+      "B": "Article authoring is Knowledge Management.",
+      "C": "Dependency maps are a CMDB visualization.",
       "D": "Maintenance windows are scheduled separately, not in the approval decision builder."
     },
     "references": [
@@ -2228,29 +2228,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The conditions that determine the approval action."
-      },
-      {
-        "id": "B",
         "text": "The list of affected CIs"
       },
       {
+        "id": "B",
+        "text": "The caller's contact details"
+      },
+      {
         "id": "C",
-        "text": "The change's planned start and end dates"
+        "text": "The conditions that determine the approval action."
       },
       {
         "id": "D",
-        "text": "The caller's contact details"
+        "text": "The change's planned start and end dates"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "A Decision record holds the conditions that decide the approval action — built with the condition builder so the policy applies the right approval definition when those conditions match.",
     "distractor_notes": {
-      "B": "Affected CIs are captured on the change, not in the decision record's conditions.",
-      "C": "Planned dates drive scheduling/conflict detection, not the approval decision conditions.",
-      "D": "Caller contact details aren't what a decision record stores."
+      "A": "Affected CIs are captured on the change, not in the decision record's conditions.",
+      "B": "Caller contact details aren't what a decision record stores.",
+      "D": "Planned dates drive scheduling/conflict detection, not the approval decision conditions."
     },
     "references": [
       {
@@ -2276,29 +2276,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Generates approvals per policy."
+        "text": "Runs CMDB reconciliation"
       },
       {
         "id": "B",
-        "text": "Detects scheduling conflicts"
-      },
-      {
-        "id": "C",
         "text": "Closes related incidents"
       },
       {
+        "id": "C",
+        "text": "Detects scheduling conflicts"
+      },
+      {
         "id": "D",
-        "text": "Runs CMDB reconciliation"
+        "text": "Generates approvals per policy."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "The Change Approval Policy workflow activity generates the user and group approvals dictated by a change approval policy record — and you can use multiple activities referencing the same or different policies.",
     "distractor_notes": {
-      "B": "Conflict detection is a separate scheduling feature.",
-      "C": "Closing incidents is Incident Management.",
-      "D": "Reconciliation is a CMDB / IRE function."
+      "A": "Reconciliation is a CMDB / IRE function.",
+      "B": "Closing incidents is Incident Management.",
+      "C": "Conflict detection is a separate scheduling feature."
     },
     "references": [
       {
@@ -2324,29 +2324,29 @@
     "options": [
       {
         "id": "A",
-        "text": "An active or canceled change request."
+        "text": "Only a knowledge article."
       },
       {
         "id": "B",
-        "text": "Only a closed incident record."
-      },
-      {
-        "id": "C",
         "text": "Only a problem record here."
       },
       {
+        "id": "C",
+        "text": "An active or canceled change request."
+      },
+      {
         "id": "D",
-        "text": "Only a knowledge article."
+        "text": "Only a closed incident record."
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "The copy feature lets you start a new change from the details of an active or canceled change request — handy for reusing the setup of a similar prior change.",
     "distractor_notes": {
-      "B": "You copy from change requests, not from incidents.",
-      "C": "Problems aren't the source for copying a change.",
-      "D": "Knowledge articles aren't change records to copy from."
+      "A": "Knowledge articles aren't change records to copy from.",
+      "B": "Problems aren't the source for copying a change.",
+      "D": "You copy from change requests, not from incidents."
     },
     "references": [
       {
@@ -2371,29 +2371,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Through system properties"
+        "text": "By the incident auto-close job"
       },
       {
         "id": "B",
-        "text": "By the caller's role only"
-      },
-      {
-        "id": "C",
         "text": "By the CMDB health score"
       },
       {
+        "id": "C",
+        "text": "Through system properties"
+      },
+      {
         "id": "D",
-        "text": "By the incident auto-close job"
+        "text": "By the caller's role only"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Whether copying a change is available is governed by system properties, so admins can turn the capability on or off for their instance.",
     "distractor_notes": {
-      "B": "It's controlled by configuration properties, not solely the caller's role.",
-      "C": "CMDB health doesn't gate the copy feature.",
-      "D": "The auto-close job is an incident behavior, unrelated to copying changes."
+      "A": "The auto-close job is an incident behavior, unrelated to copying changes.",
+      "B": "CMDB health doesn't gate the copy feature.",
+      "D": "It's controlled by configuration properties, not solely the caller's role."
     },
     "references": [
       {
@@ -2419,29 +2419,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Configure Change Management behavior"
-      },
-      {
-        "id": "B",
         "text": "Resolve incidents in bulk"
       },
       {
+        "id": "B",
+        "text": "Run Discovery schedules"
+      },
+      {
         "id": "C",
-        "text": "Define the CSDM service model"
+        "text": "Configure Change Management behavior"
       },
       {
         "id": "D",
-        "text": "Run Discovery schedules"
+        "text": "Define the CSDM service model"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Change Management properties are the admin dials for how Change Management behaves across the instance.",
     "distractor_notes": {
-      "B": "Bulk incident resolution is an Incident Management action.",
-      "C": "The CSDM service model is Data Foundations.",
-      "D": "Discovery schedules are run by ITOM Discovery."
+      "A": "Bulk incident resolution is an Incident Management action.",
+      "B": "Discovery schedules are run by ITOM Discovery.",
+      "D": "The CSDM service model is Data Foundations."
     },
     "references": [
       {
@@ -2467,7 +2467,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Discovery, Software AM, Hardware AM."
+        "text": "Only the Virtual Agent."
       },
       {
         "id": "B",
@@ -2475,7 +2475,7 @@
       },
       {
         "id": "C",
-        "text": "Only the Virtual Agent."
+        "text": "Discovery, Software AM, Hardware AM."
       },
       {
         "id": "D",
@@ -2483,12 +2483,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Change Management hooks into Discovery, Software Asset Management, and Hardware Asset Management, so changes can reflect real CI data, license cost, and asset actions.",
     "distractor_notes": {
+      "A": "Virtual Agent is a conversational interface, not the listed integrations.",
       "B": "The Service Portal is a UI, not the integration set described.",
-      "C": "Virtual Agent is a conversational interface, not the listed integrations.",
       "D": "The knowledge base is one touchpoint, but the documented integrations are Discovery, SAM, and HAM."
     },
     "references": [
@@ -2514,29 +2514,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Maintained automatically and on request."
+        "text": "The caller is granted admin rights"
       },
       {
         "id": "B",
-        "text": "The CI is deleted from the CMDB"
-      },
-      {
-        "id": "C",
         "text": "The change is auto-rejected"
       },
       {
+        "id": "C",
+        "text": "Maintained automatically and on request."
+      },
+      {
         "id": "D",
-        "text": "The caller is granted admin rights"
+        "text": "The CI is deleted from the CMDB"
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "If you're subscribed to ITOM Discovery/Visibility, the integration auto-enables, and CIs with an IP that are part of a change can be maintained automatically — fulfillers can also kick off discovery for a CI on demand.",
     "distractor_notes": {
-      "B": "The integration maintains CI data; it doesn't delete the CI.",
-      "C": "It doesn't auto-reject changes.",
-      "D": "It grants no admin rights."
+      "A": "It grants no admin rights.",
+      "B": "It doesn't auto-reject changes.",
+      "D": "The integration maintains CI data; it doesn't delete the CI."
     },
     "references": [
       {
@@ -2562,11 +2562,11 @@
     "options": [
       {
         "id": "A",
-        "text": "The asset action to perform on the CI."
+        "text": "The caller's satisfaction score"
       },
       {
         "id": "B",
-        "text": "The projected software licensing cost of the change"
+        "text": "The asset action to perform on the CI."
       },
       {
         "id": "C",
@@ -2574,17 +2574,17 @@
       },
       {
         "id": "D",
-        "text": "The caller's satisfaction score"
+        "text": "The projected software licensing cost of the change"
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "The HAM integration figures out the asset action needed on the CI tied to a hardware asset, so implementers can update asset records straight from the change and the Asset Manager sees the current state.",
     "distractor_notes": {
-      "B": "Projected licensing cost is the Software Asset Management integration.",
+      "A": "Satisfaction scores relate to incidents/requests.",
       "C": "Root cause is Problem Management.",
-      "D": "Satisfaction scores relate to incidents/requests."
+      "D": "Projected licensing cost is the Software Asset Management integration."
     },
     "references": [
       {
@@ -2610,11 +2610,11 @@
     "options": [
       {
         "id": "A",
-        "text": "The projected licensing cost of a change."
+        "text": "The on-call escalation roster"
       },
       {
         "id": "B",
-        "text": "The on-call escalation roster"
+        "text": "The projected licensing cost of a change."
       },
       {
         "id": "C",
@@ -2626,11 +2626,11 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "The SAM integration surfaces the projected licensing cost impact of a change — particularly for changes to processor-licensed software on a CI's CPU or cores.",
     "distractor_notes": {
-      "B": "On-call rosters relate to major incident escalation.",
+      "A": "On-call rosters relate to major incident escalation.",
       "C": "CMDB health is a Data Foundations view.",
       "D": "Reopen count is an incident metric."
     },
@@ -2658,29 +2658,29 @@
     "options": [
       {
         "id": "A",
-        "text": "The SAM integration, in the License change projection."
-      },
-      {
-        "id": "B",
         "text": "The Discovery integration, shown in the conflict calendar"
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "The HAM integration, shown in the CMDB health dashboard"
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "The Knowledge integration, shown in related articles"
+      },
+      {
+        "id": "D",
+        "text": "The SAM integration, in the License change projection."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Changing CPU/cores on processor-licensed software is exactly what the SAM integration watches — it captures the proposed change and displays the projected license cost in the License change projection section of the change.",
     "distractor_notes": {
-      "B": "Discovery maintains CI data; the conflict calendar shows scheduling, not license cost.",
-      "C": "HAM handles hardware asset actions, not software license projections.",
-      "D": "The Knowledge integration is unrelated to license cost."
+      "A": "Discovery maintains CI data; the conflict calendar shows scheduling, not license cost.",
+      "B": "HAM handles hardware asset actions, not software license projections.",
+      "C": "The Knowledge integration is unrelated to license cost."
     },
     "references": [
       {
@@ -2707,15 +2707,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Classify templates by model, usage, and area."
+        "text": "To set CMDB identification rules"
       },
       {
         "id": "B",
-        "text": "To define incident priorities"
+        "text": "Classify templates by model, usage, and area."
       },
       {
         "id": "C",
-        "text": "To set CMDB identification rules"
+        "text": "To define incident priorities"
       },
       {
         "id": "D",
@@ -2723,12 +2723,12 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Template categories (and child categories) organize templates by change model, how they're used, and organizational areas like software or security — making the right template easy to find.",
     "distractor_notes": {
-      "B": "Incident priorities come from priority lookup rules.",
-      "C": "Identification rules are CMDB configuration.",
+      "A": "Identification rules are CMDB configuration.",
+      "C": "Incident priorities come from priority lookup rules.",
       "D": "CAB meeting scheduling is done via CAB definitions/workbench."
     },
     "references": [
@@ -2755,15 +2755,15 @@
     "options": [
       {
         "id": "A",
-        "text": "When the standard change request is created, if approved."
+        "text": "Only after the change is closed"
       },
       {
         "id": "B",
-        "text": "Immediately when the template is first drafted"
+        "text": "When the standard change request is created, if approved."
       },
       {
         "id": "C",
-        "text": "Only after the change is closed"
+        "text": "Immediately when the template is first drafted"
       },
       {
         "id": "D",
@@ -2771,12 +2771,12 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "A standard change task template lays out tasks on the proposal; once the proposal is approved, those related change tasks are created along with the standard change request.",
     "distractor_notes": {
-      "B": "Drafting the template doesn't yet create the tasks.",
-      "C": "Tasks are created with the change request, not after closure.",
+      "A": "Tasks are created with the change request, not after closure.",
+      "C": "Drafting the template doesn't yet create the tasks.",
       "D": "Task templates do produce real change tasks when the change is created."
     },
     "references": [
@@ -2811,11 +2811,11 @@
       },
       {
         "id": "C",
-        "text": "They delete the change request"
+        "text": "They convert the change into an incident"
       },
       {
         "id": "D",
-        "text": "They convert the change into an incident"
+        "text": "They delete the change request"
       }
     ],
     "correct": [
@@ -2824,8 +2824,8 @@
     "rationale": "Once a CI has a maintenance schedule, adding that CI to a change lets conflict detection judge whether the change falls inside or outside the allowed window — surfacing schedule conflicts.",
     "distractor_notes": {
       "B": "Maintenance schedules inform conflicts; they don't grant approvals.",
-      "C": "They don't delete the change.",
-      "D": "They don't convert changes into incidents."
+      "C": "They don't convert changes into incidents.",
+      "D": "They don't delete the change."
     },
     "references": [
       {
@@ -2851,15 +2851,15 @@
     "options": [
       {
         "id": "A",
-        "text": "An unauthorized change request is created and sent for approvals"
+        "text": "The CI is deleted from the CMDB"
       },
       {
         "id": "B",
-        "text": "The emergency change is automatically closed as successful"
+        "text": "An unauthorized change request is created and sent for approvals"
       },
       {
         "id": "C",
-        "text": "The CI is deleted from the CMDB"
+        "text": "The emergency change is automatically closed as successful"
       },
       {
         "id": "D",
@@ -2867,12 +2867,12 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Emergencies move fast, so unplanned CI activity can slip in. ServiceNow catches it by creating an unauthorized change request and routing it for approvals, keeping accountability even under pressure.",
     "distractor_notes": {
-      "B": "Unplanned activity doesn't auto-close the emergency change as successful.",
-      "C": "The CI isn't deleted; the unplanned activity is captured for approval.",
+      "A": "The CI isn't deleted; the unplanned activity is captured for approval.",
+      "C": "Unplanned activity doesn't auto-close the emergency change as successful.",
       "D": "Related incidents aren't reopened by this."
     },
     "references": [
@@ -2900,15 +2900,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Emergency change."
+        "text": "Normal change."
       },
       {
         "id": "B",
-        "text": "Standard change."
+        "text": "Emergency change."
       },
       {
         "id": "C",
-        "text": "Normal change."
+        "text": "Standard change."
       },
       {
         "id": "D",
@@ -2916,12 +2916,12 @@
       }
     ],
     "correct": [
-      "A"
+      "B"
     ],
     "rationale": "Emergency changes use an expedited path for urgent fixes like outages, while still being recorded for review. Standard is pre-approved routine; normal follows the full cycle.",
     "distractor_notes": {
-      "B": "Standard changes are pre-approved low-risk routines.",
-      "C": "A normal change follows the full timeline — too slow here.",
+      "A": "A normal change follows the full timeline — too slow here.",
+      "C": "Standard changes are pre-approved low-risk routines.",
       "D": "A knowledge article documents information, not a change."
     },
     "references": [
@@ -2948,29 +2948,29 @@
     "options": [
       {
         "id": "A",
-        "text": "Standard change."
-      },
-      {
-        "id": "B",
-        "text": "Normal change."
-      },
-      {
-        "id": "C",
         "text": "Emergency change."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "Problem."
+      },
+      {
+        "id": "C",
+        "text": "Normal change."
+      },
+      {
+        "id": "D",
+        "text": "Standard change."
       }
     ],
     "correct": [
-      "A"
+      "D"
     ],
     "rationale": "Pre-approved, low-risk, repeatable work follows a standard change template — no CAB approval each time. Normal changes need full assessment; emergency is for urgent fixes.",
     "distractor_notes": {
-      "B": "Normal changes require full assessment and approval.",
-      "C": "Emergency changes are for urgent, unplanned fixes.",
-      "D": "A problem investigates root cause; it isn't a change type."
+      "A": "Emergency changes are for urgent, unplanned fixes.",
+      "B": "A problem investigates root cause; it isn't a change type.",
+      "C": "Normal changes require full assessment and approval."
     },
     "references": [
       {
@@ -2996,7 +2996,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Conflict detection flags it; reschedule."
+        "text": "It approves the change anyway."
       },
       {
         "id": "B",
@@ -3004,7 +3004,7 @@
       },
       {
         "id": "C",
-        "text": "It approves the change anyway."
+        "text": "Conflict detection flags it; reschedule."
       },
       {
         "id": "D",
@@ -3012,12 +3012,12 @@
       }
     ],
     "correct": [
-      "A"
+      "C"
     ],
     "rationale": "Conflict detection flags the blackout-window overlap so you reschedule to a valid maintenance window. It doesn't delete, auto-approve, or reassign anything.",
     "distractor_notes": {
+      "A": "Auto-approving over a blackout defeats the control.",
       "B": "Conflicts are flagged for resolution, not deletion.",
-      "C": "Auto-approving over a blackout defeats the control.",
       "D": "Owner reassignment is unrelated to scheduling conflicts."
     },
     "references": [
